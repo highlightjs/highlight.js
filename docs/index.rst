@@ -45,7 +45,7 @@ Highlight.js
          language-guide
          theme-guide
          mode-reference
-         css-classes-reference
+         scope-reference
          plugin-recipes
 
    .. grid-item-card::
