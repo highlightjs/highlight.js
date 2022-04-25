@@ -1,7 +1,7 @@
-const { JSDOM } = require('jsdom');
-const utility  = require('../utility');
-const { glob } = require('glob');
-const fs       = require('fs');
+import { JSDOM } from 'jsdom';
+import utility  from '../utility.js';
+import { glob } from "glob";
+import fs       from 'fs';
 
 // default to the minified library if it was built, otherwise fallback to
 // the non-minified
@@ -56,4 +56,4 @@ const defaultCase = newTestCase({
   '"Hello"</span>;'
 });
 
-module.exports = { newTestCase, defaultCase, buildFakeDOM, findLibrary };
+export { newTestCase, defaultCase, buildFakeDOM, findLibrary };
