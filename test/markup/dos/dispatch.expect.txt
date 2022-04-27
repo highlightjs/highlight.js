@@ -1,0 +1,13 @@
+<span class="hljs-keyword">call</span> <span class="hljs-symbol">:subroutine</span>
+<span class="hljs-keyword">call</span> <span class="hljs-built_in">set</span> x=<span class="hljs-variable">%%y</span>%%
+<span class="hljs-keyword">call</span> backup.bat
+<span class="hljs-keyword">goto</span> <span class="hljs-symbol">:eof</span>
+<span class="hljs-keyword">goto</span> <span class="hljs-symbol">start</span>
+<span class="hljs-keyword">goto</span><span class="hljs-symbol">:end</span>
+<span class="hljs-symbol">:start</span>
+<span class="hljs-built_in">echo</span> done
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;hello <span class="hljs-variable">%var%</span>&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;100%&quot;</span>+<span class="hljs-number">100</span>%
+<span class="hljs-built_in">echo</span> Don&#x27;t panic
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">!VAR!</span>&quot;</span>
+<span class="hljs-symbol">:finished</span><span class="hljs-comment"> all done</span>

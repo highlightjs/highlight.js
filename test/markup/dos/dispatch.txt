@@ -1,0 +1,13 @@
+call :subroutine
+call set x=%%y%%
+call backup.bat
+goto :eof
+goto start
+goto:end
+:start
+echo done
+echo "hello %var%"
+echo "100%"+100%
+echo Don't panic
+echo "!VAR!"
+:finished all done
