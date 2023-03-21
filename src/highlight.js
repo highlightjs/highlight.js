@@ -46,7 +46,9 @@ const MAX_KEYWORD_HITS = 7;
  * @param {any} hljs - object that is extended (legacy)
  * @returns {HLJSApi}
  */
-const HLJS = function(hljs) {
+const HighlightJS = function() {
+  let hljs = {};
+
   // Global internal variables used within the highlight.js library.
   /** @type {Record<string, Language>} */
   const languages = Object.create(null);
@@ -1030,7 +1032,7 @@ const HLJS = function(hljs) {
   hljs.versionString = packageJSON.version;
   // returns a new instance of the highlighter to be used for extensions
   // check https://github.com/wooorm/lowlight/issues/47
-  hljs.newInstance = () => HLJS({});
+  hljs.newInstance = () => HighlightJS();
 
   hljs.regex = {
     concat: regex.concat,
@@ -1055,8 +1057,5 @@ const HLJS = function(hljs) {
   return hljs;
 };
 
-// Other names for the variable may break build script
-const highlight = HLJS({});
-
-// export an "instance" of the highlighter
-export default highlight;
+// export the entire highlighter
+export { HighlightJS };
