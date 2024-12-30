@@ -26,7 +26,6 @@ export default function(hljs) {
     name: "GraphQL",
     aliases: [ "gql" ],
     // names are case-sensitive: `Query` or `Type` is a type name, not a keyword
-    disableAutodetect: false,
     keywords: {
       keyword: [
         "query",
