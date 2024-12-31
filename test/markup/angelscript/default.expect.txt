@@ -10,10 +10,10 @@
      */</span>
     <span class="hljs-keyword">class</span> <span class="hljs-title class_">SomeClass</span> : <span class="hljs-title class_">IInterface</span>
     {
-        <span class="hljs-type">array<span class="hljs-keyword">&lt;<span class="hljs-type">float</span>&gt;</span></span> m_arr;
+        <span class="hljs-type">array&lt;<span class="hljs-type">float</span>&gt;</span> m_arr;
 
-        <span class="hljs-type">array<span class="hljs-keyword">&lt;<span class="hljs-symbol">SomeClass@</span>&gt;</span></span> m_children;
-        <span class="hljs-type">array<span class="hljs-keyword">&lt;<span class="hljs-type">array<span class="hljs-keyword">&lt;<span class="hljs-symbol">SomeClass@</span>&gt;</span></span>&gt;</span></span> m_subChildren; <span class="hljs-comment">// Nested templates</span>
+        <span class="hljs-type">array&lt;<span class="hljs-symbol">SomeClass@</span>&gt;</span> m_children;
+        <span class="hljs-type">array&lt;<span class="hljs-type">array&lt;<span class="hljs-symbol">SomeClass@</span>&gt;</span>&gt;</span> m_subChildren; <span class="hljs-comment">// Nested templates</span>
 
         <span class="hljs-type">int</span> m_thing;
         <span class="hljs-type">uint64</span> m_thing2;
