@@ -132,7 +132,8 @@ export default function(hljs) {
         // compiler annotation
         scope: 'meta.annotation',
         begin: '@[a-z]\\w*(?::"[^"]*")?'
-      }
-    ].concat(EXPRESSIONS)
+      },
+      ...EXPRESSIONS
+    ]
   };
 }

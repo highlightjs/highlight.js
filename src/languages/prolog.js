@@ -87,9 +87,11 @@ export default function(hljs) {
 
   return {
     name: 'Prolog',
-    contains: inner.concat([
-      { // relevance booster
-        begin: /\.$/ }
-    ])
+    contains: [
+      ...inner,
+      { 
+        begin: /\.$/  // relevance booster
+      }
+    ]
   };
 }
