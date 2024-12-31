@@ -3,3 +3,4 @@
 <span class="hljs-title class_">Number</span>(<span class="hljs-literal">undefined</span>)
 <span class="hljs-keyword">let</span> today = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>()
 <span class="hljs-variable language_">self</span>
+<span class="hljs-built_in">alert</span>(<span class="hljs-string">&quot;Hello&quot;</span>)
