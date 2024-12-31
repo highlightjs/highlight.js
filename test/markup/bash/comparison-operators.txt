@@ -1,0 +1,8 @@
+if [ $count -eq 5 ]; then
+  echo equal
+fi
+if [ $x -ne 0 ]; then
+  echo notzero
+fi
+apt-get update
+git commit -m msg --allow-empty

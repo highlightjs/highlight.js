@@ -178,6 +178,15 @@ export default function(hljs) {
     "unset"
   ];
 
+  const COMPARISONS = [
+    "-eq",
+    "-ne",
+    "-lt",
+    "-le",
+    "-gt",
+    "-ge"
+  ]
+
   const BASH_BUILT_INS = [
     "alias",
     "bind",
@@ -380,6 +389,17 @@ export default function(hljs) {
     "yes"
   ];
 
+  const COMPARISON = {
+    // Comparison operators are test operators (inside `[ ]`), never CLI
+    // flags — scope them `operator` everywhere. Consumes leading HORIZONTAL
+    // whitespace ([ \t], NOT \s — a \s+ run across blank lines backtracks
+    // O(n²) and trips the blank-lines-backtracking guard) so it ties with
+    // BASH_ARGUMENTS at the same match position and (being ordered before it
+    // in `contains`) wins the tie; `(?![\w-])` keeps `-equal`/`-eq-foo` out.
+    match: [/[ \t]+/, regex.concat(regex.either(...COMPARISONS), /(?![\w-])/)],
+    scope: { 2: "operator" }
+  }
+
   return {
     name: 'Bash',
     aliases: [
@@ -406,6 +426,7 @@ export default function(hljs) {
       FUNCTION,
       ARITHMETIC,
       COMMENT,
+      COMPARISON,
       BASH_ARGUMENTS,
       HERE_DOC,
       PATH_MODE,
