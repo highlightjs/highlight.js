@@ -247,7 +247,6 @@ export default function(hljs) {
           hljs.BACKSLASH_ESCAPE,
           PROMPT
         ],
-        relevance: 10
       },
       {
         begin: /([uU]|[bB]|[rR]|[bB][rR]|[rR][bB])?"""/,
@@ -256,7 +255,6 @@ export default function(hljs) {
           hljs.BACKSLASH_ESCAPE,
           PROMPT
         ],
-        relevance: 10
       },
       {
         begin: /[fFtT]'''/,
@@ -496,8 +494,7 @@ export default function(hljs) {
       {
         // eat "if" prior to string so that it won't accidentally be
         // labeled as an f-string
-        beginKeywords: "if",
-        relevance: 0
+        beginKeywords: "if"
       },
       { match: /\bor\b/, scope: "keyword" },
       {
