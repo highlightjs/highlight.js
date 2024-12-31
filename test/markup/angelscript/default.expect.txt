@@ -1,14 +1,14 @@
-<span class="hljs-keyword">interface</span> <span class="hljs-symbol">IInterface</span>
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">IInterface</span>
 {
     <span class="hljs-built_in">void</span> DoSomething();
 }
 
-<span class="hljs-keyword">namespace</span> <span class="hljs-symbol">MyApplication</span>
+<span class="hljs-keyword">namespace</span> <span class="hljs-title class_">MyApplication</span>
 {
     <span class="hljs-comment">/*
      * This ia a test class.
      */</span>
-    <span class="hljs-keyword">class</span> <span class="hljs-symbol">SomeClass</span> : <span class="hljs-symbol">IInterface</span>
+    <span class="hljs-keyword">class</span> <span class="hljs-title class_">SomeClass</span> : <span class="hljs-title class_">IInterface</span>
     {
         <span class="hljs-built_in">array<span class="hljs-keyword">&lt;<span class="hljs-built_in">float</span>&gt;</span></span> m_arr;
 
