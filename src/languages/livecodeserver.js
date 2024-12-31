@@ -109,7 +109,7 @@ export default function(hljs) {
       VARIABLE,
       {
         className: 'keyword',
-        begin: '\\bend\\sif\\b'
+        match: '\\bend\\sif\\b'
       },
       {
         className: 'function',

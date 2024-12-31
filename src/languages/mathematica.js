@@ -65,7 +65,7 @@ export default function(hljs) {
   const SYMBOLS = { variants: [
     {
       className: 'builtin-symbol',
-      begin: SYMBOL_RE,
+      match: SYMBOL_RE,
       // for performance out of fear of regex.either(...Mathematica.SYSTEM_SYMBOLS)
       "on:begin": (match, response) => {
         if (!SYSTEM_SYMBOLS_SET.has(match[0])) response.ignoreMatch();
