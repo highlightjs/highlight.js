@@ -47,26 +47,6 @@ export default function(hljs) {
       {
         className: 'attribute',
         begin: /\w+/,
-        // keywords aren’t needed for highlighting per se, they only boost relevance
-        // for a very generally defined mode (starts with a word, ends with line-end
-        keywords: { _: [
-          "order",
-          "deny",
-          "allow",
-          "setenv",
-          "rewriterule",
-          "rewriteengine",
-          "rewritecond",
-          "documentroot",
-          "sethandler",
-          "errordocument",
-          "loadmodule",
-          "options",
-          "header",
-          "listen",
-          "serverroot",
-          "servername"
-        ] },
         starts: {
           end: /$/,
           keywords: { literal: 'on off all deny allow' },

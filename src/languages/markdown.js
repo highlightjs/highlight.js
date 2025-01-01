@@ -120,11 +120,10 @@ export default function(hljs) {
   // Variants share mode data. Compiled modes outlive a highlight call, so
   // positions are valid only for the same input and scanned line.
   const linkData = {};
-  function linkVariant(kind, relevance) {
+  function linkVariant(kind) {
     return {
       data: linkData,
       begin: /\[/,
-      relevance,
       'on:begin': (match, response) => {
         const { index } = match;
         const { data } = response;
@@ -145,10 +144,10 @@ export default function(hljs) {
   };
   const LINK = {
     variants: [
-      linkVariant('reference', 0),
-      linkVariant('absolute', 2),
-      linkVariant('relative', 1),
-      linkVariant('any', 0)
+      linkVariant('reference'),
+      linkVariant('absolute'),
+      linkVariant('relative'),
+      linkVariant('any')
     ],
     returnBegin: true,
     contains: [
