@@ -10,7 +10,6 @@ export default function() {
         return {
           contains: [
             {
-              relevance: 1,
               begin: ["a", "b", "c"],
               className: {
                 1: "a",
@@ -18,7 +17,6 @@ export default function() {
               },
               contains: [
                 {
-                  relevance: 1,
                   match: "def",
                   className: "def"
                 }
@@ -44,7 +42,6 @@ export default function() {
                 /\(\)/,
                 /{.*}/
               ],
-              relevance: 1,
               className: {
                 1: "keyword",
                 2: "params",
