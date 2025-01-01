@@ -322,66 +322,6 @@ export default function(hljs) {
     'static'
   ];
 
-  const TYPE_HINTS = [
-    'any',
-    'auto_ptr',
-    'barrier',
-    'binary_semaphore',
-    'bitset',
-    'complex',
-    'condition_variable',
-    'condition_variable_any',
-    'counting_semaphore',
-    'deque',
-    'false_type',
-    'flat_map',
-    'flat_set',
-    'future',
-    'imaginary',
-    'initializer_list',
-    'istringstream',
-    'jthread',
-    'latch',
-    'lock_guard',
-    'multimap',
-    'multiset',
-    'mutex',
-    'optional',
-    'ostringstream',
-    'packaged_task',
-    'pair',
-    'promise',
-    'priority_queue',
-    'queue',
-    'recursive_mutex',
-    'recursive_timed_mutex',
-    'scoped_lock',
-    'set',
-    'shared_future',
-    'shared_lock',
-    'shared_mutex',
-    'shared_timed_mutex',
-    'shared_ptr',
-    'stack',
-    'string_view',
-    'stringstream',
-    'timed_mutex',
-    'thread',
-    'true_type',
-    'tuple',
-    'unique_lock',
-    'unique_ptr',
-    'unordered_map',
-    'unordered_multimap',
-    'unordered_multiset',
-    'unordered_set',
-    'variant',
-    'vector',
-    'weak_ptr',
-    'wstring',
-    'wstring_view'
-  ];
-
   const LITERALS = [
     'NULL',
     'false',
@@ -440,8 +380,7 @@ export default function(hljs) {
     type: RESERVED_TYPES,
     keyword: RESERVED_KEYWORDS,
     literal: LITERALS,
-    built_in: BUILT_IN,
-    _type_hints: TYPE_HINTS
+    built_in: BUILT_IN
   };
 
   const RESERVED_KEYWORD_RE = regex.either(
