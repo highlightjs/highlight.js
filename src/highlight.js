@@ -75,6 +75,11 @@ const HighlightJS = function() {
     languageDetectRe: /\blang(?:uage)?-([\w-]+)\b/i,
     classPrefix: 'hljs-',
     cssSelector: 'pre code',
+<<<<<<< HEAD
+=======
+    // prefix for dynamic grammar imports; null = derive from import.meta.url
+    // final URL = grammarPath + canonicalId + ".js"
+>>>>>>> e18db3ec ((feat) default grammarPath from import.meta.url)
     grammarPath: null,
     // beta configuration options, subject to change, welcome to discuss
     // https://github.com/highlightjs/highlight.js/issues/1086
@@ -145,15 +150,26 @@ const HighlightJS = function() {
     }
   }
 
+<<<<<<< HEAD
   /** @param {string} [path] */
+=======
+  /**
+   * Default grammar directory: sibling `languages/` next to this module.
+   * @returns {string}
+   */
+  function defaultGrammarPath() {
+    return new URL('./languages/', import.meta.url).href;
+  }
+
+  /**
+   * @param {string|null|undefined} [path]
+   * @returns {string}
+   */
+>>>>>>> e18db3ec ((feat) default grammarPath from import.meta.url)
   function normalizeGrammarPath(path) {
-    if (path == null || path === '') {
-      throw new Error(
-        'grammarPath is not configured. '
-        + 'Call hljs.configure({ grammarPath: "https://example/languages/" }) '
-        + 'or pass { grammarPath } to loadLanguage(), '
-        + 'or registerAliases(name, { languageName, url }).'
-      );
+    // eslint-disable-next-line no-undefined
+    if (path === undefined || path === null || path === '') {
+      path = defaultGrammarPath();
     }
     return path.endsWith('/') ? path : `${path}/`;
   }

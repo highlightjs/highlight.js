@@ -101,8 +101,14 @@ Configures global options:
 * ``languageDetectRe``: a regex to configure how CSS class names map to language (allows class names like say `color-as-php` vs the default of `language-php`, etc.)
 * ``noHighlightRe``: a regex to configure which CSS classes are to be skipped completely.
 * ``cssSelector``: a CSS selector to configure which elements are affected by ``hljs.highlightAll``. Defaults to ``'pre code'``.
-* ``grammarPath``: URL/path prefix for dynamically imported grammar modules.
-  The loader appends the canonical language id and ``.js``. There is no default.
+* ``grammarPath``: URL/path **prefix** for dynamic grammar modules used by
+  ``loadLanguage`` / async DOM highlighting. Final module URL is
+  ``grammarPath + canonicalId + ".js"`` (a trailing ``/`` is added if missing).
+  Example: ``"https://cdn.example/highlight.js/languages/"``.
+  When unset, defaults to a ``languages/`` directory next to the core module
+  (derived from ``import.meta.url``), which matches the normal npm/CDN layout.
+  Override when grammars are hosted elsewhere, or pass a per-call
+  ``grammarPath`` / ``registerAliases({ url })``.
 * ``ignoreUnescapedHTML``: do not log warnings to console about unescaped HTML in code blocks
 * ``throwUnescapedHTML``: throw a ``HTMLInjectionError`` when ``highlightElement`` is asked to highlight content that includes unescaped HTML
 

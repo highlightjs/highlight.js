@@ -33,6 +33,10 @@ TODO: complete
 import grammar modules when a requested language has not been registered.
 
 ```js
+// default: loads ./languages/*.js next to the core module (import.meta.url)
+await hljs.highlightAll();
+
+// or set an explicit prefix
 hljs.configure({ grammarPath: '/assets/languages/' });
 await hljs.highlightAll();
 await hljs.highlightElement(document.querySelector('pre code'));
