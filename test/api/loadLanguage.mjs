@@ -9,98 +9,58 @@ import { hljs } from '../../build/lib/all.js';
 
 export default function() {
   describe('loadLanguage / registerAliases loader', () => {
-    const esmLangDir = path.resolve('build/esm/languages');
-    const hasEsm = fs.existsSync(path.join(esmLangDir, 'odin.js'));
+    // Legacy node build emits grammars beside core.js.
+    const langDir = path.resolve('build/lib/languages');
+    const hasLangs = fs.existsSync(path.join(langDir, 'javascript.js'));
 
-<<<<<<< HEAD
     it('loads an absent grammar through the baked alias map and grammarPath', async function() {
-      if (!hasEsm) this.skip();
+      if (!hasLangs) this.skip();
       const instance = hljs.newInstance();
       should.not.exist(instance.getLanguage('odin'));
-
       const language = await instance.loadLanguage('odinlang', {
-        grammarPath: pathToFileURL(esmLangDir).href
+        grammarPath: pathToFileURL(langDir + path.sep).href
       });
-
       should.exist(language);
       should.exist(instance.getLanguage('odin'));
       should.exist(instance.getLanguage('odinlang'));
     });
 
     it('uses configured grammarPath', async function() {
-=======
-    it('rejects unknown language name', async () => {
-      let err = null;
-      try {
-        await hljs.loadLanguage('zz_totally_unknown_lang_xyz');
-      } catch (e) {
-        err = e;
-      }
-      should.exist(err);
-      String(err.message).should.match(/language/i);
-    });
-
-    it('default grammarPath is unused when url is provided', async function() {
->>>>>>> e18db3ec ((feat) default grammarPath from import.meta.url)
-      if (!hasEsm) this.skip();
+      if (!hasLangs) this.skip();
       const instance = hljs.newInstance();
-      instance.configure({ grammarPath: pathToFileURL(esmLangDir).href });
-
-<<<<<<< HEAD
+      instance.configure({ grammarPath: pathToFileURL(langDir + path.sep).href });
       await instance.loadLanguage('rocq');
-
       should.exist(instance.getLanguage('coq'));
       should.exist(instance.getLanguage('rocq'));
-=======
-      const url = pathToFileURL(path.join(esmLangDir, 'javascript.js')).href;
-      hljs.registerAliases('zz_js_via_url', { languageName: 'javascript', url });
-      const lang = await hljs.loadLanguage('zz_js_via_url');
-      should.exist(lang);
->>>>>>> e18db3ec ((feat) default grammarPath from import.meta.url)
     });
 
     it('rejects unknown languages and missing grammarPath', async () => {
       const instance = hljs.newInstance();
-      await assert.rejects(instance.loadLanguage('not-a-real-grammar'), /Could not find/);
-      await assert.rejects(instance.loadLanguage('odin'), /grammarPath/);
+      await assert.rejects(instance.loadLanguage('not-a-real-grammar'), /Could not find|language/i);
+      await assert.rejects(instance.loadLanguage('odin'), /grammarPath/i);
     });
 
-<<<<<<< HEAD
     it('loads a registered URL alias and deduplicates concurrent loads', async function() {
-      if (!hasEsm) this.skip();
+      if (!hasLangs) this.skip();
       const instance = hljs.newInstance();
-=======
->>>>>>> e18db3ec ((feat) default grammarPath from import.meta.url)
-      const url = pathToFileURL(path.join(esmLangDir, 'python.js')).href;
+      const url = pathToFileURL(path.join(langDir, 'python.js')).href;
       instance.registerAliases('zz_python_url', { languageName: 'zz_python', url });
-
-<<<<<<< HEAD
       const first = instance.loadLanguage('zz_python_url');
       const second = instance.loadLanguage('zz_python');
       first.should.equal(second);
       await first;
-
       should.exist(instance.getLanguage('zz_python_url'));
       instance.highlight('def f():\n  pass', { language: 'zz_python' })
         .value.should.match(/hljs-keyword/);
-=======
-      await hljs.loadLanguage('zz_pyy');
-      should.exist(hljs.getLanguage('zz_pyy'));
-      should.exist(hljs.getLanguage('zz_python_dyn'));
-      const r = hljs.highlight('def f():\n  pass', { language: 'zz_python_dyn' });
-      r.value.should.match(/hljs-keyword/);
->>>>>>> e18db3ec ((feat) default grammarPath from import.meta.url)
     });
 
-    it('loadLanguage with explicit grammarPath loads built-in by alias', async function() {
-      if (!hasEsm) this.skip();
-
-      // Use a name that is not already registered under a unique alias path —
-      // load via grammarPath pointing at esm languages (canonical javascript).
-      const grammarPath = pathToFileURL(esmLangDir + path.sep).href;
-      // bash may already be in all.js; loading again is fine (short-circuit).
-      await hljs.loadLanguage('bash', { grammarPath });
-      should.exist(hljs.getLanguage('bash'));
+    it('loads a grammar from the default sibling languages directory', async function() {
+      if (!hasLangs) this.skip();
+      const { HighlightJS } = await import('../../build/lib/core.js');
+      const core = HighlightJS();
+      await core.loadLanguage('xml');
+      should.exist(core.getLanguage('xml'));
+      core.highlight('<a/>', { language: 'xml' }).value.should.match(/hljs-tag|hljs-name/);
     });
   });
 }

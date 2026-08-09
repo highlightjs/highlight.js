@@ -75,11 +75,8 @@ const HighlightJS = function() {
     languageDetectRe: /\blang(?:uage)?-([\w-]+)\b/i,
     classPrefix: 'hljs-',
     cssSelector: 'pre code',
-<<<<<<< HEAD
-=======
     // prefix for dynamic grammar imports; null = derive from import.meta.url
     // final URL = grammarPath + canonicalId + ".js"
->>>>>>> e18db3ec ((feat) default grammarPath from import.meta.url)
     grammarPath: null,
     // beta configuration options, subject to change, welcome to discuss
     // https://github.com/highlightjs/highlight.js/issues/1086
@@ -150,9 +147,7 @@ const HighlightJS = function() {
     }
   }
 
-<<<<<<< HEAD
   /** @param {string} [path] */
-=======
   /**
    * Default grammar directory: sibling `languages/` next to this module.
    * @returns {string}
@@ -165,7 +160,6 @@ const HighlightJS = function() {
    * @param {string|null|undefined} [path]
    * @returns {string}
    */
->>>>>>> e18db3ec ((feat) default grammarPath from import.meta.url)
   function normalizeGrammarPath(path) {
     // eslint-disable-next-line no-undefined
     if (path === undefined || path === null || path === '') {
