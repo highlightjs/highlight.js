@@ -77,3 +77,9 @@ div {
   margin: -10px 20px;
   width: calc(100% - 80px);
 }
+
+/* escaped special characters are part of the class or id name */
+.dark\\:hover\\:bg-sky-500:hover {}
+.w-1\\/2 {}
+.foo\\3A bar {}
+#main\\@md {}
