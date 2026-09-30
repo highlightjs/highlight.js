@@ -36,8 +36,10 @@ export default function(hljs) {
     "delete"
   ];
   const TYPES = [
+    "any",
     "bool",
     "byte",
+    "comparable",
     "complex64",
     "complex128",
     "error",
