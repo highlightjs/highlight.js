@@ -1,0 +1,45 @@
+<!-- This is an HTML comment -->
+
+<!-- livebook:{"default_language":"python"} -->
+
+# Section Title <!-- comment in header -->
+
+Text with _italics_ and **bold**.
+
+<!--
+Multiline comment
+with _underscores_ inside
+-->
+
+> <!-- quoted comment -->
+
+# Title <!-- open
+
+plain paragraph text
+
+close --> done
+
+# Title <!-- note --> end
+
+> quoted <!-- open
+
+plain paragraph text
+
+close --> done
+
+> quoted <!-- open
+> closing --> **tail**
+
+> quoted <!-- open
+>
+> closing --> **tail**
+
+Use \<!-- **optional** --> to show the marker.
+
+Use <!-- **optional** --> to show the marker.
+
+Use \\<!-- **optional** --> to show the marker.
+
+# `<!-- example -->` **after**
+
+> `<!-- example -->` **after**

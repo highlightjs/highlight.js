@@ -1,0 +1,45 @@
+<span class="hljs-comment">&lt;!-- This is an HTML comment --&gt;</span>
+
+<span class="hljs-comment">&lt;!-- livebook:{&quot;default_language&quot;:&quot;python&quot;} --&gt;</span>
+
+<span class="hljs-section"># Section Title <span class="hljs-comment">&lt;!-- comment in header --&gt;</span></span>
+
+Text with <span class="hljs-emphasis">_italics_</span> and <span class="hljs-strong">**bold**</span>.
+
+<span class="hljs-comment">&lt;!--
+Multiline comment
+with _underscores_ inside
+--&gt;</span>
+
+<span class="hljs-quote">&gt; <span class="hljs-comment">&lt;!-- quoted comment --&gt;</span></span>
+
+<span class="hljs-section"># Title &lt;!-- open</span>
+
+plain paragraph text
+
+close --&gt; done
+
+<span class="hljs-section"># Title <span class="hljs-comment">&lt;!-- note --&gt;</span> end</span>
+
+<span class="hljs-quote">&gt; quoted &lt;!-- open</span>
+
+plain paragraph text
+
+close --&gt; done
+
+<span class="hljs-quote">&gt; quoted <span class="hljs-comment">&lt;!-- open
+&gt; closing --&gt;</span> <span class="hljs-strong">**tail**</span></span>
+
+<span class="hljs-quote">&gt; quoted &lt;!-- open</span>
+<span class="hljs-quote">&gt;
+&gt; closing --&gt; <span class="hljs-strong">**tail**</span></span>
+
+Use \&lt;!-- <span class="hljs-strong">**optional**</span> --&gt; to show the marker.
+
+Use <span class="hljs-comment">&lt;!-- **optional** --&gt;</span> to show the marker.
+
+Use \\<span class="hljs-comment">&lt;!-- **optional** --&gt;</span> to show the marker.
+
+<span class="hljs-section"># <span class="hljs-code">`&lt;!-- example --&gt;`</span> <span class="hljs-strong">**after**</span></span>
+
+<span class="hljs-quote">&gt; <span class="hljs-code">`&lt;!-- example --&gt;`</span> <span class="hljs-strong">**after**</span></span>

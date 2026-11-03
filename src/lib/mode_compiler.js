@@ -64,10 +64,10 @@ export function compileLanguage(language) {
 
     // @ts-ignore
     addRule(re, opts) {
-      opts.position = this.position++;
+      const ruleOpts = Object.assign({}, opts, { position: this.position++ });
       // @ts-ignore
-      this.matchIndexes[this.matchAt] = opts;
-      this.regexes.push([opts, re]);
+      this.matchIndexes[this.matchAt] = ruleOpts;
+      this.regexes.push([ruleOpts, re]);
       this.matchAt += regex.countMatchGroups(re) + 1;
     }
 

@@ -13,6 +13,58 @@ export default function(hljs) {
     subLanguage: 'xml',
     relevance: 0
   };
+  const LINE_END = /[\n\r\u2028\u2029]/;
+
+  function findLineEnd(text, start) {
+    let end = start;
+    while (end < text.length && !LINE_END.test(text[end])) end++;
+    return end;
+  }
+
+  // Advance across contiguous non-blank blockquote lines (`> ...`).
+  function findQuoteEnd(text, start) {
+    let end = findLineEnd(text, start);
+    while (end < text.length) {
+      const next = end + (text[end] === '\r' && text[end + 1] === '\n' ? 2 : 1);
+      const nextEnd = findLineEnd(text, next);
+      if (!/^ {0,3}>[ \t]*\S/.test(text.slice(next, nextEnd))) break;
+      end = nextEnd;
+    }
+    return end;
+  }
+
+  // Bound HTML comments inside headers/blockquotes without O(N^2) rescanning.
+  function boundedComment(findEnd) {
+    return hljs.COMMENT('<!--', '-->', {
+      relevance: 0,
+      data: {},
+      'on:begin': (match, response) => {
+        const { index, input } = match;
+        const { data } = response;
+        if (
+          data.input !== input ||
+          index < data.start ||
+          index >= data.end ||
+          (data.closeIndex !== -1 && index > data.closeIndex)
+        ) {
+          const end = findEnd(input, index);
+          const closeIndex = input.indexOf('-->', index + 4);
+          data.input = input;
+          data.start = index;
+          data.end = end;
+          data.closeIndex = closeIndex !== -1 && closeIndex + 3 <= end ? closeIndex : -1;
+        }
+        if (data.closeIndex === -1) response.ignoreMatch();
+      }
+    });
+  }
+
+  const ESCAPED_BACKSLASH = { match: /\\\\/, relevance: 0 };
+  const ESCAPED_COMMENT = { match: /\\<!--/, relevance: 0 };
+  const PLAIN_COMMENT_OPENER = { match: /<!--/, relevance: 0 };
+  const HTML_COMMENT = hljs.COMMENT('<!--', '-->', { relevance: 0 });
+  const HEADER_COMMENT = boundedComment(findLineEnd);
+  const BLOCKQUOTE_COMMENT = boundedComment(findQuoteEnd);
   // https://spec.commonmark.org/0.31.2/#thematic-breaks
   // three or more `-`, `*` or `_`, all the same character, optionally
   // separated and followed by spaces or tabs, and nothing else on the line
@@ -213,6 +265,11 @@ export default function(hljs) {
     ]
   };
 
+  const INLINE_CODE = {
+    scope: 'code',
+    match: /`.+?`/
+  };
+
   // 3 level deep nesting is not allowed because it would create confusion
   // in cases like `***testing***` because where we don't know if the last
   // `***` is starting a new bold/italic or finishing the last one
@@ -222,7 +279,11 @@ export default function(hljs) {
   ITALIC.contains.push(BOLD_WITHOUT_ITALIC);
 
   let CONTAINABLE = [
+    INLINE_CODE,
     INLINE_HTML,
+    ESCAPED_BACKSLASH,
+    ESCAPED_COMMENT,
+    HTML_COMMENT,
     LINK,
     PLAIN_BRACKET
   ];
@@ -238,13 +299,26 @@ export default function(hljs) {
 
   CONTAINABLE = CONTAINABLE.concat(BOLD, ITALIC);
 
+  function containableWithComment(commentMode) {
+    const idx = CONTAINABLE.indexOf(HTML_COMMENT);
+    return [
+      ...CONTAINABLE.slice(0, idx),
+      commentMode,
+      PLAIN_COMMENT_OPENER,
+      ...CONTAINABLE.slice(idx + 1)
+    ];
+  }
+
+  const HEADER_CONTAINABLE = containableWithComment(HEADER_COMMENT);
+  const BLOCKQUOTE_CONTAINABLE = containableWithComment(BLOCKQUOTE_COMMENT);
+
   const HEADER = {
     className: 'section',
     variants: [
       {
         begin: '^#{1,6}',
         end: '$',
-        contains: CONTAINABLE
+        contains: HEADER_CONTAINABLE
       },
       {
         begin: '(?=^.+?\\n[=-]{2,}$)',
@@ -253,7 +327,7 @@ export default function(hljs) {
           {
             begin: '^',
             end: "\\n",
-            contains: CONTAINABLE
+            contains: HEADER_CONTAINABLE
           }
         ]
       }
@@ -263,7 +337,7 @@ export default function(hljs) {
   const BLOCKQUOTE = {
     className: 'quote',
     begin: '^>\\s+',
-    contains: CONTAINABLE,
+    contains: BLOCKQUOTE_CONTAINABLE,
     end: '$'
   };
 
@@ -283,6 +357,9 @@ export default function(hljs) {
     contains: [
       HEADER,
       INLINE_HTML,
+      ESCAPED_BACKSLASH,
+      ESCAPED_COMMENT,
+      HTML_COMMENT,
       LIST,
       // must come before BOLD/ITALIC so that a `***` or `___` thematic break
       // isn't mistaken for the start of bold text

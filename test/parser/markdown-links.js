@@ -33,4 +33,14 @@ describe('Markdown links', () => {
       }
     }
   });
+
+  it('still matches links after an ignored comment opener', () => {
+    render('Use \\<!-- **optional** --> to show the marker.');
+    render('[text](https://example.com)').should.equal(
+      '[<span class="hljs-string">text</span>](<span class="hljs-link">https://example.com</span>)'
+    );
+    render('# <!-- open [text](https://example.com)').should.equal(
+      '<span class="hljs-section"># &lt;!-- open [<span class="hljs-string">text</span>](<span class="hljs-link">https://example.com</span>)</span>'
+    );
+  });
 });
