@@ -16,4 +16,5 @@ describe('hljs', function() {
   require('./yaml-anchor-lookback');
   require('./oxygene-raw-string-backtracking');
   require('./redos-4529-backtracking');
+  require('./yaml-key-backtracking');
 });
