@@ -1,0 +1,5 @@
+@interface Foo
+- (instancetype)init;
++ (id)sharedInstance;
+@property (nonatomic, strong) id delegate;
+@end
