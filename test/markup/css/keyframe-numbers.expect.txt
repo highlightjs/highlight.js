@@ -1,0 +1,15 @@
+<span class="hljs-keyword">@keyframes</span> animation {
+  <span class="hljs-number">10.1%</span> {
+    <span class="hljs-attribute">left</span>: <span class="hljs-number">10px</span>;
+  }
+  <span class="hljs-number">50%</span> {
+    <span class="hljs-attribute">opacity</span>: <span class="hljs-number">.5</span>;
+  }
+  <span class="hljs-number">.5%</span> {
+    <span class="hljs-attribute">top</span>: <span class="hljs-number">0</span>;
+  }
+}
+
+<span class="hljs-selector-tag">div</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">.5em</span>;
+}

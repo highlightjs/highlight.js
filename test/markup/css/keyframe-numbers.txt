@@ -1,0 +1,15 @@
+@keyframes animation {
+  10.1% {
+    left: 10px;
+  }
+  50% {
+    opacity: .5;
+  }
+  .5% {
+    top: 0;
+  }
+}
+
+div {
+  width: .5em;
+}

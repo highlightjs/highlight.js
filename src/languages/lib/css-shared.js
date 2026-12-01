@@ -29,7 +29,8 @@ export const MODES = (hljs) => {
     },
     CSS_NUMBER_MODE: {
       scope: 'number',
-      begin: hljs.NUMBER_RE + '(' +
+      // match integers/decimals with an optional leading dot (e.g. `.5%`, `10.1%`)
+      begin: '(\\b\\d+(\\.\\d+)?|\\.\\d+)(' +
         '%|em|ex|ch|rem' +
         '|vw|vh|vmin|vmax' +
         '|cm|mm|in|pt|pc|px' +
