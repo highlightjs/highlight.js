@@ -8,7 +8,7 @@
 }
 
 <span class="hljs-selector-tag">div</span><span class="hljs-selector-class">.cls</span> {
-  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">rgba</span>(<span class="hljs-number">51</span>, <span class="hljs-number">170</span>, <span class="hljs-number">51</span>, .<span class="hljs-number">1</span>);
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">rgba</span>(<span class="hljs-number">51</span>, <span class="hljs-number">170</span>, <span class="hljs-number">51</span>, <span class="hljs-number">.1</span>);
   <span class="hljs-attribute">width</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">100%</span> - <span class="hljs-number">80px</span>);
   <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">rotate</span>(<span class="hljs-number">45deg</span>);
 }
