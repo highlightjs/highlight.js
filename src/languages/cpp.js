@@ -469,7 +469,27 @@ export default function(hljs) {
   ];
 
   // https://en.cppreference.com/w/cpp/keyword
-  const BUILT_IN = [ '_Pragma' ];
+  // MSVC-specific `__` keywords (Microsoft extensions) highlighted as built-ins.
+  const BUILT_IN = [
+    '_Pragma',
+    '__cdecl',
+    '__clrcall',
+    '__declspec',
+    '__fastcall',
+    '__forceinline',
+    '__inline',
+    '__int16',
+    '__int32',
+    '__int64',
+    '__int8',
+    '__ptr32',
+    '__ptr64',
+    '__restrict',
+    '__stdcall',
+    '__thiscall',
+    '__unaligned',
+    '__vectorcall'
+  ];
 
   const CPP_KEYWORDS = {
     type: RESERVED_TYPES,

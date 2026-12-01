@@ -1,0 +1,8 @@
+<span class="hljs-built_in">__int8</span> a = <span class="hljs-number">0</span>;
+<span class="hljs-built_in">__int16</span> b = <span class="hljs-number">0</span>;
+<span class="hljs-built_in">__int32</span> c = <span class="hljs-number">0</span>;
+<span class="hljs-built_in">__int64</span> d = <span class="hljs-number">0</span>;
+<span class="hljs-function"><span class="hljs-built_in">__cdecl</span> <span class="hljs-type">void</span> <span class="hljs-title">foo</span><span class="hljs-params">()</span></span>;
+<span class="hljs-function"><span class="hljs-built_in">__stdcall</span> <span class="hljs-type">void</span> <span class="hljs-title">bar</span><span class="hljs-params">()</span></span>;
+<span class="hljs-built_in">__declspec</span>(dllexport) <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">baz</span><span class="hljs-params">()</span></span>;
+<span class="hljs-function"><span class="hljs-built_in">__forceinline</span> <span class="hljs-type">int</span> <span class="hljs-title">qux</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }

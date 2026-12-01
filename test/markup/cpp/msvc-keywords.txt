@@ -1,0 +1,8 @@
+__int8 a = 0;
+__int16 b = 0;
+__int32 c = 0;
+__int64 d = 0;
+__cdecl void foo();
+__stdcall void bar();
+__declspec(dllexport) void baz();
+__forceinline int qux() { return 0; }
