@@ -1,0 +1,5 @@
+<span class="hljs-class"><span class="hljs-keyword">@interface</span> <span class="hljs-title">Foo</span></span>
+- (<span class="hljs-type">instancetype</span>)init;
++ (<span class="hljs-type">id</span>)sharedInstance;
+<span class="hljs-keyword">@property</span> (<span class="hljs-keyword">nonatomic</span>, <span class="hljs-keyword">strong</span>) <span class="hljs-type">id</span> delegate;
+<span class="hljs-keyword">@end</span>
