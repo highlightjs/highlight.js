@@ -1,0 +1,8 @@
+__int8 a;
+__int64 b;
+__int32 c;
+__cdecl void f();
+__stdcall void g();
+__declspec(dllexport) int h;
+__forceinline int i();
+__restrict int* p;

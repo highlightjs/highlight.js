@@ -1,0 +1,8 @@
+<span class="hljs-built_in">__int8</span> a;
+<span class="hljs-built_in">__int64</span> b;
+<span class="hljs-built_in">__int32</span> c;
+<span class="hljs-function"><span class="hljs-built_in">__cdecl</span> <span class="hljs-type">void</span> <span class="hljs-title">f</span><span class="hljs-params">()</span></span>;
+<span class="hljs-function"><span class="hljs-built_in">__stdcall</span> <span class="hljs-type">void</span> <span class="hljs-title">g</span><span class="hljs-params">()</span></span>;
+<span class="hljs-built_in">__declspec</span>(dllexport) <span class="hljs-type">int</span> h;
+<span class="hljs-function"><span class="hljs-built_in">__forceinline</span> <span class="hljs-type">int</span> <span class="hljs-title">i</span><span class="hljs-params">()</span></span>;
+<span class="hljs-built_in">__restrict</span> <span class="hljs-type">int</span>* p;
