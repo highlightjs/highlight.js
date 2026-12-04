@@ -7,12 +7,14 @@ Documentation:
 
 Core Grammars:
 
+- fix(swift) keep member names intact when they start with a keyword [amritkang165][]
 - enh(go) add `min`, `max`, and `clear` built-in functions (Go 1.21) [Dylan Pulver][]
 
 CONTRIBUTORS
 
 [Haowei Hsu]: https://github.com/hwhsu1231
 [Dylan Pulver]: https://github.com/dylanpulver
+[amritkang165]: https://github.com/amritkang165
 
 ## Version 11.12.0
 

@@ -49,7 +49,7 @@ export default function(hljs) {
   const KEYWORD_PROP_GUARD = {
     match: [
       /\./,
-      either(...Swift.keywords),
+      either(...Swift.keywords.map(Swift.keywordWrapper)),
       negativeLookahead(TRAILING_PAREN_REGEX)
     ],
     scope: { 2: "property" }
