@@ -8,11 +8,13 @@ Documentation:
 Core Grammars:
 
 - enh(go) add `min`, `max`, and `clear` built-in functions (Go 1.21) [Dylan Pulver][]
+- fix(yaml) highlight anchors and aliases whose names contain `-` or `.`, appear in flow collections, or are followed by a value [AresWei][]
 
 CONTRIBUTORS
 
 [Haowei Hsu]: https://github.com/hwhsu1231
 [Dylan Pulver]: https://github.com/dylanpulver
+[AresWei]: https://github.com/AresWei
 
 ## Version 11.12.0
 

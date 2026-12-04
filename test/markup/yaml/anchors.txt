@@ -1,0 +1,20 @@
+x-logging: &default-logging
+  driver: json-file
+service:
+  logging: *default-logging
+inline: &id001 value
+list:
+  - &item.1 one
+  - *item.1
+flow: [*default-logging, *id001]
+map: {k: *id001}
+run: rm -rf *.log
+tagged: !!str &a1 value
+merge:
+  <<: *default-logging
+key: *a1 # comment
+cmd: a && b
+url: https://x.io/?a=1&b=2
+md: This is *important* text
+run: cp *_test.go /tmp
+html: a &nbsp; b
