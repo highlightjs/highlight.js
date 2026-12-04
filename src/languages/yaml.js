@@ -14,6 +14,24 @@ export default function(hljs) {
   // YAML spec allows non-reserved URI characters in tags.
   const URI_CHARACTERS = '[\\w#;/?:@&=+$,.~*\'()[\\]]+';
 
+  // https://yaml.org/spec/1.2.2/#692-node-anchors and #71-alias-nodes
+  // An anchor name may hold any non-space character except the flow
+  // indicators `,[]{}`. Requiring a word character first keeps value-start
+  // globs (`files: *.log`) as strings.
+  const ANCHOR_NAME_RE = /\w[^\s,[\]{}]*/;
+
+  // `&` and `*` are only node properties where a node can start: at the
+  // start of a line, after `- `, `? ` or `: `, after a flow indicator, or
+  // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
+  // (A callback because grammars may not use look-behind; Safari.)
+  const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
+  const onlyAtNodeStart = (match, response) => {
+    // check the same line, looking back a bounded distance so long lines stay linear
+    const lineStart = match.input.lastIndexOf('\n', match.index - 1) + 1;
+    const before = match.input.slice(Math.max(lineStart, match.index - 128), match.index);
+    if (!NODE_START_BEFORE_RE.test(before)) response.ignoreMatch();
+  };
+
   // Define keys as starting with a word character
   // ...containing word chars, spaces, colons, forward-slashes, hyphens and periods
   // ...and ending with a colon followed immediately by a space, tab or newline.
@@ -174,13 +192,15 @@ export default function(hljs) {
       className: 'type',
       begin: '!!' + URI_CHARACTERS
     },
-    { // fragment id &ref
-      className: 'meta',
-      begin: '&' + hljs.UNDERSCORE_IDENT_RE + '$'
+    { // anchor &ref
+      scope: 'meta',
+      match: regex.concat('&', ANCHOR_NAME_RE),
+      'on:begin': onlyAtNodeStart
     },
-    { // fragment reference *ref
-      className: 'meta',
-      begin: '\\*' + hljs.UNDERSCORE_IDENT_RE + '$'
+    { // alias *ref
+      scope: 'meta',
+      match: regex.concat(/\*/, ANCHOR_NAME_RE),
+      'on:begin': onlyAtNodeStart
     },
     { // array listing
       className: 'bullet',
