@@ -11,4 +11,5 @@ describe('hljs', function() {
   require('./max_keyword_hits');
   require('./function-declaration-backtracking');
   require('./csharp-type-parameters-backtracking');
+  require('./yaml-anchor-lookback');
 });
