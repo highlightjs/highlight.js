@@ -10,5 +10,6 @@ describe('hljs', function() {
   require('./compiler-extensions');
   require('./max_keyword_hits');
   require('./function-declaration-backtracking');
+  require('./csharp-type-parameters-backtracking');
   require('./yaml-anchor-lookback');
 });
