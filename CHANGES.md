@@ -7,14 +7,14 @@ Documentation:
 
 Core Grammars:
 
+- fix(swift) keep member names intact when they start with a keyword [amritkang165][]
 - enh(go) add `min`, `max`, and `clear` built-in functions (Go 1.21) [Dylan Pulver][]
-- fix(javascript, typescript, qml) stop the `use strict` rule from scanning across blank lines (quadratic time), issue #4582 [Khagani Mamedov][]
 
 CONTRIBUTORS
 
 [Haowei Hsu]: https://github.com/hwhsu1231
 [Dylan Pulver]: https://github.com/dylanpulver
-[Khagani Mamedov]: https://github.com/prkomb
+[amritkang165]: https://github.com/amritkang165
 
 ## Version 11.12.0
 
