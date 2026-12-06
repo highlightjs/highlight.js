@@ -55,8 +55,10 @@ describe("blank lines backtracking", function() {
         .should.containEql('<span class="hljs-literal">nil</span>');
       hljs.highlight(`ls${space}-la`, { language: 'bash' }).value
         .should.containEql('<span class="hljs-attr">-la</span>');
-      hljs.highlight(`${space}'use strict';`, { language: 'javascript' }).value
-        .should.startWith('<span class="hljs-meta">');
+      ['javascript', 'typescript', 'qml'].forEach((language) => {
+        hljs.highlight(`${space}'use strict';`, { language }).value
+          .should.startWith('<span class="hljs-meta">');
+      });
     });
   });
 });
