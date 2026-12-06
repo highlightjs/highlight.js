@@ -3,17 +3,21 @@
 const hljs = require('../../build');
 hljs.debugMode(); // tests run in debug mode so errors are raised
 
-// Three rules let a run of whitespace come before the character they need, and
-// were retried at every position of that run: csharp's attribute rule and
+// Several rules let a run of whitespace come before the character they need,
+// and were retried at every position of that run: csharp's attribute rule and
 // ruby's irb result rule began with `^\s*` (`^` matches at the start of every
 // line, and `\s*` then ran across all the blank lines below it before failing),
-// and bash's command-line flag rule began with `\s+`.  A run of blank lines
-// took quadratic time to highlight: 128 KB of them took 8-13s.  See #4582.
+// bash's command-line flag rule began with `\s+`, and the `'use strict'` rule in
+// javascript, typescript and qml began with `^\s*`.  A run of blank lines took
+// quadratic time to highlight: 128 KB of them took 8-13s.  See #4582.
 describe("blank lines backtracking", function() {
   const LANGUAGES = [
     'bash',
     'csharp',
-    'ruby'
+    'ruby',
+    'javascript',
+    'typescript',
+    'qml'
   ];
 
   // 128K empty lines, ended by each character that `^` treats as a line
@@ -51,6 +55,10 @@ describe("blank lines backtracking", function() {
         .should.containEql('<span class="hljs-literal">nil</span>');
       hljs.highlight(`ls${space}-la`, { language: 'bash' }).value
         .should.containEql('<span class="hljs-attr">-la</span>');
+      ['javascript', 'typescript', 'qml'].forEach((language) => {
+        hljs.highlight(`${space}'use strict';`, { language }).value
+          .should.startWith('<span class="hljs-meta">');
+      });
     });
   });
 });
