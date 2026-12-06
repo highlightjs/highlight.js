@@ -178,7 +178,7 @@ export default function(hljs) {
   };
   const RAW_STRING = {
     scope: 'string',
-    begin: /\"\"\"(\"*)(?!\")(?:(?!\"\"\"\1(?!\"))[^])*?\"\"\"\1(?!\")/
+    begin: /"""("*)(?!")(?:(?!"""\1(?!"))[^])*?"""\1(?!")/
   };
   const VERBATIM_STRING = {
     className: 'string',

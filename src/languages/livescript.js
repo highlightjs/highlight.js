@@ -139,8 +139,9 @@ export default function(hljs) {
           // regex can't start with *, and it supports an "illegal" in the main mode
           // unrolled so the scan is a single deterministic pass (no backtracking);
           // a [...] class is consumed as one unit so a / inside it (e.g. /[/a]/g)
-          // does not close the literal; a class cannot contain a `[`, which bounds each scan
-          // to the next `[` so an unclosed `/[` run stays linear
+          // does not close the literal. We do not allow `[` inside a class (so /[[]/ is not
+          // highlighted); the class then stops at the next `[`, `]` or newline, so an
+          // unclosed `/[` run stays linear
           begin: /\/(?![ *])(?:[^\\\/\[\n]|\\.|\[(?:[^\\\]\[\n]|\\.)*\])*?\/[gim]*(?=\W)/ }
       ]
     },
