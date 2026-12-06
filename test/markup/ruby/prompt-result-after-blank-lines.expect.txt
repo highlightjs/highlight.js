@@ -2,6 +2,8 @@
 hi
 
 
- =&gt; nil
+ =&gt; <span class="hljs-literal">nil</span>
+ =&gt; <span class="hljs-literal">true</span>
+ =&gt; <span class="hljs-literal">false</span>
 <span class="hljs-meta prompt_">&gt;&gt;</span> x = <span class="hljs-literal">nil</span>
-	=&gt; nil
+	=&gt; <span class="hljs-literal">nil</span>

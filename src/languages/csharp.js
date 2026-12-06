@@ -353,7 +353,7 @@ export default function(hljs) {
         scope: 'meta',
         begin: /^[^\S\r\n\u2028\u2029]*\[(?=\w)/,
         excludeBegin: true,
-        end: '\\]',
+        end: /\]/,
         excludeEnd: true,
         contains: [
           {

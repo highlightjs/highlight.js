@@ -423,6 +423,7 @@ export default function(hljs) {
       begin: /^[^\S\r\n\u2028\u2029]*=>/,
       starts: {
         end: '$',
+        keywords: { literal: RUBY_KEYWORDS.literal },
         contains: RUBY_DEFAULT_CONTAINS
       }
     },

@@ -46,9 +46,9 @@ describe("blank lines backtracking", function() {
     ['\uFEFF', '\u00A0', '\f', '\t', '  '].forEach((space) => {
       hljs.highlight(`${space}[Obsolete]`, { language: 'csharp' }).value
         .should.containEql('<span class="hljs-meta">Obsolete</span>');
-      // an irb result line is not highlighted as code, so `nil` stays plain
+      // IRB results should highlight Ruby literals as values.
       hljs.highlight(`${space}=> nil`, { language: 'ruby' }).value
-        .should.not.containEql('hljs-literal');
+        .should.containEql('<span class="hljs-literal">nil</span>');
       hljs.highlight(`ls${space}-la`, { language: 'bash' }).value
         .should.containEql('<span class="hljs-attr">-la</span>');
     });

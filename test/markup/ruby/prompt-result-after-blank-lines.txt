@@ -3,5 +3,7 @@ hi
 
 
  => nil
+ => true
+ => false
 >> x = nil
 	=> nil
