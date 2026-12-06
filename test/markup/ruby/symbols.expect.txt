@@ -12,3 +12,4 @@ obj.send(<span class="hljs-symbol">:to_s</span>)
 A::a_method(<span class="hljs-symbol">sym:</span> <span class="hljs-number">1</span>)
 an_alias::a_method(<span class="hljs-symbol">sym:</span> <span class="hljs-number">5</span>)
 A::B::C.new
+x ? A::b : c

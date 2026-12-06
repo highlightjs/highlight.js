@@ -359,9 +359,9 @@ export default function(hljs) {
       begin: '::'
     },
     {
-      className: 'symbol',
+      scope: 'symbol',
       // `name:` is a symbol key, but `Name::method` is a scope resolution
-      begin: hljs.UNDERSCORE_IDENT_RE + '(!|\\?)?:(?!:)',
+      begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /(!|\?)?:(?!:)/),
       relevance: 0
     },
     {
