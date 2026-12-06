@@ -2,3 +2,4 @@
 
 <span class="hljs-built_in">echo</span> asdf <span class="hljs-comment">#qwert yuiop</span>
 nix run nixpkgs#btop
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;str&quot;</span>#x

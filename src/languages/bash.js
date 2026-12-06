@@ -56,7 +56,7 @@ export default function(hljs) {
   // note: we can not use an array `match` + `scope: {}` here as that
   // would silently drop the `contains` of COMMENT() (ie. doctags)
   const COMMENT = hljs.inherit(
-    hljs.COMMENT('#', '$'),
+    hljs.COMMENT(/#/, /$/),
     { 'on:begin': COMMENT_BOUNDARY_CALLBACK }
   );
   const HERE_DOC = {
