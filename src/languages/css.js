@@ -96,12 +96,8 @@ export default function(hljs) {
             ]
           },
           modes.FUNCTION_DISPATCH,
-          // consume hyphenated identifiers (e.g. `preserve-3d`, `--gray-500`, `--3d`) so
-          // digits following a hyphen aren't highlighted as numbers
-          {
-            match: /[a-zA-Z_][a-zA-Z0-9_-]*|--[0-9][a-zA-Z0-9_-]*/,
-            relevance: 0
-          }
+          // after functions, so `var`/`calc` stay built_in; see CSS_IDENTIFIER
+          modes.CSS_IDENTIFIER
         ]
       },
       {

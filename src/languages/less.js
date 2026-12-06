@@ -97,6 +97,24 @@ export default function(hljs) {
     contains: [ { beginKeywords: 'and not' } ].concat(VALUE_MODES) // using this form to override VALUE’s 'function' match
   };
 
+  // Property values open PARENS_MODE for function args. That mode is shared
+  // with @media via VALUE_MODES, so use a separate paren mode here and do not
+  // add CSS_IDENTIFIER to media, selectors, or other VALUE_MODES consumers.
+  const PROPERTY_VALUE_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: AT_KEYWORDS,
+    relevance: 0
+  };
+  const PROPERTY_VALUE_MODES = VALUE_MODES.slice();
+  PROPERTY_VALUE_MODES.splice(
+    PROPERTY_VALUE_MODES.indexOf(PARENS_MODE),
+    1,
+    PROPERTY_VALUE_PARENS
+  );
+  PROPERTY_VALUE_MODES.push(modes.CSS_IDENTIFIER);
+  PROPERTY_VALUE_PARENS.contains = PROPERTY_VALUE_MODES;
+
   /* Rule-Level Modes */
 
   const RULE_MODE = {
@@ -115,7 +133,7 @@ export default function(hljs) {
           endsWithParent: true,
           illegal: '[<=$]',
           relevance: 0,
-          contains: VALUE_MODES
+          contains: PROPERTY_VALUE_MODES
         }
       }
     ]
