@@ -14,7 +14,6 @@ CONTRIBUTORS
 [Haowei Hsu]: https://github.com/hwhsu1231
 [Dylan Pulver]: https://github.com/dylanpulver
 
-
 ## Version 11.12.0
 
 Parser Engine:
