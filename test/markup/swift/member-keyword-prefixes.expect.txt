@@ -1,0 +1,8 @@
+<span class="hljs-keyword">let</span> icon <span class="hljs-operator">=</span> .<span class="hljs-title function_ invoke__">asset</span>(<span class="hljs-type">Image</span>(<span class="hljs-string">&quot;ic_heart&quot;</span>))
+<span class="hljs-keyword">let</span> value <span class="hljs-operator">=</span> .<span class="hljs-property">asynclet</span>
+<span class="hljs-keyword">let</span> other <span class="hljs-operator">=</span> .<span class="hljs-property">printset</span>
+<span class="hljs-keyword">let</span> message <span class="hljs-operator">=</span> <span class="hljs-string">&quot;<span class="hljs-subst">\(.asset)</span>&quot;</span>
+value.<span class="hljs-property">set</span>
+value.<span class="hljs-title function_ invoke__">as</span>()
+<span class="hljs-keyword">Self</span>.<span class="hljs-keyword">self</span>
+<span class="hljs-keyword">Self</span>.<span class="hljs-keyword">Type</span>
