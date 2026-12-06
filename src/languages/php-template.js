@@ -29,7 +29,7 @@ export default function(hljs) {
           // a line comment ends at the closing tag too, so quotes inside it
           // must not open a skipped string that swallows the `?>`
           {
-            begin: /\/\/|#/,
+            begin: /\/\/|#(?!\[)/,
             end: /$|(?=\?>)/,
             skip: true
           },
