@@ -26,9 +26,10 @@ export default function(hljs) {
   // (A callback because grammars may not use look-behind; Safari.)
   const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
   const onlyAtNodeStart = (match, response) => {
-    // check the same line, looking back a bounded distance so long lines stay linear
-    const lineStart = match.input.lastIndexOf('\n', match.index - 1) + 1;
-    const before = match.input.slice(Math.max(lineStart, match.index - 128), match.index);
+    // Slice first so finding the line break itself is also bounded.
+    const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
+    const lineStart = lookback.lastIndexOf('\n') + 1;
+    const before = lookback.slice(lineStart);
     if (!NODE_START_BEFORE_RE.test(before)) response.ignoreMatch();
   };
 

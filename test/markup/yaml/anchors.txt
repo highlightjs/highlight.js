@@ -18,3 +18,11 @@ url: https://x.io/?a=1&b=2
 md: This is *important* text
 run: cp *_test.go /tmp
 html: a &nbsp; b
+--- &document
+literal: &literal |
+  first line
+  second line
+folded: &folded >-
+  folded line
+  another line
+&key key: value

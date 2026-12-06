@@ -18,3 +18,11 @@
 <span class="hljs-attr">md:</span> <span class="hljs-string">This</span> <span class="hljs-string">is</span> <span class="hljs-string">*important*</span> <span class="hljs-string">text</span>
 <span class="hljs-attr">run:</span> <span class="hljs-string">cp</span> <span class="hljs-string">*_test.go</span> <span class="hljs-string">/tmp</span>
 <span class="hljs-attr">html:</span> <span class="hljs-string">a</span> <span class="hljs-string">&amp;nbsp;</span> <span class="hljs-string">b</span>
+<span class="hljs-string">---</span> <span class="hljs-meta">&amp;document</span>
+<span class="hljs-attr">literal:</span> <span class="hljs-meta">&amp;literal</span> <span class="hljs-string">|
+  first line
+  second line
+</span><span class="hljs-attr">folded:</span> <span class="hljs-meta">&amp;folded</span> <span class="hljs-string">&gt;-
+  folded line
+  another line
+</span><span class="hljs-meta">&amp;key</span> <span class="hljs-attr">key:</span> <span class="hljs-string">value</span>
