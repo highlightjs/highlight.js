@@ -1,0 +1,19 @@
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;IEnumerable&lt;T&gt;&gt; <span class="hljs-title">GetAllAsync</span>&lt;<span class="hljs-title">T</span>&gt;()</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> ValueTask&lt;(<span class="hljs-built_in">int</span>, <span class="hljs-built_in">string</span>)&gt; <span class="hljs-title">Get</span>&lt;<span class="hljs-title">T</span>&gt;()</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">void</span> IFoo&lt;T&gt;.<span class="hljs-title">Bar</span>&lt;<span class="hljs-title">U</span>&gt;()</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> Task&lt;ActionResult&lt;IEnumerable&lt;Product&gt;&gt;&gt; <span class="hljs-title">List</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> page</span>)</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> Task&lt;Dictionary&lt;<span class="hljs-built_in">string</span>, List&lt;T&gt;&gt;&gt; <span class="hljs-title">Map</span>&lt;<span class="hljs-title">TKey</span>, <span class="hljs-title">TValue</span>&gt;(<span class="hljs-params">TKey key</span>)</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> (<span class="hljs-built_in">int</span> Id, <span class="hljs-built_in">string</span> Name) <span class="hljs-title">Pair</span>&lt;<span class="hljs-title">T</span>&gt;(<span class="hljs-params">T item</span>)</span> { }
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">Repository</span>&lt;<span class="hljs-title">T</span>&gt; : <span class="hljs-title">IRepository</span>&lt;<span class="hljs-title">T</span>&gt;
+{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> Task&lt;IEnumerable&lt;T&gt;&gt; <span class="hljs-title">FindAll</span>&lt;<span class="hljs-title">TKey</span>&gt;(<span class="hljs-params">TKey id</span>)</span> { }
+}
+
+<span class="hljs-comment">// nested deeper than the grammar follows: no function, no false titles</span>
+<span class="hljs-keyword">public</span> Task&lt;A&lt;B&lt;C&lt;D&lt;E&gt;&gt;&gt;&gt;&gt; Run&lt;T&gt;() { }
