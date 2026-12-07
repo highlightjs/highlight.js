@@ -12,14 +12,19 @@ export default function(hljs) {
   // TODO: post v12 lets use look-behind, until then a callback filter is used
   // const VALUE_BOUNDARY_RE = /(?<![\w.])/;
   function VALUE_BOUNDARY_CALLBACK(matchdata, response) {
-    if (matchdata.index === 0) {
-      return;
+    if (matchdata.index > 0) {
+      const charBeforeMatch = matchdata.input[matchdata.index - 1];
+      if (/[\w.]/.test(charBeforeMatch)) {
+        // a number inside a larger bare token, like the `2` of `TLSv1.2`,
+        // is not a value of its own
+        response.ignoreMatch();
+        return;
+      }
     }
 
-    const charBeforeMatch = matchdata.input[matchdata.index - 1];
-    if (/[\w.]/.test(charBeforeMatch)) {
-      // a number inside a larger bare token, like the `2` of `TLSv1.2`,
-      // is not a value of its own
+    // a number followed by `.digits` is part of a dotted token like `1.2.3`
+    const nextTwo = matchdata.input.substr(matchdata.index + matchdata[0].length, 2);
+    if (/^\.\d$/.test(nextTwo)) {
       response.ignoreMatch();
     }
   }
