@@ -313,7 +313,7 @@ export default function(_hljs) {
 
   // mocha: direct_method
   const DIRECT = {
-    begin: /<([\w._:-]+)(?:\s+[^\s=>"'/]+=(?:"[^"\n]*"|'[^'\n]*'))*>/,
+    begin: /<([\w._:-]+)(?:\s+[^\s=>"'/]+=(?:"[^"\n]*"|'[^'\n]*'))*\s*>/,
     end: /(\/[\w._:-]+>)/,
     subLanguage: 'xml',
     contains: [
