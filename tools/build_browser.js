@@ -1,7 +1,7 @@
 const _ = require('lodash');
 const fs = require("fs").promises;
 const fss = require("fs");
-const glob = require("glob-promise");
+const glob = require("glob");
 const path = require("path");
 const zlib = require('zlib');
 const Terser = require("terser");
@@ -93,7 +93,7 @@ async function installDemo(languages, { minify }) {
   mkdir("demo");
   installDemoStyles();
 
-  const assets = await glob("./demo/*.{js,css}");
+  const assets = await glob.glob("./demo/*.{js,css}");
   assets.forEach((file) => install(file));
 
   renderIndex(languages, minify);
@@ -140,7 +140,7 @@ async function renderIndex(languages, minify) {
     return name;
   }
 
-  const css = await glob("styles/**/*.css", { cwd: "./src" });
+  const css = await glob.glob("styles/**/*.css", { cwd: "./src" });
   let styles = css
     .map((el) => ({ name: nameForStyle(el), path: el }))
     .filter((style) => style.name !== "Default");
@@ -158,7 +158,7 @@ async function installDocs() {
   log("Writing docs files.");
   mkdir("docs");
 
-  const docs = await glob("./docs/*.rst");
+  const docs = await glob.glob("./docs/*.rst");
   docs.forEach((file) => install(file));
 }
 
