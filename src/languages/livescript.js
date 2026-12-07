@@ -62,6 +62,7 @@ export default function(hljs) {
   };
   const JS_IDENT_RE = '[A-Za-z$_](?:-[0-9A-Za-z$_]|[0-9A-Za-z$_])*';
   const BOUNDED_IDENT_RE = '(?:\\b[A-Za-z_]|\\$)(?:-[0-9A-Za-z$_]|[0-9A-Za-z$_]){0,63}';
+  const PARAMS_RE = '\\((?:[^()\\n]|\\([^()\\n]*\\))*\\)';
   const TITLE = hljs.inherit(hljs.TITLE_MODE, { begin: JS_IDENT_RE });
   const SUBST = {
     className: 'subst',
@@ -213,15 +214,15 @@ export default function(hljs) {
         returnBegin: true,
         variants: [
           {
-            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?(\\(.*\\)\\s*)?\\B->\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?(' + PARAMS_RE + '\\s*)?\\B->\\*?',
             end: '->\\*?'
           },
           {
-            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?!?(\\(.*\\)\\s*)?\\B[-~]{1,2}>\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?!?(' + PARAMS_RE + '\\s*)?\\B[-~]{1,2}>\\*?',
             end: '[-~]{1,2}>\\*?'
           },
           {
-            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?(\\(.*\\)\\s*)?\\B!?[-~]{1,2}>\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?(' + PARAMS_RE + '\\s*)?\\B!?[-~]{1,2}>\\*?',
             end: '!?[-~]{1,2}>\\*?'
           }
         ]
