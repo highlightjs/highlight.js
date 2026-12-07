@@ -10,7 +10,8 @@ Audit: 2020
 */
 
 /** @type LanguageFn */
-export default function(_hljs) {
+export default function(hljs) {
+  const regex = hljs.regex;
   // see https://www.w3.org/TR/xquery/#id-terminal-delimitation
   const KEYWORDS = [
     "module",
@@ -312,8 +313,10 @@ export default function(_hljs) {
   };
 
   // mocha: direct_method
+  const ATTR_VALUE = regex.either(/"[^"\n]*"/, /'[^'\n]*'/);
+  const ATTR = regex.concat(/\s+[^\s=>"'/]+=/, ATTR_VALUE);
   const DIRECT = {
-    begin: /<([\w._:-]+)(?:\s+[^\s=>"'/]+=(?:"[^"\n]*"|'[^'\n]*'))*\s*>/,
+    begin: regex.concat(/<[\w._:-]+/, regex.anyNumberOfTimes(ATTR), /\s*>/),
     end: /(\/[\w._:-]+>)/,
     subLanguage: 'xml',
     contains: [
