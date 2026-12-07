@@ -13,4 +13,5 @@ describe('hljs', function() {
   require('./blank-lines-backtracking');
   require('./csharp-type-parameters-backtracking');
   require('./yaml-anchor-lookback');
+  require('./redos-4529-backtracking');
 });
