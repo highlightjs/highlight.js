@@ -464,7 +464,7 @@ export default function(hljs) {
 
   const CLASS_FUNC_DECLARATION = {
     match: [
-      /class\b/,          
+      /\bclass\b/,          
       /\s+/,
       /func\b/,
       /\s+/,
@@ -479,7 +479,7 @@ export default function(hljs) {
 
   const CLASS_VAR_DECLARATION = {
     match: [
-      /class\b/,
+      /\bclass\b/,
       /\s+/,          
       /var\b/, 
     ],
@@ -491,7 +491,7 @@ export default function(hljs) {
 
   const TYPE_DECLARATION = {
     begin: [
-      /(struct|protocol|class|extension|enum|actor)/,
+      /\b(struct|protocol|class|extension|enum|actor)/,
       /\s+/,
       Swift.identifier,
       /\s*/,
