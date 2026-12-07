@@ -60,7 +60,7 @@ export const MODES = (hljs) => {
         /(?:^|[\s,{}])/,
         /(?:from|to)(?=\s*(?:[{,]|$))/
       ],
-      scope: { 2: 'selector-tag' }
+      scope: { 2: "selector-tag" }
     }
   };
 };
