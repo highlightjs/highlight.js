@@ -77,3 +77,9 @@
   <span class="hljs-attribute">margin</span>: -<span class="hljs-number">10px</span> <span class="hljs-number">20px</span>;
   <span class="hljs-attribute">width</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">100%</span> - <span class="hljs-number">80px</span>);
 }
+
+<span class="hljs-comment">/* escaped special characters are part of the class or id name */</span>
+<span class="hljs-selector-class">.dark\:hover\:bg-sky-500</span><span class="hljs-selector-pseudo">:hover</span> {}
+<span class="hljs-selector-class">.w-1\/2</span> {}
+<span class="hljs-selector-class">.foo\3A bar</span> {}
+<span class="hljs-selector-id">#main\@md</span> {}
