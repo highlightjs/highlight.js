@@ -359,8 +359,9 @@ export default function(hljs) {
       begin: '::'
     },
     {
-      className: 'symbol',
-      begin: hljs.UNDERSCORE_IDENT_RE + '(!|\\?)?:',
+      scope: 'symbol',
+      // `name:` is a symbol key, but `Name::method` is a scope resolution
+      begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /(!|\?)?:(?!:)/),
       relevance: 0
     },
     {
@@ -420,9 +421,10 @@ export default function(hljs) {
 
   const IRB_DEFAULT = [
     {
-      begin: /^\s*=>/,
+      begin: /^[^\S\r\n\u2028\u2029]*=>/,
       starts: {
         end: '$',
+        keywords: { literal: RUBY_KEYWORDS.literal },
         contains: RUBY_DEFAULT_CONTAINS
       }
     },

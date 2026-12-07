@@ -1,0 +1,3 @@
+<?php // it's a comment ?>
+<?php // a "?>" in a comment ?>
+<p>done</p>
