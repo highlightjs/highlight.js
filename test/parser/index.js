@@ -12,5 +12,6 @@ describe('hljs', function() {
   require('./function-declaration-backtracking');
   require('./blank-lines-backtracking');
   require('./csharp-type-parameters-backtracking');
+  require('./csharp-nested-types-backtracking');
   require('./yaml-anchor-lookback');
 });

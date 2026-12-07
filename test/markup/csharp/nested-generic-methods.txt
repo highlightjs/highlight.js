@@ -1,0 +1,19 @@
+public async Task<IEnumerable<T>> GetAllAsync<T>() { }
+
+public ValueTask<(int, string)> Get<T>() { }
+
+void IFoo<T>.Bar<U>() { }
+
+public Task<ActionResult<IEnumerable<Product>>> List(int page) { }
+
+public Task<Dictionary<string, List<T>>> Map<TKey, TValue>(TKey key) { }
+
+public (int Id, string Name) Pair<T>(T item) { }
+
+public class Repository<T> : IRepository<T>
+{
+    public Task<IEnumerable<T>> FindAll<TKey>(TKey id) { }
+}
+
+// nested deeper than the grammar follows: no function, no false titles
+public Task<A<B<C<D<E>>>>> Run<T>() { }
