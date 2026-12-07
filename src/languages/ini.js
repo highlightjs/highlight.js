@@ -18,14 +18,14 @@ export default function(hljs) {
 
     const charBeforeMatch = matchdata.input[matchdata.index - 1];
     if (/[\w.]/.test(charBeforeMatch)) {
-      // a number inside a larger bare token, like the `1.2` of `TLSv1.2`,
+      // a number inside a larger bare token, like the `2` of `TLSv1.2`,
       // is not a value of its own
       response.ignoreMatch();
     }
   }
 
   const NUMBERS = {
-    className: 'number',
+    scope: 'number',
     relevance: 0,
     variants: [
       { begin: /([+-]+)?[\d]+_[\d_]+/, 'on:begin': VALUE_BOUNDARY_CALLBACK },

@@ -5,3 +5,5 @@ digits = abc123def
 float = 1.23
 score = 1_234
 array = [1, 2.5, TLSv1.2]
+dotted = .3
+semver = 1.2.3
