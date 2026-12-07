@@ -482,8 +482,7 @@ export default function(hljs) {
         // highlights user defined distributions after ~
         begin: [
           /~/,
-          /\s*\w+(?=\s*[\(.*\)])/,
-          '(?!.*/\b(' + regex.either(...DISTRIBUTIONS) + ')\b)'
+          /\s*\w+(?=\s*[\(.*\)])/
         ],
         scope: { 2: "title.function" }
       },

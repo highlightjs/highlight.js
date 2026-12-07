@@ -271,7 +271,7 @@ export default function(hljs) {
   // to avoid any possible false-positive collisions!
   const PS_METHODS = {
     scope: 'function',
-    begin: /\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\]\s*[\w]+[ ]??\(/,
+    begin: /\[(?:[^\[\]\n]|\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\])*\]\s*[\w]+[ ]??\(/,
     end: /$/,
     returnBegin: true,
     relevance: 0,
