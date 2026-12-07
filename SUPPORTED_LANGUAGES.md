@@ -139,6 +139,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | JSONata                 | jsonata                | [highlightjs-jsonata](https://github.com/DevDimov/highlightjs-jsonata) |
 | Julia                   | julia                   |         |
 | Julia REPL              | julia-repl, jldoctest  |         |
+| Just                    | just, justfile         | [highlightjs-just](https://github.com/jvacek/highlightjs-just) |
 | Kotlin                  | kotlin, kt, kts, ktm, ktx |         |
 | Kusto Query Language    | kql, kusto             | [highlightjs-kql](https://github.com/ivanduplenskikh/highlightjs-kql) |
 | L4                      | l4, legal              | [highlightjs-l4](https://github.com/legalese/highlightjs-l4)
@@ -152,6 +153,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Liquid                  | liquid                 | [highlightjs-liquid](https://github.com/highlightjs/highlightjs-liquid) |
 | Liquidsoap              | liq                    | [highlightjs-liquidsoap](https://github.com/savonet/highlightjs-liquidsoap) |
 | Lisp                    | lisp                   |         |
+| Lispex                  | lispex, lspx           | [highlightjs-lispex](https://github.com/studiohaze/highlightjs-lispex) |
 | LiveCode Server         | livecodeserver         |         |
 | LiveScript              | livescript, ls         |         |
 | LLVM IR                 | llvm                   |         |
@@ -210,6 +212,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Pine Script             | pine, pinescript       | [highlightjs-pine](https://github.com/jeyllani/highlightjs-pine) |
 | Pkl                     | pkl                    | [highlightjs-pkl](https://github.com/apple/highlightjs-pkl) |
 | Plaintext               | plaintext, txt, text   |         |
+| Plumlang                | plum                   | [highlightjs-plum](https://github.com/plumlang/highlightjs-plum) |
 | Pony                    | pony                   |         |
 | PostgreSQL & PL/pgSQL   | pgsql, postgres, postgresql |    |
 | PowerOn                 | poweron, po            | [highlightjs-poweron](https://github.com/libum-llc/highlightjs-poweron) |
@@ -219,6 +222,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Prolog                  | prolog                 |         |
 | Properties              | properties             |         |
 | Protocol Buffers        | proto, protobuf        |         |
+| Pug                     | pug, jade              | [@nera-static/highlightjs-pug](https://github.com/seebaermichi/nera-highlightjs-pug) |
 | Puppet                  | puppet, pp             |         |
 | PureBASIC               | purebasic, pb, pbi     |         |
 | Python                  | python, py, gyp, ipython |         |
@@ -259,6 +263,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Smalltalk               | smalltalk, st          |         |
 | SML                     | sml, ml                |         |
 | Solidity                | solidity, sol          | [highlightjs-solidity](https://github.com/highlightjs/highlightjs-solidity) |
+| SOML                    | soml                   | [highlightjs-soml](https://github.com/soml-lang/highlightjs-soml) |
 | Splunk SPL              | spl                    | [highlightjs-spl](https://github.com/swsoyee/highlightjs-spl) |
 | SQF                     | sqf                    |         |
 | SQL                     | sql                    |         |
@@ -277,6 +282,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Test Anything Protocol  | tap                    |         |
 | Thrift                  | thrift                 |         |
 | Toit                    | toit                   | [toit-highlight](https://github.com/snxx-lppxx/toit-highlight) |
+| Topaz                   | topaz, tpz             | [highlightjs-topaz](https://github.com/studiohaze/highlightjs-topaz) |
 | TP                      | tp                     |         |
 | Transact-SQL            | tsql                   | [highlightjs-tsql](https://github.com/highlightjs/highlightjs-tsql) |
 | TTCN-3                  | ttcn, ttcnpp, ttcn3    | [highlightjs-ttcn3](https://gitea.osmocom.org/ttcn3/highlightjs-ttcn3) |
