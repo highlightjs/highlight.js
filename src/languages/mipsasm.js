@@ -32,7 +32,7 @@ export default function(hljs) {
     },
     contains: [
       {
-        className: 'keyword',
+        scope: 'keyword',
         begin: '\\b(' // mnemonics
             // 32-bit integer instructions
             + 'addi?u?|andi?|b(al)?|beql?|bgez(al)?l?|bgtzl?|blezl?|bltz(al)?l?|'
