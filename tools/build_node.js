@@ -1,7 +1,7 @@
 const fs = require("fs").promises;
 const fss = require("fs");
 const config = require("./build_config.js");
-const glob = require("glob-promise");
+const glob = require("glob");
 const { getLanguages } = require("./lib/language.js");
 const { install, mkdir, installCleanCSS } = require("./lib/makestuff.js");
 const { filter } = require("./lib/dependencies.js");

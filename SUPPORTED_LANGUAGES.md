@@ -139,6 +139,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | JSONata                 | jsonata                | [highlightjs-jsonata](https://github.com/DevDimov/highlightjs-jsonata) |
 | Julia                   | julia                   |         |
 | Julia REPL              | julia-repl, jldoctest  |         |
+| Just                    | just, justfile         | [highlightjs-just](https://github.com/jvacek/highlightjs-just) |
 | Kotlin                  | kotlin, kt, kts, ktm, ktx |         |
 | Kusto Query Language    | kql, kusto             | [highlightjs-kql](https://github.com/ivanduplenskikh/highlightjs-kql) |
 | L4                      | l4, legal              | [highlightjs-l4](https://github.com/legalese/highlightjs-l4)
@@ -190,6 +191,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Nginx                   | nginx, nginxconf       |         |
 | Nim                     | nim                    |         |
 | Nix                     | nix, nixos             |         |
+| NLP++                   | nlpplus, nlp (and more) | [highlightjs-nlpplus](https://github.com/VisualText/highlightjs-nlpplus) |
 | Node REPL               | node-repl              |         |
 | NSIS                    | nsis                   |         |
 | Oak                     | oak                    | [highlightjs-oak](https://github.com/timlabs/highlightjs-oak) |
@@ -211,6 +213,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Pine Script             | pine, pinescript       | [highlightjs-pine](https://github.com/jeyllani/highlightjs-pine) |
 | Pkl                     | pkl                    | [highlightjs-pkl](https://github.com/apple/highlightjs-pkl) |
 | Plaintext               | plaintext, txt, text   |         |
+| Plumlang                | plum                   | [highlightjs-plum](https://github.com/plumlang/highlightjs-plum) |
 | Pony                    | pony                   |         |
 | PostgreSQL & PL/pgSQL   | pgsql, postgres, postgresql |    |
 | PowerOn                 | poweron, po            | [highlightjs-poweron](https://github.com/libum-llc/highlightjs-poweron) |
@@ -220,6 +223,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Prolog                  | prolog                 |         |
 | Properties              | properties             |         |
 | Protocol Buffers        | proto, protobuf        |         |
+| Pug                     | pug, jade              | [@nera-static/highlightjs-pug](https://github.com/seebaermichi/nera-highlightjs-pug) |
 | Puppet                  | puppet, pp             |         |
 | PureBASIC               | purebasic, pb, pbi     |         |
 | Python                  | python, py, gyp, ipython |         |
@@ -285,6 +289,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | TTCN-3                  | ttcn, ttcnpp, ttcn3    | [highlightjs-ttcn3](https://gitea.osmocom.org/ttcn3/highlightjs-ttcn3) |
 | Twig                    | twig, craftcms         |         |
 | TypeScript              | typescript, ts, tsx, mts, cts |         |
+| Typst                   | typst                  | [highlightjs-typst](https://github.com/fabeat/highlight-typst) |
 | Unicorn Rails log       | unicorn-rails-log      | [highlightjs-unicorn-rails-log](https://github.com/sweetppro/highlightjs-unicorn-rails-log) |
 | Unison                  | unison, u              | [highlightjs-unison](https://github.com/highlightjs/highlightjs-unison) |
 | Vala                    | vala                   |         |
