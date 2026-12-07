@@ -57,6 +57,15 @@
   "engines": {
     "node": ">=20.0.0"
   },
+  "overrides": {
+    "mocha": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.10"
+    },
+    "source-map-resolve": {
+      "decode-uri-component": "^0.5.1"
+    }
+  },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-json": "^6.0.1",
