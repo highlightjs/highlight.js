@@ -226,14 +226,7 @@ export default function(hljs) {
     $pattern: /[A-Za-z][A-Za-z0-9_]*\??/
   };
 
-  const CLASS_NAME_RE = regex.concat(
-    /\b_?/,
-    regex.either(
-      /(?:[A-Z]+[a-z0-9]+)+/,
-      /(?:[A-Z]+[a-z0-9]+)+[A-Z]+/
-    ),
-    /(?![A-Za-z0-9_])/
-  );
+  const CLASS_NAME_RE = /\b_?(?:[A-Z]+[a-z0-9]+)+[A-Z]*(?![A-Za-z0-9_])/;
 
   const CLASS_REFERENCE = {
     match: CLASS_NAME_RE,

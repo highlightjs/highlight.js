@@ -263,7 +263,7 @@ export default function(hljs) {
   };
   const ATTR = {
     scope: 'attr',
-    match: /\s+:\s*\w+(\s*\(.*?\))?/,
+    match: /\s{1,64}:\s*\w+(\s*\(.*?\))?/,
   };
   const VAR = {
     scope: 'variable',
@@ -409,8 +409,7 @@ export default function(hljs) {
           relevance: 0
         },
         {
-          begin: '-?\\w+\\s*=>',
-          relevance: 0
+          begin: '-?\\b\\w+\\s*=>'
         }
       ]
     },

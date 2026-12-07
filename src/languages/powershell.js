@@ -270,11 +270,10 @@ export default function(hljs) {
   // It's a very general rule so I'll narrow it a bit with some strict boundaries
   // to avoid any possible false-positive collisions!
   const PS_METHODS = {
-    className: 'function',
-    begin: /\[.*\]\s*[\w]+[ ]??\(/,
+    scope: 'function',
+    begin: /\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\]\s*[\w]+[ ]??\(/,
     end: /$/,
     returnBegin: true,
-    relevance: 0,
     contains: [
       {
         className: 'keyword',

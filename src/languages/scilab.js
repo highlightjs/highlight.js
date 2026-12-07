@@ -56,8 +56,7 @@ export default function(hljs) {
       // seems to be a guard against [ident]' or [ident].
       // perhaps to prevent attributes from flagging as keywords?
       {
-        begin: '[a-zA-Z_][a-zA-Z_0-9]*[\\.\']+',
-        relevance: 0
+        begin: '\\b[a-zA-Z_][a-zA-Z_0-9]*[\\.\']+'
       },
       {
         begin: '\\[',
