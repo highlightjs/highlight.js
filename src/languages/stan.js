@@ -467,7 +467,7 @@ export default function(hljs) {
         // highlights distributions that end with special endings
         scope: 'built_in',
         keywords: DISTRIBUTIONS,
-        begin: regex.concat(/\b\w*/, regex.either(...DISTRIBUTIONS), /(_lpdf|_lupdf|_lpmf|_cdf|_lcdf|_lccdf|_qf)(?=\s*[\(.*\)])/)
+        begin: regex.concat(/\w*/, regex.either(...DISTRIBUTIONS), /(_lpdf|_lupdf|_lpmf|_cdf|_lcdf|_lccdf|_qf)(?=\s*[\(.*\)])/)
       },
       {
         // highlights distributions after ~
@@ -482,14 +482,15 @@ export default function(hljs) {
         // highlights user defined distributions after ~
         begin: [
           /~/,
-          /\s*\w+(?=\s*[\(.*\)])/
+          /\s*\w+(?=\s*[\(.*\)])/,
+          '(?!.*/\b(' + regex.either(...DISTRIBUTIONS) + ')\b)'
         ],
         scope: { 2: "title.function" }
       },
       {
         // highlights user defined distributions with special endings
         scope: 'title.function',
-        begin: /\b\w*(_lpdf|_lupdf|_lpmf|_cdf|_lcdf|_lccdf|_qf)(?=\s*[\(.*\)])/
+        begin: /\w*(_lpdf|_lupdf|_lpmf|_cdf|_lcdf|_lccdf|_qf)(?=\s*[\(.*\)])/
       },
       {
         scope: 'number',
