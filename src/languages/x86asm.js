@@ -124,9 +124,9 @@ export default function(hljs) {
         scope: 'symbol',
         variants: [
           // Global label and local label
-          { begin: '^[ \\t]*[A-Za-z._?][A-Za-z0-9_$#@~.?]*(:|[ \\t]+label)' },
+          { begin: /^[ \t]*[A-Za-z._?][A-Za-z0-9_$#@~.?]*(:|[ \t]+label)/ },
           // Macro-local label
-          { begin: '^[ \\t]*%%[A-Za-z0-9_$#@~.?]*:' }
+          { begin: /^[ \t]*%%[A-Za-z0-9_$#@~.?]*:/ }
         ],
         relevance: 0
       },
