@@ -106,11 +106,8 @@ export default function(hljs) {
     keywords: AT_KEYWORDS,
     relevance: 0
   };
-  const PROPERTY_VALUE_MODES = VALUE_MODES.slice();
-  PROPERTY_VALUE_MODES.splice(
-    PROPERTY_VALUE_MODES.indexOf(PARENS_MODE),
-    1,
-    PROPERTY_VALUE_PARENS
+  const PROPERTY_VALUE_MODES = VALUE_MODES.map((mode) =>
+    mode === PARENS_MODE ? PROPERTY_VALUE_PARENS : mode
   );
   PROPERTY_VALUE_MODES.push(modes.CSS_IDENTIFIER);
   PROPERTY_VALUE_PARENS.contains = PROPERTY_VALUE_MODES;
