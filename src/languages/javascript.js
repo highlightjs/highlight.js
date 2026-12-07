@@ -316,8 +316,8 @@ export default function(hljs) {
     regex.either(
       // Hard coded exceptions
       /\bJSON/,
-      // Float32Array, OutT
-      /\b[A-Z][a-z]+([A-Z][a-z]*|\d)*/,
+      // Float32Array, OutT, Si18n
+      /\b[A-Z][a-z]+([A-Z][a-z]*|\d[a-z]+|\d)*/,
       // CSSFactory, CSSFactoryT
       /\b[A-Z]{2,}([A-Z][a-z]+|\d)+([A-Z][a-z]*)*/,
       // FPs, FPsT
@@ -327,7 +327,7 @@ export default function(hljs) {
       // BLAH
       // this will be flagged as a UPPER_CASE_CONSTANT instead
     ),
-    className: "title.class",
+    scope: "title.class",
     keywords: {
       _: [
         // se we still get relevance credit for JS library classes
