@@ -85,7 +85,9 @@ export default function(hljs) {
     modes.FUNCTION_DISPATCH
   );
 
-  const VALUE_WITH_RULESETS = VALUE_MODES.concat({
+  // variable values and mixin call args (not @media): let identifiers win
+  // over the number mode, e.g. the `preserve-3d` in `@x: preserve-3d;`
+  const VALUE_WITH_RULESETS = VALUE_MODES.concat(modes.CSS_IDENTIFIER, {
     begin: /\{/,
     end: /\}/,
     contains: RULES
@@ -96,6 +98,21 @@ export default function(hljs) {
     endsWithParent: true,
     contains: [ { beginKeywords: 'and not' } ].concat(VALUE_MODES) // using this form to override VALUE’s 'function' match
   };
+
+  // Property values open PARENS_MODE for function args. That mode is shared
+  // with @media via VALUE_MODES, so use a separate paren mode here and do not
+  // add CSS_IDENTIFIER to media, selectors, or other VALUE_MODES consumers.
+  const PROPERTY_VALUE_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: AT_KEYWORDS,
+    relevance: 0
+  };
+  const PROPERTY_VALUE_MODES = VALUE_MODES.map((mode) =>
+    mode === PARENS_MODE ? PROPERTY_VALUE_PARENS : mode
+  );
+  PROPERTY_VALUE_MODES.push(modes.CSS_IDENTIFIER);
+  PROPERTY_VALUE_PARENS.contains = PROPERTY_VALUE_MODES;
 
   /* Rule-Level Modes */
 
@@ -115,7 +132,7 @@ export default function(hljs) {
           endsWithParent: true,
           illegal: '[<=$]',
           relevance: 0,
-          contains: VALUE_MODES
+          contains: PROPERTY_VALUE_MODES
         }
       }
     ]

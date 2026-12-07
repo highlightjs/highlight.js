@@ -95,7 +95,9 @@ export default function(hljs) {
               }
             ]
           },
-          modes.FUNCTION_DISPATCH
+          modes.FUNCTION_DISPATCH,
+          // after functions, so `var`/`calc` stay built_in; see CSS_IDENTIFIER
+          modes.CSS_IDENTIFIER
         ]
       },
       {
