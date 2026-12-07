@@ -1,6 +1,6 @@
 const fs = require("fs");
 const fsProm = require("fs").promises;
-const glob = require("glob-promise");
+const { glob } = require("glob");
 const path = require("path");
 
 const MODULE_DEFINER = /module\.exports\.definer\s*=/;
