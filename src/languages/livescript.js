@@ -230,7 +230,8 @@ export default function(hljs) {
         begin: '(?:\\b[A-Za-z_]|\\$)(?:-[0-9A-Za-z$_]|[0-9A-Za-z$_])*:',
         end: ':',
         returnBegin: true,
-        returnEnd: true
+        returnEnd: true,
+        relevance: 0
       }
     ])
   };

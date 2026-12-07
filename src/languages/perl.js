@@ -409,7 +409,8 @@ export default function(hljs) {
           relevance: 0
         },
         {
-          begin: '-?\\b\\w+\\s*=>'
+          begin: '-?\\b\\w+\\s*=>',
+          relevance: 0
         }
       ]
     },

@@ -122,7 +122,8 @@ export default function(hljs) {
     scope: 'function',
     begin: /\b\w+\s*\(\s*\)\s*\{/,
     returnBegin: true,
-    contains: [ hljs.inherit(hljs.TITLE_MODE, { begin: /\w+/ }) ]
+    contains: [ hljs.inherit(hljs.TITLE_MODE, { begin: /\w+/ }) ],
+    relevance: 0
   };
 
   const BASH_ARGUMENTS = {

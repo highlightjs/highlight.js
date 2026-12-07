@@ -274,6 +274,7 @@ export default function(hljs) {
     begin: /\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\]\s*[\w]+[ ]??\(/,
     end: /$/,
     returnBegin: true,
+    relevance: 0,
     contains: [
       {
         className: 'keyword',
