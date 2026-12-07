@@ -63,3 +63,8 @@
 <span class="hljs-keyword">let</span> interactor <span class="hljs-operator">=</span> makeInteractor
 <span class="hljs-keyword">let</span> base <span class="hljs-operator">=</span> subclass
 <span class="hljs-keyword">return</span> base
+
+<span class="hljs-keyword">let</span> a <span class="hljs-operator">=</span> subclass
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">f</span>() {}
+<span class="hljs-keyword">let</span> b <span class="hljs-operator">=</span> subclass
+<span class="hljs-keyword">var</span> c <span class="hljs-operator">=</span> <span class="hljs-number">1</span>

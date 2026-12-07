@@ -464,7 +464,7 @@ export default function(hljs) {
 
   const CLASS_FUNC_DECLARATION = {
     match: [
-      /class\b/,          
+      /\bclass\b/,          
       /\s+/,
       /func\b/,
       /\s+/,
@@ -479,7 +479,7 @@ export default function(hljs) {
 
   const CLASS_VAR_DECLARATION = {
     match: [
-      /class\b/,
+      /\bclass\b/,
       /\s+/,          
       /var\b/, 
     ],
