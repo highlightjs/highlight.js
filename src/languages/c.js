@@ -112,14 +112,12 @@ export default function(hljs) {
   };  
 
   const CONTINUED_PREPROCESSOR_NUMBER = {
-    className: 'number',
-    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)+/,
-    relevance: 0
+    scope: 'number',
+    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)+/
   };
 
   const UNHIGHLIGHTED_PREPROCESSOR_NUMBER = {
-    begin: /[+-]?\b[0-9](?:'?[0-9])*/,
-    relevance: 0
+    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)*/
   };
 
   const PREPROCESSOR_CONTAINS = [
