@@ -185,7 +185,7 @@ export default function(hljs) {
     // Namespaced commands (`oo::class`, `pkg::create`) are not `\w+`.
     // The variable mode matches `$ns::var` before keyword scanning.
     keywords: {
-      $pattern: /(::)?[a-zA-Z_]\w*(::\w+)*/,
+      $pattern: /[a-zA-Z_]\w*(::\w+)*/,
       keyword: KEYWORDS
     },
     contains: [
