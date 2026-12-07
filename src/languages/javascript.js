@@ -327,7 +327,7 @@ export default function(hljs) {
       // BLAH
       // this will be flagged as a UPPER_CASE_CONSTANT instead
     ),
-    className: "title.class",
+    scope: "title.class",
     keywords: {
       _: [
         // se we still get relevance credit for JS library classes
