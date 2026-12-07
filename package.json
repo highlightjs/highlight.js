@@ -70,7 +70,7 @@
     "commander": "^14.0.3",
     "css": "^3.0.0",
     "css-color-names": "^1.0.1",
-    "del": "^8.0.0",
+    "del": "^9.0.1",
     "dependency-resolver": "^2.0.1",
     "eslint": "^8.57.0",
     "eslint-config-standard": "^17.1.0",
