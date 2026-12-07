@@ -4,12 +4,13 @@ Language contributor checklist
 1. Know that you are creating a 3rd party grammar
 -------------------------------------------------
 
-*Sadly, due to lack of maintainer time we no longer merge new languages grammars
+*Sadly, due to lack of maintainer time we no longer merge new language grammars
 into the core library.* Instead, the project works by encouraging 3rd party
 language grammar development by willing contributors ready to help and maintain
-them. We're also happy to host those 3rd party language grammars at the
-``highlightjs`` GitHub organization. Or you're welcome to host yourself - we're
-always happy to link to new language grammars.
+them. Contributors host these grammars themselves or with their language
+community; we no longer host new 3rd party grammar repositories in the
+``highlightjs`` organization. Once a grammar is ready, we're happy to link to it
+in ``SUPPORTED_LANGUAGES.md``.
 
 We also make it easy to build, maintain, and distribute 3rd party grammar
 modules so that Highlight.js can always be easily extended with new languages.
@@ -105,15 +106,12 @@ are not going to support your custom classes and you should likely also
 distribute your own custom theme.
 
 
-7. Request a repository at the ``highlightjs`` organization
------------------------------------------------------------
+7. Host your repository
+-----------------------
 
-*This is optional.*  
-Of course you are free to host your repository anywhere you would like.
-
-Request a new 3rd party grammar repository hosted in highlightjs with Issue Type 
-`**Issue: Request a new 3rd party grammar repository** 
-<https://github.com/highlightjs/highlight.js/issues/new/choose>`_
+Host your grammar repository yourself or with your language community. We no
+longer host new 3rd party grammar repositories in the ``highlightjs``
+organization.
 
 8. Create a pull request
 ------------------------
