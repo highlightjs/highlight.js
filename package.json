@@ -81,7 +81,7 @@
     "glob-promise": "^6.0.5",
     "handlebars": "^4.7.8",
     "http-server": "^14.1.1",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.0.1",
     "lodash": "^4.17.20",
     "mocha": "^12.0.3",
     "refa": "^0.12.1",
