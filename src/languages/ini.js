@@ -23,7 +23,7 @@ export default function(hljs) {
     }
 
     // a number followed by `.digits` is part of a dotted token like `1.2.3`
-    const nextTwo = matchdata.input.substr(matchdata.index + matchdata[0].length, 2);
+    const nextTwo = matchdata.input.slice(matchdata.index + matchdata[0].length, matchdata.index + matchdata[0].length + 2);
     if (/^\.\d$/.test(nextTwo)) {
       response.ignoreMatch();
     }
