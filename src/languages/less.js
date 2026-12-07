@@ -85,7 +85,9 @@ export default function(hljs) {
     modes.FUNCTION_DISPATCH
   );
 
-  const VALUE_WITH_RULESETS = VALUE_MODES.concat({
+  // variable values and mixin call args (not @media): let identifiers win
+  // over the number mode, e.g. the `preserve-3d` in `@x: preserve-3d;`
+  const VALUE_WITH_RULESETS = VALUE_MODES.concat(modes.CSS_IDENTIFIER, {
     begin: /\{/,
     end: /\}/,
     contains: RULES
