@@ -22,6 +22,8 @@ export default function(hljs) {
     className: 'code',
     variants: [
       // TODO: fix to allow these to work with sublanguage also
+      // Per CommonMark §4.5, a closing fence must be at least as long (>=) as
+      // the opening fence; shorter fences inside are content, longer ones close it.
       {
         begin: /(`{3,})(?=[^`])/,
         end: /(`{3,})[ ]*/,
