@@ -5,3 +5,14 @@
 names |= users.map <span class="hljs-keyword">do</span> |<span class="hljs-params">user</span>|
   user.name
 <span class="hljs-keyword">end</span>
+
+[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>].map {|<span class="hljs-params">n</span>| n * <span class="hljs-number">2</span> }
+[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>].map { |<span class="hljs-params">n</span>| n * <span class="hljs-number">2</span> }
+
+setup <span class="hljs-keyword">do</span>
+  <span class="hljs-comment"># code</span>
+<span class="hljs-keyword">end</span>
+
+bitwise_or = <span class="hljs-number">1</span> | <span class="hljs-number">2</span>
+todo | <span class="hljs-number">1</span>
+not_registered_as_param
