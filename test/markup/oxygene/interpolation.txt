@@ -1,0 +1,26 @@
+namespace Interpolation;
+
+interface
+
+type
+  Demo = public static class
+  public
+    method Run;
+  end;
+
+implementation
+
+method Demo.Run;
+begin
+  var lName := 'World';
+
+  var lDouble := $"Hello, {lName}!";
+  var lSingle := $'Hello, {lName}!';
+
+  var lPlainDouble := "no dollar, no interpolation {lName}";
+  var lPlainSingle := 'no dollar, no interpolation {lName}';
+
+  writeLn(lDouble + lSingle + lPlainDouble + lPlainSingle);
+end;
+
+end.
