@@ -1,0 +1,26 @@
+<span class="hljs-keyword">namespace</span> Interpolation<span class="hljs-punctuation">;</span>
+
+<span class="hljs-keyword">interface</span>
+
+<span class="hljs-keyword">type</span>
+  Demo = <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span>
+  <span class="hljs-keyword">public</span>
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">Run</span>;
+  <span class="hljs-keyword">end</span><span class="hljs-punctuation">;</span>
+
+<span class="hljs-keyword">implementation</span>
+
+<span class="hljs-keyword">method</span> <span class="hljs-title function_">Demo</span>.<span class="hljs-title function_">Run</span>;
+<span class="hljs-keyword">begin</span>
+  <span class="hljs-keyword">var</span> lName := <span class="hljs-string">&#x27;World&#x27;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lDouble := <span class="hljs-string">$&quot;Hello, {lName}!&quot;</span><span class="hljs-punctuation">;</span>
+  <span class="hljs-keyword">var</span> lSingle := <span class="hljs-string">$&#x27;Hello, {lName}!&#x27;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lPlainDouble := <span class="hljs-string">&quot;no dollar, no interpolation {lName}&quot;</span><span class="hljs-punctuation">;</span>
+  <span class="hljs-keyword">var</span> lPlainSingle := <span class="hljs-string">&#x27;no dollar, no interpolation {lName}&#x27;</span><span class="hljs-punctuation">;</span>
+
+  writeLn(lDouble + lSingle + lPlainDouble + lPlainSingle)<span class="hljs-punctuation">;</span>
+<span class="hljs-keyword">end</span><span class="hljs-punctuation">;</span>
+
+<span class="hljs-keyword">end</span>.
