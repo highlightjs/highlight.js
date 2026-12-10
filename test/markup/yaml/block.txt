@@ -28,3 +28,14 @@ with-both: |3-
    hhh
    # not a comment
 # comment starts here
+indent-only: |2
+  lll
+  mmm
+keep-then-indent: >+2
+  nnn
+
+header-comment: | # trailing comment
+  ooo
+indent-after-chomp: |-2
+  ppp
+next: value

@@ -17,10 +17,10 @@
 </span><span class="hljs-comment"># ******************************************************************************</span>
 <span class="hljs-comment"># *                             COMMENT BLOCK HERE                             *</span>
 <span class="hljs-comment"># ******************************************************************************</span>
-<span class="hljs-attr">with-indicator:</span> <span class="hljs-string">|3</span>
-   <span class="hljs-string">fff</span>
-    <span class="hljs-string">ggg</span>
-<span class="hljs-attr">with-chomp:</span> <span class="hljs-string">|-
+<span class="hljs-attr">with-indicator:</span> <span class="hljs-string">|3
+   fff
+    ggg
+</span><span class="hljs-attr">with-chomp:</span> <span class="hljs-string">|-
   jjj
   kkk
 </span><span class="hljs-attr">with-both:</span> <span class="hljs-string">|3-
@@ -28,3 +28,14 @@
    hhh
    # not a comment
 </span><span class="hljs-comment"># comment starts here</span>
+<span class="hljs-attr">indent-only:</span> <span class="hljs-string">|2
+  lll
+  mmm
+</span><span class="hljs-attr">keep-then-indent:</span> <span class="hljs-string">&gt;+2
+  nnn
+</span>
+<span class="hljs-attr">header-comment:</span> <span class="hljs-string">| # trailing comment
+  ooo
+</span><span class="hljs-attr">indent-after-chomp:</span> <span class="hljs-string">|-2
+  ppp
+</span><span class="hljs-attr">next:</span> <span class="hljs-string">value</span>

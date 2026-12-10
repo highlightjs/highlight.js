@@ -158,8 +158,9 @@ export default function(hljs) {
       scope: 'string',
       begin: regex.concat(
         /[\|>]/, // | or > indicator
-        /([1-9]?[+-])?/, // optional chomp / indent indicator
-        /(?:[ ]*\n)+/, // header newline plus leading blank lines
+        /([1-9][+-]?|[+-][1-9]?)?/, // optional indent / chomp indicators, either order
+        /(?:[ \t]+#[^\n]*|[ \t]*)\n/, // end of the header line, optionally a comment
+        /(?:[ ]*\n)*/, // leading blank lines
         /( +)/, // indent of the first content line (\2)
         /[^ ][^\n]*\n/, // first non-blank content line
         regex.anyNumberOfTimes(regex.concat(
