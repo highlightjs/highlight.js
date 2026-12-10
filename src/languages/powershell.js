@@ -267,11 +267,18 @@ export default function(hljs) {
     ]
   };
 
+  // Balanced [...] return type, up to 2 levels of generic/array nesting
+  // e.g. [void], [int[]], [Dictionary[string, List[int]]]
+  const TYPE_ATOM = /[\w., \t]/;
+  const TYPE_INNER = hljs.regex.concat(/\[/, hljs.regex.anyNumberOfTimes(TYPE_ATOM), /\]/);
+  const TYPE_NESTED = hljs.regex.concat(/\[/, hljs.regex.anyNumberOfTimes(hljs.regex.either(TYPE_ATOM, TYPE_INNER)), /\]/);
+  const RETURN_TYPE = hljs.regex.concat(/\[/, hljs.regex.anyNumberOfTimes(hljs.regex.either(TYPE_ATOM, TYPE_NESTED)), /\]/);
+
   // It's a very general rule so I'll narrow it a bit with some strict boundaries
   // to avoid any possible false-positive collisions!
   const PS_METHODS = {
-    className: 'function',
-    begin: /\[.*\]\s*[\w]+[ ]??\(/,
+    scope: 'function',
+    begin: hljs.regex.concat(RETURN_TYPE, /\s*\w+ ?\(/),
     end: /$/,
     returnBegin: true,
     relevance: 0,
