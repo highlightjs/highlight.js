@@ -11,6 +11,12 @@
   to { left: 100px; }
 }
 
+@keyframes animation {
+  10.1% {
+    left: 10px;
+  }
+}
+
 .banner
   background linear-gradient(to right, red, blue)
 
