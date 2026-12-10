@@ -272,6 +272,16 @@ export default function(hljs) {
     ]
   };
 
+  const BLOCK_PARAMS = {
+    className: 'params',
+    begin: /(\bdo[ \t]+|\{[ \t]*)\|(?!=)/,
+    end: /\|/,
+    excludeBegin: true,
+    excludeEnd: true,
+    relevance: 0, // this could be a lot of things (in other languages) other than params
+    keywords: RUBY_KEYWORDS
+  };
+
   const INCLUDE_EXTEND = {
     match: [
       /(include|extend)\s+/,
@@ -380,15 +390,7 @@ export default function(hljs) {
       className: "variable",
       begin: '(\\$\\W)|((\\$|@@?)(\\w+))(?=[^@$?])' + `(?![A-Za-z])(?![@$?'])`
     },
-    {
-      className: 'params',
-      begin: /\|(?!=)/,
-      end: /\|/,
-      excludeBegin: true,
-      excludeEnd: true,
-      relevance: 0, // this could be a lot of things (in other languages) other than params
-      keywords: RUBY_KEYWORDS
-    },
+    BLOCK_PARAMS,
     { // regexp container
       begin: '(' + hljs.RE_STARTERS_RE + '|unless)\\s*',
       keywords: 'unless',
