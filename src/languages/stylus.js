@@ -118,6 +118,19 @@ export default function(hljs) {
         }
       },
 
+      // @keyframes <name> (prevent keyframe identifiers matching CSS properties
+      // such as `animation` from being highlighted as attributes)
+      {
+        begin: [
+          /@(?:-(?:o|moz|ms|webkit)-)?keyframes\b/,
+          /[ \t]+/,
+          /[a-zA-Z_-][a-zA-Z0-9_-]*/
+        ],
+        beginScope: {
+          1: 'keyword'
+        }
+      },
+
       // @ keywords
       {
         className: 'keyword',
