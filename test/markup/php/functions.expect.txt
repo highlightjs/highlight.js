@@ -7,6 +7,20 @@
     <span class="hljs-keyword">return</span> <span class="hljs-variable">$x</span> + <span class="hljs-variable">$y</span>;
 };
 
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">hello</span>(<span class="hljs-params"><span class="hljs-keyword">string</span> <span class="hljs-variable">$name</span></span>) </span>{
+    <span class="hljs-comment">// Anonymous function passed as argument</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">trim</span>(<span class="hljs-function"><span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) <span class="hljs-keyword">use</span> (<span class="hljs-params"><span class="hljs-variable">$name</span></span>) </span>{
+        <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Hello; <span class="hljs-subst">$name</span>&quot;</span>;
+    });
+}
+
+DB::<span class="hljs-title function_ invoke__">transaction</span>(<span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) <span class="hljs-keyword">use</span> (<span class="hljs-params"><span class="hljs-variable">$user</span></span>): <span class="hljs-title">void</span> </span>{
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">static</span>::<span class="hljs-variable">$currentMutator</span> !== <span class="hljs-literal">null</span>) {
+        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LoggingMutatorException</span>(<span class="hljs-string">&#x27;Already in a mutation; nested mutations are not supported.&#x27;</span>);
+    }
+    <span class="hljs-variable">$operationLogger</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">OperationLogger</span>(<span class="hljs-variable">$user</span>);
+});
+
 <span class="hljs-comment">/**
  * Function invoke
  */</span>
