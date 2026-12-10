@@ -61,6 +61,8 @@ export default function(hljs) {
     built_in: ECMAScript.BUILT_INS.concat(LIVESCRIPT_BUILT_INS)
   };
   const JS_IDENT_RE = '[A-Za-z$_](?:-[0-9A-Za-z$_]|[0-9A-Za-z$_])*';
+  const BOUNDED_IDENT_RE = '(?:\\b[A-Za-z_]|\\$)(?:-[0-9A-Za-z$_]|[0-9A-Za-z$_]){0,63}';
+  const PARAMS_RE = '\\((?:[^()\\n]|\\([^()\\n]*\\))*\\)';
   const TITLE = hljs.inherit(hljs.TITLE_MODE, { begin: JS_IDENT_RE });
   const SUBST = {
     className: 'subst',
@@ -204,7 +206,7 @@ export default function(hljs) {
       hljs.HASH_COMMENT_MODE,
       SYMBOLS, // relevance booster
       {
-        className: 'function',
+        scope: 'function',
         contains: [
           TITLE,
           PARAMS
@@ -212,22 +214,22 @@ export default function(hljs) {
         returnBegin: true,
         variants: [
           {
-            begin: '(' + JS_IDENT_RE + '\\s*(?:=|:=)\\s*)?(\\(.*\\)\\s*)?\\B->\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?(' + PARAMS_RE + '\\s*)?\\B->\\*?',
             end: '->\\*?'
           },
           {
-            begin: '(' + JS_IDENT_RE + '\\s*(?:=|:=)\\s*)?!?(\\(.*\\)\\s*)?\\B[-~]{1,2}>\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?!?(' + PARAMS_RE + '\\s*)?\\B[-~]{1,2}>\\*?',
             end: '[-~]{1,2}>\\*?'
           },
           {
-            begin: '(' + JS_IDENT_RE + '\\s*(?:=|:=)\\s*)?(\\(.*\\)\\s*)?\\B!?[-~]{1,2}>\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?(' + PARAMS_RE + '\\s*)?\\B!?[-~]{1,2}>\\*?',
             end: '!?[-~]{1,2}>\\*?'
           }
         ]
       },
       CLASS_DEFINITION,
       {
-        begin: JS_IDENT_RE + ':',
+        begin: BOUNDED_IDENT_RE + ':',
         end: ':',
         returnBegin: true,
         returnEnd: true,
