@@ -261,7 +261,46 @@ export default function(hljs) {
       TITLE_MODE
     ]
   };
-  const TYPE_IDENT_RE = hljs.IDENT_RE + '(<' + hljs.IDENT_RE + '(\\s*,\\s*' + hljs.IDENT_RE + ')*>)?(\\[\\])?';
+  // A type as it can appear before a method name: `T`, `T[]`, `List<T>`,
+  // `Task<IEnumerable<T>>`, `(int, string)`, `ValueTask<(int Id, string Name)>`.
+  // Type arguments and tuples nest at most `depth` levels. The bound is a
+  // fixed number of levels written out in the pattern, not a loop, so every
+  // `<` or `(` is followed by a pattern of known size and an unclosed or deeply
+  // nested run (`a<a<a<a<a<`) fails after a constant number of steps.
+  // The alternatives never overlap (a name starts with a letter or `_`, a
+  // tuple with `(`) and a `,` and the closing `>` or `)` are required around
+  // each item, so there is no nested quantifier over text that can be split
+  // two ways. The pattern grows about 4x per level, so keep `depth` small.
+  function typeRe(depth) {
+    const ARRAY = '(?:\\[\\])?';
+    if (depth === 0) return hljs.IDENT_RE + ARRAY;
+    const item = typeRe(depth - 1);
+    const typeArgs = '<\\s*' + item + '(?:\\s*,\\s*' + item + ')*\\s*>';
+    return '(?:' + hljs.IDENT_RE + '(?:' + typeArgs + ')?|' + tupleRe(depth) + ')' + ARRAY;
+  }
+  // `(int, string)` or `(int Id, string Name)`: two or more items, each with
+  // an optional name
+  function tupleRe(depth) {
+    const item = typeRe(depth - 1) + '(?:\\s+' + hljs.IDENT_RE + ')?';
+    return '\\(\\s*' + item + '(?:\\s*,\\s*' + item + ')+\\s*\\)';
+  }
+  // `Task<ActionResult<IEnumerable<Product>>>` is three levels
+  const TYPE_DEPTH = 3;
+  const TYPE_RE = typeRe(TYPE_DEPTH);
+  // `IFoo<T>.` / `Ns.IFoo<List<T>>.` in front of the name of an explicit
+  // interface implementation. At most four segments, so a run of
+  // `a.a.a.a.` is not scanned to its end from every start position.
+  const INTERFACE_QUALIFIER_RE = '(?:' + hljs.IDENT_RE
+    + '(?:<\\s*' + typeRe(1) + '(?:\\s*,\\s*' + typeRe(1) + ')*\\s*>)?\\.){0,4}';
+  // The parentheses of a tuple in the return type, so that they are not taken
+  // for the parameter list. A tuple type is followed by `>`, `,`, `)` or `[`
+  // (nested in a type) or by the method name, which the parameter list never is.
+  const TUPLE_TYPE = {
+    begin: '(?=' + tupleRe(TYPE_DEPTH) + '\\s*(?:[>,)\\[]|' + hljs.IDENT_RE + '\\s*[<(.]))\\(',
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: [ 'self' ]
+  };
   const AT_IDENTIFIER = {
     // prevents expressions like `@class` from incorrect flagging
     // `class` as a keyword
@@ -371,8 +410,11 @@ export default function(hljs) {
       {
         scope: 'function',
         // a method's own type parameters never nest, so `<[^<>=]+>` stops at the
-        // first '>': in `Task<int> Run<T>(` the name is `Run`, not `Task`
-        begin: '(' + TYPE_IDENT_RE + '\\s+)+' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
+        // first '>': in `Task<int> Run<T>(` the name is `Run`, not `Task`.
+        // Up to 10 words (modifiers and the return type) in front of the name,
+        // so a long run of words is not rescanned from every position of it.
+        // The match starts at a word or at the `(` of a tuple return type.
+        begin: '(?:\\b|(?=\\())(' + TYPE_RE + '\\s+){1,10}' + INTERFACE_QUALIFIER_RE + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
         returnBegin: true,
         end: /\s*[{;=]/,
         excludeEnd: true,
@@ -393,6 +435,7 @@ export default function(hljs) {
             relevance: 0
           },
           { match: /\(\)/ },
+          TUPLE_TYPE,
           {
             className: 'params',
             begin: /\(/,
