@@ -22,8 +22,20 @@ export default function(hljs) {
     className: 'code',
     variants: [
       // TODO: fix to allow these to work with sublanguage also
-      { begin: '(`{3,})[^`](.|\\n)*?\\1`*[ ]*' },
-      { begin: '(~{3,})[^~](.|\\n)*?\\1~*[ ]*' },
+      // Per CommonMark §4.5, a closing fence must be at least as long (>=) as
+      // the opening fence; shorter fences inside are content, longer ones close it.
+      {
+        begin: /(`{3,})(?=[^`])/,
+        end: /(`{3,})[ ]*/,
+        'on:begin': (m, resp) => { resp.data._beginLen = m[1].length; },
+        'on:end': (m, resp) => { if (m[1].length < resp.data._beginLen) resp.ignoreMatch(); }
+      },
+      {
+        begin: /(~{3,})(?=[^~])/,
+        end: /(~{3,})[ ]*/,
+        'on:begin': (m, resp) => { resp.data._beginLen = m[1].length; },
+        'on:end': (m, resp) => { if (m[1].length < resp.data._beginLen) resp.ignoreMatch(); }
+      },
       // needed to allow markdown as a sublanguage to work
       {
         begin: '```',
