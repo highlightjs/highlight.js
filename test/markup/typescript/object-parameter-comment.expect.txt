@@ -1,0 +1,6 @@
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">read</span>(<span class="hljs-params"><span class="hljs-attr">options</span>: {
+  <span class="hljs-comment">// It&#x27;s optional.</span>
+  value?: <span class="hljs-built_in">string</span>;
+}</span>) {
+  <span class="hljs-keyword">return</span> options.<span class="hljs-property">value</span>;
+}

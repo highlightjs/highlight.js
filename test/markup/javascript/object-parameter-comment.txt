@@ -1,0 +1,5 @@
+function read({ /* a } inside a comment */ value }) {
+  return value;
+}
+
+function split({ separator = /* default */ /\//, limit = size++ / 2 / 3 }) {}
