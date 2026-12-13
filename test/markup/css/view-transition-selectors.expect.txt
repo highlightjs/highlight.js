@@ -1,0 +1,7 @@
+<span class="hljs-selector-pseudo">::view-transition</span> { <span class="hljs-attribute">pointer-events</span>: none; }
+<span class="hljs-selector-pseudo">::view-transition-group</span>(root) { <span class="hljs-attribute">animation-duration</span>: <span class="hljs-number">200ms</span>; }
+<span class="hljs-selector-pseudo">::view-transition-group-children</span>(root) { <span class="hljs-attribute">isolation</span>: isolate; }
+<span class="hljs-selector-pseudo">::view-transition-image-pair</span>(root) { <span class="hljs-attribute">isolation</span>: isolate; }
+<span class="hljs-selector-pseudo">::view-transition-old</span>(root) { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0</span>; }
+<span class="hljs-selector-pseudo">::view-transition-new</span>(root) { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
+<span class="hljs-selector-class">.card</span><span class="hljs-selector-pseudo">::before</span> { <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>; }
