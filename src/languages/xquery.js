@@ -313,8 +313,14 @@ export default function(hljs) {
   };
 
   // mocha: direct_method
-  const ATTR_VALUE = regex.either(/"[^"\n]*"/, /'[^'\n]*'/);
-  const ATTR = regex.concat(/\s+[^\s=>"'/]+=/, ATTR_VALUE);
+  // XQuery escapes a quote by doubling it. The two alternatives do not overlap
+  // with the closer, and neither can cross a newline, so this stays linear.
+  const ATTR_VALUE = regex.either(
+    /"(?:[^"\n]|"")*"/,
+    /'(?:[^'\n]|'')*'/
+  );
+  // Optional space around `=` (`y = "2"`). The name class stops at space and `=`.
+  const ATTR = regex.concat(/\s+[^\s=>"'/]+/, /\s*=\s*/, ATTR_VALUE);
   const DIRECT = {
     begin: regex.concat(/<[\w._:-]+/, regex.anyNumberOfTimes(ATTR), /\s*>/),
     end: /(\/[\w._:-]+>)/,
