@@ -1,0 +1,13 @@
+f"{a}\N{BULLET} {b}"
+f'\N{HORIZONTAL ELLIPSIS}{rest}'
+t"\N{DEGREE SIGN}{temp}"
+f"""\N{EM DASH} {title}"""
+f"\\N{name}"
+rf"\N{name}"
+rf"\{command}Zbs{{}}"
+fr'\{pattern}'
+rf"C:\{folder}\{name}" + suffix
+rf"\"{quoted}\""
+f"\{value}"
+f"\\{value}"
+rt"\{x}"

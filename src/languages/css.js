@@ -31,6 +31,7 @@ export default function(hljs) {
       keyframePosition: "selector-tag" },
     contains: [
       modes.BLOCK_COMMENT,
+      css.COUNTER_STYLE_AT_RULE(hljs, modes),
       VENDOR_PREFIX,
       // to recognize keyframe 40% etc which are outside the scope of our
       // attribute value mode
@@ -100,6 +101,7 @@ export default function(hljs) {
           modes.CSS_IDENTIFIER
         ]
       },
+      css.SCOPE_AT_RULE(hljs, modes),
       {
         begin: regex.lookahead(/@/),
         end: '[{;]',

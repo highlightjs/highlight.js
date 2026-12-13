@@ -258,6 +258,43 @@ export const TAGS = [
   ...SVG_TAGS,
 ];
 
+// Root and limit selectors live in the @scope prelude, not in a declaration.
+export const SCOPE_AT_RULE = (hljs, modes, {
+  lineComments = false,
+  selectorInterpolation
+} = {}) => {
+  const regex = hljs.regex;
+  const comments = lineComments
+    ? [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+    : [ hljs.C_BLOCK_COMMENT_MODE ];
+  const ident = SELECTOR_IDENT_RE('[a-zA-Z_-]', '[a-zA-Z0-9_-]');
+  const id = SELECTOR_IDENT_RE('[a-zA-Z0-9_-]', '[a-zA-Z0-9_-]');
+  const selectorGroup = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [
+      ...comments,
+      modes.ATTRIBUTE_SELECTOR_MODE,
+      ...(selectorInterpolation ? [selectorInterpolation] : []),
+      { match: regex.concat(/\./, ident), scope: 'selector-class' },
+      { match: regex.concat(/#/, id), scope: 'selector-id' },
+      {
+        match: regex.concat(/::?/, '(?:' + PSEUDO_SELECTORS.join('|') + ')', /(?![\w-])/),
+        scope: 'selector-pseudo'
+      },
+      'self'
+    ]
+  };
+  return {
+    // Less may use this name for a variable, a ruleset call, or a map lookup.
+    begin: /@scope(?!\s*(?::|\[|\(\s*\)))(?=[\s({]|\/\*|$)/,
+    beginScope: 'keyword',
+    end: /(?=[{};])/,
+    keywords: { $pattern: /[a-z-]+/, keyword: 'to' },
+    contains: [ ...comments, selectorGroup ]
+  };
+};
+
 // Sorting, then reversing makes sure longer attributes/elements like
 // `font-weight` are matched fully instead of getting false positives on say `font`
 
@@ -364,8 +401,17 @@ export const PSEUDO_CLASSES = [
   'where' // where()
 ].sort().reverse();
 
+const DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS = [
+  'checkmark',
+  'details-content',
+  'file-selector-button',
+  'picker',
+  'picker-icon'
+];
+
 // https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements
 export const PSEUDO_ELEMENTS = [
+  ...DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS,
   'after',
   'backdrop',
   'before',
@@ -374,12 +420,15 @@ export const PSEUDO_ELEMENTS = [
   'first-letter',
   'first-line',
   'grammar-error',
+  'highlight',
   'marker',
   'part',
   'placeholder',
+  'search-text',
   'selection',
   'slotted',
   'spelling-error',
+  'target-text',
   'view-transition',
   'view-transition-group',
   'view-transition-group-children',
@@ -918,6 +967,53 @@ export const ATTRIBUTES = [
   'z-index',
   'zoom'
 ].sort().reverse();
+
+const COUNTER_STYLE_DESCRIPTORS = [
+  'additive-symbols', 'fallback', 'negative', 'pad', 'prefix',
+  'range', 'speak-as', 'suffix', 'symbols', 'system'
+];
+
+export const COUNTER_STYLE_AT_RULE = (hljs, modes, { lineComments = false } = {}) => {
+  const regex = hljs.regex;
+  const comments = lineComments
+    ? [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+    : [ hljs.C_BLOCK_COMMENT_MODE ];
+  const trivia = /(?:[\t\n\f\r ]|\/\*(?:[^*]|\*(?!\/))*\*\/)/;
+  const ident = SELECTOR_IDENT_RE('[a-zA-Z_\\u0080-\\uffff-]', '[a-zA-Z0-9_\\u0080-\\uffff-]');
+  const values = [
+    ...comments,
+    hljs.QUOTE_STRING_MODE,
+    hljs.APOS_STRING_MODE,
+    modes.CSS_NUMBER_MODE,
+    modes.FUNCTION_DISPATCH
+  ];
+  const parameters = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [ ...values, 'self' ]
+  };
+  return {
+    begin: regex.concat(
+      /@counter-style/,
+      regex.lookahead(regex.concat(trivia, '+', ident, trivia, '*', /\{/))
+    ),
+    beginScope: 'keyword',
+    end: /\}/,
+    contains: [
+      ...comments,
+      {
+        begin: [
+          /(?:^|[\s;{])/,
+          regex.either(...COUNTER_STYLE_DESCRIPTORS),
+          regex.lookahead(regex.concat(trivia, '*', /:/))
+        ],
+        beginScope: { 2: 'attribute' },
+        end: /(?=[;}])/,
+        contains: [ ...values, parameters ]
+      }
+    ]
+  };
+};
 
 // some grammars use them all as a single group
 export const PSEUDO_SELECTORS = PSEUDO_CLASSES.concat(PSEUDO_ELEMENTS).sort().reverse();

@@ -30,6 +30,7 @@ export default function(hljs) {
     contains: [
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
+      css.COUNTER_STYLE_AT_RULE(hljs, modes, { lineComments: true }),
       // to recognize keyframe 40% etc which are outside the scope of our
       // attribute value mode
       modes.CSS_NUMBER_MODE,
@@ -99,6 +100,7 @@ export default function(hljs) {
           keyword: '@page @font-face'
         }
       },
+      css.SCOPE_AT_RULE(hljs, modes, { lineComments: true }),
       {
         begin: '@',
         end: '[{;]',

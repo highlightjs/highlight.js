@@ -34,3 +34,14 @@ test()<span class="hljs-keyword">or</span><span class="hljs-string">&quot;&quot;
 <span class="hljs-built_in">print</span>(test()<span class="hljs-keyword">or</span> <span class="hljs-string">f&quot;kdjs&quot;</span>)
 test()<span class="hljs-keyword">or</span><span class="hljs-string">&quot;me&quot;</span>
 <span class="hljs-built_in">print</span>(test()<span class="hljs-keyword">or</span><span class="hljs-string">&quot;me&quot;</span>)
+<span class="hljs-string">f&quot;<span class="hljs-subst">{x:<span class="hljs-subst">{w}</span>}</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{value:<span class="hljs-subst">{width}</span>.<span class="hljs-subst">{prec}</span>f}</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{x!r:&gt;<span class="hljs-subst">{w}</span>}</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{x:<span class="hljs-subst">{<span class="hljs-string">&#x27;&gt;&#x27;</span> <span class="hljs-keyword">if</span> right <span class="hljs-keyword">else</span> <span class="hljs-string">&#x27;&lt;&#x27;</span>}</span><span class="hljs-subst">{w}</span>}</span>&quot;</span>
+<span class="hljs-string">f&quot;{{literal}} <span class="hljs-subst">{x:<span class="hljs-subst">{w}</span>}</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{ {<span class="hljs-string">&#x27;a&#x27;</span>: <span class="hljs-number">1</span>}[<span class="hljs-string">&#x27;a&#x27;</span>] }</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{s[<span class="hljs-number">1</span>:<span class="hljs-number">2</span>]}</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{(x := <span class="hljs-number">1</span>)}</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{(x := <span class="hljs-string">&#x27;hi&#x27;</span>)}</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{(<span class="hljs-keyword">lambda</span> x: x)(<span class="hljs-number">1</span>)}</span>&quot;</span>
+<span class="hljs-string">f&quot;<span class="hljs-subst">{s[<span class="hljs-number">1</span>:<span class="hljs-number">2</span>]:<span class="hljs-subst">{w}</span>}</span>&quot;</span>
