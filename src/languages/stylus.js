@@ -104,6 +104,11 @@ export default function(hljs) {
         begin: '&?:(:)?(' + css.PSEUDO_ELEMENTS.join('|') + ')' + LOOKAHEAD_TAG_END
       },
 
+      {
+        match: /@property(?=\s+--)/,
+        scope: 'keyword'
+      },
+
       modes.ATTRIBUTE_SELECTOR_MODE,
 
       {
