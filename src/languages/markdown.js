@@ -7,7 +7,6 @@ Category: common, markup
 */
 
 export default function(hljs) {
-  const regex = hljs.regex;
   const INLINE_HTML = {
     begin: /<\/?[A-Za-z_]/,
     end: '>',
@@ -73,40 +72,79 @@ export default function(hljs) {
       }
     ]
   };
-  const URL_SCHEME = /[A-Za-z][A-Za-z0-9+.-]*/;
+  // The modes below consume the actual link. To decide whether to enter
+  // them, scan once per line for the last complete separator of each kind.
+  // Every earlier opening bracket can reuse those positions (#4631).
+  const scheme = /(?:(?:data|javascript|mailto):|[A-Za-z][A-Za-z0-9+.-]*:\/\/)/y;
+  function scanLinks(text, start) {
+    const last = {
+      reference: -1,
+      absolute: -1,
+      relative: -1,
+      any: -1
+    };
+    const pending = Object.assign({}, last);
+    let end = start;
+    for (; end < text.length && !/[\n\r\u2028\u2029]/.test(text[end]); end++) {
+      if (text[end] === ']') {
+        last.reference = pending.reference;
+        if (text[end + 1] === '[') pending.reference = end;
+        if (text[end + 1] !== '(') continue;
+        pending.any = end;
+        scheme.lastIndex = end + 2;
+        if (scheme.test(text)) pending.absolute = end;
+        if (/[./?&#]/.test(text[end + 2])) pending.relative = end;
+      } else if (text[end] === ')') {
+        last.any = pending.any;
+        last.absolute = pending.absolute;
+        last.relative = pending.relative;
+      }
+    }
+    return {
+      start,
+      end,
+      last
+    };
+  }
+
+  // Variants share mode data. Compiled modes outlive a highlight call, so
+  // positions are valid only for the same input and scanned line.
+  const linkData = {};
+  function linkVariant(kind, relevance) {
+    return {
+      data: linkData,
+      begin: /\[/,
+      relevance,
+      'on:begin': (match, response) => {
+        const { index } = match;
+        const { data } = response;
+        if (data.input !== match.input || index < data.line.start || index >= data.line.end) {
+          data.line = scanLinks(match.input, index);
+          data.input = match.input;
+        }
+        const { last } = data.line;
+        // Only the catch-all variant accepts empty text.
+        if (last[kind] < index + (kind === 'any' ? 1 : 2)) response.ignoreMatch();
+      }
+    };
+  }
+
+  // Keep the resumed matcher at this position when all variants decline.
+  const PLAIN_BRACKET = {
+    match: /\[/,
+    relevance: 0
+  };
   const LINK = {
     variants: [
-      // too much like nested array access in so many languages
-      // to have any real relevance
-      {
-        begin: /\[.+?\]\[.*?\]/,
-        relevance: 0
-      },
-      // popular internet URLs
-      {
-        begin: /\[.+?\]\(((data|javascript|mailto):|(?:http|ftp)s?:\/\/).*?\)/,
-        relevance: 2
-      },
-      {
-        begin: regex.concat(/\[.+?\]\(/, URL_SCHEME, /:\/\/.*?\)/),
-        relevance: 2
-      },
-      // relative urls
-      {
-        begin: /\[.+?\]\([./?&#].*?\)/,
-        relevance: 1
-      },
-      // whatever else, lower relevance (might not be a link at all)
-      {
-        begin: /\[.*?\]\(.*?\)/,
-        relevance: 0
-      }
+      linkVariant('reference', 0),
+      linkVariant('absolute', 2),
+      linkVariant('relative', 1),
+      linkVariant('any', 0)
     ],
     returnBegin: true,
     contains: [
-      {
-        // empty strings for alt or link text
-        match: /\[(?=\])/ },
+      // empty strings for alt or link text
+      { match: /\[(?=\])/ },
       {
         className: 'string',
         relevance: 0,
@@ -173,7 +211,8 @@ export default function(hljs) {
 
   let CONTAINABLE = [
     INLINE_HTML,
-    LINK
+    LINK,
+    PLAIN_BRACKET
   ];
 
   [
@@ -217,7 +256,7 @@ export default function(hljs) {
   };
 
   const ENTITY = {
-    //https://spec.commonmark.org/0.31.2/#entity-references
+    // https://spec.commonmark.org/0.31.2/#entity-references
     scope: 'literal',
     match: /&([a-zA-Z0-9]+|#[0-9]{1,7}|#[Xx][0-9a-fA-F]{1,6});/
   };
@@ -242,6 +281,7 @@ export default function(hljs) {
       CODE,
       LINK,
       LINK_REFERENCE,
+      PLAIN_BRACKET,
       ENTITY
     ]
   };
