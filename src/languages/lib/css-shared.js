@@ -222,6 +222,33 @@ const SVG_TAGS = [
   'clipPath'
 ];
 
+const FONT_FEATURE_AT_RULES = [
+  'annotation',
+  'character-variant',
+  'font-feature-values',
+  'ornaments',
+  'styleset',
+  'stylistic',
+  'swash'
+];
+
+// Keep font names and comments in the header rather than treating them as selectors.
+export const FONT_FEATURE_AT_RULE = (hljs) => ({
+  begin: hljs.regex.concat(
+    /@/,
+    '(?:' + FONT_FEATURE_AT_RULES.join('|') + ')',
+    /(?!\s*[:(])(?=[\s{]|\/\*|$)/
+  ),
+  beginScope: 'keyword',
+  end: /(?=[{;}\r\n]|$)/,
+  contains: [
+    hljs.QUOTE_STRING_MODE,
+    hljs.APOS_STRING_MODE,
+    hljs.C_BLOCK_COMMENT_MODE,
+    hljs.C_LINE_COMMENT_MODE
+  ]
+});
+
 export const TAGS = [
   ...HTML_TAGS,
   ...SVG_TAGS,

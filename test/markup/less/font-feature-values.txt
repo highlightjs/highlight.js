@@ -1,0 +1,13 @@
+@font-feature-values: 7;
+@styleset: { color: red; };
+
+@font-feature-values "Reader Sans" /* family */ {
+  @annotation { circled: 1; }
+  @character-variant { serif-alt: 2; }
+  @ornaments { ornate: 3; }
+  @styleset { editorial: 4; }
+  @stylistic { alternate: 5; }
+  @swash { flourish: 6; }
+}
+
+.control { @styleset(); }
