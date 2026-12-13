@@ -11,6 +11,28 @@
   to { left: 100px; }
 }
 
+@keyframes animation {
+  10.1% {
+    left: 10px;
+  }
+}
+
+@-webkit-keyframes animation {
+  left: 0;
+}
+
+@keyframes slide-in {
+  left: 0;
+}
+
+@keyframes /* c */ animation {
+  left: 0;
+}
+
+@keyframes --animation {
+  left: 0;
+}
+
 .banner
   background linear-gradient(to right, red, blue)
 
