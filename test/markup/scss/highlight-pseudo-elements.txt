@@ -1,0 +1,6 @@
+.note::highlight(search-hit) { color: red; }
+::target-text { color: blue; }
+::search-text:current { color: green; }
+::spelling-error { color: red; }
+::grammar-error { color: green; }
+::selection { color: black; }
