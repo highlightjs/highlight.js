@@ -239,6 +239,10 @@ export default function(hljs) {
   RULES.push(
     hljs.C_LINE_COMMENT_MODE,
     hljs.C_BLOCK_COMMENT_MODE,
+    {
+      match: /@starting-style(?=\s*(?:\{|\/\*))/,
+      scope: 'keyword'
+    },
     AT_RULE_MODE,
     VAR_RULE_MODE,
     PSEUDO_SELECTOR_MODE,

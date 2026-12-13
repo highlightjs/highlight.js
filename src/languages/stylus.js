@@ -144,6 +144,11 @@ export default function(hljs) {
         }
       },
 
+      {
+        match: /@starting-style(?=[\s{]|\/\*|$)/,
+        scope: 'keyword'
+      },
+
       // @ keywords
       {
         className: 'keyword',

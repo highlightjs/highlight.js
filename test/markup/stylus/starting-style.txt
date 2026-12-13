@@ -1,0 +1,11 @@
+@starting-style {
+  .card { opacity: 0; }
+}
+
+@starting-style
+  .card
+    opacity 0
+
+@starting-style /* before block */ {
+  .card { opacity: 0; }
+}
