@@ -1,0 +1,8 @@
+.edge {
+  --edge: bottom;
+  --span: span-all;
+  --label: "bottom; color: red";
+  --width: 2px; /* keep this comment */
+  color: red;
+  bottom: 0;
+}
