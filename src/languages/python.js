@@ -8,6 +8,15 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
+  const IMPORT_FROM = regex.concat(
+    /[ \t]*/,
+    regex.either(
+      regex.concat(/(?:\.[ \t]*)*/, MODULE_PATH, /[ \t]+/),
+      /(?:\.[ \t]*)+/
+    ),
+    /import\b/
+  );
   const RESERVED_WORDS = [
     'and',
     'as',
@@ -389,8 +398,12 @@ export default function(hljs) {
       },
       { match: /\bor\b/, scope: "keyword" },
       {
-        // convert this to negative lookbehind in v12
-        beginKeywords: "from import",
+        // Only enter import mode for `from` followed by a module and `import`.
+        // Leave `yield from` and `raise ... from` in expression mode.
+        begin: regex.either(
+          /\bimport\b/,
+          regex.concat(/\bfrom\b/, regex.lookahead(IMPORT_FROM))
+        ),
         end: /$/,
         keywords: "from import as",
         contains: [ hljs.HASH_COMMENT_MODE ]
