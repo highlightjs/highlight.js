@@ -1,0 +1,14 @@
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">gen</span>():
+    <span class="hljs-keyword">yield</span> <span class="hljs-keyword">from</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10</span>)
+    <span class="hljs-keyword">yield</span> <span class="hljs-keyword">from</span> <span class="hljs-variable language_">self</span>.<span class="hljs-title function_ invoke__">items</span>(<span class="hljs-literal">True</span>, <span class="hljs-string">&quot;key&quot;</span>, <span class="hljs-number">0x10</span>)
+    x = <span class="hljs-keyword">yield</span> <span class="hljs-keyword">from</span> other()
+
+<span class="hljs-keyword">try</span>:
+    <span class="hljs-keyword">pass</span>
+<span class="hljs-keyword">except</span> KeyError <span class="hljs-keyword">as</span> err:
+    <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;missing key&quot;</span>) <span class="hljs-keyword">from</span> <span class="hljs-literal">None</span>
+<span class="hljs-keyword">except</span> Exception <span class="hljs-keyword">as</span> exc:
+    <span class="hljs-keyword">raise</span> RuntimeError(<span class="hljs-string">f&quot;failed: <span class="hljs-subst">{exc}</span>&quot;</span>) <span class="hljs-keyword">from</span> exc
+
+<span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> path
+<span class="hljs-keyword">lazy</span> <span class="hljs-keyword">from</span> foo <span class="hljs-keyword">import</span> bar

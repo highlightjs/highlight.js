@@ -393,7 +393,15 @@ export default function(hljs) {
         beginKeywords: "from import",
         end: /$/,
         keywords: "from import as",
-        contains: [ hljs.HASH_COMMENT_MODE ]
+        contains: [ hljs.HASH_COMMENT_MODE ],
+        // `yield from` and `raise ... from` are not import statements, so the
+        // rest of the line has to be highlighted as regular code
+        "on:begin": (match, response) => {
+          if (match[0] !== "from") return;
+          const lineStart = match.input.lastIndexOf("\n", match.index) + 1;
+          const before = match.input.slice(lineStart, match.index);
+          if (/\byield\s+$|\braise\b/.test(before)) response.ignoreMatch();
+        }
       },
       {
         match: [

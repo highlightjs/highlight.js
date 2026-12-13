@@ -1,0 +1,14 @@
+def gen():
+    yield from range(10)
+    yield from self.items(True, "key", 0x10)
+    x = yield from other()
+
+try:
+    pass
+except KeyError as err:
+    raise ValueError("missing key") from None
+except Exception as exc:
+    raise RuntimeError(f"failed: {exc}") from exc
+
+from os import path
+lazy from foo import bar
