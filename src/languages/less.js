@@ -102,6 +102,8 @@ export default function(hljs) {
     contains: [ { beginKeywords: 'and not' } ].concat(VALUE_MODES) // using this form to override VALUE’s 'function' match
   };
 
+  RULES.push(css.SCOPE_AT_RULE(hljs, modes, { lineComments: true }));
+
   // Property values open PARENS_MODE for function args. That mode is shared
   // with @media via VALUE_MODES, so use a separate paren mode here and do not
   // add CSS_IDENTIFIER to media, selectors, or other VALUE_MODES consumers.

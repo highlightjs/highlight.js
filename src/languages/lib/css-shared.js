@@ -227,6 +227,38 @@ export const TAGS = [
   ...SVG_TAGS,
 ];
 
+// Root and limit selectors live in the @scope prelude, not in a declaration.
+export const SCOPE_AT_RULE = (hljs, modes, { lineComments = false } = {}) => {
+  const regex = hljs.regex;
+  const comments = lineComments
+    ? [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+    : [ hljs.C_BLOCK_COMMENT_MODE ];
+  const ident = SELECTOR_IDENT_RE('[a-zA-Z_-]', '[a-zA-Z0-9_-]');
+  const id = SELECTOR_IDENT_RE('[a-zA-Z0-9_-]', '[a-zA-Z0-9_-]');
+  const selectorGroup = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [
+      ...comments,
+      modes.ATTRIBUTE_SELECTOR_MODE,
+      { match: regex.concat(/\./, ident), scope: 'selector-class' },
+      { match: regex.concat(/#/, id), scope: 'selector-id' },
+      {
+        match: regex.concat(/::?/, '(?:' + PSEUDO_SELECTORS.join('|') + ')', /(?![\w-])/),
+        scope: 'selector-pseudo'
+      },
+      'self'
+    ]
+  };
+  return {
+    begin: /@scope(?!\s*(?::|\(\s*\)))(?=[\s({]|\/\*|$)/,
+    beginScope: 'keyword',
+    end: /(?=[{};])/,
+    keywords: { $pattern: /[a-z-]+/, keyword: 'to' },
+    contains: [ ...comments, selectorGroup ]
+  };
+};
+
 // Sorting, then reversing makes sure longer attributes/elements like
 // `font-weight` are matched fully instead of getting false positives on say `font`
 

@@ -100,6 +100,7 @@ export default function(hljs) {
           modes.CSS_IDENTIFIER
         ]
       },
+      css.SCOPE_AT_RULE(hljs, modes),
       {
         begin: regex.lookahead(/@/),
         end: '[{;]',
