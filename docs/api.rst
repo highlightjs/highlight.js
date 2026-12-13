@@ -80,7 +80,7 @@ This can be called before or after the page's ``onload`` event has fired.
 
 Accepts an optional options object:
 
-* ``root``: a DOM ``Document``, ``Element``, ``DocumentFragment``, or ``ShadowRoot`` to scope the query to. Defaults to ``document``. When a custom ``root`` (other than ``document``) is provided, highlighting runs immediately against the elements currently inside that root.
+* ``root``: a DOM ``Document``, ``Element``, ``DocumentFragment``, or ``ShadowRoot`` to scope the query to. Defaults to ``document``. When a custom ``root`` (other than ``document``) is provided, highlighting runs immediately against the elements currently inside that root. Note that only the main ``document`` defers highlighting until the page has finished loading; other ``Document`` roots (such as an iframe's ``contentDocument``) are highlighted immediately, so their content should already be loaded when called.
 
 ::
 
