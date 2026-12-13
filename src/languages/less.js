@@ -163,8 +163,8 @@ export default function(hljs) {
 
   const AT_RULE_MODE = {
     scope: 'keyword',
-    // Distinguish CSS @namespace and @layer directives from Less variable
-    // declarations and detached ruleset calls with those names.
+    // Distinguish CSS @namespace, @layer, and @container directives from Less
+    // variable declarations and detached ruleset calls with those names.
     begin: concat(
       "@",
       either(
@@ -179,6 +179,9 @@ export default function(hljs) {
         "page",
         "viewport",
         "host",
+        concat("container",
+          negativeLookahead(/\s*(?::|\(\s*\))/),
+          lookahead(/[\s(]|\/\*|$/)),
         concat("layer", negativeLookahead(/\s*[:(]/), lookahead(/[\s;{]|\/\*|$/)),
         { capture: true }
       ),

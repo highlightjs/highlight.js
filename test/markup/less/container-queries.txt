@@ -1,0 +1,7 @@
+@container sidebar (min-width: 30em) {
+  .card { color: red; }
+}
+
+@container (width > 20rem) {
+  .card { display: block; }
+}
