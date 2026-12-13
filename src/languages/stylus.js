@@ -30,6 +30,7 @@ export default function(hljs) {
     'media',
     'mixin',
     'page',
+    'supports',
     'warn',
     'while'
   ];

@@ -31,6 +31,7 @@ import HTMLInjectionError from "./lib/html_injection_error.js";
 @typedef {import('highlight.js/private').EnhancedMatch} EnhancedMatch
 @typedef {import('highlight.js/private').AnnotatedError} AnnotatedError
 @typedef {import('highlight.js').AutoHighlightResult} AutoHighlightResult
+@typedef {import('highlight.js').HighlightAllOptions} HighlightAllOptions
 @typedef {import('highlight.js').HighlightOptions} HighlightOptions
 @typedef {import('highlight.js').HighlightResult} HighlightResult
 */
@@ -829,16 +830,20 @@ const HLJS = function(hljs) {
   let wantsHighlight = false;
 
   /**
-   * auto-highlights all pre>code elements on the page
+   * auto-highlights all pre>code elements on the page (or within a given root)
+   *
+   * @param {HighlightAllOptions} [userOptions]
    */
-  function highlightAll() {
+  function highlightAll(userOptions) {
+    const root = (userOptions && userOptions.root) || document;
+
     function boot() {
       // if a highlight was requested before DOM was loaded, do now
-      highlightAll();
+      highlightAll(userOptions);
     }
 
     // if we are called too early in the loading process
-    if (document.readyState === "loading") {
+    if (root === document && document.readyState === "loading") {
       // make sure the event listener is only added once
       if (!wantsHighlight) {
         window.addEventListener('DOMContentLoaded', boot, false);
@@ -847,7 +852,7 @@ const HLJS = function(hljs) {
       return;
     }
 
-    const blocks = document.querySelectorAll(options.cssSelector);
+    const blocks = root.querySelectorAll(options.cssSelector);
     blocks.forEach(highlightElement);
   }
 
