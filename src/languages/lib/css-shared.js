@@ -228,7 +228,10 @@ export const TAGS = [
 ];
 
 // Root and limit selectors live in the @scope prelude, not in a declaration.
-export const SCOPE_AT_RULE = (hljs, modes, { lineComments = false } = {}) => {
+export const SCOPE_AT_RULE = (hljs, modes, {
+  lineComments = false,
+  selectorInterpolation
+} = {}) => {
   const regex = hljs.regex;
   const comments = lineComments
     ? [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
@@ -241,6 +244,7 @@ export const SCOPE_AT_RULE = (hljs, modes, { lineComments = false } = {}) => {
     contains: [
       ...comments,
       modes.ATTRIBUTE_SELECTOR_MODE,
+      ...(selectorInterpolation ? [selectorInterpolation] : []),
       { match: regex.concat(/\./, ident), scope: 'selector-class' },
       { match: regex.concat(/#/, id), scope: 'selector-id' },
       {
@@ -251,7 +255,8 @@ export const SCOPE_AT_RULE = (hljs, modes, { lineComments = false } = {}) => {
     ]
   };
   return {
-    begin: /@scope(?!\s*(?::|\(\s*\)))(?=[\s({]|\/\*|$)/,
+    // Less may use this name for a variable, a ruleset call, or a map lookup.
+    begin: /@scope(?!\s*(?::|\[|\(\s*\)))(?=[\s({]|\/\*|$)/,
     beginScope: 'keyword',
     end: /(?=[{};])/,
     keywords: { $pattern: /[a-z-]+/, keyword: 'to' },
