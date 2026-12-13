@@ -1,0 +1,13 @@
+<span class="hljs-string">f&quot;<span class="hljs-subst">{a}</span>\N{BULLET} <span class="hljs-subst">{b}</span>&quot;</span>
+<span class="hljs-string">f&#x27;\N{HORIZONTAL ELLIPSIS}<span class="hljs-subst">{rest}</span>&#x27;</span>
+<span class="hljs-string">t&quot;\N{DEGREE SIGN}<span class="hljs-subst">{temp}</span>&quot;</span>
+<span class="hljs-string">f&quot;&quot;&quot;\N{EM DASH} <span class="hljs-subst">{title}</span>&quot;&quot;&quot;</span>
+<span class="hljs-string">f&quot;\\N<span class="hljs-subst">{name}</span>&quot;</span>
+<span class="hljs-string">rf&quot;\N<span class="hljs-subst">{name}</span>&quot;</span>
+<span class="hljs-string">rf&quot;\<span class="hljs-subst">{command}</span>Zbs{{}}&quot;</span>
+<span class="hljs-string">fr&#x27;\<span class="hljs-subst">{pattern}</span>&#x27;</span>
+<span class="hljs-string">rf&quot;C:\<span class="hljs-subst">{folder}</span>\<span class="hljs-subst">{name}</span>&quot;</span> + suffix
+<span class="hljs-string">rf&quot;\&quot;<span class="hljs-subst">{quoted}</span>\&quot;&quot;</span>
+<span class="hljs-string">f&quot;\<span class="hljs-subst">{value}</span>&quot;</span>
+<span class="hljs-string">f&quot;\\<span class="hljs-subst">{value}</span>&quot;</span>
+<span class="hljs-string">rt&quot;\<span class="hljs-subst">{x}</span>&quot;</span>

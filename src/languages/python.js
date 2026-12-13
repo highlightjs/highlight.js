@@ -215,6 +215,20 @@ export default function(hljs) {
     relevance: 0
   };
 
+  // a backslash never escapes `{` in f-strings and t-strings: in `rf"\{x}"`
+  // (or `f"\{x}"`) the brace still opens a replacement field
+  const FSTRING_ESCAPE = {
+    begin: /\\[^{]/,
+    relevance: 0
+  };
+
+  // `\N{NAME}` is a named Unicode escape, not a replacement field
+  // (non-raw strings only)
+  const NAMED_UNICODE_ESCAPE = {
+    begin: /\\N\{[^{}\n]*\}/,
+    relevance: 0
+  };
+
   const STRING = {
     className: 'string',
     contains: [ hljs.BACKSLASH_ESCAPE ],
@@ -238,20 +252,42 @@ export default function(hljs) {
         relevance: 10
       },
       {
-        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])'''/,
+        begin: /[fFtT]'''/,
         end: /'''/,
         contains: [
-          hljs.BACKSLASH_ESCAPE,
+          NAMED_UNICODE_ESCAPE,
+          FSTRING_ESCAPE,
           PROMPT,
           LITERAL_BRACKET,
           SUBST
         ]
       },
       {
-        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])"""/,
+        begin: /[fFtT]"""/,
         end: /"""/,
         contains: [
-          hljs.BACKSLASH_ESCAPE,
+          NAMED_UNICODE_ESCAPE,
+          FSTRING_ESCAPE,
+          PROMPT,
+          LITERAL_BRACKET,
+          SUBST
+        ]
+      },
+      {
+        begin: /([fFtT][rR]|[rR][fFtT])'''/,
+        end: /'''/,
+        contains: [
+          FSTRING_ESCAPE,
+          PROMPT,
+          LITERAL_BRACKET,
+          SUBST
+        ]
+      },
+      {
+        begin: /([fFtT][rR]|[rR][fFtT])"""/,
+        end: /"""/,
+        contains: [
+          FSTRING_ESCAPE,
           PROMPT,
           LITERAL_BRACKET,
           SUBST
@@ -276,19 +312,39 @@ export default function(hljs) {
         end: /"/
       },
       {
-        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])'/,
+        begin: /[fFtT]'/,
         end: /'/,
         contains: [
-          hljs.BACKSLASH_ESCAPE,
+          NAMED_UNICODE_ESCAPE,
+          FSTRING_ESCAPE,
           LITERAL_BRACKET,
           SUBST
         ]
       },
       {
-        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])"/,
+        begin: /[fFtT]"/,
         end: /"/,
         contains: [
-          hljs.BACKSLASH_ESCAPE,
+          NAMED_UNICODE_ESCAPE,
+          FSTRING_ESCAPE,
+          LITERAL_BRACKET,
+          SUBST
+        ]
+      },
+      {
+        begin: /([fFtT][rR]|[rR][fFtT])'/,
+        end: /'/,
+        contains: [
+          FSTRING_ESCAPE,
+          LITERAL_BRACKET,
+          SUBST
+        ]
+      },
+      {
+        begin: /([fFtT][rR]|[rR][fFtT])"/,
+        end: /"/,
+        contains: [
+          FSTRING_ESCAPE,
           LITERAL_BRACKET,
           SUBST
         ]
