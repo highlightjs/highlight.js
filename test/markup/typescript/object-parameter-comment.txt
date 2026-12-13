@@ -1,0 +1,6 @@
+function read(options: {
+  // It's optional.
+  value?: string;
+}) {
+  return options.value;
+}
