@@ -925,7 +925,7 @@ export const COUNTER_STYLE_AT_RULE = (hljs, modes, { lineComments = false } = {}
         begin: [
           /(?:^|[\s;{])/,
           regex.either(...COUNTER_STYLE_DESCRIPTORS),
-          /(?=\s*:)/
+          regex.lookahead(regex.concat(trivia, '*', /:/))
         ],
         beginScope: { 2: 'attribute' },
         end: /(?=[;}])/,

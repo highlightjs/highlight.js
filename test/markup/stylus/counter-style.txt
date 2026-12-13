@@ -17,5 +17,6 @@
   symbols: "o"
 
 @css {
+  @counter-style decorated { system: cyclic; symbols: "x"; suffix/* separator */: "{} "; fallback: decimal; }
   @counter-style ranged { system: numeric; symbols: "0" "1"; range: 1 2; }
 }

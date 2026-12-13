@@ -13,4 +13,5 @@
 }
 
 <span class="hljs-keyword">@counter-style</span> weight { <span class="hljs-attribute">system</span>: additive; <span class="hljs-attribute">additive-symbols</span>: <span class="hljs-number">2</span> <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-number">1</span> <span class="hljs-string">&quot;A&quot;</span>; }
+<span class="hljs-keyword">@counter-style</span> decorated { <span class="hljs-attribute">system</span>: cyclic; <span class="hljs-attribute">symbols</span>: <span class="hljs-string">&quot;x&quot;</span>; <span class="hljs-attribute">suffix</span><span class="hljs-comment">/* separator */</span>: <span class="hljs-string">&quot;{} &quot;</span>; <span class="hljs-attribute">fallback</span>: decimal; }
 <span class="hljs-selector-class">.list</span> { <span class="hljs-attribute">list-style</span>: triangles; }
