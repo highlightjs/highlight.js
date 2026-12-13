@@ -27,10 +27,10 @@ export default function(hljs) {
     'for',
     'import',
     'include',
-    'keyframes',
     'media',
     'mixin',
     'page',
+    'supports',
     'warn',
     'while'
   ];
@@ -115,6 +115,32 @@ export default function(hljs) {
             attribute: css.MEDIA_FEATURES.join(" ")
           },
           contains: [ modes.CSS_NUMBER_MODE ]
+        }
+      },
+
+      // @keyframes <name>: scope only the keyword, then park the prelude (the
+      // name, any comments, variables) in a sub-mode so a name that collides
+      // with a CSS property (e.g. `@keyframes animation`) is not captured by
+      // the top-level attribute rule. `end` stops at `{`, `;`, or a newline --
+      // the newline is load-bearing because Stylus allows a brace-less keyframe
+      // body on the following line (see test/markup/stylus/keyframes.txt).
+      {
+        scope: 'keyword',
+        begin: /@(?:-(?:o|moz|ms|webkit)-)?keyframes\b/,
+        starts: {
+          end: /[{;\n]/,
+          // the prelude is just the keyframe name (no real signal) -- keep it at
+          // relevance 0 so @keyframes scores once (the keyword), matching the
+          // old AT_KEYWORDS rule and not skewing auto-detection
+          relevance: 0,
+          contains: [
+            hljs.C_LINE_COMMENT_MODE,
+            hljs.C_BLOCK_COMMENT_MODE,
+            VARIABLE,
+            hljs.QUOTE_STRING_MODE,
+            hljs.APOS_STRING_MODE,
+            modes.CSS_VARIABLE
+          ]
         }
       },
 
