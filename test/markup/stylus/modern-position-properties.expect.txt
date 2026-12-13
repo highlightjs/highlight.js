@@ -1,0 +1,22 @@
+<span class="hljs-selector-class">.anchor</span> {
+  <span class="hljs-attribute">anchor-name</span>: --trigger;
+  <span class="hljs-attribute">anchor-scope</span>: --trigger;
+}
+<span class="hljs-selector-class">.overlay</span> {
+  <span class="hljs-attribute">position-anchor</span>: --trigger;
+  <span class="hljs-attribute">position-area</span>: bottom;
+  <span class="hljs-attribute">position-try</span>: most-height flip-block;
+  <span class="hljs-attribute">position-try-fallbacks</span>: flip-block;
+  <span class="hljs-attribute">position-try-order</span>: most-height;
+  <span class="hljs-attribute">position-visibility</span>: anchors-visible;
+}
+<span class="hljs-selector-class">.card</span> {
+  <span class="hljs-attribute">view-transition-name</span>: card;
+  <span class="hljs-attribute">view-transition-class</span>: moving;
+  <span class="hljs-attribute">view-transition-group</span>: nearest;
+  <span class="hljs-attribute">view-transition-scope</span>: all;
+}
+<span class="hljs-selector-class">.anchor-scope</span>, <span class="hljs-selector-class">.position-area</span> {
+  <span class="hljs-attr">--position-area</span>: nearest;
+  <span class="hljs-attribute">color</span>: red;
+}
