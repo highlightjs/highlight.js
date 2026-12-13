@@ -332,6 +332,13 @@ export const PSEUDO_CLASSES = [
 
 // https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements
 export const PSEUDO_ELEMENTS = [
+  // Details and form controls.
+  'checkmark',
+  'details-content',
+  'file-selector-button',
+  'picker',
+  'picker-icon',
+
   'after',
   'backdrop',
   'before',
