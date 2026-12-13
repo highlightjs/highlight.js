@@ -1,0 +1,8 @@
+<span class="hljs-variable">@layer:</span> red;
+<span class="hljs-variable">@layer :</span> blue;
+<span class="hljs-variable">@layer-name:</span> green;
+<span class="hljs-selector-class">.layer</span> { <span class="hljs-attribute">color</span>: <span class="hljs-variable">@layer</span>; }
+<span class="hljs-selector-class">.detached</span> {
+  <span class="hljs-variable">@layer:</span> { <span class="hljs-attribute">color</span>: <span class="hljs-variable">@layer-name</span>; };
+  <span class="hljs-variable">@layer</span>();
+}

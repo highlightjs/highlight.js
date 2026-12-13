@@ -1,0 +1,6 @@
+@layer components.theme
+  .card
+    color red
+@layer animation
+  .card
+    opacity 1

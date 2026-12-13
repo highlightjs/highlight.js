@@ -118,7 +118,7 @@ export default function(hljs) {
         }
       },
 
-      // @keyframes <name>: scope only the keyword, then park the prelude (the
+      // @keyframes / @layer: scope only the keyword, then park the prelude (the
       // name, any comments, variables) in a sub-mode so a name that collides
       // with a CSS property (e.g. `@keyframes animation`) is not captured by
       // the top-level attribute rule. `end` stops at `{`, `;`, or a newline --
@@ -126,12 +126,12 @@ export default function(hljs) {
       // body on the following line (see test/markup/stylus/keyframes.txt).
       {
         scope: 'keyword',
-        begin: /@(?:-(?:o|moz|ms|webkit)-)?keyframes\b/,
+        begin: /@(?:(?:-(?:o|moz|ms|webkit)-)?keyframes\b|layer(?=[\s;{]|\/\*|$))/,
         starts: {
           end: /[{;\n]/,
-          // the prelude is just the keyframe name (no real signal) -- keep it at
-          // relevance 0 so @keyframes scores once (the keyword), matching the
-          // old AT_KEYWORDS rule and not skewing auto-detection
+          // the name alone is not a useful signal -- keep the prelude at
+          // relevance 0 so the at-rule scores once (the keyword), matching the
+          // other at-rules and not skewing auto-detection
           relevance: 0,
           contains: [
             hljs.C_LINE_COMMENT_MODE,

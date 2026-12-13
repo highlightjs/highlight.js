@@ -143,7 +143,8 @@ export default function(hljs) {
 
   const AT_RULE_MODE = {
     className: 'keyword',
-    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace|page|viewport|host)\\b',
+    // A layer named variable or detached ruleset still takes the Less variable path.
+    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace|page|viewport|host|layer(?!\\s*[:(])(?=[\\s;{]|/\\*|$))\\b',
     starts: {
       end: '[;{}]',
       keywords: AT_KEYWORDS,
