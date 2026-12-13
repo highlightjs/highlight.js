@@ -143,7 +143,9 @@ export default function(hljs) {
 
   const AT_RULE_MODE = {
     className: 'keyword',
-    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace|page|viewport|host)\\b',
+    // Match @layer directives, excluding Less variable declarations
+    // (@layer: ...) and detached ruleset calls (@layer()).
+    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace|page|viewport|host|layer(?!\\s*[:(])(?=[\\s;{]|/\\*|$))\\b',
     starts: {
       end: '[;{}]',
       keywords: AT_KEYWORDS,
