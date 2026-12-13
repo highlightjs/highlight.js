@@ -345,7 +345,13 @@ export const PSEUDO_ELEMENTS = [
   'placeholder',
   'selection',
   'slotted',
-  'spelling-error'
+  'spelling-error',
+  'view-transition',
+  'view-transition-group',
+  'view-transition-group-children',
+  'view-transition-image-pair',
+  'view-transition-old',
+  'view-transition-new',
 ].sort().reverse();
 
 export const ATTRIBUTES = [
