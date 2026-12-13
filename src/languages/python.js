@@ -218,15 +218,13 @@ export default function(hljs) {
   // a backslash never escapes `{` in f-strings and t-strings: in `rf"\{x}"`
   // (or `f"\{x}"`) the brace still opens a replacement field
   const FSTRING_ESCAPE = {
-    begin: /\\[^{]/,
-    relevance: 0
+    begin: /\\[^{]/
   };
 
   // `\N{NAME}` is a named Unicode escape, not a replacement field
   // (non-raw strings only)
   const NAMED_UNICODE_ESCAPE = {
-    begin: /\\N\{[^{}\n]*\}/,
-    relevance: 0
+    begin: /\\N\{[^{}\n]*\}/
   };
 
   const STRING = {
