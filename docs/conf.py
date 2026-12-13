@@ -31,6 +31,9 @@ extensions = [
   "myst_parser"
 ]
 
+# Resolve Markdown links to heading fragments in the HTML build.
+myst_heading_anchors = 6
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 

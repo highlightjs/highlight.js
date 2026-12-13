@@ -61,7 +61,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | COBOL                   | cobol, standard-cobol  | [highlightjs-cobol](https://github.com/otterkit/highlightjs-cobol) |
 | CODEOWNERS              | codeowners             | [highlightjs-codeowners](https://github.com/highlightjs/highlightjs-codeowners) |
 | CoffeeScript            | coffeescript, coffee, cson, iced | |
-| Coq                     | coq                    |         |
+| Rocq                    | coq, rocq              |         |
 | CpcdosC+                | cpc                    | [highlightjs-cpcdos](https://github.com/SPinti-Software/highlightjs-cpcdos) |
 | Crmsh                   | crmsh, crm, pcmk       |         |
 | Crystal                 | crystal, cr            |         |
