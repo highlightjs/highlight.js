@@ -195,6 +195,21 @@ export default function(hljs) {
     contains: []
   };
 
+  // calls, grouping, slices, and subscripts. A ':' inside these is not a
+  // format spec (walrus, lambda, slice).
+  const PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: []
+  };
+  const BRACKETS = {
+    begin: /\[/,
+    end: /\]/,
+    keywords: KEYWORDS,
+    contains: []
+  };
+
   const LITERAL_BRACKET = {
     begin: /\{\{/,
     relevance: 0
@@ -382,9 +397,13 @@ export default function(hljs) {
     ]
   };
   FORMAT_SPEC.contains = [ SUBST, NUMBER ];
-  BRACES.contains = [ 'self', STRING, NUMBER, PROMPT ];
+  PARENS.contains = [ 'self', BRACKETS, BRACES, STRING, NUMBER, PROMPT ];
+  BRACKETS.contains = [ 'self', PARENS, BRACES, STRING, NUMBER, PROMPT ];
+  BRACES.contains = [ 'self', PARENS, BRACKETS, STRING, NUMBER, PROMPT ];
   SUBST.contains = [
     FORMAT_SPEC,
+    PARENS,
+    BRACKETS,
     BRACES,
     STRING,
     NUMBER,
