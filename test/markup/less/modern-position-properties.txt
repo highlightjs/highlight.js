@@ -14,8 +14,9 @@
   view-transition-name: card;
   view-transition-class: moving;
   view-transition-group: nearest;
+  view-transition-scope: all;
 }
 .anchor-scope, .position-area {
-  --position-area: bottom;
+  --position-area: nearest;
   color: red;
 }

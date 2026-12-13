@@ -14,8 +14,9 @@
   <span class="hljs-attribute">view-transition-name</span>: card;
   <span class="hljs-attribute">view-transition-class</span>: moving;
   <span class="hljs-attribute">view-transition-group</span>: nearest;
+  <span class="hljs-attribute">view-transition-scope</span>: all;
 }
 <span class="hljs-selector-class">.anchor-scope</span>, <span class="hljs-selector-class">.position-area</span> {
-  <span class="hljs-attr">--position-area</span>: bottom;
+  <span class="hljs-attr">--position-area</span>: nearest;
   <span class="hljs-attribute">color</span>: red;
 }
