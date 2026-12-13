@@ -81,8 +81,9 @@ export const MODES = (hljs) => {
       relevance: 0
     },
     CSS_VARIABLE: {
-      className: "attr",
-      begin: /--[A-Za-z_][A-Za-z0-9_-]*/
+      // A dashed identifier can start with another hyphen or a digit after '--'.
+      scope: "attr",
+      match: /--[A-Za-z0-9_-]+/
     },
     // `from` / `to` keyframe selectors (scoped like CSS does it), only as a
     // whole word followed by `{`, `,` or the end of the line, so things like
