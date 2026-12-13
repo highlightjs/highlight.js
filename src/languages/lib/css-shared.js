@@ -333,8 +333,17 @@ export const PSEUDO_CLASSES = [
   'where' // where()
 ].sort().reverse();
 
+const DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS = [
+  'checkmark',
+  'details-content',
+  'file-selector-button',
+  'picker',
+  'picker-icon'
+];
+
 // https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements
 export const PSEUDO_ELEMENTS = [
+  ...DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS,
   'after',
   'backdrop',
   'before',
