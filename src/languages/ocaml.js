@@ -11,10 +11,7 @@ export default function(hljs) {
   /* missing support for heredoc-like string (OCaml 4.0.2+) */
   return {
     name: 'OCaml',
-    aliases: [
-			'caml',
-			'ml'
-		],
+    aliases: [ 'ml' ],
     keywords: {
       $pattern: '[a-z_]\\w*!?',
       keyword:

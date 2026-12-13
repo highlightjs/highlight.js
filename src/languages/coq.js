@@ -288,7 +288,7 @@ export default function(hljs) {
 		"unlock",
 		"without",
 		"wlog",
-		"||"
+		"||",
     "abstract",
     "absurd",
     "admit",
@@ -465,9 +465,7 @@ export default function(hljs) {
   ];
   return {
     name: 'Rocq',
-		aliases: [
-			'coq'
-		],
+    aliases: [ 'rocq' ],
     keywords: {
       keyword: KEYWORDS,
       built_in: BUILT_INS

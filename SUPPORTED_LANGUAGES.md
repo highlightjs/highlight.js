@@ -168,7 +168,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Oak                     | oak                    | [highlightjs-oak](https://github.com/timlabs/highlightjs-oak) |
 | Object Constraint Language | ocl                 | [highlightjs-ocl](https://github.com/nhomble/highlightjs-ocl)        |
 | Objective C             | objectivec, mm, objc, obj-c, obj-c++, objective-c++ |    |
-| OCaml                   | ocaml, caml, ml        |         |
+| OCaml                   | ocaml, ml              |         |
 | Odin                    | odin                   |         [highlightjs-odinlang](https://github.com/marianpekar/highlightjs-odinlang) |
 | OpenGL Shading Language | glsl                   |         |
 | OpenSCAD                | openscad, scad         |         |
