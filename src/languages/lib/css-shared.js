@@ -227,6 +227,43 @@ export const TAGS = [
   ...SVG_TAGS,
 ];
 
+// Root and limit selectors live in the @scope prelude, not in a declaration.
+export const SCOPE_AT_RULE = (hljs, modes, {
+  lineComments = false,
+  selectorInterpolation
+} = {}) => {
+  const regex = hljs.regex;
+  const comments = lineComments
+    ? [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+    : [ hljs.C_BLOCK_COMMENT_MODE ];
+  const ident = SELECTOR_IDENT_RE('[a-zA-Z_-]', '[a-zA-Z0-9_-]');
+  const id = SELECTOR_IDENT_RE('[a-zA-Z0-9_-]', '[a-zA-Z0-9_-]');
+  const selectorGroup = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [
+      ...comments,
+      modes.ATTRIBUTE_SELECTOR_MODE,
+      ...(selectorInterpolation ? [selectorInterpolation] : []),
+      { match: regex.concat(/\./, ident), scope: 'selector-class' },
+      { match: regex.concat(/#/, id), scope: 'selector-id' },
+      {
+        match: regex.concat(/::?/, '(?:' + PSEUDO_SELECTORS.join('|') + ')', /(?![\w-])/),
+        scope: 'selector-pseudo'
+      },
+      'self'
+    ]
+  };
+  return {
+    // Less may use this name for a variable, a ruleset call, or a map lookup.
+    begin: /@scope(?!\s*(?::|\[|\(\s*\)))(?=[\s({]|\/\*|$)/,
+    beginScope: 'keyword',
+    end: /(?=[{};])/,
+    keywords: { $pattern: /[a-z-]+/, keyword: 'to' },
+    contains: [ ...comments, selectorGroup ]
+  };
+};
+
 // Sorting, then reversing makes sure longer attributes/elements like
 // `font-weight` are matched fully instead of getting false positives on say `font`
 
@@ -333,8 +370,17 @@ export const PSEUDO_CLASSES = [
   'where' // where()
 ].sort().reverse();
 
+const DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS = [
+  'checkmark',
+  'details-content',
+  'file-selector-button',
+  'picker',
+  'picker-icon'
+];
+
 // https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements
 export const PSEUDO_ELEMENTS = [
+  ...DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS,
   'after',
   'backdrop',
   'before',
@@ -343,12 +389,15 @@ export const PSEUDO_ELEMENTS = [
   'first-letter',
   'first-line',
   'grammar-error',
+  'highlight',
   'marker',
   'part',
   'placeholder',
+  'search-text',
   'selection',
   'slotted',
   'spelling-error',
+  'target-text',
   'view-transition',
   'view-transition-group',
   'view-transition-group-children',

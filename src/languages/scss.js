@@ -100,6 +100,7 @@ export default function(hljs) {
           keyword: '@page @font-face'
         }
       },
+      css.SCOPE_AT_RULE(hljs, modes, { lineComments: true }),
       {
         begin: '@',
         end: '[{;]',
