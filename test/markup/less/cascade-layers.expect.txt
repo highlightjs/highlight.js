@@ -1,0 +1,5 @@
+<span class="hljs-keyword">@layer</span> reset, components;
+<span class="hljs-keyword">@layer</span><span class="hljs-comment">/* comment */</span> components.theme {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+}
+<span class="hljs-keyword">@layer</span> { <span class="hljs-selector-class">.plain</span> { <span class="hljs-attribute">color</span>: blue; } }

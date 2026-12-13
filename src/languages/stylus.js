@@ -27,10 +27,10 @@ export default function(hljs) {
     'for',
     'import',
     'include',
-    'keyframes',
     'media',
     'mixin',
     'page',
+    'supports',
     'warn',
     'while'
   ];
@@ -73,13 +73,13 @@ export default function(hljs) {
 
       // class tag
       {
-        begin: '\\.[a-zA-Z][a-zA-Z0-9_-]*' + LOOKAHEAD_TAG_END,
+        begin: '\\.' + css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]') + LOOKAHEAD_TAG_END,
         className: 'selector-class'
       },
 
       // id tag
       {
-        begin: '#[a-zA-Z][a-zA-Z0-9_-]*' + LOOKAHEAD_TAG_END,
+        begin: '#' + css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]') + LOOKAHEAD_TAG_END,
         className: 'selector-id'
       },
 
@@ -88,6 +88,9 @@ export default function(hljs) {
         begin: '\\b(' + css.TAGS.join('|') + ')' + LOOKAHEAD_TAG_END,
         className: 'selector-tag'
       },
+
+      // keyframe positions
+      modes.KEYFRAME_POSITION,
 
       // psuedo selectors
       {
@@ -112,6 +115,32 @@ export default function(hljs) {
             attribute: css.MEDIA_FEATURES.join(" ")
           },
           contains: [ modes.CSS_NUMBER_MODE ]
+        }
+      },
+
+      // @keyframes / @layer: scope only the keyword, then park the prelude (the
+      // name, any comments, variables) in a sub-mode so a name that collides
+      // with a CSS property (e.g. `@keyframes animation`) is not captured by
+      // the top-level attribute rule. `end` stops at `{`, `;`, or a newline --
+      // the newline is load-bearing because Stylus allows a brace-less keyframe
+      // body on the following line (see test/markup/stylus/keyframes.txt).
+      {
+        scope: 'keyword',
+        begin: /@(?:(?:-(?:o|moz|ms|webkit)-)?keyframes\b|layer(?=[\s;{]|\/\*|$))/,
+        starts: {
+          end: /[{;\n]/,
+          // the name alone is not a useful signal -- keep the prelude at
+          // relevance 0 so the at-rule scores once (the keyword), matching the
+          // other at-rules and not skewing auto-detection
+          relevance: 0,
+          contains: [
+            hljs.C_LINE_COMMENT_MODE,
+            hljs.C_BLOCK_COMMENT_MODE,
+            VARIABLE,
+            hljs.QUOTE_STRING_MODE,
+            hljs.APOS_STRING_MODE,
+            modes.CSS_VARIABLE
+          ]
         }
       },
 
@@ -175,7 +204,9 @@ export default function(hljs) {
             modes.CSS_NUMBER_MODE,
             hljs.C_BLOCK_COMMENT_MODE,
             modes.IMPORTANT,
-            modes.FUNCTION_DISPATCH
+            modes.FUNCTION_DISPATCH,
+            // property values only; not @media or top-level numbers
+            modes.CSS_IDENTIFIER
           ],
           illegal: /\./,
           relevance: 0

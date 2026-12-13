@@ -1,0 +1,8 @@
+let icon = .asset(Image("ic_heart"))
+let value = .asynclet
+let other = .printset
+let message = "\(.asset)"
+value.set
+value.as()
+Self.self
+Self.Type

@@ -17,15 +17,19 @@ export default function(hljs) {
   const IDENT_RE = regex.concat(RAW_IDENTIFIER, hljs.IDENT_RE);
   // ============================================
   const FUNCTION_INVOKE = {
-    className: "title.function.invoke",
+    scope: "title.function.invoke",
     relevance: 0,
     begin: regex.concat(
       /\b/,
-      /(?!let|for|while|if|else|match\b)/,
+      /(?!(?:let|for|while|if|else|match)\b)/,
       IDENT_RE,
       regex.lookahead(/\s*\(/))
   };
-  const NUMBER_SUFFIX = '([ui](8|16|32|64|128|size)|f(32|64))\?';
+  const META_COMMENT = [
+    hljs.C_LINE_COMMENT_MODE,
+    hljs.COMMENT('/\\*', '\\*/', { contains: [ 'self' ] })
+  ];
+  const NUMBER_SUFFIX = '([ui](8|16|32|64|128|size)|f(16|32|64|128))\?';
   const KEYWORDS = [
     "abstract",
     "as",
@@ -59,6 +63,7 @@ export default function(hljs) {
     "override",
     "priv",
     "pub",
+    "raw",
     "ref",
     "return",
     "self",
@@ -156,6 +161,25 @@ export default function(hljs) {
     "assert_ne!",
     "debug_assert_ne!"
   ];
+  const QUOTE_STRING = hljs.inherit(hljs.QUOTE_STRING_MODE, {
+    begin: /b?"/,
+    illegal: null
+  });
+  const RAW_STRING = {
+    scope: 'string',
+    begin: /b?r(#{0,255})"(.|\n)*?"\1(?!#)/
+  };
+  const CHARACTER = {
+    scope: 'string',
+    begin: /b?'/,
+    end: /'/,
+    contains: [
+      {
+        scope: "char.escape",
+        match: /\\('|"|\\|\w|x\w{2}|u\w{4}|U\w{8})/
+      }
+    ]
+  };
   const TYPES = [
     "i8",
     "i16",
@@ -169,8 +193,10 @@ export default function(hljs) {
     "u64",
     "u128",
     "usize",
+    "f16",
     "f32",
     "f64",
+    "f128",
     "str",
     "char",
     "bool",
@@ -194,33 +220,16 @@ export default function(hljs) {
     contains: [
       hljs.C_LINE_COMMENT_MODE,
       hljs.COMMENT('/\\*', '\\*/', { contains: [ 'self' ] }),
-      hljs.inherit(hljs.QUOTE_STRING_MODE, {
-        begin: /b?"/,
-        illegal: null
-      }),
+      QUOTE_STRING,
       {
-        className: 'symbol',
+        scope: 'symbol',
         // negative lookahead to avoid matching `'`
         begin: /'[a-zA-Z_][a-zA-Z0-9_]*(?!')/
       },
+      RAW_STRING,
+      CHARACTER,
       {
-        scope: 'string',
-        variants: [
-          { begin: /b?r(#*)"(.|\n)*?"\1(?!#)/ },
-          {
-            begin: /b?'/,
-            end: /'/,
-            contains: [
-              {
-                scope: "char.escape",
-                match: /\\('|\w|x\w{2}|u\w{4}|U\w{8})/
-              }
-            ]
-          }
-        ]
-      },
-      {
-        className: 'number',
+        scope: 'number',
         variants: [
           { begin: '\\b0b([01_]+)' + NUMBER_SUFFIX },
           { begin: '\\b0o([0-7_]+)' + NUMBER_SUFFIX },
@@ -232,26 +241,56 @@ export default function(hljs) {
       },
       {
         begin: [
+          /\bsafe/,
+          /\s+/,
+          /extern/,
+        ],
+        scope: {
+          1: "keyword",
+          3: "keyword",
+        }
+      },
+      {
+        begin: [
           /fn/,
           /\s+/,
           UNDERSCORE_IDENT_RE
         ],
-        className: {
+        scope: {
           1: "keyword",
           3: "title.function"
         }
       },
       {
-        className: 'meta',
+        scope: 'meta',
         begin: '#!?\\[',
         end: '\\]',
         contains: [
+          ...META_COMMENT,
+          QUOTE_STRING,
+          RAW_STRING,
+          CHARACTER,
           {
-            className: 'string',
-            begin: /"/,
-            end: /"/,
+            variants: [
+              {
+                begin: /\(/,
+                end: /\)/
+              },
+              {
+                begin: /\[/,
+                end: /\]/
+              },
+              {
+                begin: /\{/,
+                end: /\}/
+              }
+            ],
             contains: [
-              hljs.BACKSLASH_ESCAPE
+              'self',
+              ...META_COMMENT,
+              QUOTE_STRING,
+              RAW_STRING,
+              CHARACTER
             ]
           }
         ]
@@ -263,7 +302,7 @@ export default function(hljs) {
           /(?:mut\s+)?/,
           UNDERSCORE_IDENT_RE
         ],
-        className: {
+        scope: {
           1: "keyword",
           3: "keyword",
           4: "variable"
@@ -278,7 +317,7 @@ export default function(hljs) {
           /\s+/,
           /in/
         ],
-        className: {
+        scope: {
           1: "keyword",
           3: "variable",
           5: "keyword"
@@ -290,7 +329,7 @@ export default function(hljs) {
           /\s+/,
           UNDERSCORE_IDENT_RE
         ],
-        className: {
+        scope: {
           1: "keyword",
           3: "title.class"
         }
@@ -301,7 +340,7 @@ export default function(hljs) {
           /\s+/,
           UNDERSCORE_IDENT_RE
         ],
-        className: {
+        scope: {
           1: "keyword",
           3: "title.class"
         }
@@ -315,7 +354,7 @@ export default function(hljs) {
         }
       },
       {
-        className: "punctuation",
+        scope: "punctuation",
         begin: '->'
       },
       FUNCTION_INVOKE

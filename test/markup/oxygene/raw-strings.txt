@@ -1,0 +1,42 @@
+namespace RawStrings;
+
+interface
+
+type
+  Demo = public static class
+  public
+    method Run;
+  end;
+
+implementation
+
+method Demo.Run;
+begin
+  var lPath := #"C:\temp\no-escapes-needed";
+
+  var lQuoted := #"""he said "hi" and walked away""";
+
+  var lThreeInside := #""""a string with three """ quotes inside."""";
+
+  var lJson := #"""
+    {
+      "name": "Oxygene",
+      "kind": "language"
+    }
+    """;
+
+  var lEmpty := #"""
+    """;
+
+  var lEndsWithQuote := #"""
+    the last character is a quote"
+    """;
+
+  var lInterpolated := #"one hash, so {lPath} interpolates";
+
+  var lLiteralBraces := ##""two hashes, so {brace} is literal and {{lPath}} interpolates"";
+
+  writeLn(lPath + lQuoted + lThreeInside + lJson + lEmpty + lEndsWithQuote + lInterpolated + lLiteralBraces);
+end;
+
+end.

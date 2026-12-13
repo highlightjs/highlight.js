@@ -8,6 +8,7 @@ Category: common, system
 */
 
 export default function(hljs) {
+  const regex = hljs.regex;
   const LITERALS = [
     "true",
     "false",
@@ -17,12 +18,15 @@ export default function(hljs) {
   const BUILT_INS = [
     "append",
     "cap",
+    "clear",
     "close",
     "complex",
     "copy",
     "imag",
     "len",
     "make",
+    "max",
+    "min",
     "new",
     "panic",
     "print",
@@ -32,8 +36,10 @@ export default function(hljs) {
     "delete"
   ];
   const TYPES = [
+    "any",
     "bool",
     "byte",
+    "comparable",
     "complex64",
     "complex128",
     "error",
@@ -86,6 +92,22 @@ export default function(hljs) {
     literal: LITERALS,
     built_in: BUILT_INS
   };
+  const PARAMS = {
+    scope: 'params',
+    begin: /\(/,
+    end: /\)/,
+    endsParent: true,
+    keywords: KEYWORDS,
+    illegal: /["']/
+  };
+  // a method's receiver, ie the `(c *exec.Cmd)` of `func (c *exec.Cmd) Run()` -
+  // it must not end the function mode, otherwise the method name that follows
+  // it is never seen; only a parenthesized group directly followed by
+  // `name(` qualifies, so a plain function's argument list is unaffected
+  const RECEIVER = hljs.inherit(PARAMS, {
+    begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/)),
+    endsParent: false
+  });
   return {
     name: 'Go',
     aliases: [ 'golang' ],
@@ -121,6 +143,10 @@ export default function(hljs) {
             relevance: 0
           },
           {
+            match: /-?\b0[bB](_?[01])*i?/, // leading 0b binary
+            relevance: 0
+          },
+          {
             match: /-?\.\d(_?\d)*([eE][+-]?\d(_?\d)*)?i?/, // decimal without a present digit before . (making a digit afterwards required)
             relevance: 0
           },
@@ -138,15 +164,9 @@ export default function(hljs) {
         end: '\\s*(\\{|$)',
         excludeEnd: true,
         contains: [
+          RECEIVER,
           hljs.TITLE_MODE,
-          {
-            className: 'params',
-            begin: /\(/,
-            end: /\)/,
-            endsParent: true,
-            keywords: KEYWORDS,
-            illegal: /["']/
-          }
+          PARAMS
         ]
       }
     ]

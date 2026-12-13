@@ -59,3 +59,12 @@ extension TestExtension<T, U> {}
 protocol TestProtocol {}
 protocol TestProtocol: Conform {}
 protocol TestProtocol<T, U> {}
+
+let interactor = makeInteractor
+let base = subclass
+return base
+
+let a = subclass
+func f() {}
+let b = subclass
+var c = 1

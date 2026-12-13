@@ -1,0 +1,4 @@
+<span class="language-php"><span class="hljs-meta">&lt;?php</span> <span class="hljs-comment">// it&#x27;s a comment </span><span class="hljs-meta">?&gt;</span></span><span class="language-xml">
+</span><span class="language-php"><span class="hljs-meta">&lt;?php</span> <span class="hljs-comment">// a &quot;</span><span class="hljs-meta">?&gt;</span></span><span class="language-xml">&quot; in a comment ?&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>done<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span>

@@ -34,8 +34,8 @@ export default function(hljs) {
     relevance: 0
   };
   const LABEL = {
-    className: 'symbol',
-    variants: [ { begin: /^\s*[a-z]+:/ }, // labels
+    scope: 'symbol',
+    variants: [ { begin: /^[ \t]*[a-z]+:/ }, // labels
     ],
     relevance: 0
   };
@@ -111,6 +111,7 @@ export default function(hljs) {
       // another language than an actual comment
       hljs.COMMENT(/;\s*$/, null, { relevance: 0 }),
       hljs.COMMENT(/;/, /$/),
+      hljs.C_BLOCK_COMMENT_MODE,
       {
         className: 'string',
         begin: /"/,

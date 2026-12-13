@@ -1,0 +1,7 @@
+.badge {
+  --3d: red;
+  ---brand: green;
+  --brand: blue;
+  color: var(--3d, var(---brand, var(--brand)));
+  margin: -10px 20px;
+}

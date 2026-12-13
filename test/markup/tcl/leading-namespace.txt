@@ -1,0 +1,5 @@
+set x 1
+::set y 2
+oo::class create C
+::oo::class create D
+pkg::create foo

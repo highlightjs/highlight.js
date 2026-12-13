@@ -3,8 +3,12 @@
 '\x1A';
 '\u12AS';
 '\U1234ASDF';
+'\\';
+'\'';
 '😭';
 b'a';
+let escaped = '\\';
+println!("after a backslash char literal");
 
 "hello";
 b"hello";
@@ -18,5 +22,11 @@ r##" "###
 br" ";
 br#"hello"#;
 br##"foo"##;
+r################"many hashes"################;
 
 #[error("\" appears in a string")]
+#[doc = r#"a "quoted" word"#]
+#[doc = b"bytes"]
+#[doc = r##"multi
+line "# raw"##]
+#[foo(Bar<'a>)]

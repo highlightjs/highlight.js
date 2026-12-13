@@ -8,6 +8,15 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
+  const IMPORT_FROM = regex.concat(
+    /[ \t]*/,
+    regex.either(
+      regex.concat(/(?:\.[ \t]*)*/, MODULE_PATH, /[ \t]+/),
+      /(?:\.[ \t]*)+/
+    ),
+    /import\b/
+  );
   const RESERVED_WORDS = [
     'and',
     'as',
@@ -32,6 +41,7 @@ export default function(hljs) {
     'in',
     'is',
     'lambda',
+    'lazy',
     'match',
     'nonlocal|10',
     'not',
@@ -48,7 +58,9 @@ export default function(hljs) {
   const BUILT_INS = [
     '__import__',
     'abs',
+    'aiter',
     'all',
+    'anext',
     'any',
     'ascii',
     'bin',
@@ -71,6 +83,7 @@ export default function(hljs) {
     'filter',
     'float',
     'format',
+    'frozendict',
     'frozenset',
     'getattr',
     'globals',
@@ -103,6 +116,7 @@ export default function(hljs) {
     'repr',
     'reversed',
     'round',
+    'sentinel',
     'set',
     'setattr',
     'slice',
@@ -194,7 +208,7 @@ export default function(hljs) {
         relevance: 10
       },
       {
-        begin: /([fF][rR]|[rR][fF]|[fF])'''/,
+        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])'''/,
         end: /'''/,
         contains: [
           hljs.BACKSLASH_ESCAPE,
@@ -204,7 +218,7 @@ export default function(hljs) {
         ]
       },
       {
-        begin: /([fF][rR]|[rR][fF]|[fF])"""/,
+        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])"""/,
         end: /"""/,
         contains: [
           hljs.BACKSLASH_ESCAPE,
@@ -232,7 +246,7 @@ export default function(hljs) {
         end: /"/
       },
       {
-        begin: /([fF][rR]|[rR][fF]|[fF])'/,
+        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])'/,
         end: /'/,
         contains: [
           hljs.BACKSLASH_ESCAPE,
@@ -241,7 +255,7 @@ export default function(hljs) {
         ]
       },
       {
-        begin: /([fF][rR]|[rR][fF]|[fF])"/,
+        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])"/,
         end: /"/,
         contains: [
           hljs.BACKSLASH_ESCAPE,
@@ -383,6 +397,37 @@ export default function(hljs) {
         relevance: 0
       },
       { match: /\bor\b/, scope: "keyword" },
+      {
+        // Only enter import mode for `from` followed by a module and `import`.
+        // Leave `yield from` and `raise ... from` in expression mode.
+        begin: regex.either(
+          /\bimport\b/,
+          regex.concat(/\bfrom\b/, regex.lookahead(IMPORT_FROM))
+        ),
+        end: /$/,
+        keywords: "from import as",
+        contains: [ hljs.HASH_COMMENT_MODE ]
+      },
+      {
+        match: [
+          /\./,
+          IDENT_RE,
+          /(?=\s*\()/
+        ],
+        scope: {
+          2: "title.function.invoke"
+        }
+      },
+      {
+        match: [
+          /\./,
+          IDENT_RE,
+          /(?!\s*[\(\[])/
+        ],
+        scope: {
+          2: "property"
+        }
+      },
       STRING,
       COMMENT_TYPE,
       hljs.HASH_COMMENT_MODE,

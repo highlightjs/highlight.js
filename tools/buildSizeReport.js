@@ -8,7 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
-const glob = require("glob");
+const { glob } = require("glob");
 
 // https://stackoverflow.com/questions/15900485/correct-way-to-convert-size-in-bytes-to-kb-mb-gb-in-javascript
 function formatBytes(bytes, decimals = 2) {
@@ -38,15 +38,10 @@ function computedFile(dir, filePath) {
  * Returns list of minified files in the given directory.
  */
 async function minifiedFiles(dir) {
-  return await new Promise((res, rej) => {
-    glob(dir + "/**/*.min.{js,css}", {}, (err, files) => {
-      if (err) {
-        rej(err);
-      } else {
-        res(files.map((f) => f.replace(dir + "/", "")));
-      }
-    });
-  });
+  const files = await glob(dir + "/**/*.min.{js,css}", {});
+  // glob >= 9 drops a leading "./" from results, so compare normalized paths
+  const prefix = path.normalize(dir) + "/";
+  return files.map((f) => f.replace(prefix, ""));
 }
 
 /**

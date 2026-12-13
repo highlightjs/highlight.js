@@ -1,0 +1,11 @@
+<span class="hljs-comment">// keyword-like words outside keyframe positions stay plain</span>
+<span class="hljs-selector-class">.x</span> {
+  to-<span class="hljs-attribute">right</span>: <span class="hljs-number">1px</span>;
+  from-<span class="hljs-attribute">top</span>: <span class="hljs-number">2px</span>;
+  tor: <span class="hljs-number">3px</span>;
+}
+
+<span class="hljs-selector-class">.from-top</span>,
+<span class="hljs-selector-class">.to-x</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">1px</span>;
+}

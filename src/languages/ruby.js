@@ -227,6 +227,35 @@ export default function(hljs) {
     ]
   };
 
+  const REGEXP_CONTAINS = [
+    hljs.BACKSLASH_ESCAPE,
+    SUBST,
+    {
+      begin: /\[/,
+      end: /\]/,
+      contains: [
+        hljs.BACKSLASH_ESCAPE
+      ]
+    },
+    {
+      begin: /\{/,
+      end: /\}/,
+      contains: [ 'self', hljs.BACKSLASH_ESCAPE, SUBST ]
+    }
+  ];
+
+  const REGEXP = {
+    scope: 'regexp',
+    contains: REGEXP_CONTAINS,
+    illegal: /\n/,
+    variants: [
+      { begin: /%r\{/, end: /\}[a-z]*/ },
+      { begin: /%r\(/, end: /\)[a-z]*/ },
+      { begin: /%r!/, end: /![a-z]*/ },
+      { begin: /%r\[/, end: /\][a-z]*/ }
+    ]
+  };
+
   const PARAMS = {
     variants: [
       {
@@ -324,12 +353,15 @@ export default function(hljs) {
     UPPER_CASE_CONSTANT,
     CLASS_REFERENCE,
     METHOD_DEFINITION,
+    REGEXP,
     {
-      // swallow namespace qualifiers before symbols
-      begin: hljs.IDENT_RE + '::' },
+      // swallow the scope resolution operator so `::` is not read as a symbol
+      begin: '::'
+    },
     {
-      className: 'symbol',
-      begin: hljs.UNDERSCORE_IDENT_RE + '(!|\\?)?:',
+      scope: 'symbol',
+      // `name:` is a symbol key, but `Name::method` is a scope resolution
+      begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /(!|\?)?:(?!:)/),
       relevance: 0
     },
     {
@@ -362,32 +394,13 @@ export default function(hljs) {
       keywords: 'unless',
       contains: [
         {
-          className: 'regexp',
-          contains: [
-            hljs.BACKSLASH_ESCAPE,
-            SUBST
-          ],
+          scope: 'regexp',
+          contains: REGEXP_CONTAINS,
           illegal: /\n/,
           variants: [
             {
               begin: '/',
               end: '/[a-z]*'
-            },
-            {
-              begin: /%r\{/,
-              end: /\}[a-z]*/
-            },
-            {
-              begin: '%r\\(',
-              end: '\\)[a-z]*'
-            },
-            {
-              begin: '%r!',
-              end: '![a-z]*'
-            },
-            {
-              begin: '%r\\[',
-              end: '\\][a-z]*'
             }
           ]
         }
@@ -408,9 +421,10 @@ export default function(hljs) {
 
   const IRB_DEFAULT = [
     {
-      begin: /^\s*=>/,
+      begin: /^[^\S\r\n\u2028\u2029]*=>/,
       starts: {
         end: '$',
+        keywords: { literal: RUBY_KEYWORDS.literal },
         contains: RUBY_DEFAULT_CONTAINS
       }
     },

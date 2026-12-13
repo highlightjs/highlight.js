@@ -1,3 +1,5 @@
 echo asdf#qwert yuiop
 
 echo asdf #qwert yuiop
+nix run nixpkgs#btop
+echo "str"#x

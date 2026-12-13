@@ -1,0 +1,6 @@
+@x: preserve-3d;
+@y: 10px;
+.m(preserve-3d) { }
+.a {
+  margin: 10px 1.5em;
+}

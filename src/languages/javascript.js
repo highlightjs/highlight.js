@@ -47,7 +47,10 @@ export default function(hljs) {
         nextChar === "<" ||
         // the , gives away that this is not HTML
         // `<T, A extends keyof T, V>`
-        nextChar === ","
+        nextChar === "," ||
+        // the [ gives away that this is a type assertion, not HTML
+        // `<string[]>`
+        nextChar === "["
         ) {
         response.ignoreMatch();
         return;
@@ -227,6 +230,7 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE
     ]
   };
+  const VALUE_START_RE = '(' + hljs.RE_STARTERS_RE + '|\\b(case|return|throw)\\b)\\s*';
   const SUBST_INTERNALS = [
     hljs.APOS_STRING_MODE,
     hljs.QUOTE_STRING_MODE,
@@ -249,7 +253,15 @@ export default function(hljs) {
       end: /\}/,
       keywords: KEYWORDS,
       contains: [
-        "self"
+        "self",
+        COMMENT,
+        { match: /\+\+|--/, skip: true }, // a slash after a postfix operator is division
+        { // A regexp in value position can itself contain // or /*.
+          begin: regex.concat(VALUE_START_RE, /(?=\/)/),
+          end: /(?=\S)/,
+          keywords: 'return throw case',
+          contains: [COMMENT, hljs.inherit(hljs.REGEXP_MODE, { endsParent: true })]
+        }
       ].concat(SUBST_INTERNALS)
     });
   const SUBST_AND_COMMENTS = [].concat(COMMENT, SUBST.contains);
@@ -316,8 +328,8 @@ export default function(hljs) {
     regex.either(
       // Hard coded exceptions
       /\bJSON/,
-      // Float32Array, OutT
-      /\b[A-Z][a-z]+([A-Z][a-z]*|\d)*/,
+      // Float32Array, OutT, Si18n
+      /\b[A-Z][a-z]+([A-Z][a-z]*|\d[a-z]+|\d)*/,
       // CSSFactory, CSSFactoryT
       /\b[A-Z]{2,}([A-Z][a-z]+|\d)+([A-Z][a-z]*)*/,
       // FPs, FPsT
@@ -327,7 +339,7 @@ export default function(hljs) {
       // BLAH
       // this will be flagged as a UPPER_CASE_CONSTANT instead
     ),
-    className: "title.class",
+    scope: "title.class",
     keywords: {
       _: [
         // se we still get relevance credit for JS library classes
@@ -339,9 +351,10 @@ export default function(hljs) {
 
   const USE_STRICT = {
     label: "use_strict",
-    className: 'meta',
+    scope: 'meta',
     relevance: 10,
-    begin: /^\s*['"]use (strict|asm)['"]/
+    // whitespace on the directive's own line only, never across a line break (#4582)
+    match: /^[^\S\r\n\u2028\u2029]*['"]use (strict|asm)['"]/
   };
 
   const FUNCTION_DEFINITION = {
@@ -456,7 +469,7 @@ export default function(hljs) {
     aliases: ['js', 'jsx', 'mjs', 'cjs'],
     keywords: KEYWORDS,
     // this will be extended by TypeScript
-    exports: { PARAMS_CONTAINS, CLASS_REFERENCE },
+    exports: { PARAMS_CONTAINS, CLASS_REFERENCE, TEMPLATE_STRING },
     illegal: /#(?![$_A-Za-z])/,
     contains: [
       hljs.SHEBANG({
@@ -483,7 +496,7 @@ export default function(hljs) {
       },
       FUNCTION_VARIABLE,
       { // "value" container
-        begin: '(' + hljs.RE_STARTERS_RE + '|\\b(case|return|throw)\\b)\\s*',
+        begin: VALUE_START_RE,
         keywords: 'return throw case',
         relevance: 0,
         contains: [

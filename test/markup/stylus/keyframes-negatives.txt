@@ -1,0 +1,8 @@
+// keyword-like words outside keyframe positions stay plain
+.x
+  to-right 1px
+  from-top 2px
+  tor 3px
+
+.from-top
+  margin 1px

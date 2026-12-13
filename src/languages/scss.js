@@ -35,12 +35,12 @@ export default function(hljs) {
       modes.CSS_NUMBER_MODE,
       {
         className: 'selector-id',
-        begin: '#[A-Za-z0-9_-]+',
+        begin: '#' + css.SELECTOR_IDENT_RE('[A-Za-z0-9_-]', '[A-Za-z0-9_-]'),
         relevance: 0
       },
       {
         className: 'selector-class',
-        begin: '\\.[A-Za-z0-9_-]+',
+        begin: '\\.' + css.SELECTOR_IDENT_RE('[A-Za-z0-9_-]', '[A-Za-z0-9_-]'),
         relevance: 0
       },
       modes.ATTRIBUTE_SELECTOR_MODE,
@@ -50,6 +50,7 @@ export default function(hljs) {
         // was there, before, but why?
         relevance: 0
       },
+      modes.KEYFRAME_POSITION,
       {
         className: 'selector-pseudo',
         begin: ':(' + PSEUDO_CLASSES.join('|') + ')'
@@ -83,7 +84,9 @@ export default function(hljs) {
           hljs.QUOTE_STRING_MODE,
           hljs.APOS_STRING_MODE,
           modes.IMPORTANT,
-          modes.FUNCTION_DISPATCH
+          modes.FUNCTION_DISPATCH,
+          // property values only; @media uses its own number mode
+          modes.CSS_IDENTIFIER
         ]
       },
       // matching these here allows us to treat them more like regular CSS

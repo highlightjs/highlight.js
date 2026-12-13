@@ -105,8 +105,9 @@ async function compileLanguage(language, options) {
 
 async function getLanguages() {
   const languages = [];
+  // glob >= 9 drops the leading "./", which rollup needs to resolve local files
   glob.sync("./src/languages/*.js").forEach((file) => {
-    languages.push(Language.fromFile(file));
+    languages.push(Language.fromFile(`./${file}`));
   });
   const extraPackages = await getThirdPartyPackages();
   for (const ext of extraPackages) {
