@@ -68,7 +68,7 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
 
-      css.FONT_FEATURE_AT_RULE(hljs),
+      css.FONT_FEATURE_AT_RULE(hljs, { lineBounded: true }),
 
       // hex colors
       modes.HEXCOLOR,

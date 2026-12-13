@@ -233,14 +233,18 @@ const FONT_FEATURE_AT_RULES = [
 ];
 
 // Keep font names and comments in the header rather than treating them as selectors.
-export const FONT_FEATURE_AT_RULE = (hljs) => ({
-  begin: hljs.regex.concat(
-    /@/,
-    '(?:' + FONT_FEATURE_AT_RULES.join('|') + ')',
-    /(?!\s*[:(])(?=[\s{]|\/\*|$)/
+export const FONT_FEATURE_AT_RULE = (hljs, { lineBounded = false } = {}) => ({
+  begin: hljs.regex.either(
+    /@font-feature-values(?=["'])/,
+    hljs.regex.concat(
+      /@/,
+      '(?:' + FONT_FEATURE_AT_RULES.join('|') + ')',
+      /(?!\s*[:(])(?=[\s{]|\/\*|$)/
+    )
   ),
   beginScope: 'keyword',
-  end: /(?=[{;}\r\n]|$)/,
+  // Only Stylus uses the newline itself to end an indented header.
+  end: lineBounded ? /(?=[{;}\r\n]|$)/ : /(?=[{;}])/,
   contains: [
     hljs.QUOTE_STRING_MODE,
     hljs.APOS_STRING_MODE,

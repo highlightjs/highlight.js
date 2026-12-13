@@ -11,3 +11,15 @@
 }
 
 <span class="hljs-selector-class">.control</span> { <span class="hljs-variable">@styleset</span>(); }
+
+<span class="hljs-keyword">@font-feature-values</span> <span class="hljs-string">&quot;First Serif&quot;</span>,
+  <span class="hljs-string">&quot;Second Serif&quot;</span> {
+  <span class="hljs-keyword">@styleset</span> { <span class="hljs-attribute">x</span>: <span class="hljs-number">1</span>; }
+}
+
+<span class="hljs-keyword">@font-feature-values</span> <span class="hljs-comment">// family on the next line</span>
+  <span class="hljs-string">&quot;Third Serif&quot;</span> {
+  <span class="hljs-keyword">@styleset</span> { <span class="hljs-attribute">y</span>: <span class="hljs-number">2</span>; }
+}
+
+<span class="hljs-keyword">@font-feature-values</span><span class="hljs-string">&quot;Fourth Serif&quot;</span> { <span class="hljs-keyword">@styleset</span> { <span class="hljs-attribute">y</span>: <span class="hljs-number">2</span>; } }

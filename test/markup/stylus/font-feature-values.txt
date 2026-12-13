@@ -10,3 +10,5 @@
 @font-feature-values Reader
   @styleset
     editorial: 2
+
+@font-feature-values"Fourth Serif" { @styleset { y: 2; } }

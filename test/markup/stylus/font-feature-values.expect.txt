@@ -10,3 +10,5 @@
 <span class="hljs-keyword">@font-feature-values</span> Reader
   <span class="hljs-keyword">@styleset</span>
     editorial: <span class="hljs-number">2</span>
+
+<span class="hljs-keyword">@font-feature-values</span><span class="hljs-string">&quot;Fourth Serif&quot;</span> { <span class="hljs-keyword">@styleset</span> { <span class="hljs-attribute">y</span>: <span class="hljs-number">2</span>; } }
