@@ -64,7 +64,8 @@ export default function(hljs) {
   const BOUNDED_IDENT_RE = '(?:\\b[A-Za-z_]|\\$)(?:-[0-9A-Za-z$_]|[0-9A-Za-z$_]){0,63}';
   // Quoted parens are string content, not nesting. Two call levels covers
   // `(opts = defaults(config()))` without the old `\(.*\)` rescan.
-  const LS_STRING = '(?:"(?:\\\\.|[^"\\n])*"|\'(?:\\\\.|[^\'\\n])*\')';
+  // Exclude backslash from the plain class so only the escape branch consumes it.
+  const LS_STRING = '(?:"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\')';
   const LS_ATOM = '(?:[^()\'"\\n]|' + LS_STRING + ')';
   const parenGroup = (inner) => '\\((?:' + inner + ')*\\)';
   const CALL1 = parenGroup(LS_ATOM);

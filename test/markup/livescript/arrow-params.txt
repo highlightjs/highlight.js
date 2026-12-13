@@ -1,3 +1,4 @@
 parse = (opts = defaults(config())) -> opts
 get = (sep = "(") -> sep
 add = (x, y) -> x + y
+esc = (q = "\"", slash = "\\") -> q + slash
