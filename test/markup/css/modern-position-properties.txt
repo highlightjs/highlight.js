@@ -1,0 +1,22 @@
+.anchor {
+  anchor-name: --trigger;
+  anchor-scope: --trigger;
+}
+.overlay {
+  position-anchor: --trigger;
+  position-area: bottom;
+  position-try: most-height flip-block;
+  position-try-fallbacks: flip-block;
+  position-try-order: most-height;
+  position-visibility: anchors-visible;
+}
+.card {
+  view-transition-name: card;
+  view-transition-class: moving;
+  view-transition-group: nearest;
+  view-transition-scope: all;
+}
+.anchor-scope, .position-area {
+  --position-area: nearest;
+  color: red;
+}

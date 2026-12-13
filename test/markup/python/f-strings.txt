@@ -34,3 +34,14 @@ print(test()or "kdjs")
 print(test()or f"kdjs")
 test()or"me"
 print(test()or"me")
+f"{x:{w}}"
+f"{value:{width}.{prec}f}"
+f"{x!r:>{w}}"
+f"{x:{'>' if right else '<'}{w}}"
+f"{{literal}} {x:{w}}"
+f"{ {'a': 1}['a'] }"
+f"{s[1:2]}"
+f"{(x := 1)}"
+f"{(x := 'hi')}"
+f"{(lambda x: x)(1)}"
+f"{s[1:2]:{w}}"
