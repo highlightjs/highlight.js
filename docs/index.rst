@@ -31,6 +31,7 @@ Highlight.js
 
          README / How to Use <readme>
          building-testing
+         AI-assisted contributions <ai-contributions>
          Upgrading to Version 11 <upgrade-11>
 
    .. grid-item-card::
