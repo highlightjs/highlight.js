@@ -4,6 +4,15 @@ const analyze = require('../tools/lib/theme_analysis.js');
 const rules = text => css.parse(text).stylesheet.rules;
 
 describe('Theme contrast', () => {
+  it('requires every rule in both schemes to meet the unrounded threshold', () => {
+    const theme = `.hljs { color: light-dark(black,white); background: light-dark(white,black) }`;
+    assert.deepEqual(analyze.badges(rules(theme)), ['Light', 'Dark', '≥4.5:1']);
+    for (const color of ['white', 'var(--token)', '#777', 'light-dark(black,#111)']) {
+      assert.deepEqual(analyze.badges(rules(`${theme} .token { color: ${color} }`)), ['Light', 'Dark']);
+    }
+    assert.deepEqual(analyze.badges(rules('.hljs { background: transparent }')), []);
+  });
+
   it('keeps APCA polarity and measures both color schemes', async () => {
     const rows = await analyze.withAPCA(rules(`
       .hljs { color: light-dark(black, white); background: light-dark(white, black) }

@@ -69,6 +69,22 @@ function analyze(rules) {
 }
 
 module.exports = analyze;
+module.exports.badges = (rules) => {
+  const rows = analyze(rules);
+  const badges = new Set();
+  for (const { selectors, bg } of rows) {
+    if (!selectors.includes('.hljs') || !bg) continue;
+    // Classify by which polarity offers greater contrast on the canvas.
+    const light = contrast.rgb(bg, [0, 0, 0]) >= contrast.rgb(bg, [255, 255, 255]);
+    badges.add(light ? 'Light' : 'Dark');
+  }
+  // Skip effects and conditional styles that this static check cannot evaluate.
+  const unsupported = rules.some(rule => rule.rules || rule.type === 'import'
+    || rule.declarations?.some(d => ['opacity', 'background-image', 'filter', 'mix-blend-mode'].includes(d.property)));
+  if (!unsupported && rows.every(row => row.ratio >= 4.5)) badges.add('≥4.5:1');
+  return [...badges];
+};
+
 module.exports.withAPCA = async(rules) => {
   const { APCAcontrast, sRGBtoY } = await import('apca-w3');
   return analyze(rules).map(row => ({

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
 
   <link rel="stylesheet" title="Default" href="styles/default.css">
-  <% styles.forEach(({ name, path }) => {%>
+  <% styles.slice(1).forEach(({ name, path }) => {%>
   <link rel="alternate stylesheet" title="<%= name %>" href="<%= path %>" disabled="disabled">
   <% }); %>
 
@@ -28,9 +28,12 @@
     </ul>
     <h2>Themes</h2>
     <ul class="styles">
-      <li><a class="current" href="#default">Default</a></li>
-      <% styles.forEach(({name}) => {%>
-      <li><a href="#<%= name %>"><%= name %></a></li>
+      <% styles.forEach(({name, badges}, i) => {%>
+      <li><a <%= i ? '' : 'class="current"' %> href="#<%= name %>"><%= name %></a>
+        <% badges.forEach(badge => { %>
+        <span class="badge" title="<%= badge === '≥4.5:1' ? 'Every measured CSS color rule has at least 4.5:1 contrast against its own or the theme background. Not a WCAG certification.' : badge + ' background' %>"><%= badge %></span>
+        <% }); %>
+      </li>
       <% }); %>
     </ul>
   </aside>

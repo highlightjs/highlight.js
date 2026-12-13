@@ -65,6 +65,25 @@ aside {
   flex: 1 1 50%;
 }
 
+.styles li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25em;
+}
+
+.styles a {
+  flex: 1;
+}
+
+.styles .badge {
+  color: #fff;
+  background: #362828;
+  border-radius: 0.3em;
+  padding: 0.15em 0.35em;
+  font-size: 0.8em;
+}
+
 aside ul,
 aside li {
   list-style: none;
