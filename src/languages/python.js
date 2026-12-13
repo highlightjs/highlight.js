@@ -180,6 +180,21 @@ export default function(hljs) {
     illegal: /#/
   };
 
+  // format spec after ':' in a replacement field, may hold nested fields
+  const FORMAT_SPEC = {
+    begin: /:/,
+    end: /(?=\})/,
+    contains: []
+  };
+
+  // dict or set literal inside an expression, not a replacement field
+  const BRACES = {
+    begin: /\{/,
+    end: /\}/,
+    keywords: KEYWORDS,
+    contains: []
+  };
+
   const LITERAL_BRACKET = {
     begin: /\{\{/,
     relevance: 0
@@ -366,8 +381,11 @@ export default function(hljs) {
       }
     ]
   };
+  FORMAT_SPEC.contains = [ SUBST, NUMBER ];
+  BRACES.contains = [ 'self', STRING, NUMBER, PROMPT ];
   SUBST.contains = [
-    'self',
+    FORMAT_SPEC,
+    BRACES,
     STRING,
     NUMBER,
     PROMPT
