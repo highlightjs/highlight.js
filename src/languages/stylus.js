@@ -150,7 +150,7 @@ export default function(hljs) {
         begin: '\@((-(o|moz|ms|webkit)-)?(' + AT_KEYWORDS.join('|') + '))\\b'
       },
 
-      css.MODERN_BLOCK_AT_RULE(hljs),
+      css.MODERN_BLOCK_AT_RULE(hljs, { lineBounded: true }),
 
       // variables
       VARIABLE,

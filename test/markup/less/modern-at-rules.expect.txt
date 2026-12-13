@@ -13,3 +13,12 @@
 }
 
 <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+
+<span class="hljs-keyword">@position-try</span>
+  --position-area { <span class="hljs-attribute">top</span>: <span class="hljs-number">1px</span>; }
+
+<span class="hljs-keyword">@position-try</span> <span class="hljs-comment">/* fallback */</span>
+  --top { <span class="hljs-attribute">left</span>: <span class="hljs-number">2px</span>; }
+
+<span class="hljs-keyword">@font-palette-values</span> <span class="hljs-comment">// palette on the next line</span>
+  --font-family { <span class="hljs-attribute">font-family</span>: Reader; }
