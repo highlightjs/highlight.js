@@ -1,0 +1,42 @@
+<span class="hljs-keyword">namespace</span> RawStrings<span class="hljs-punctuation">;</span>
+
+<span class="hljs-keyword">interface</span>
+
+<span class="hljs-keyword">type</span>
+  Demo = <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span>
+  <span class="hljs-keyword">public</span>
+    <span class="hljs-keyword">method</span> <span class="hljs-title function_">Run</span>;
+  <span class="hljs-keyword">end</span><span class="hljs-punctuation">;</span>
+
+<span class="hljs-keyword">implementation</span>
+
+<span class="hljs-keyword">method</span> <span class="hljs-title function_">Demo</span>.<span class="hljs-title function_">Run</span>;
+<span class="hljs-keyword">begin</span>
+  <span class="hljs-keyword">var</span> lPath := <span class="hljs-string">#&quot;C:\temp\no-escapes-needed&quot;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lQuoted := <span class="hljs-string">#&quot;&quot;&quot;he said &quot;hi&quot; and walked away&quot;&quot;&quot;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lThreeInside := <span class="hljs-string">#&quot;&quot;&quot;&quot;a string with three &quot;&quot;&quot; quotes inside.&quot;&quot;&quot;&quot;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lJson := <span class="hljs-string">#&quot;&quot;&quot;
+    {
+      &quot;name&quot;: &quot;Oxygene&quot;,
+      &quot;kind&quot;: &quot;language&quot;
+    }
+    &quot;&quot;&quot;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lEmpty := <span class="hljs-string">#&quot;&quot;&quot;
+    &quot;&quot;&quot;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lEndsWithQuote := <span class="hljs-string">#&quot;&quot;&quot;
+    the last character is a quote&quot;
+    &quot;&quot;&quot;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lInterpolated := <span class="hljs-string">#&quot;one hash, so {lPath} interpolates&quot;</span><span class="hljs-punctuation">;</span>
+
+  <span class="hljs-keyword">var</span> lLiteralBraces := <span class="hljs-string">##&quot;&quot;two hashes, so {brace} is literal and {{lPath}} interpolates&quot;&quot;</span><span class="hljs-punctuation">;</span>
+
+  writeLn(lPath + lQuoted + lThreeInside + lJson + lEmpty + lEndsWithQuote + lInterpolated + lLiteralBraces)<span class="hljs-punctuation">;</span>
+<span class="hljs-keyword">end</span><span class="hljs-punctuation">;</span>
+
+<span class="hljs-keyword">end</span>.

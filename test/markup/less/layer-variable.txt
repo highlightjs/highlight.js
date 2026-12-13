@@ -1,0 +1,8 @@
+@layer: red;
+@layer : blue;
+@layer-name: green;
+.layer { color: @layer; }
+.detached {
+  @layer: { color: @layer-name; };
+  @layer();
+}

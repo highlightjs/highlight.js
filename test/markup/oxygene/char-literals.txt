@@ -1,0 +1,27 @@
+namespace CharLiterals;
+
+interface
+
+type
+  Demo = public static class
+  public
+    method Run;
+  end;
+
+implementation
+
+method Demo.Run;
+begin
+  var lTab := #9;
+  var lDecimalSeq := #13#10;
+
+  var lHex := #$1F;
+  var lHexUpper := #$0A;
+  var lHexSeq := #$0D#$0A;
+
+  var lMixedSeq := #65#$42;
+
+  writeLn(lTab + lDecimalSeq + lHex + lHexUpper + lHexSeq + lMixedSeq);
+end;
+
+end.

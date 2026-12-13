@@ -1,3 +1,21 @@
+## Version 11.12.1
+
+Documentation:
+
+- docs: switch the Sphinx docs theme from ReadTheDocs to Shibuya [Haowei Hsu][]
+- docs: revamp the docs landing page using sphinx-design [Haowei Hsu][]
+
+Core Grammars:
+
+- fix(swift) keep member names intact when they start with a keyword [amritkang165][]
+- enh(go) add `min`, `max`, and `clear` built-in functions (Go 1.21) [Dylan Pulver][]
+
+CONTRIBUTORS
+
+[Haowei Hsu]: https://github.com/hwhsu1231
+[Dylan Pulver]: https://github.com/dylanpulver
+[amritkang165]: https://github.com/amritkang165
+
 ## Version 11.12.0
 
 Parser Engine:
@@ -24,6 +42,7 @@ New Grammars:
 Core Grammars:
 
 - fix(c) only match real `atomic_*` type names, not C11 atomic functions, issue #3837 [Mark Xian][]
+- fix(c) do not highlight C++ std types as built-ins, issue #4103 [Arron Zou][]
 - fix(c, cpp) bound the run of type tokens in front of a function name (ReDoS), issue #4362 [Jayesh Bhade][]
 - fix(c, cpp) scope angle-bracket header string to `#include`, issue #3505 [Pablo][]
 - fix(c, cpp) stop a raw string's closing delimiter from swallowing quotes, issue #3585 [David Pavlovschii][]
@@ -43,6 +62,7 @@ Core Grammars:
 - enh(gherkin) docstrings can use backticks [Hirse][]
 - enh(go) recognize binary integer literals [spokodev][]
 - enh(groovy) support underscores in numeric literals [greymoth][]
+- fix(haml) recognize implicit `div` tag lines starting with `.class` or `#id`, issue #3783 [pikammmmm][]
 - fix(haskell) highlight `where` in GADT and closed type-family declarations, issue #3753 [Konstantin Baltsat][]
 - enh(java) improve detection of types, including generic and array types [Hannes Wallnoefer][]
 - enh(javascript) add `self` to built-in variables [Dsaquel][]
@@ -106,6 +126,7 @@ CONTRIBUTORS
 [patricksalo]: https://github.com/patricksalo
 [Styx0x6]: https://github.com/styx0x6
 [Mark Xian]: https://github.com/xianjianlf2
+[Arron Zou]: https://github.com/arronKler
 [Jayesh Bhade]: https://github.com/Jaybhade
 [Pablo]: https://github.com/MsfPablo
 [David Pavlovschii]: https://github.com/davidpavlovschi
@@ -120,6 +141,7 @@ CONTRIBUTORS
 [Hashim Khan]: https://github.com/Hashim1999164
 [Hirse]: https://github.com/Hirse
 [greymoth]: https://github.com/mahirhir
+[pikammmmm]: https://github.com/pikammmmm
 [Hannes Wallnoefer]: https://github.com/hns
 [Dsaquel]: https://github.com/Dsaquel
 [DarkMatter-999]: https://github.com/DarkMatter-999

@@ -1,3 +1,35 @@
+/**
+ * A CSS escape sequence: a backslash followed either by up to six hex digits
+ * (with an optional single trailing space) or by any one character that is not
+ * a hex digit. Newlines cannot be escaped.
+ *
+ * The hex branches are kept disjoint so the sequence cannot be split more than
+ * one way, which would let the surrounding quantifier backtrack exponentially.
+ * A run of six digits is only taken when a seventh follows, since a hex escape
+ * stops after six; every shorter run has to reach a non-hex character.
+ *
+ * https://www.w3.org/TR/css-syntax-3/#escaping
+ */
+export const ESCAPE_RE = '\\\\(?:'
+  // The first six hex digits of a longer run; the seventh belongs to the name.
+  + '[\\da-fA-F]{6}(?=[\\da-fA-F])'
+  // A complete run of one to six hex digits, optionally followed by one space.
+  + '|[\\da-fA-F]{1,6}(?![\\da-fA-F]) ?'
+  // A non-hex escape such as \:; CR and LF cannot follow the backslash.
+  + '|[^\\da-fA-F\\r\\n]'
+  + ')';
+
+/**
+ * Builds a selector name pattern that also accepts CSS escape sequences, so
+ * that names such as `.dark\\:hover\\:bg-sky-500` are matched in one piece
+ * instead of breaking apart at the backslash.
+ *
+ * @param {string} first character class the name may begin with
+ * @param {string} rest character class the remaining characters may use
+ */
+export const SELECTOR_IDENT_RE = (first, rest) =>
+  '(?:' + first + '|' + ESCAPE_RE + ')(?:' + rest + '|' + ESCAPE_RE + ')*';
+
 export const MODES = (hljs) => {
   return {
     IMPORTANT: {
@@ -40,9 +72,28 @@ export const MODES = (hljs) => {
         ')?',
       relevance: 0
     },
+    // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
+    // preserve-3d / --gray-500 start at a letter; --3d starts at '--', before
+    // the number rule can match the digit. Forward scan only: no lookbehind
+    // (v11) and no callback. relevance 0 so idents do not affect autodetection.
+    CSS_IDENTIFIER: {
+      match: /[a-zA-Z_][a-zA-Z0-9_-]*|--[0-9][a-zA-Z0-9_-]*/,
+      relevance: 0
+    },
     CSS_VARIABLE: {
-      className: "attr",
-      begin: /--[A-Za-z_][A-Za-z0-9_-]*/
+      // A dashed identifier can start with another hyphen or a digit after '--'.
+      scope: "attr",
+      match: /--[A-Za-z0-9_-]+/
+    },
+    // `from` / `to` keyframe selectors (scoped like CSS does it), only as a
+    // whole word followed by `{`, `,` or the end of the line, so things like
+    // `to right`, `@for $i from 1 through 3` or `&-leave-to {}` are left alone
+    KEYFRAME_POSITION: {
+      match: [
+        /(?:^|[\s,{}])/,
+        /(?:from|to)(?=\s*(?:[{,]|$))/
+      ],
+      scope: { 2: "selector-tag" }
     }
   };
 };

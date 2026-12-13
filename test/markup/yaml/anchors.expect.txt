@@ -1,0 +1,28 @@
+<span class="hljs-attr">x-logging:</span> <span class="hljs-meta">&amp;default-logging</span>
+  <span class="hljs-attr">driver:</span> <span class="hljs-string">json-file</span>
+<span class="hljs-attr">service:</span>
+  <span class="hljs-attr">logging:</span> <span class="hljs-meta">*default-logging</span>
+<span class="hljs-attr">inline:</span> <span class="hljs-meta">&amp;id001</span> <span class="hljs-string">value</span>
+<span class="hljs-attr">list:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-meta">&amp;item.1</span> <span class="hljs-string">one</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-meta">*item.1</span>
+<span class="hljs-attr">flow:</span> [<span class="hljs-meta">*default-logging</span>, <span class="hljs-meta">*id001</span>]
+<span class="hljs-attr">map:</span> {<span class="hljs-attr">k:</span> <span class="hljs-meta">*id001</span>}
+<span class="hljs-attr">run:</span> <span class="hljs-string">rm</span> <span class="hljs-string">-rf</span> <span class="hljs-string">*.log</span>
+<span class="hljs-attr">tagged:</span> <span class="hljs-type">!!str</span> <span class="hljs-meta">&amp;a1</span> <span class="hljs-string">value</span>
+<span class="hljs-attr">merge:</span>
+  <span class="hljs-string">&lt;&lt;:</span> <span class="hljs-meta">*default-logging</span>
+<span class="hljs-attr">key:</span> <span class="hljs-meta">*a1</span> <span class="hljs-comment"># comment</span>
+<span class="hljs-attr">cmd:</span> <span class="hljs-string">a</span> <span class="hljs-string">&amp;&amp;</span> <span class="hljs-string">b</span>
+<span class="hljs-attr">url:</span> <span class="hljs-string">https://x.io/?a=1&amp;b=2</span>
+<span class="hljs-attr">md:</span> <span class="hljs-string">This</span> <span class="hljs-string">is</span> <span class="hljs-string">*important*</span> <span class="hljs-string">text</span>
+<span class="hljs-attr">run:</span> <span class="hljs-string">cp</span> <span class="hljs-string">*_test.go</span> <span class="hljs-string">/tmp</span>
+<span class="hljs-attr">html:</span> <span class="hljs-string">a</span> <span class="hljs-string">&amp;nbsp;</span> <span class="hljs-string">b</span>
+<span class="hljs-string">---</span> <span class="hljs-meta">&amp;document</span>
+<span class="hljs-attr">literal:</span> <span class="hljs-meta">&amp;literal</span> <span class="hljs-string">|
+  first line
+  second line
+</span><span class="hljs-attr">folded:</span> <span class="hljs-meta">&amp;folded</span> <span class="hljs-string">&gt;-
+  folded line
+  another line
+</span><span class="hljs-meta">&amp;key</span> <span class="hljs-attr">key:</span> <span class="hljs-string">value</span>

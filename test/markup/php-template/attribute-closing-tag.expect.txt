@@ -1,0 +1,3 @@
+<span class="language-php"><span class="hljs-meta">&lt;?php</span> <span class="hljs-meta">#[Attr</span>(<span class="hljs-string">&quot;?&gt;&quot;</span>)<span class="hljs-meta">]</span> <span class="hljs-meta">?&gt;</span></span><span class="language-xml">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>after<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span>

@@ -11,10 +11,10 @@ time to time in the Highlight.js issue tracker and discussion group.
     additional languages (fixing bugs, dealing with issues, etc).
 
     Instead, the project works by encouraging 3rd party language grammars from
-    contributors willing to help develop and maintain them. We're also happy to
-    host those 3rd party language grammars at the ``highlightjs`` GitHub
-    organization - no matter how obscure or weird. Or you're welcome to host it
-    yourself - we're still happy to link to it.
+    contributors willing to help develop and maintain them. Contributors host
+    these grammars themselves or with their language community; we no longer host
+    new 3rd party grammar repositories in the ``highlightjs`` organization. Once
+    a grammar is ready, we're happy to link to it in ``SUPPORTED_LANGUAGES.md``.
 
     This means that *there's no point in requesting a new language without also
     providing a 3rd party implementation* (we'll simply close "Please support

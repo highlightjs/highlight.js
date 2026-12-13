@@ -38,7 +38,7 @@ declare module 'highlight.js' {
         configure: (options: Partial<HLJSOptions>) => void
         initHighlighting: () => void
         initHighlightingOnLoad: () => void
-        highlightAll: () => void
+        highlightAll: (options?: HighlightAllOptions) => void
         registerLanguage: (languageName: string, language: LanguageFn) => void
         unregisterLanguage: (languageName: string) => void
         listLanguages: () => string[]
@@ -105,7 +105,7 @@ declare module 'highlight.js' {
         // private
         _illegalBy? : illegalData
         _emitter : Emitter
-        _top? : Language | CompiledMode
+        _top? : Language | CompiledMode | CompiledMode[]
     }
     export interface AutoHighlightResult extends HighlightResult {}
 
@@ -135,6 +135,10 @@ declare module 'highlight.js' {
 
     interface EmitterConstructor {
         new (opts: any): Emitter
+    }
+
+    export interface HighlightAllOptions {
+        root?: ParentNode
     }
 
     export interface HighlightOptions {

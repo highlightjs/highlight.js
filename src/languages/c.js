@@ -110,6 +110,25 @@ export default function(hljs) {
   ],
     relevance: 0
   };  
+
+  const CONTINUED_PREPROCESSOR_NUMBER = {
+    scope: 'number',
+    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)+/
+  };
+
+  const UNHIGHLIGHTED_PREPROCESSOR_NUMBER = {
+    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)*/
+  };
+
+  const PREPROCESSOR_CONTAINS = [
+    {
+      begin: /\\\n/,
+      relevance: 0
+    },
+    hljs.inherit(STRINGS, { className: 'string' }),
+    C_LINE_COMMENT_MODE,
+    hljs.C_BLOCK_COMMENT_MODE
+  ];
   
   // `#include` is the only preprocessor directive that takes an angle-bracket
   // quoted header (`#include <header>`). Scoping that rule to `#include` keeps
@@ -139,19 +158,26 @@ export default function(hljs) {
 
   const PREPROCESSOR = {
     className: 'meta',
-    begin: /#\s*[a-z]+\b/,
     end: /$/,
     keywords: { keyword:
         'if else elif endif define undef warning error line '
         + 'pragma _Pragma ifdef ifndef elifdef elifndef include' },
-    contains: [
+    variants: [
       {
-        begin: /\\\n/,
-        relevance: 0
+        begin: /#\s*define\b/,
+        contains: [
+          CONTINUED_PREPROCESSOR_NUMBER,
+          NUMBERS,
+          ...PREPROCESSOR_CONTAINS
+        ]
       },
-      hljs.inherit(STRINGS, { className: 'string' }),
-      C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE
+      {
+        begin: /#\s*[a-z]+\b/,
+        contains: [
+          UNHIGHLIGHTED_PREPROCESSOR_NUMBER,
+          ...PREPROCESSOR_CONTAINS
+        ]
+      }
     ]
   };
 
@@ -255,20 +281,98 @@ export default function(hljs) {
     "imaginary"
   ];
 
+  const C_LITERALS = [
+    "true",
+    "false",
+    "NULL"
+  ];
+
+  // C library names only. C++ std types belong in cpp.js (#4103).
+  const C_BUILT_INS = [
+    "stdin",
+    "stdout",
+    "stderr",
+    "abort",
+    "abs",
+    "acos",
+    "asin",
+    "atan2",
+    "atan",
+    "calloc",
+    "ceil",
+    "cosh",
+    "cos",
+    "exit",
+    "exp",
+    "fabs",
+    "floor",
+    "fmod",
+    "fprintf",
+    "fputs",
+    "free",
+    "frexp",
+    "fscanf",
+    "isalnum",
+    "isalpha",
+    "iscntrl",
+    "isdigit",
+    "isgraph",
+    "islower",
+    "isprint",
+    "ispunct",
+    "isspace",
+    "isupper",
+    "isxdigit",
+    "tolower",
+    "toupper",
+    "labs",
+    "ldexp",
+    "log10",
+    "log",
+    "malloc",
+    "realloc",
+    "memchr",
+    "memcmp",
+    "memcpy",
+    "memset",
+    "modf",
+    "pow",
+    "printf",
+    "putchar",
+    "puts",
+    "scanf",
+    "sinh",
+    "sin",
+    "snprintf",
+    "sprintf",
+    "sqrt",
+    "sscanf",
+    "strcat",
+    "strchr",
+    "strcmp",
+    "strcpy",
+    "strcspn",
+    "strlen",
+    "strncat",
+    "strncmp",
+    "strncpy",
+    "strpbrk",
+    "strrchr",
+    "strspn",
+    "strstr",
+    "tanh",
+    "tan",
+    "vfprintf",
+    "vprintf",
+    "vsprintf"
+  ];
+
   const KEYWORDS = {
     keyword: C_KEYWORDS,
     type: C_TYPES,
-    literal: 'true false NULL',
+    literal: C_LITERALS,
     // TODO: apply hinting work similar to what was done in cpp.js
-    built_in: 'std string wstring cin cout cerr clog stdin stdout stderr stringstream istringstream ostringstream '
-      + 'auto_ptr deque list queue stack vector map set pair bitset multiset multimap unordered_set '
-      + 'unordered_map unordered_multiset unordered_multimap priority_queue make_pair array shared_ptr abort terminate abs acos '
-      + 'asin atan2 atan calloc ceil cosh cos exit exp fabs floor fmod fprintf fputs free frexp '
-      + 'fscanf future isalnum isalpha iscntrl isdigit isgraph islower isprint ispunct isspace isupper '
-      + 'isxdigit tolower toupper labs ldexp log10 log malloc realloc memchr memcmp memcpy memset modf pow '
-      + 'printf putchar puts scanf sinh sin snprintf sprintf sqrt sscanf strcat strchr strcmp '
-      + 'strcpy strcspn strlen strncat strncmp strncpy strpbrk strrchr strspn strstr tanh tan '
-      + 'vfprintf vprintf vsprintf endl initializer_list unique_ptr',
+    built_in: C_BUILT_INS
   };
 
   const EXPRESSION_CONTAINS = [

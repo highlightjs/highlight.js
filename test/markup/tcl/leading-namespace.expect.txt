@@ -1,0 +1,5 @@
+<span class="hljs-keyword">set</span> x <span class="hljs-number">1</span>
+::<span class="hljs-keyword">set</span> y <span class="hljs-number">2</span>
+<span class="hljs-keyword">oo::class</span> create C
+::<span class="hljs-keyword">oo::class</span> create D
+<span class="hljs-keyword">pkg::create</span> foo

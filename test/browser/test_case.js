@@ -1,7 +1,6 @@
-const {promisify} = require('util');
 const { JSDOM } = require('jsdom');
 const utility  = require('../utility');
-const glob     = promisify(require('glob'));
+const { glob } = require('glob');
 const fs       = require('fs');
 
 // default to the minified library if it was built, otherwise fallback to

@@ -1,0 +1,10 @@
+<span class="hljs-keyword">@font-face</span> {
+  <span class="hljs-attribute">unicode-range</span>: <span class="hljs-number">U+0025-00FF</span>, <span class="hljs-number">U+4??</span>;
+  <span class="hljs-attribute">unicode-range</span>: <span class="hljs-number">U+10FFFF</span>, <span class="hljs-number">U+0-10FFFF</span>, <span class="hljs-number">U+0?????</span>;
+}
+
+<span class="hljs-keyword">@keyframes</span> important1 {
+  <span class="hljs-selector-tag">from</span> { <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">50px</span>; }
+  <span class="hljs-number">50%</span>  { <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">60px</span> <span class="hljs-meta">!important</span>; }
+  <span class="hljs-selector-tag">to</span>   { <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">100px</span>; }
+}
