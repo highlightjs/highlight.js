@@ -1,0 +1,13 @@
+<span class="hljs-keyword">@property</span> --tone {
+  syntax: <span class="hljs-string">&#x27;&lt;color&gt; | &lt;length&gt;&#x27;</span>;
+  inherits: false;
+  initial-value: red;
+}
+
+<span class="hljs-keyword">@property</span> --gap {
+  syntax: <span class="hljs-string">&quot;&lt;length&gt;&quot;</span>;
+  inherits: false;
+  initial-value: <span class="hljs-number">2px</span>;
+}
+
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }

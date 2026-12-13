@@ -88,6 +88,14 @@ export default function(hljs) {
     modes.FUNCTION_DISPATCH
   );
 
+  // Registered property descriptors are not ordinary Less rule names.
+  RULES.push({
+    begin: /@property(?=\s+--)/,
+    beginScope: 'keyword',
+    end: /\}/,
+    contains: VALUE_MODES
+  });
+
   // variable values and mixin call args (not @media): let identifiers win
   // over the number mode, e.g. the `preserve-3d` in `@x: preserve-3d;`
   const VALUE_WITH_RULESETS = VALUE_MODES.concat(modes.CSS_IDENTIFIER, {
