@@ -153,6 +153,12 @@ export default function(hljs) {
       // variables
       VARIABLE,
 
+      css.COUNTER_STYLE_AT_RULE(hljs, modes, { lineComments: true }),
+      {
+        match: /@counter-style(?=[ \t]+[A-Za-z_\u0080-\uFFFF-])/,
+        scope: 'keyword'
+      },
+
       // dimension
       modes.CSS_NUMBER_MODE,
 

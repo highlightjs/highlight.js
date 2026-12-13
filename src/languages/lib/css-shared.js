@@ -937,5 +937,52 @@ export const ATTRIBUTES = [
   'zoom'
 ].sort().reverse();
 
+const COUNTER_STYLE_DESCRIPTORS = [
+  'additive-symbols', 'fallback', 'negative', 'pad', 'prefix',
+  'range', 'speak-as', 'suffix', 'symbols', 'system'
+];
+
+export const COUNTER_STYLE_AT_RULE = (hljs, modes, { lineComments = false } = {}) => {
+  const regex = hljs.regex;
+  const comments = lineComments
+    ? [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+    : [ hljs.C_BLOCK_COMMENT_MODE ];
+  const trivia = /(?:[\t\n\f\r ]|\/\*(?:[^*]|\*(?!\/))*\*\/)/;
+  const ident = SELECTOR_IDENT_RE('[a-zA-Z_\\u0080-\\uffff-]', '[a-zA-Z0-9_\\u0080-\\uffff-]');
+  const values = [
+    ...comments,
+    hljs.QUOTE_STRING_MODE,
+    hljs.APOS_STRING_MODE,
+    modes.CSS_NUMBER_MODE,
+    modes.FUNCTION_DISPATCH
+  ];
+  const parameters = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [ ...values, 'self' ]
+  };
+  return {
+    begin: regex.concat(
+      /@counter-style/,
+      regex.lookahead(regex.concat(trivia, '+', ident, trivia, '*', /\{/))
+    ),
+    beginScope: 'keyword',
+    end: /\}/,
+    contains: [
+      ...comments,
+      {
+        begin: [
+          /(?:^|[\s;{])/,
+          regex.either(...COUNTER_STYLE_DESCRIPTORS),
+          regex.lookahead(regex.concat(trivia, '*', /:/))
+        ],
+        beginScope: { 2: 'attribute' },
+        end: /(?=[;}])/,
+        contains: [ ...values, parameters ]
+      }
+    ]
+  };
+};
+
 // some grammars use them all as a single group
 export const PSEUDO_SELECTORS = PSEUDO_CLASSES.concat(PSEUDO_ELEMENTS).sort().reverse();
