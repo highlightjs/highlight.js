@@ -27,7 +27,7 @@ code.hljs {
 
 .hljs {
   background: #F3F3F3;
-  color: #444;
+  color: #333;
 }
 
 /* Base color: saturation 0; */
@@ -43,16 +43,16 @@ code.hljs {
 .hljs-params {}
 
 .hljs-comment {
-  color: #697070;
+  color: #5e5e5e;
 }
 .hljs-tag,
 .hljs-punctuation {
-  color: #444a;
+  color: #333b;
 }
 
 .hljs-tag .hljs-name,
 .hljs-tag .hljs-attr {
-  color: #444;
+  color: #333;
 }
 
 
@@ -100,7 +100,7 @@ code.hljs {
 /* Language color: hue: 90; */
 
 .hljs-literal {
-  color: #695;
+  color: #4b783d;
 }
 
 .hljs-built_in,
@@ -118,7 +118,7 @@ code.hljs {
 }
 
 .hljs-meta .hljs-string {
-  color: #38a;
+  color: #297496;
 }
 
 
