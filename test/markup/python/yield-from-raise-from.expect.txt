@@ -12,3 +12,6 @@
 
 <span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> path
 <span class="hljs-keyword">lazy</span> <span class="hljs-keyword">from</span> foo <span class="hljs-keyword">import</span> bar
+<span class="hljs-keyword">from</span> . <span class="hljs-keyword">import</span> list
+<span class="hljs-keyword">from</span> ..包 . type <span class="hljs-keyword">import</span> len <span class="hljs-keyword">as</span> size
+<span class="hljs-keyword">import</span> os.path <span class="hljs-keyword">as</span> path

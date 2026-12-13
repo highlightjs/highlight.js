@@ -8,6 +8,15 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
+  const IMPORT_FROM = regex.concat(
+    /[ \t]*/,
+    regex.either(
+      regex.concat(/(?:\.[ \t]*)*/, MODULE_PATH, /[ \t]+/),
+      /(?:\.[ \t]*)+/
+    ),
+    /import\b/
+  );
   const RESERVED_WORDS = [
     'and',
     'as',
@@ -389,19 +398,15 @@ export default function(hljs) {
       },
       { match: /\bor\b/, scope: "keyword" },
       {
-        // convert this to negative lookbehind in v12
-        beginKeywords: "from import",
+        // Only enter import mode for `from` followed by a module and `import`.
+        // Leave `yield from` and `raise ... from` in expression mode.
+        begin: regex.either(
+          /\bimport\b/,
+          regex.concat(/\bfrom\b/, regex.lookahead(IMPORT_FROM))
+        ),
         end: /$/,
         keywords: "from import as",
-        contains: [ hljs.HASH_COMMENT_MODE ],
-        // `yield from` and `raise ... from` are not import statements, so the
-        // rest of the line has to be highlighted as regular code
-        "on:begin": (match, response) => {
-          if (match[0] !== "from") return;
-          const lineStart = match.input.lastIndexOf("\n", match.index) + 1;
-          const before = match.input.slice(lineStart, match.index);
-          if (/\byield\s+$|\braise\b/.test(before)) response.ignoreMatch();
-        }
+        contains: [ hljs.HASH_COMMENT_MODE ]
       },
       {
         match: [

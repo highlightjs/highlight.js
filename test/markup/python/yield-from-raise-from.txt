@@ -12,3 +12,6 @@ except Exception as exc:
 
 from os import path
 lazy from foo import bar
+from . import list
+from ..包 . type import len as size
+import os.path as path
