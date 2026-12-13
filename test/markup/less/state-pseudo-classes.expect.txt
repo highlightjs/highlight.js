@@ -1,0 +1,10 @@
+<span class="hljs-selector-class">.toggle</span><span class="hljs-selector-pseudo">:state</span>(on) { <span class="hljs-attribute">color</span>: green; }
+<span class="hljs-selector-attr">[popover]</span><span class="hljs-selector-pseudo">:popover-open</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
+<span class="hljs-selector-tag">details</span><span class="hljs-selector-pseudo">:open</span> { <span class="hljs-attribute">display</span>: block; }
+<span class="hljs-selector-tag">dialog</span><span class="hljs-selector-pseudo">:modal</span> { <span class="hljs-attribute">color</span>: blue; }
+<span class="hljs-selector-class">.card</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">color</span>: red; }
+
+<span class="hljs-selector-class">.card</span>:<span class="hljs-selector-tag">stateful</span>(on) { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.card</span>:<span class="hljs-selector-tag">open-menu</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.card</span>:<span class="hljs-selector-tag">popover-opened</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.card</span>:<span class="hljs-selector-tag">modal-dialog</span> { <span class="hljs-attribute">color</span>: red; }

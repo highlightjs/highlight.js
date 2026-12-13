@@ -47,9 +47,9 @@ export default function(hljs) {
       },
       modes.ATTRIBUTE_SELECTOR_MODE,
       {
-        className: 'selector-pseudo',
+        scope: 'selector-pseudo',
         variants: [
-          { begin: ':(' + css.PSEUDO_CLASSES.join('|') + ')' },
+          { begin: ':(' + css.PSEUDO_CLASS_RE + ')' },
           { begin: ':(:)?(' + css.PSEUDO_ELEMENTS.join('|') + ')' }
         ]
       },

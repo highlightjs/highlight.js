@@ -94,8 +94,8 @@ export default function(hljs) {
 
       // psuedo selectors
       {
-        className: 'selector-pseudo',
-        begin: '&?:(' + css.PSEUDO_CLASSES.join('|') + ')' + LOOKAHEAD_TAG_END
+        scope: 'selector-pseudo',
+        begin: '&?:(' + css.PSEUDO_CLASS_RE + ')' + LOOKAHEAD_TAG_END
       },
       {
         className: 'selector-pseudo',

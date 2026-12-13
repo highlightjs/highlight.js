@@ -12,7 +12,6 @@ import * as css from "./lib/css-shared.js";
 export default function(hljs) {
   const modes = css.MODES(hljs);
   const PSEUDO_ELEMENTS = css.PSEUDO_ELEMENTS;
-  const PSEUDO_CLASSES = css.PSEUDO_CLASSES;
 
   const AT_IDENTIFIER = '@[a-z-]+'; // @font-face
   const AT_MODIFIERS = "and or not only";
@@ -52,8 +51,8 @@ export default function(hljs) {
       },
       modes.KEYFRAME_POSITION,
       {
-        className: 'selector-pseudo',
-        begin: ':(' + PSEUDO_CLASSES.join('|') + ')'
+        scope: 'selector-pseudo',
+        begin: ':(' + css.PSEUDO_CLASS_RE + ')'
       },
       {
         className: 'selector-pseudo',
