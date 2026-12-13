@@ -1,0 +1,8 @@
+.small { margin: 1svw 2svh 3svi 4svb; padding: 5svmin 6svmax; }
+.large { margin: 1lvw 2lvh 3lvi 4lvb; padding: 5lvmin 6lvmax; }
+.dynamic { margin: 1dvw 2dvh 3dvi 4dvb; padding: 5dvmin 6dvmax; }
+.logical { margin: 1vi 2vb; }
+.container { margin: 1cqw 2cqh 3cqi 4cqb; padding: 5cqmin 6cqmax; }
+.control { padding: 1vw 2vmax 3px; transition-duration: 150ms; }
+
+.control { width: 12dvh-extra; height: 12cqi-extra; }

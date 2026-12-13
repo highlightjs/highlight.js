@@ -64,6 +64,7 @@ export const MODES = (hljs) => {
       begin: hljs.NUMBER_RE + '(' +
         '%|em|ex|ch|rem' +
         '|vw|vh|vmin|vmax' +
+        '|(?:v[ib]|[sld]v(?:[whib]|min|max)|cq(?:[whib]|min|max))(?![\\w-])' +
         '|cm|mm|in|pt|pc|px' +
         '|deg|grad|rad|turn' +
         '|s|ms' +
