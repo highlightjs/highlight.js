@@ -267,9 +267,11 @@ export default function(hljs) {
     ]
   };
 
-  // Balanced [...] return type, up to 2 levels of generic/array nesting
-  // e.g. [void], [int[]], [Dictionary[string, List[int]]]
-  const TYPE_ATOM = /[\w., \t]/;
+  // Balanced [...] return type, up to 2 levels of generic/array nesting.
+  // `+` is the .NET nested-type separator (Environment+SpecialFolder) and is
+  // not a bracket, so it stays in the atom class.
+  // e.g. [void], [int[]], [Dictionary[string, List[int]]], [System.Environment+SpecialFolder]
+  const TYPE_ATOM = /[\w., \t+]/;
   const TYPE_INNER = hljs.regex.concat(/\[/, hljs.regex.anyNumberOfTimes(TYPE_ATOM), /\]/);
   const TYPE_NESTED = hljs.regex.concat(/\[/, hljs.regex.anyNumberOfTimes(hljs.regex.either(TYPE_ATOM, TYPE_INNER)), /\]/);
   const RETURN_TYPE = hljs.regex.concat(/\[/, hljs.regex.anyNumberOfTimes(hljs.regex.either(TYPE_ATOM, TYPE_NESTED)), /\]/);
@@ -281,7 +283,6 @@ export default function(hljs) {
     begin: hljs.regex.concat(RETURN_TYPE, /\s*\w+ ?\(/),
     end: /$/,
     returnBegin: true,
-    relevance: 0,
     contains: [
       {
         className: 'keyword',

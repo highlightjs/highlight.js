@@ -55,3 +55,9 @@ $rack.AddDevice($surface, 2)
 
 $rack
 $rack.GetAvailableSlots()
+
+class FolderLookup {
+    [System.Environment+SpecialFolder] GetFolder() {
+        return [System.Environment+SpecialFolder]::Desktop
+    }
+}
