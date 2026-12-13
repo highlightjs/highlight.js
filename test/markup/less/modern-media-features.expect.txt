@@ -1,0 +1,31 @@
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">dynamic-range</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">dynamic-range</span>: high) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: blue; }
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-reduced-data</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-reduced-data</span>: reduce) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: blue; }
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">video-dynamic-range</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">video-dynamic-range</span>: high) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: blue; }
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">forced-colors</span>: active) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: green; }
+}
+
+<span class="hljs-keyword">@media</span> (video-dynamic-range-extra) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: blue; }
+}
