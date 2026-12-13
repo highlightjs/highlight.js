@@ -1,0 +1,10 @@
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-class">.article</span>, <span class="hljs-selector-pseudo">:is</span>(<span class="hljs-selector-class">.feature</span>, <span class="hljs-selector-class">.maybe</span>)) <span class="hljs-comment">/* limit */</span> <span class="hljs-keyword">to</span> (<span class="hljs-selector-id">#end</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@scope</span> <span class="hljs-comment">/* keep */</span> (<span class="hljs-selector-attr">[data-label=<span class="hljs-string">&quot;a{b}&quot;</span>]</span>) <span class="hljs-keyword">to</span> (<span class="hljs-selector-class">.limit</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
+}
+
+<span class="hljs-keyword">@scope</span> <span class="hljs-keyword">to</span> (<span class="hljs-selector-class">.edge</span>) { <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; } }
+<span class="hljs-keyword">@scope</span> { <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; } }
