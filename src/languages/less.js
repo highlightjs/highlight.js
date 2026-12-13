@@ -117,6 +117,8 @@ export default function(hljs) {
   PROPERTY_VALUE_MODES.push(modes.CSS_IDENTIFIER);
   PROPERTY_VALUE_PARENS.contains = PROPERTY_VALUE_MODES;
 
+  RULES.push(css.COUNTER_STYLE_AT_RULE(hljs, modes, { lineComments: true }));
+
   /* Rule-Level Modes */
 
   const RULE_MODE = {
