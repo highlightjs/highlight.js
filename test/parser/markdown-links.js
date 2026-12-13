@@ -11,6 +11,17 @@ describe('Markdown links', () => {
     render(link).should.equal(html);
   });
 
+  it('handles repeated incomplete links promptly (#4631)', function() {
+    this.timeout(30000);
+    const text = '[a]('.repeat(2000);
+    const start = process.hrtime.bigint();
+    const html = render(text);
+    const elapsed = Number(process.hrtime.bigint() - start) / 1e6;
+
+    elapsed.should.be.below(2000, `highlighting took ${elapsed.toFixed(0)}ms`);
+    html.should.equal(text);
+  });
+
   it('leaves following markup available after an incomplete link', () => {
     render('[guide]( **more**').should.equal('[guide]( <span class="hljs-strong">**more**</span>');
   });
