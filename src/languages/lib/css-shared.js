@@ -241,6 +241,7 @@ export const MEDIA_FEATURES = [
   'device-height',
   'device-width',
   'display-mode',
+  'dynamic-range',
   'forced-colors',
   'grid',
   'height',
@@ -253,12 +254,14 @@ export const MEDIA_FEATURES = [
   'pointer',
   'prefers-color-scheme',
   'prefers-contrast',
+  'prefers-reduced-data',
   'prefers-reduced-motion',
   'prefers-reduced-transparency',
   'resolution',
   'scan',
   'scripting',
   'update',
+  'video-dynamic-range',
   'width',
   // TODO: find a better solution?
   'min-width',
@@ -345,7 +348,13 @@ export const PSEUDO_ELEMENTS = [
   'placeholder',
   'selection',
   'slotted',
-  'spelling-error'
+  'spelling-error',
+  'view-transition',
+  'view-transition-group',
+  'view-transition-group-children',
+  'view-transition-image-pair',
+  'view-transition-old',
+  'view-transition-new',
 ].sort().reverse();
 
 export const ATTRIBUTES = [
