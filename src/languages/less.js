@@ -191,8 +191,7 @@ export default function(hljs) {
       end: '[;{}]',
       keywords: AT_KEYWORDS,
       returnEnd: true,
-      contains: VALUE_MODES,
-      relevance: 0
+      contains: VALUE_MODES
     }
   };
 

@@ -184,13 +184,19 @@ export default function(hljs) {
         starts: {
           // Indentation can begin the body without an opening brace.
           end: /[{;}\r\n]/,
-          relevance: 0,
           keywords: {
             $pattern: /[a-z-]+/,
             keyword: AT_MODIFIERS,
             attribute: css.MEDIA_FEATURES.join(" ")
           },
-          contains: [ hljs.C_BLOCK_COMMENT_MODE, modes.CSS_NUMBER_MODE ]
+          contains: [
+            hljs.C_BLOCK_COMMENT_MODE,
+            hljs.C_LINE_COMMENT_MODE,
+            hljs.QUOTE_STRING_MODE,
+            hljs.APOS_STRING_MODE,
+            modes.CSS_NUMBER_MODE,
+            modes.FUNCTION_DISPATCH
+          ]
         }
       },
 
