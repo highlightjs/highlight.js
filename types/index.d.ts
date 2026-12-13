@@ -158,6 +158,8 @@ declare module 'highlight.js' {
     }
 
     export interface CallbackResponse {
+        /** Shared by modes for one parse, including begin and end callbacks. */
+        readonly context: Record<string, any>
         data: Record<string, any>
         ignoreMatch: () => void
         isMatchIgnored: boolean
