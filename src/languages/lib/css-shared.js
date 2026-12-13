@@ -330,15 +330,17 @@ export const PSEUDO_CLASSES = [
   'where' // where()
 ].sort().reverse();
 
-// https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements
-export const PSEUDO_ELEMENTS = [
-  // Details and form controls.
+const DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS = [
   'checkmark',
   'details-content',
   'file-selector-button',
   'picker',
-  'picker-icon',
+  'picker-icon'
+];
 
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements
+export const PSEUDO_ELEMENTS = [
+  ...DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS,
   'after',
   'backdrop',
   'before',
