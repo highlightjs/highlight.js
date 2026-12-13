@@ -341,14 +341,14 @@ export const PSEUDO_ELEMENTS = [
   'first-line',
   'grammar-error',
   'highlight',
-  'search-text',
-  'target-text',
   'marker',
   'part',
   'placeholder',
+  'search-text',
   'selection',
   'slotted',
-  'spelling-error'
+  'spelling-error',
+  'target-text'
 ].sort().reverse();
 
 export const ATTRIBUTES = [
