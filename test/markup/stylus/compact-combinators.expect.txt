@@ -2,6 +2,8 @@
 <span class="hljs-selector-class">.a</span>+<span class="hljs-selector-class">.b</span>~<span class="hljs-selector-class">.c</span>{ <span class="hljs-attribute">color</span>: red; }
 <span class="hljs-selector-id">#panel</span>&gt;<span class="hljs-selector-class">.tile</span> { <span class="hljs-attribute">color</span>: red; }
 <span class="hljs-selector-class">.menu</span> &gt; <span class="hljs-selector-tag">button</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.menu</span>&gt;<span class="hljs-selector-tag">span</span>&gt;<span class="hljs-selector-tag">button</span>{ <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.menu</span>&gt;<span class="hljs-selector-id">#abc</span>{ <span class="hljs-attribute">color</span>: <span class="hljs-number">#abc</span>; }
 
 <span class="hljs-selector-tag">a</span> = <span class="hljs-number">3</span>
 <span class="hljs-keyword">if</span> a&gt;<span class="hljs-number">1</span>

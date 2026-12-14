@@ -2,6 +2,8 @@
 .a+.b~.c{ color: red; }
 #panel>.tile { color: red; }
 .menu > button { color: red; }
+.menu>span>button{ color: red; }
+.menu>#abc{ color: #abc; }
 
 a = 3
 if a>1

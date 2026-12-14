@@ -55,10 +55,12 @@ export default function(hljs) {
     returnBegin: true,
     end: /(?=\{)/,
     contains: [
-      modes.HEXCOLOR,
       SELECTOR('\\.', 'selector-class'),
       SELECTOR('#', 'selector-id'),
-      TAG_SELECTOR
+      {
+        match: [ /[>+~][ \t]*/, '(?:' + css.TAGS.join('|') + ')(?=[ \\t>+~{])' ],
+        scope: { 2: 'selector-tag' }
+      }
     ]
   };
 
