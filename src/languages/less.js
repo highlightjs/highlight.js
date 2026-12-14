@@ -63,9 +63,13 @@ export default function(hljs) {
     STRING_MODE('"'),
     modes.CSS_NUMBER_MODE, // fixme: it does not include dot for numbers like .5em :(
     {
-      begin: '(url|data-uri)\\(',
+      begin: [
+        /url|data-uri/,
+        /\(/
+      ],
+      beginScope: { 1: 'built_in' },
       starts: {
-        className: 'string',
+        scope: 'string',
         end: '[\\)\\n]',
         excludeEnd: true
       }
