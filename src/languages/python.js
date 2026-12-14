@@ -168,8 +168,16 @@ export default function(hljs) {
   };
 
   const PROMPT = {
-    className: 'meta',
-    begin: /^(>>>|\.\.\.) /
+    variants: [
+      {
+        match: [/^[ \t]{0,40}/, />>> /],
+        scope: { 2: 'meta' }
+      },
+      {
+        match: /^\.\.\. /,
+        scope: 'meta'
+      }
+    ]
   };
 
   const SUBST = {
