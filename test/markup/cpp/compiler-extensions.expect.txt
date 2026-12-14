@@ -1,0 +1,15 @@
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">delayShort</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> ms)</span> <span class="hljs-built_in">__attribute__</span><span class="hljs-params">((noinline))</span></span>;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-built_in">__stdcall</span> <span class="hljs-title">WinMain</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span>;
+<span class="hljs-built_in">__declspec</span>(dllimport) <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">exported</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span>;
+<span class="hljs-built_in">__typeof__</span>(x) y;
+<span class="hljs-built_in">__try</span> {
+  <span class="hljs-built_in">__leave</span>;
+} <span class="hljs-built_in">__except</span>(<span class="hljs-number">1</span>) {
+} <span class="hljs-built_in">__finally</span> {
+}
+<span class="hljs-keyword">auto</span> id = <span class="hljs-built_in">__uuidof</span>(Widget);
+<span class="hljs-built_in">__super</span>::<span class="hljs-built_in">reset</span>();
+
+__copy(__first, __last, __result);
+__n = __first;
+__builtin_expect(p, <span class="hljs-number">0</span>);

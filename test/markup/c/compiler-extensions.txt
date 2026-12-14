@@ -1,0 +1,10 @@
+void delayShort(uint16_t ms) __attribute__((noinline));
+int __stdcall WinMain(void);
+__declspec(dllimport) void exported(void);
+__typeof__(x) y;
+int *__restrict__ p;
+__int64 n;
+
+__copy(__first, __last, __result);
+__n = __first;
+__builtin_expect(p, 0);
