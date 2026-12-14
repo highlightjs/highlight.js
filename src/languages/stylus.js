@@ -145,7 +145,7 @@ export default function(hljs) {
       },
 
       {
-        match: /@starting-style(?=[\s{]|\/\*|$)/,
+        match: /@starting-style(?=[\s{]|\/[*/]|$)/,
         scope: 'keyword'
       },
 
