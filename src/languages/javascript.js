@@ -264,7 +264,16 @@ export default function(hljs) {
     keywords: KEYWORDS,
     contains: ["self"].concat(SUBST_CODE, SUBST_INTERNALS)
   };
-  SUBST.contains = SUBST_CODE.concat(SUBST_INTERNALS, SUBST_BRACES);
+  // the `{` of `${` is consumed by SUBST itself, so a regexp as the first
+  // token (`${/}/.test(s)}`) is not caught by the value position rule above
+  const SUBST_FIRST_REGEXP = hljs.inherit(hljs.REGEXP_MODE, {
+    'on:begin': (match, response) => {
+      let i = match.index - 1;
+      while (i >= 0 && /\s/.test(match.input[i])) i--;
+      if (match.input[i] !== "{" || match.input[i - 1] !== "$") response.ignoreMatch();
+    }
+  });
+  SUBST.contains = SUBST_CODE.concat(SUBST_FIRST_REGEXP, SUBST_INTERNALS, SUBST_BRACES);
   const SUBST_AND_COMMENTS = [].concat(COMMENT, SUBST_INTERNALS, SUBST_BRACES);
   const PARAMS_CONTAINS = SUBST_AND_COMMENTS.concat([
     // eat recursive parens in sub expressions

@@ -5,3 +5,5 @@ const c = `${JSON.stringify(v, null, 2) // it's indented
 const d = `${s.replace(/'/g, "\\'")} tail`;
 const e = `${x /* } */} still a string`;
 const f = `${a / b / c} ${x++ / 2 / y} ${(a) / 2 / (b)}`;
+const g = `${/}/.test(input)} ok`;
+const h = `${ /'/.test(s) ? 1 : 2} ${$/2/1} ok`;
