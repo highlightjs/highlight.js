@@ -1,0 +1,9 @@
+<span class="hljs-keyword">const</span> a = <span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-comment">/** <span class="hljs-doctag">@type</span> {<span class="hljs-type">Error</span>} */</span> (err).message}</span> done`</span>;
+<span class="hljs-keyword">const</span> b = <span class="hljs-string">`<span class="hljs-subst">${x <span class="hljs-comment">/* don&#x27;t */</span>}</span> ok`</span>;
+<span class="hljs-keyword">const</span> c = <span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-built_in">JSON</span>.stringify(v, <span class="hljs-literal">null</span>, <span class="hljs-number">2</span>) <span class="hljs-comment">// it&#x27;s indented</span>
+}</span> tail`</span>;
+<span class="hljs-keyword">const</span> d = <span class="hljs-string">`<span class="hljs-subst">${s.replace(<span class="hljs-regexp">/&#x27;/g</span>, <span class="hljs-string">&quot;\\&#x27;&quot;</span>)}</span> tail`</span>;
+<span class="hljs-keyword">const</span> e = <span class="hljs-string">`<span class="hljs-subst">${x <span class="hljs-comment">/* } */</span>}</span> still a string`</span>;
+<span class="hljs-keyword">const</span> f = <span class="hljs-string">`<span class="hljs-subst">${a / b / c}</span> <span class="hljs-subst">${x++ / <span class="hljs-number">2</span> / y}</span> <span class="hljs-subst">${(a) / <span class="hljs-number">2</span> / (b)}</span>`</span>;
+<span class="hljs-keyword">const</span> g = <span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-regexp">/}/</span>.test(input)}</span> ok`</span>;
+<span class="hljs-keyword">const</span> h = <span class="hljs-string">`<span class="hljs-subst">${ <span class="hljs-regexp">/&#x27;/</span>.test(s) ? <span class="hljs-number">1</span> : <span class="hljs-number">2</span>}</span> <span class="hljs-subst">${$/<span class="hljs-number">2</span>/<span class="hljs-number">1</span>}</span> ok`</span>;

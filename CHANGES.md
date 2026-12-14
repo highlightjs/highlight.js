@@ -10,6 +10,7 @@ Core Grammars:
 - fix(swift) keep member names intact when they start with a keyword [amritkang165][]
 - enh(go) add `min`, `max`, and `clear` built-in functions (Go 1.21) [Dylan Pulver][]
 - fix(python) `\N{...}` escapes and `\{` in raw f-strings no longer break replacement fields [Andres Doncel][]
+- fix(javascript) a quote in a comment or regexp directly inside `${}` no longer turns the rest of the file into a string [Andres Doncel][]
 
 CONTRIBUTORS
 
