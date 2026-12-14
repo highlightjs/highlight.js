@@ -1,0 +1,4 @@
+<span class="hljs-keyword">const</span> dotAll = <span class="hljs-regexp">/a.b/s</span>;
+<span class="hljs-keyword">const</span> indices = <span class="hljs-regexp">/(?&lt;year&gt;\d{4})/d</span>.<span class="hljs-title function_">exec</span>(text).<span class="hljs-property">indices</span>;
+<span class="hljs-keyword">const</span> sets = <span class="hljs-regexp">/[\p{L}--\p{Script=Latin}]/v</span>.<span class="hljs-title function_">test</span>(word);
+<span class="hljs-keyword">const</span> all = <span class="hljs-regexp">/x/dgimsuy</span>;

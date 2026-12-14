@@ -152,7 +152,7 @@ export const BINARY_NUMBER_MODE = {
 export const REGEXP_MODE = {
   scope: "regexp",
   begin: /\/(?=[^/\n]*\/)/,
-  end: /\/[gimuy]*/,
+  end: /\/[dgimsuvy]*/,
   contains: [
     BACKSLASH_ESCAPE,
     {

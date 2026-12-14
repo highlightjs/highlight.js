@@ -1,0 +1,4 @@
+const dotAll = /a.b/s;
+const indices = /(?<year>\d{4})/d.exec(text).indices;
+const sets = /[\p{L}--\p{Script=Latin}]/v.test(word);
+const all = /x/dgimsuy;
