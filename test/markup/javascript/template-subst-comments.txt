@@ -1,0 +1,7 @@
+const a = `${/** @type {Error} */ (err).message} done`;
+const b = `${x /* don't */} ok`;
+const c = `${JSON.stringify(v, null, 2) // it's indented
+} tail`;
+const d = `${s.replace(/'/g, "\\'")} tail`;
+const e = `${x /* } */} still a string`;
+const f = `${a / b / c} ${x++ / 2 / y} ${(a) / 2 / (b)}`;

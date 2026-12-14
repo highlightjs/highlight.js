@@ -245,26 +245,27 @@ export default function(hljs) {
     // See https://github.com/highlightjs/highlight.js/issues/3288
     // hljs.REGEXP_MODE
   ];
-  SUBST.contains = SUBST_INTERNALS
-    .concat({
-      // we need to pair up {} inside our subst to prevent
-      // it from ending too early by matching another }
-      begin: /\{/,
-      end: /\}/,
-      keywords: KEYWORDS,
-      contains: [
-        "self",
-        COMMENT,
-        { match: /\+\+|--/, skip: true }, // a slash after a postfix operator is division
-        { // A regexp in value position can itself contain // or /*.
-          begin: regex.concat(VALUE_START_RE, /(?=\/)/),
-          end: /(?=\S)/,
-          keywords: 'return throw case',
-          contains: [COMMENT, hljs.inherit(hljs.REGEXP_MODE, { endsParent: true })]
-        }
-      ].concat(SUBST_INTERNALS)
-    });
-  const SUBST_AND_COMMENTS = [].concat(COMMENT, SUBST.contains);
+  // comments and regexps can appear anywhere inside `${}`, not just in nested {}
+  const SUBST_CODE = [
+    COMMENT,
+    { match: /\+\+|--/, skip: true }, // a slash after a postfix operator is division
+    { // A regexp in value position can itself contain // or /*.
+      begin: regex.concat(VALUE_START_RE, /(?=\/)/),
+      end: /(?=\S)/,
+      keywords: 'return throw case',
+      contains: [COMMENT, hljs.inherit(hljs.REGEXP_MODE, { endsParent: true })]
+    }
+  ];
+  const SUBST_BRACES = {
+    // we need to pair up {} inside our subst to prevent
+    // it from ending too early by matching another }
+    begin: /\{/,
+    end: /\}/,
+    keywords: KEYWORDS,
+    contains: ["self"].concat(SUBST_CODE, SUBST_INTERNALS)
+  };
+  SUBST.contains = SUBST_CODE.concat(SUBST_INTERNALS, SUBST_BRACES);
+  const SUBST_AND_COMMENTS = [].concat(COMMENT, SUBST_INTERNALS, SUBST_BRACES);
   const PARAMS_CONTAINS = SUBST_AND_COMMENTS.concat([
     // eat recursive parens in sub expressions
     {
