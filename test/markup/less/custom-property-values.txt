@@ -6,3 +6,10 @@
   color: red;
   bottom: 0;
 }
+
+.edge-multiline {
+  --edge
+: bottom; color: red;
+  --span
+  : span-all; width: 2px;
+}

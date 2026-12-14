@@ -138,7 +138,7 @@ export default function(hljs) {
       { begin: /-(webkit|moz|ms|o)-/ },
       {
         scope: 'attr',
-        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:)/),
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=\s*:)/),
         starts: {
           endsWithParent: true,
           contains: PROPERTY_VALUE_MODES

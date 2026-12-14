@@ -6,3 +6,10 @@
   <span class="hljs-attribute">color</span>: red;
   <span class="hljs-attribute">bottom</span>: <span class="hljs-number">0</span>;
 }
+
+<span class="hljs-selector-class">.edge-multiline</span> {
+  <span class="hljs-attr">--edge</span>
+: bottom; <span class="hljs-attribute">color</span>: red;
+  <span class="hljs-attr">--span</span>
+  : span-all; <span class="hljs-attribute">width</span>: <span class="hljs-number">2px</span>;
+}
