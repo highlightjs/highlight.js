@@ -1,0 +1,4 @@
+<span class="hljs-keyword">@keyframes</span> comment-fade {
+  <span class="hljs-selector-tag">from</span><span class="hljs-comment">/* first */</span>, <span class="hljs-number">50%</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0</span>; }
+  <span class="hljs-selector-tag">to</span> <span class="hljs-comment">/** previous */</span> <span class="hljs-comment">/* last */</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
+}
