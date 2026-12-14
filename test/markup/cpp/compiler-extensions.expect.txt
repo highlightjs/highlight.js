@@ -28,6 +28,7 @@
 }
 <span class="hljs-keyword">auto</span> id = <span class="hljs-built_in">__uuidof</span>(Widget);
 <span class="hljs-function"><span class="hljs-built_in">__super</span> <span class="hljs-title">f</span><span class="hljs-params">()</span></span>;
+<span class="hljs-built_in">__super</span>::<span class="hljs-built_in">reset</span>();
 
 __copy(__first, __last, __result);
 __n = __first;

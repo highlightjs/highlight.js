@@ -714,6 +714,12 @@ export default function(hljs) {
           ]
         },
         {
+          // IDENT_RE cannot start with `_`, so the rule below matches
+          // `super::` inside `__super::` and the built-in never sees it.
+          match: [/\b__super/, /::/],
+          scope: { 1: 'built_in' }
+        },
+        {
           begin: hljs.IDENT_RE + '::',
           keywords: CPP_KEYWORDS
         },

@@ -28,6 +28,7 @@ __try {
 }
 auto id = __uuidof(Widget);
 __super f();
+__super::reset();
 
 __copy(__first, __last, __result);
 __n = __first;
