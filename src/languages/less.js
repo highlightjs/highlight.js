@@ -240,6 +240,9 @@ export default function(hljs) {
     hljs.C_BLOCK_COMMENT_MODE,
     AT_RULE_MODE,
     VAR_RULE_MODE,
+    hljs.inherit(RULE_MODE, {
+      begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /\s*/, css.ADJACENT_STATE_VALUE_COLON)
+    }),
     PSEUDO_SELECTOR_MODE,
     RULE_MODE,
     SELECTOR_MODE,

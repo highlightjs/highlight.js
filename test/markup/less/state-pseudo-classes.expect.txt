@@ -8,3 +8,5 @@
 <span class="hljs-selector-class">.card</span>:<span class="hljs-selector-tag">open-menu</span> { <span class="hljs-attribute">color</span>: red; }
 <span class="hljs-selector-class">.card</span>:<span class="hljs-selector-tag">popover-opened</span> { <span class="hljs-attribute">color</span>: red; }
 <span class="hljs-selector-class">.card</span>:<span class="hljs-selector-tag">modal-dialog</span> { <span class="hljs-attribute">color</span>: red; }
+
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attr">--status</span>:open; <span class="hljs-attribute">color</span>: red; }

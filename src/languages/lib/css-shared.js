@@ -874,6 +874,8 @@ export const ATTRIBUTES = [
 // some grammars use them all as a single group
 export const PSEUDO_SELECTORS = PSEUDO_CLASSES.concat(PSEUDO_ELEMENTS).sort().reverse();
 
-const STATE_PSEUDO_CLASS_PATTERN = '(?:modal|open|popover-open)(?![\\w-])|state(?=\\()';
+export const STATE_PSEUDO_CLASS_PATTERN = '(?:modal|open|popover-open)(?![\\w-])|state(?=\\()';
+// Consume a custom declaration's colon before trying a state selector.
+export const ADJACENT_STATE_VALUE_COLON = ':(?=' + STATE_PSEUDO_CLASS_PATTERN + ')';
 export const PSEUDO_CLASS_RE = PSEUDO_CLASSES.join('|') + '|' + STATE_PSEUDO_CLASS_PATTERN;
 export const PSEUDO_SELECTOR_RE = PSEUDO_SELECTORS.join('|') + '|' + STATE_PSEUDO_CLASS_PATTERN;

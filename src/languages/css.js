@@ -59,14 +59,17 @@ export default function(hljs) {
       //   end: /\)/,
       //   contains: [ hljs.CSS_NUMBER_MODE ]
       // },
-      modes.CSS_VARIABLE,
       {
         className: 'attribute',
         begin: '\\b(' + css.ATTRIBUTES.join('|') + ')\\b'
       },
       // attribute values
       {
-        begin: /:/,
+        variants: [
+          { begin: [ modes.CSS_VARIABLE.match, /[ \t\r\n\f]*/, css.ADJACENT_STATE_VALUE_COLON ],
+            beginScope: { 1: 'attr' } },
+          { begin: /:/ }
+        ],
         end: /[;}{]/,
         contains: [
           modes.BLOCK_COMMENT,
@@ -131,6 +134,7 @@ export default function(hljs) {
           }
         ]
       },
+      modes.CSS_VARIABLE,
       {
         className: 'selector-tag',
         begin: '\\b(' + css.TAGS.join('|') + ')\\b'

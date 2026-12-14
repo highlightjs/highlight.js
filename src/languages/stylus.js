@@ -95,7 +95,25 @@ export default function(hljs) {
       // psuedo selectors
       {
         scope: 'selector-pseudo',
-        begin: '&?:(' + css.PSEUDO_CLASS_RE + ')' + LOOKAHEAD_TAG_END
+        variants: [
+          { begin: '&?:(' + css.PSEUDO_CLASSES.join('|') + ')' + LOOKAHEAD_TAG_END },
+          {
+            begin: '&?:(' + css.STATE_PSEUDO_CLASS_PATTERN + ')' + LOOKAHEAD_TAG_END,
+            'on:begin': (match, response) => {
+              // Inspect only the preceding name, not the rest of the line.
+              const input = match.input;
+              let end = match.index;
+              while (input[end - 1] === ' ' || input[end - 1] === '\t') end--;
+              let start = end;
+              while (start > 0 && /[a-zA-Z0-9_-]/.test(input[start - 1])) start--;
+              const prefix = input[start - 1];
+              if (end - start > 2 && input.startsWith('--', start)
+                && prefix !== '.' && prefix !== '#' && prefix !== '\\') {
+                response.ignoreMatch();
+              }
+            }
+          }
+        ]
       },
       {
         className: 'selector-pseudo',

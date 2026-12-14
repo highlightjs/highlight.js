@@ -8,3 +8,7 @@ dialog:modal { color: blue; }
 .card:open-menu { color: red; }
 .card:popover-opened { color: red; }
 .card:modal-dialog { color: red; }
+
+.card
+  --status:open
+  color red
