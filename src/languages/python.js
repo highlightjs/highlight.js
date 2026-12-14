@@ -170,7 +170,7 @@ export default function(hljs) {
   const PROMPT = {
     variants: [
       {
-        match: [/^[ \t]*/, />>> /],
+        match: [/^[ \t]{0,40}/, />>> /],
         scope: { 2: 'meta' }
       },
       {
