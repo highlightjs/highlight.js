@@ -2,6 +2,11 @@
   navigation: auto;
 }
 
+<span class="hljs-keyword">@view-transition</span><span class="hljs-comment">// comment before block</span>
+{
+  navigation: auto;
+}
+
 <span class="hljs-keyword">@position-try</span> --below {
   <span class="hljs-attribute">top</span>: <span class="hljs-built_in">anchor</span>(bottom);
 }

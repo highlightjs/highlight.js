@@ -34,7 +34,9 @@ export const SELECTOR_IDENT_RE = (first, rest) =>
 // indentation line) so a dashed name in the header is not parsed as a selector.
 export const MODERN_BLOCK_AT_RULE = (hljs, { lineBounded = false } = {}) => ({
   begin: hljs.regex.either(
-    /@view-transition(?!\s*[:(])(?=[\s{]|\/\*|$)/,
+    lineBounded
+      ? /@view-transition(?!\s*[:(])(?=[\s{]|\/[*/]|$)/
+      : /@view-transition(?=(?:[ \t\r\n\f]|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\r\n]*[\r\n])*\{)/,
     hljs.regex.concat(
       /@(?:position-try|font-palette-values)/,
       lineBounded

@@ -2,6 +2,11 @@
   navigation: auto;
 }
 
+@view-transition// comment before block
+{
+  navigation: auto;
+}
+
 @position-try --below {
   top: anchor(bottom);
 }
