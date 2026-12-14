@@ -266,7 +266,17 @@ export const SUPPORTS_AT_RULE = (hljs, keywords, contains, { lineComments = fals
   end: /[{;]/,
   keywords,
   contains: [
-    hljs.C_BLOCK_COMMENT_MODE,
+    hljs.inherit(hljs.C_BLOCK_COMMENT_MODE, {
+      // A block comment can separate selector() without whitespace.
+      starts: {
+        end: /(?=[\s\S]|$)/,
+        contains: [{
+          match: /selector(?=\()/,
+          scope: 'built_in',
+          endsParent: true
+        }]
+      }
+    }),
     ...(lineComments ? [hljs.C_LINE_COMMENT_MODE] : []),
     ...contains,
     {

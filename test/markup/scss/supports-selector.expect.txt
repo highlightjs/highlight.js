@@ -10,3 +10,7 @@
 <span class="hljs-built_in">selector</span>(.<span class="hljs-attribute">tile</span>:has(&gt; img)) {
   <span class="hljs-selector-class">.tile</span> { <span class="hljs-attribute">color</span>: red; }
 }
+
+<span class="hljs-keyword">@supports</span><span class="hljs-comment">/**/</span><span class="hljs-built_in">selector</span>(.tile) {
+  <span class="hljs-selector-class">.tile</span> { <span class="hljs-attribute">color</span>: red; }
+}
