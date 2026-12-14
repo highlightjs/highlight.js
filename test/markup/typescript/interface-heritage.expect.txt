@@ -1,0 +1,22 @@
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Exec</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Omit</span>&lt;<span class="hljs-title class_">ErrnoException</span>, <span class="hljs-string">&quot;code&quot;</span>&gt; {
+  <span class="hljs-attr">code</span>?: <span class="hljs-built_in">string</span>;
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Options</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">Base</span>, <span class="hljs-string">&#x27;cwd&#x27;</span> | <span class="hljs-string">&#x27;env&#x27;</span>&gt; {}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Braces</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Omit</span>&lt;<span class="hljs-title class_">Base</span>, <span class="hljs-string">&quot;{&quot;</span> | <span class="hljs-string">&quot;}&quot;</span>&gt; {
+  <span class="hljs-attr">open</span>: <span class="hljs-built_in">string</span>;
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Events</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Record</span>&lt;<span class="hljs-string">`on<span class="hljs-subst">${<span class="hljs-built_in">string</span>}</span>`</span>, <span class="hljs-title class_">Handler</span>&gt; {
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>;
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">FileSystem</span> <span class="hljs-keyword">extends</span>
+  <span class="hljs-comment">// synchronous API</span>
+  <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">Fs</span>, <span class="hljs-string">&quot;existsSync&quot;</span>&gt;,
+  <span class="hljs-comment">/* async API */</span> <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">Fs</span>, <span class="hljs-string">&quot;promises&quot;</span>&gt; {
+  <span class="hljs-attr">readonly</span>: <span class="hljs-built_in">boolean</span>;
+}
+
+<span class="hljs-keyword">declare</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">Const</span>&lt;<span class="hljs-comment">/* const */</span> T&gt;(<span class="hljs-params"><span class="hljs-attr">value</span>: T</span>): T;
