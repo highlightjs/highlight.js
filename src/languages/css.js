@@ -20,6 +20,20 @@ export default function(hljs) {
     hljs.QUOTE_STRING_MODE
   ];
 
+  const AT_RULE_KEYWORDS = {
+    $pattern: /[a-z-]+/,
+    keyword: AT_MODIFIERS,
+    attribute: css.MEDIA_FEATURES.join(" ")
+  };
+  const AT_RULE_CONTENTS = [
+    {
+      begin: /[a-z-]+(?=:)/,
+      className: "attribute"
+    },
+    ...STRINGS,
+    modes.CSS_NUMBER_MODE
+  ];
+
   return {
     name: 'CSS',
     case_insensitive: true,
@@ -102,6 +116,7 @@ export default function(hljs) {
         ]
       },
       css.SCOPE_AT_RULE(hljs, modes),
+      css.SUPPORTS_AT_RULE(hljs, AT_RULE_KEYWORDS, AT_RULE_CONTENTS),
       {
         begin: regex.lookahead(/@/),
         end: '[{;]',
@@ -117,19 +132,8 @@ export default function(hljs) {
             endsWithParent: true,
             excludeEnd: true,
             relevance: 0,
-            keywords: {
-              $pattern: /[a-z-]+/,
-              keyword: AT_MODIFIERS,
-              attribute: css.MEDIA_FEATURES.join(" ")
-            },
-            contains: [
-              {
-                begin: /[a-z-]+(?=:)/,
-                className: "attribute"
-              },
-              ...STRINGS,
-              modes.CSS_NUMBER_MODE
-            ]
+            keywords: AT_RULE_KEYWORDS,
+            contains: AT_RULE_CONTENTS
           }
         ]
       },

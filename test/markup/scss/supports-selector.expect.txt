@@ -1,0 +1,12 @@
+<span class="hljs-keyword">@supports</span> (<span class="hljs-attribute">display</span>: <span class="hljs-attribute">grid</span>) <span class="hljs-keyword">and</span> <span class="hljs-built_in">selector</span>(.<span class="hljs-attribute">tile</span>:has(&gt; img[data-note=<span class="hljs-string">&quot;a{b&quot;</span>])) {
+  <span class="hljs-selector-class">.tile</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@supports</span> <span class="hljs-comment">/* selector(.ignored) */</span> <span class="hljs-built_in">SELECTOR</span>(.menu&gt;button) {
+  <span class="hljs-selector-class">.menu</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@supports</span> <span class="hljs-comment">// selector(.ignored)</span>
+<span class="hljs-built_in">selector</span>(.<span class="hljs-attribute">tile</span>:has(&gt; img)) {
+  <span class="hljs-selector-class">.tile</span> { <span class="hljs-attribute">color</span>: red; }
+}

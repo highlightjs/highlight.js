@@ -23,6 +23,27 @@ export default function(hljs) {
     relevance: 0
   };
 
+  const AT_RULE_KEYWORDS = {
+    $pattern: /[a-z-]+/,
+    keyword: AT_MODIFIERS,
+    attribute: css.MEDIA_FEATURES.join(" ")
+  };
+  const AT_RULE_CONTENTS = [
+    {
+      begin: AT_IDENTIFIER,
+      className: "keyword"
+    },
+    {
+      begin: /[a-z-]+(?=:)/,
+      className: "attribute"
+    },
+    VARIABLE,
+    hljs.QUOTE_STRING_MODE,
+    hljs.APOS_STRING_MODE,
+    modes.HEXCOLOR,
+    modes.CSS_NUMBER_MODE
+  ];
+
   return {
     name: 'SCSS',
     case_insensitive: true,
@@ -101,30 +122,13 @@ export default function(hljs) {
         }
       },
       css.SCOPE_AT_RULE(hljs, modes, { lineComments: true }),
+      css.SUPPORTS_AT_RULE(hljs, AT_RULE_KEYWORDS, AT_RULE_CONTENTS, { lineComments: true }),
       {
         begin: '@',
         end: '[{;]',
         returnBegin: true,
-        keywords: {
-          $pattern: /[a-z-]+/,
-          keyword: AT_MODIFIERS,
-          attribute: css.MEDIA_FEATURES.join(" ")
-        },
-        contains: [
-          {
-            begin: AT_IDENTIFIER,
-            className: "keyword"
-          },
-          {
-            begin: /[a-z-]+(?=:)/,
-            className: "attribute"
-          },
-          VARIABLE,
-          hljs.QUOTE_STRING_MODE,
-          hljs.APOS_STRING_MODE,
-          modes.HEXCOLOR,
-          modes.CSS_NUMBER_MODE
-        ]
+        keywords: AT_RULE_KEYWORDS,
+        contains: AT_RULE_CONTENTS
       },
       modes.FUNCTION_DISPATCH
     ]

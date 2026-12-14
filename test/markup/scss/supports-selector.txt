@@ -1,0 +1,12 @@
+@supports (display: grid) and selector(.tile:has(> img[data-note="a{b"])) {
+  .tile { color: red; }
+}
+
+@supports /* selector(.ignored) */ SELECTOR(.menu>button) {
+  .menu { color: red; }
+}
+
+@supports // selector(.ignored)
+selector(.tile:has(> img)) {
+  .tile { color: red; }
+}
