@@ -10,3 +10,11 @@
 .card
   --edge: bottom
   color: red
+
+.wrapped
+  --edge: var(
+    --fallback,
+    bottom
+  )
+  bottom: 1px
+  color: red

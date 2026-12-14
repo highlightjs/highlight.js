@@ -10,3 +10,11 @@
 <span class="hljs-selector-class">.card</span>
   <span class="hljs-attr">--edge</span>: bottom
   <span class="hljs-attribute">color</span>: red
+
+<span class="hljs-selector-class">.wrapped</span>
+  <span class="hljs-attr">--edge</span>: <span class="hljs-built_in">var</span>(
+    <span class="hljs-attr">--fallback</span>,
+    bottom
+  )
+  <span class="hljs-attribute">bottom</span>: <span class="hljs-number">1px</span>
+  <span class="hljs-attribute">color</span>: red

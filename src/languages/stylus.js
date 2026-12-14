@@ -32,6 +32,15 @@ export default function(hljs) {
     modes.CSS_IDENTIFIER
   ];
 
+  const CUSTOM_PROPERTY_VALUE_MODES = [
+    hljs.C_LINE_COMMENT_MODE, modes.CSS_VARIABLE, ...PROPERTY_VALUE_MODES
+  ];
+  const CUSTOM_PROPERTY_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [ 'self', ...CUSTOM_PROPERTY_VALUE_MODES ]
+  };
+
   const AT_KEYWORDS = [
     'charset',
     'css',
@@ -217,7 +226,14 @@ export default function(hljs) {
         begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:)/),
         starts: {
           end: /;|$|(?=})/,
-          contains: [ hljs.C_LINE_COMMENT_MODE, modes.CSS_VARIABLE ].concat(PROPERTY_VALUE_MODES)
+          contains: [
+            // Keep the value active when the arguments start on the next line.
+            hljs.inherit(CUSTOM_PROPERTY_PARENS, {
+              begin: /\((?=[ \t]*[\r\n])/,
+              contains: [ CUSTOM_PROPERTY_PARENS, ...CUSTOM_PROPERTY_VALUE_MODES ]
+            }),
+            ...CUSTOM_PROPERTY_VALUE_MODES
+          ]
         }
       },
       modes.CSS_VARIABLE,
