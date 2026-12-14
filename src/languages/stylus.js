@@ -37,6 +37,31 @@ export default function(hljs) {
 
   const LOOKAHEAD_TAG_END = '(?=[.\\s\\n[:,(])';
 
+  const SELECTOR_IDENT_RE = css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]');
+  const SELECTOR = (sigil, scope, boundary = '') => ({
+    scope,
+    begin: sigil + SELECTOR_IDENT_RE + boundary
+  });
+  const TAG_SELECTOR = {
+    scope: 'selector-tag',
+    begin: '\\b(' + css.TAGS.join('|') + ')' + LOOKAHEAD_TAG_END
+  };
+
+  // Detect a simple braced selector chain with compact combinators before
+  // relaxing class and ID boundaries. Native expressions can use > and +.
+  const COMPACT_SELECTOR = {
+    begin: '^[ \\t]*[.#]' + SELECTOR_IDENT_RE
+      + '(?=(?:[>+~][ \\t]*[.#]?[a-zA-Z_-][a-zA-Z0-9_-]*[ \\t]*)+\\{)',
+    returnBegin: true,
+    end: /(?=\{)/,
+    contains: [
+      modes.HEXCOLOR,
+      SELECTOR('\\.', 'selector-class'),
+      SELECTOR('#', 'selector-id'),
+      TAG_SELECTOR
+    ]
+  };
+
   // illegals
   const ILLEGAL = [
     '\\?',
@@ -70,26 +95,14 @@ export default function(hljs) {
 
       css.FONT_FEATURE_AT_RULE(hljs, { lineBounded: true }),
 
+      COMPACT_SELECTOR,
+
       // hex colors
       modes.HEXCOLOR,
 
-      // class tag
-      {
-        begin: '\\.' + css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]') + LOOKAHEAD_TAG_END,
-        className: 'selector-class'
-      },
-
-      // id tag
-      {
-        begin: '#' + css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]') + LOOKAHEAD_TAG_END,
-        className: 'selector-id'
-      },
-
-      // tags
-      {
-        begin: '\\b(' + css.TAGS.join('|') + ')' + LOOKAHEAD_TAG_END,
-        className: 'selector-tag'
-      },
+      SELECTOR('\\.', 'selector-class', LOOKAHEAD_TAG_END),
+      SELECTOR('#', 'selector-id', LOOKAHEAD_TAG_END),
+      TAG_SELECTOR,
 
       // keyframe positions
       modes.KEYFRAME_POSITION,

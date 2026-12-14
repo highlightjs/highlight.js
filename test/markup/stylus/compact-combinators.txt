@@ -1,0 +1,11 @@
+.menu>button { color: red; }
+.a+.b~.c{ color: red; }
+#panel>.tile { color: red; }
+.menu > button { color: red; }
+
+a = 3
+if a>1
+  .warning
+    opts = { width: 1px }
+    width: opts.width+1px
+    color: #f00
