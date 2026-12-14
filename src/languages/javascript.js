@@ -230,6 +230,9 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE
     ]
   };
+  // the shared regexp mode only knows the ES2015 flags; add `s` (ES2018),
+  // `d` (ES2022) and `v` (ES2024) here so other grammars are unaffected
+  const REGEXP = hljs.inherit(hljs.REGEXP_MODE, { end: /\/[dgimsuvy]*/ });
   const VALUE_START_RE = '(' + hljs.RE_STARTERS_RE + '|\\b(case|return|throw)\\b)\\s*';
   const SUBST_INTERNALS = [
     hljs.APOS_STRING_MODE,
@@ -260,7 +263,7 @@ export default function(hljs) {
           begin: regex.concat(VALUE_START_RE, /(?=\/)/),
           end: /(?=\S)/,
           keywords: 'return throw case',
-          contains: [COMMENT, hljs.inherit(hljs.REGEXP_MODE, { endsParent: true })]
+          contains: [COMMENT, hljs.inherit(REGEXP, { endsParent: true })]
         }
       ].concat(SUBST_INTERNALS)
     });
@@ -501,7 +504,7 @@ export default function(hljs) {
         relevance: 0,
         contains: [
           COMMENT,
-          hljs.REGEXP_MODE,
+          REGEXP,
           {
             className: 'function',
             // we have to count the parens to make sure we actually have the

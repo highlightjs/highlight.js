@@ -1,0 +1,1 @@
+<span class="hljs-keyword">BEGIN</span> { suffix = <span class="hljs-string">&quot;end&quot;</span>; print (<span class="hljs-regexp">/x/</span>suffix) }
