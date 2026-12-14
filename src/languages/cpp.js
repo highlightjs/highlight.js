@@ -714,7 +714,7 @@ export default function(hljs) {
           ]
         },
         {
-          begin: '\\b' + hljs.IDENT_RE + '::',
+          begin: hljs.IDENT_RE + '::',
           keywords: CPP_KEYWORDS
         },
         {

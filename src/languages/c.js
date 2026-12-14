@@ -222,8 +222,8 @@ export default function(hljs) {
     relevance: 0
   };
 
-  // `\b` so a title cannot start inside `__attribute__` (IDENT_RE has no
-  // leading underscore, so without a boundary it matches `attribute__`).
+  // Same leading `\b` as cpp.js. IDENT_RE cannot start with `_`, so without
+  // it `__attribute__(` is read as a function named `attribute__`.
   const FUNCTION_TITLE = regex.optional(NAMESPACE_RE) + '\\b' + hljs.IDENT_RE + '\\s*\\(';
   // Bounded on purpose: an unbounded quantifier here consumes an arbitrarily
   // long run of words, and when no function title follows it the engine retries
