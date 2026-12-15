@@ -1,0 +1,2 @@
+void *ptr = nullptr;
+int nullptr_count;

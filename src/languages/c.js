@@ -314,7 +314,8 @@ export default function(hljs) {
   const C_LITERALS = [
     "true",
     "false",
-    "NULL"
+    "NULL",
+    "nullptr"
   ];
 
   // C library names only. C++ std types belong in cpp.js (#4103).
