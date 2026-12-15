@@ -329,7 +329,7 @@ export default function(hljs) {
   // type MyType<'a> = ...
   const TYPE_DECLARATION = {
     begin: [
-      /(^|\s+)/, // prevents matching the following: `match s.stype with`
+      /(^|\s)/, // prevents matching the following: `match s.stype with`
       /type/,
       /\s+/,
       IDENTIFIER_RE
