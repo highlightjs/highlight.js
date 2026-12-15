@@ -1,0 +1,6 @@
+<span class="hljs-selector-tag">details</span><span class="hljs-selector-attr">[open]</span><span class="hljs-selector-pseudo">::details-content</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
+<span class="hljs-selector-tag">input</span><span class="hljs-selector-attr">[type=file]</span><span class="hljs-selector-pseudo">::file-selector-button</span> { <span class="hljs-attribute">color</span>: blue; }
+<span class="hljs-selector-tag">select</span><span class="hljs-selector-pseudo">::picker</span>(select) { <span class="hljs-attribute">color</span>: green; }
+<span class="hljs-selector-tag">select</span><span class="hljs-selector-pseudo">::picker-icon</span> { <span class="hljs-attribute">color</span>: gray; }
+<span class="hljs-selector-tag">option</span><span class="hljs-selector-pseudo">::checkmark</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-tag">dialog</span><span class="hljs-selector-pseudo">::backdrop</span> { <span class="hljs-attribute">color</span>: black; }

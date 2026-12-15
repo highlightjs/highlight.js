@@ -1,0 +1,7 @@
+::view-transition { pointer-events: none; }
+::view-transition-group(root) { animation-duration: 200ms; }
+::view-transition-group-children(root) { isolation: isolate; }
+::view-transition-image-pair(root) { isolation: isolate; }
+::view-transition-old(root) { opacity: 0; }
+::view-transition-new(root) { opacity: 1; }
+.card::before { content: ""; }

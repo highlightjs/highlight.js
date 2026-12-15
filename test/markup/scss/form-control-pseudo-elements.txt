@@ -1,0 +1,6 @@
+details[open]::details-content { opacity: 1; }
+input[type=file]::file-selector-button { color: blue; }
+select::picker(select) { color: green; }
+select::picker-icon { color: gray; }
+option::checkmark { color: red; }
+dialog::backdrop { color: black; }

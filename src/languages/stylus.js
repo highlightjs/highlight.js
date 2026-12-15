@@ -68,6 +68,8 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
 
+      css.FONT_FEATURE_AT_RULE(hljs, { lineBounded: true }),
+
       // hex colors
       modes.HEXCOLOR,
 
@@ -100,6 +102,11 @@ export default function(hljs) {
       {
         className: 'selector-pseudo',
         begin: '&?:(:)?(' + css.PSEUDO_ELEMENTS.join('|') + ')' + LOOKAHEAD_TAG_END
+      },
+
+      {
+        match: /@property(?=\s+--)/,
+        scope: 'keyword'
       },
 
       modes.ATTRIBUTE_SELECTOR_MODE,
@@ -153,6 +160,12 @@ export default function(hljs) {
       // variables
       VARIABLE,
 
+      css.COUNTER_STYLE_AT_RULE(hljs, modes, { lineComments: true }),
+      {
+        match: /@counter-style(?=[ \t]+[A-Za-z_\u0080-\uFFFF-])/,
+        scope: 'keyword'
+      },
+
       // dimension
       modes.CSS_NUMBER_MODE,
 
@@ -204,6 +217,7 @@ export default function(hljs) {
             modes.CSS_NUMBER_MODE,
             hljs.C_BLOCK_COMMENT_MODE,
             modes.IMPORTANT,
+            modes.URL_FUNCTION,
             modes.FUNCTION_DISPATCH,
             // property values only; not @media or top-level numbers
             modes.CSS_IDENTIFIER
