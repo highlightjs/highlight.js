@@ -33,17 +33,7 @@ export const SELECTOR_IDENT_RE = (first, rest) =>
 // CSS preprocessors share these directives. End before the block (or a Stylus
 // indentation line) so a dashed name in the header is not parsed as a selector.
 export const MODERN_BLOCK_AT_RULE = (hljs, { lineBounded = false } = {}) => ({
-  begin: hljs.regex.either(
-    lineBounded
-      ? /@view-transition(?!\s*[:(])(?=[\s{]|\/[*/]|$)/
-      : /@view-transition(?=(?:[ \t\r\n\f]|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\r\n]*[\r\n])*\{)/,
-    hljs.regex.concat(
-      /@(?:position-try|font-palette-values)/,
-      lineBounded
-        ? /(?=\s+--)/
-        : /(?=(?:[ \t\r\n\f]|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\r\n]*[\r\n])+--)/
-    )
-  ),
+  begin: /@(?:view-transition|position-try|font-palette-values)(?!\s*[:(])(?=[\s{]|\/[*/]|$)/,
   beginScope: 'keyword',
   // Indented Stylus treats the next line as the body; Less waits for a delimiter.
   end: lineBounded ? /(?=[{;}\r\n]|$)/ : /(?=[{;}])/,
