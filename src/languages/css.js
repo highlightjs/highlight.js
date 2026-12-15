@@ -87,7 +87,6 @@ export default function(hljs) {
       {
         begin: regex.lookahead(/@/),
         end: '[{;]',
-        relevance: 0,
         illegal: /:/, // break on Less variables @var: ...
         contains: [
           {
@@ -95,16 +94,22 @@ export default function(hljs) {
             begin: AT_PROPERTY_RE
           },
           {
-            begin: /\s/,
+            // Prelude starts at whitespace, `(`, or a comment — not `:`, so
+            // `@supports:` still hits illegal and stays a Less variable.
+            begin: /(?=[\s(/])/,
             endsWithParent: true,
             excludeEnd: true,
-            relevance: 0,
             keywords: {
               $pattern: /[a-z-]+/,
               keyword: AT_MODIFIERS,
               attribute: css.MEDIA_FEATURES.join(" ")
             },
             contains: [
+              modes.BLOCK_COMMENT,
+              {
+                match: /\bselector(?=\()/,
+                scope: 'built_in'
+              },
               {
                 begin: /[a-z-]+(?=:)/,
                 className: "attribute"

@@ -112,9 +112,15 @@ export default function(hljs) {
           attribute: css.MEDIA_FEATURES.join(" ")
         },
         contains: [
+          hljs.C_LINE_COMMENT_MODE,
+          hljs.C_BLOCK_COMMENT_MODE,
           {
             begin: AT_IDENTIFIER,
             className: "keyword"
+          },
+          {
+            match: /\bselector(?=\()/,
+            scope: 'built_in'
           },
           {
             begin: /[a-z-]+(?=:)/,
