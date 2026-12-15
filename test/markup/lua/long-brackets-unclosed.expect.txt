@@ -1,0 +1,4 @@
+<span class="hljs-keyword">local</span> d = <span class="hljs-number">1</span>
+<span class="hljs-keyword">local</span> s = <span class="hljs-string">[==[ never closed ]] or ]=]
+local e = 2
+</span>
