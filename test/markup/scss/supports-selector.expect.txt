@@ -11,6 +11,11 @@
   <span class="hljs-selector-class">.tile</span> { <span class="hljs-attribute">color</span>: red; }
 }
 
+<span class="hljs-keyword">@supports</span><span class="hljs-comment">//note</span>
+<span class="hljs-built_in">selector</span>(.tile) {
+  <span class="hljs-selector-class">.tile</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
 <span class="hljs-keyword">@supports</span><span class="hljs-comment">/**/</span><span class="hljs-built_in">selector</span>(.tile) {
   <span class="hljs-selector-class">.tile</span> { <span class="hljs-attribute">color</span>: red; }
 }

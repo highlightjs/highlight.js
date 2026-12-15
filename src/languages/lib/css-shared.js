@@ -258,34 +258,6 @@ export const TAGS = [
   ...SVG_TAGS,
 ];
 
-// Recognize selector() in @supports without changing other at-rules.
-export const SUPPORTS_AT_RULE = (hljs, keywords, contains, { lineComments = false } = {}) => ({
-  // Leave similarly named Less variables to the normal at-rule handling.
-  begin: /@supports(?!\s*:)(?=[\s(]|\/\*)/,
-  beginScope: 'keyword',
-  end: /[{;]/,
-  keywords,
-  contains: [
-    hljs.inherit(hljs.C_BLOCK_COMMENT_MODE, {
-      // A block comment can separate selector() without whitespace.
-      starts: {
-        end: /(?=[\s\S]|$)/,
-        contains: [{
-          match: /selector(?=\()/,
-          scope: 'built_in',
-          endsParent: true
-        }]
-      }
-    }),
-    ...(lineComments ? [hljs.C_LINE_COMMENT_MODE] : []),
-    ...contains,
-    {
-      match: [ /[\s(]/, /selector(?=\()/ ],
-      scope: { 2: 'built_in' }
-    }
-  ]
-});
-
 // Root and limit selectors live in the @scope prelude, not in a declaration.
 export const SCOPE_AT_RULE = (hljs, modes, {
   lineComments = false,

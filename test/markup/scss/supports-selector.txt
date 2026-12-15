@@ -11,6 +11,11 @@ selector(.tile:has(> img)) {
   .tile { color: red; }
 }
 
+@supports//note
+selector(.tile) {
+  .tile { color: red; }
+}
+
 @supports/**/selector(.tile) {
   .tile { color: red; }
 }
