@@ -60,8 +60,9 @@ export default function(hljs) {
   const COMPACT_SELECTOR = {
     begin: regex.concat(
       /^[ \t]*[.#]/,
-      SELECTOR_IDENT_RE,
-      /(?=.*[>+~].*{)/
+      // No star before the lookahead: a starred ident here overlaps the scan
+      // and the ReDoS check flags it. The name is matched again in contains.
+      /(?=[A-Za-z_\\-][^>\n+~{]*[>+~][^{\n]*{)/
     ),
     returnBegin: true,
     end: /(?={)/,
