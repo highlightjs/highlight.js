@@ -4,6 +4,12 @@
 .menu > button { color: red; }
 .menu>span>button{ color: red; }
 .menu>#abc{ color: #abc; }
+.menu>button:hover { color: red; }
+.menu>button[disabled] { color: red; }
+.a, .b>span { color: red; }
+
+.menu>button
+  color: red
 
 a = 3
 if a>1

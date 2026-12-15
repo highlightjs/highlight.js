@@ -35,32 +35,46 @@ export default function(hljs) {
     'while'
   ];
 
-  const LOOKAHEAD_TAG_END = '(?=[.\\s\\n[:,(])';
-
+  const regex = hljs.regex;
   const SELECTOR_IDENT_RE = css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]');
+  const LOOKAHEAD_TAG_END = /(?=[.\s\n[:,(])/;
+  const TAG_RE = regex.either(...css.TAGS);
+
   const SELECTOR = (sigil, scope, boundary = '') => ({
     scope,
-    begin: sigil + SELECTOR_IDENT_RE + boundary
+    begin: regex.concat(sigil, SELECTOR_IDENT_RE, boundary)
   });
   const TAG_SELECTOR = {
     scope: 'selector-tag',
-    begin: '\\b(' + css.TAGS.join('|') + ')' + LOOKAHEAD_TAG_END
+    begin: regex.concat(/\b/, TAG_RE, LOOKAHEAD_TAG_END)
   };
+  // Inside a compact chain, `>`, `+`, `~`, and `{` are legal followers, so the
+  // top-level lookahead would miss `:hover` and `::before`.
+  const COMPACT_PSEUDO = (sigil, names) => ({
+    scope: 'selector-pseudo',
+    begin: regex.concat(sigil, regex.either(...names))
+  });
 
-  // Detect a simple braced selector chain with compact combinators before
-  // relaxing class and ID boundaries. Native expressions can use > and +.
+  // A line-start class or ID whose line has a compact combinator and a `{`.
+  // Native `>` / `+` stay outside this mode (`if a>1`, `opts.width+1px`).
   const COMPACT_SELECTOR = {
-    begin: '^[ \\t]*[.#]' + SELECTOR_IDENT_RE
-      + '(?=(?:[>+~][ \\t]*[.#]?[a-zA-Z_-][a-zA-Z0-9_-]*[ \\t]*)+\\{)',
+    begin: regex.concat(
+      /^[ \t]*[.#]/,
+      SELECTOR_IDENT_RE,
+      /(?=.*[>+~].*{)/
+    ),
     returnBegin: true,
-    end: /(?=\{)/,
+    end: /(?={)/,
     contains: [
-      SELECTOR('\\.', 'selector-class'),
-      SELECTOR('#', 'selector-id'),
+      SELECTOR(/\./, 'selector-class'),
+      SELECTOR(/#/, 'selector-id'),
       {
-        match: [ /[>+~][ \t]*/, '(?:' + css.TAGS.join('|') + ')(?=[ \\t>+~{])' ],
-        scope: { 2: 'selector-tag' }
-      }
+        scope: 'selector-tag',
+        match: regex.concat(/\b/, TAG_RE, /\b/)
+      },
+      COMPACT_PSEUDO(/&?:/, css.PSEUDO_CLASSES),
+      COMPACT_PSEUDO(/&?::?/, css.PSEUDO_ELEMENTS),
+      modes.ATTRIBUTE_SELECTOR_MODE
     ]
   };
 
@@ -102,8 +116,8 @@ export default function(hljs) {
       // hex colors
       modes.HEXCOLOR,
 
-      SELECTOR('\\.', 'selector-class', LOOKAHEAD_TAG_END),
-      SELECTOR('#', 'selector-id', LOOKAHEAD_TAG_END),
+      SELECTOR(/\./, 'selector-class', LOOKAHEAD_TAG_END),
+      SELECTOR(/#/, 'selector-id', LOOKAHEAD_TAG_END),
       TAG_SELECTOR,
 
       // keyframe positions
@@ -112,11 +126,11 @@ export default function(hljs) {
       // psuedo selectors
       {
         className: 'selector-pseudo',
-        begin: '&?:(' + css.PSEUDO_CLASSES.join('|') + ')' + LOOKAHEAD_TAG_END
+        begin: regex.concat(/&?:/, regex.either(...css.PSEUDO_CLASSES), LOOKAHEAD_TAG_END)
       },
       {
         className: 'selector-pseudo',
-        begin: '&?:(:)?(' + css.PSEUDO_ELEMENTS.join('|') + ')' + LOOKAHEAD_TAG_END
+        begin: regex.concat(/&?::?/, regex.either(...css.PSEUDO_ELEMENTS), LOOKAHEAD_TAG_END)
       },
 
       {
