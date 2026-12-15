@@ -94,6 +94,7 @@ export default function(hljs) {
         match: regex.concat(/\b/, TAG_RE, /\b/)
       },
       COMPACT_PSEUDO(/&?:/, css.PSEUDO_CLASSES),
+      COMPACT_PSEUDO(/&?:/, [css.STATE_PSEUDO_CLASS_PATTERN]),
       COMPACT_PSEUDO(/&?::?/, css.PSEUDO_ELEMENTS),
       modes.ATTRIBUTE_SELECTOR_MODE
     ]
@@ -150,7 +151,7 @@ export default function(hljs) {
         variants: [
           { begin: regex.concat(/&?:/, regex.either(...css.PSEUDO_CLASSES), LOOKAHEAD_TAG_END) },
           {
-            begin: regex.concat(/&?:/, regex.either(css.STATE_PSEUDO_CLASS_PATTERN), LOOKAHEAD_TAG_END),
+            begin: regex.concat(/&?:/, regex.either(css.STATE_PSEUDO_CLASS_PATTERN), /(?=[.#\s[:,(])/),
             'on:begin': (match, response) => {
               // Inspect only the preceding name, not the rest of the line.
               const input = match.input;
