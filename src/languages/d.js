@@ -204,12 +204,7 @@ export default function(hljs) {
    *
    * @type {Object}
    */
-  const D_HASHBANG_MODE = {
-    className: 'meta',
-    begin: '^#!',
-    end: '$',
-    relevance: 5
-  };
+  const D_HASHBANG_MODE = hljs.SHEBANG();
 
   /**
    * D special token sequence
@@ -217,10 +212,9 @@ export default function(hljs) {
    * @type {Object}
    */
   const D_SPECIAL_TOKEN_SEQUENCE_MODE = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: '#(line)',
-    end: '$',
-    relevance: 5
+    end: '$'
   };
 
   /**

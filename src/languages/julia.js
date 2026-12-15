@@ -399,7 +399,7 @@ export default function(hljs) {
   };
 
   const MACROCALL = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@' + VARIABLE_NAME_RE
   };
 

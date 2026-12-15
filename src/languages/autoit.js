@@ -77,7 +77,7 @@ export default function(hljs) {
   ] };
 
   const PREPROCESSOR = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: '#',
     end: '$',
     keywords: { keyword: DIRECTIVES },

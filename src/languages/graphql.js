@@ -58,7 +58,7 @@ export default function(hljs) {
         relevance: 0
       },
       {
-        scope: "meta",
+        scope: "meta.annotation",
         match: /@\w+/,
         excludeEnd: true
       },

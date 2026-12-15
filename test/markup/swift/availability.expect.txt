@@ -7,5 +7,5 @@
 <span class="hljs-keyword">#unavailable</span>()
 <span class="hljs-keyword">#unavailable</span>(<span class="hljs-keyword">iOS</span> <span class="hljs-number">15.0</span>, <span class="hljs-operator">*</span>)
 <span class="hljs-comment">// not a keyword</span>
-<span class="hljs-meta">@unavailable</span>()
-<span class="hljs-meta">@unavailable</span>(iOS <span class="hljs-number">15.0</span>, <span class="hljs-operator">*</span>)
+<span class="hljs-meta annotation_">@unavailable</span>()
+<span class="hljs-meta annotation_">@unavailable</span>(iOS <span class="hljs-number">15.0</span>, <span class="hljs-operator">*</span>)

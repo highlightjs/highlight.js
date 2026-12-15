@@ -6,14 +6,14 @@
   <span class="hljs-built_in">date</span> beg;
   <span class="hljs-built_in">date</span> end;
 
-  <span class="hljs-meta">#define.CurrentVersion(5)</span>
+  <span class="hljs-meta preprocessor_">#define.CurrentVersion(5)</span>
 
-  <span class="hljs-meta">#localmacro.CurrentList</span>
+  <span class="hljs-meta preprocessor_">#localmacro.CurrentList</span>
     currencies,
     actual,
     beg,
     end
-  <span class="hljs-meta">#endmacro</span>
+  <span class="hljs-meta preprocessor_">#endmacro</span>
 }
 
 <span class="hljs-keyword">public</span> <span class="hljs-built_in">boolean</span> unpack(<span class="hljs-built_in">container</span> packedClass) {
@@ -22,8 +22,8 @@
   Integer         version    = runbase::getVersion(packedClass);
 
   <span class="hljs-keyword">switch</span> (version) {
-    <span class="hljs-keyword">case</span> <span class="hljs-meta">#CurrentVersion:</span>
-      [version, <span class="hljs-meta">#CurrentList] = packedClass;</span>
+    <span class="hljs-keyword">case</span> <span class="hljs-meta preprocessor_">#CurrentVersion:</span>
+      [version, <span class="hljs-meta preprocessor_">#CurrentList] = packedClass;</span>
       <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     <span class="hljs-literal">default</span>:
       <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;

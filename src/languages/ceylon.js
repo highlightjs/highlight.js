@@ -130,7 +130,7 @@ export default function(hljs) {
       hljs.COMMENT('/\\*', '\\*/', { contains: [ 'self' ] }),
       {
         // compiler annotation
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: '@[a-z]\\w*(?::"[^"]*")?'
       }
     ].concat(EXPRESSIONS)

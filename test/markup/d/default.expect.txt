@@ -1,4 +1,4 @@
-<span class="hljs-meta">#!/usr/bin/rdmd</span>
+<span class="hljs-meta shebang_">#!/usr/bin/rdmd</span>
 <span class="hljs-comment">// Computes average line length for standard input.</span>
 <span class="hljs-keyword">import</span> std.stdio;
 
@@ -23,7 +23,7 @@ amet
 elit.&quot;</span>;
 <span class="hljs-keyword">enum</span> hex = <span class="hljs-string">x&quot;66 6f 6f&quot;</span>;   <span class="hljs-comment">// same as &quot;foo&quot;</span>
 
-<span class="hljs-meta">#line 5</span>
+<span class="hljs-meta preprocessor_">#line 5</span>
 
 <span class="hljs-comment">// float literals</span>
 <span class="hljs-keyword">enum</span> f = [<span class="hljs-number">3.14f</span>, .<span class="hljs-number">1</span>, <span class="hljs-number">1.</span>, <span class="hljs-number">1e100</span>, <span class="hljs-number">0xc0de.01p+100</span>];

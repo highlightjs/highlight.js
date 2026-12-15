@@ -45,7 +45,7 @@ ____</span>
 
 another quote:
 
-<span class="hljs-meta">[quote, Sir Arthur Conan Doyle, The Adventures of Sherlock Holmes]</span>
+<span class="hljs-meta annotation_">[quote, Sir Arthur Conan Doyle, The Adventures of Sherlock Holmes]</span>
 <span class="hljs-quote">____
 When you have eliminated all which is impossible, then whatever remains, however improbable, must be the truth.
 ____</span>

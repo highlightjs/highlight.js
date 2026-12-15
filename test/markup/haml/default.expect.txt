@@ -1,4 +1,4 @@
-<span class="hljs-meta">!!! XML</span>
+<span class="hljs-meta processing_">!!! XML</span>
 <span class="hljs-tag">%<span class="hljs-selector-tag">html</span></span>
 <span class="hljs-tag">  %<span class="hljs-selector-tag">body</span></span>
 <span class="hljs-tag">    %<span class="hljs-selector-tag">h1</span><span class="hljs-selector-class">.jumbo</span>{<span class="hljs-attr">:id</span>=&gt;<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-attr">:style</span>=&gt;<span class="hljs-string">&#x27;font-weight: normal&#x27;</span>, <span class="hljs-attr">:title</span>=&gt;title}</span> highlight.js

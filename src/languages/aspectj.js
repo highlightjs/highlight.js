@@ -221,7 +221,7 @@ export default function(hljs) {
       hljs.C_NUMBER_MODE,
       {
         // annotation is also used in this language
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: /@[A-Za-z]+/
       }
     ]
