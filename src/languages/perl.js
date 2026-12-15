@@ -455,9 +455,9 @@ export default function(hljs) {
       ]
     },
     {
-      className: 'function',
+      scope: 'function',
       beginKeywords: 'sub method',
-      end: '(\\s*\\(.*?\\))?[;{]',
+      end: /(?:\([^()\n]*\))?[;{]/,
       excludeEnd: true,
       relevance: 5,
       contains: [ hljs.TITLE_MODE, ATTR ]
