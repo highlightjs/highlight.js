@@ -1,4 +1,5 @@
 .icon {
   background: url(icon.svg);
   mask: data-uri("mask.svg");
+  background: myurl(nope);
 }

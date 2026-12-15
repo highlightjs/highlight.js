@@ -64,7 +64,7 @@ export default function(hljs) {
     modes.CSS_NUMBER_MODE, // fixme: it does not include dot for numbers like .5em :(
     {
       begin: [
-        /url|data-uri/,
+        /\b(?:url|data-uri)\b/,
         /\(/
       ],
       beginScope: { 1: 'built_in' },

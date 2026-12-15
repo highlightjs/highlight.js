@@ -1,4 +1,5 @@
 <span class="hljs-selector-class">.icon</span> {
   <span class="hljs-attribute">background</span>: <span class="hljs-built_in">url</span>(<span class="hljs-string">icon.svg</span>);
   <span class="hljs-attribute">mask</span>: <span class="hljs-built_in">data-uri</span>(<span class="hljs-string">&quot;mask.svg&quot;</span>);
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">myurl</span>(nope);
 }
