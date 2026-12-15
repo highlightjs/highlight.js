@@ -1,0 +1,5 @@
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">read</span>(<span class="hljs-params">{ <span class="hljs-comment">/* a } inside a comment */</span> value }</span>) {
+  <span class="hljs-keyword">return</span> value;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">split</span>(<span class="hljs-params">{ separator = <span class="hljs-comment">/* default */</span> <span class="hljs-regexp">/\//</span>, limit = size++ / <span class="hljs-number">2</span> / <span class="hljs-number">3</span> }</span>) {}

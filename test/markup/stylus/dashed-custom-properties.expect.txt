@@ -1,0 +1,7 @@
+<span class="hljs-selector-class">.badge</span> {
+  <span class="hljs-attr">--3d</span>: red;
+  <span class="hljs-attr">---brand</span>: green;
+  <span class="hljs-attr">--brand</span>: blue;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--3d, <span class="hljs-built_in">var</span>(---brand, <span class="hljs-built_in">var</span>(--brand)));
+  <span class="hljs-attribute">margin</span>: -<span class="hljs-number">10px</span> <span class="hljs-number">20px</span>;
+}

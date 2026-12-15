@@ -61,7 +61,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | COBOL                   | cobol, standard-cobol  | [highlightjs-cobol](https://github.com/otterkit/highlightjs-cobol) |
 | CODEOWNERS              | codeowners             | [highlightjs-codeowners](https://github.com/highlightjs/highlightjs-codeowners) |
 | CoffeeScript            | coffeescript, coffee, cson, iced | |
-| Coq                     | coq                    |         |
+| Rocq                    | coq, rocq              |         |
 | CpcdosC+                | cpc                    | [highlightjs-cpcdos](https://github.com/SPinti-Software/highlightjs-cpcdos) |
 | Crmsh                   | crmsh, crm, pcmk       |         |
 | Crystal                 | crystal, cr            |         |
@@ -250,6 +250,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Roboconf                | roboconf, graph, instances |         |
 | Robot Framework         | robot, rf              | [highlightjs-robot](https://github.com/highlightjs/highlightjs-robot) |
 | RPM spec files          | rpm-specfile, rpm, spec, rpm-spec, specfile | [highlightjs-rpm-specfile](https://github.com/highlightjs/highlightjs-rpm-specfile) |
+| RQL (RavenDB Query Language) | rql | [highlightjs-rql](https://github.com/ravendb/highlightjs-rql) |
 | Ruby                    | ruby, rb, gemspec, podspec, thor, irb | |
 | Rust                    | rust, rs               |         |
 | RVT Script              | rvt, rvt-script        | [highlightjs-rvt-script](https://github.com/Sopitive/highlightjs-rvt-script) |
@@ -299,11 +300,12 @@ The table below shows the full list of languages (and corresponding classes/alia
 | VBScript                | vbscript, vbs          |         |
 | VBScript in HTML        | vbscript-html          |         |
 | Verilog                 | verilog, v, sv, svh    |         |
-| Verse                   | verse                  | [highlightjs-verse](https://github.com/simnJS/highlightjs-verse) |
+| Verse                   | verse                  | [highlightjs-verse](https://github.com/vukefn/highlightjs-verse) |
 | Veryl                   | veryl                  | [highlightjs-veryl](https://github.com/veryl-lang/veryl/tree/master/support/highlightjs) |
 | VHDL                    | vhdl                   |         |
 | Vim Script              | vim                    |         |
 | VoltScript              | voltscript, vss, lotusscript, lss | [highlightjs-voltscript](https://github.com/HCL-TECH-SOFTWARE/highlightjs-voltscript) |
+| Wang                    | wang                   | [wang-highlighters](https://github.com/neko233-com/wang-highlighters#highlightjs) |
 | WebAssembly             | wasm                   |         |
 | WGSL                    | wgsl                   | [highlightjs-wgsl](https://github.com/highlightjs/highlightjs-wgsl) |
 | Why3                    | whyml, mlw             | [highlightjs-why3](https://github.com/JGalego/highlightjs-why3) |

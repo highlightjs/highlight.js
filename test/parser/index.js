@@ -5,6 +5,7 @@ const should = require('should');
 describe('hljs', function() {
   require('./look-ahead-end-matchers');
   require('./resume-scan');
+  require('./markdown-links');
   require('./reuse-endsWithParent');
   require('./should-not-destroyData');
   require('./compiler-extensions');
@@ -13,4 +14,7 @@ describe('hljs', function() {
   require('./blank-lines-backtracking');
   require('./csharp-type-parameters-backtracking');
   require('./yaml-anchor-lookback');
+  require('./oxygene-raw-string-backtracking');
+  require('./redos-4529-backtracking');
+  require('./yaml-key-backtracking');
 });

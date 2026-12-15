@@ -62,14 +62,7 @@ export default function(hljs) {
     STRING_MODE("'"),
     STRING_MODE('"'),
     modes.CSS_NUMBER_MODE, // fixme: it does not include dot for numbers like .5em :(
-    {
-      begin: '(url|data-uri)\\(',
-      starts: {
-        className: 'string',
-        end: '[\\)\\n]',
-        excludeEnd: true
-      }
-    },
+    modes.URL_FUNCTION,
     modes.UNICODE_RANGE,
     modes.HEXCOLOR,
     PARENS_MODE,
@@ -88,6 +81,14 @@ export default function(hljs) {
     modes.FUNCTION_DISPATCH
   );
 
+  // Registered property descriptors are not ordinary Less rule names.
+  RULES.push({
+    begin: /@property(?=\s+--)/,
+    beginScope: 'keyword',
+    end: /\}/,
+    contains: VALUE_MODES
+  });
+
   // variable values and mixin call args (not @media): let identifiers win
   // over the number mode, e.g. the `preserve-3d` in `@x: preserve-3d;`
   const VALUE_WITH_RULESETS = VALUE_MODES.concat(modes.CSS_IDENTIFIER, {
@@ -101,6 +102,14 @@ export default function(hljs) {
     endsWithParent: true,
     contains: [ { beginKeywords: 'and not' } ].concat(VALUE_MODES) // using this form to override VALUE’s 'function' match
   };
+
+  RULES.push(css.SCOPE_AT_RULE(hljs, modes, {
+    lineComments: true,
+    selectorInterpolation: {
+      match: '@\\{' + IDENT_RE + '\\}',
+      scope: 'variable'
+    }
+  }));
 
   // Property values open PARENS_MODE for function args. That mode is shared
   // with @media via VALUE_MODES, so use a separate paren mode here and do not
@@ -117,15 +126,24 @@ export default function(hljs) {
   PROPERTY_VALUE_MODES.push(modes.CSS_IDENTIFIER);
   PROPERTY_VALUE_PARENS.contains = PROPERTY_VALUE_MODES;
 
+  RULES.push(css.COUNTER_STYLE_AT_RULE(hljs, modes, { lineComments: true }));
+
   /* Rule-Level Modes */
 
   const RULE_MODE = {
     begin: INTERP_IDENT_RE + '\\s*:',
     returnBegin: true,
     end: /[;}]/,
-    relevance: 0,
     contains: [
       { begin: /-(webkit|moz|ms|o)-/ },
+      {
+        scope: 'attr',
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=\s*:)/),
+        starts: {
+          endsWithParent: true,
+          contains: PROPERTY_VALUE_MODES
+        }
+      },
       modes.CSS_VARIABLE,
       {
         className: 'attribute',
@@ -143,7 +161,9 @@ export default function(hljs) {
 
   const AT_RULE_MODE = {
     className: 'keyword',
-    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace|page|viewport|host)\\b',
+    // Match @layer directives, excluding Less variable declarations
+    // (@layer: ...) and detached ruleset calls (@layer()).
+    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace|page|viewport|host|layer(?!\\s*[:(])(?=[\\s;{]|/\\*|$))\\b',
     starts: {
       end: '[;{}]',
       keywords: AT_KEYWORDS,
@@ -238,6 +258,7 @@ export default function(hljs) {
     hljs.C_LINE_COMMENT_MODE,
     hljs.C_BLOCK_COMMENT_MODE,
     AT_RULE_MODE,
+    css.FONT_FEATURE_AT_RULE(hljs),
     VAR_RULE_MODE,
     PSEUDO_SELECTOR_MODE,
     RULE_MODE,

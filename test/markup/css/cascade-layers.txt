@@ -1,0 +1,5 @@
+@layer reset, components;
+@layer components.theme {
+  .card { color: red; }
+}
+@layer { .plain { color: blue; } }

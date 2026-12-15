@@ -47,7 +47,10 @@ export default function(hljs) {
         nextChar === "<" ||
         // the , gives away that this is not HTML
         // `<T, A extends keyof T, V>`
-        nextChar === ","
+        nextChar === "," ||
+        // the [ gives away that this is a type assertion, not HTML
+        // `<string[]>`
+        nextChar === "["
         ) {
         response.ignoreMatch();
         return;
@@ -227,6 +230,7 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE
     ]
   };
+  const VALUE_START_RE = '(' + hljs.RE_STARTERS_RE + '|\\b(case|return|throw)\\b)\\s*';
   const SUBST_INTERNALS = [
     hljs.APOS_STRING_MODE,
     hljs.QUOTE_STRING_MODE,
@@ -249,7 +253,15 @@ export default function(hljs) {
       end: /\}/,
       keywords: KEYWORDS,
       contains: [
-        "self"
+        "self",
+        COMMENT,
+        { match: /\+\+|--/, skip: true }, // a slash after a postfix operator is division
+        { // A regexp in value position can itself contain // or /*.
+          begin: regex.concat(VALUE_START_RE, /(?=\/)/),
+          end: /(?=\S)/,
+          keywords: 'return throw case',
+          contains: [COMMENT, hljs.inherit(hljs.REGEXP_MODE, { endsParent: true })]
+        }
       ].concat(SUBST_INTERNALS)
     });
   const SUBST_AND_COMMENTS = [].concat(COMMENT, SUBST.contains);
@@ -484,7 +496,7 @@ export default function(hljs) {
       },
       FUNCTION_VARIABLE,
       { // "value" container
-        begin: '(' + hljs.RE_STARTERS_RE + '|\\b(case|return|throw)\\b)\\s*',
+        begin: VALUE_START_RE,
         keywords: 'return throw case',
         relevance: 0,
         contains: [

@@ -1,0 +1,28 @@
+namespace DoubleQuotedStrings;
+
+interface
+
+type
+  Demo = public static class
+  public
+    method Run;
+  end;
+
+implementation
+
+method Demo.Run;
+begin
+  var lPlain := "a double quoted string";
+  var lDoubled := "she said ""hello"" twice";
+  var lEmpty := "";
+  var lApostrophe := 'it''s single quoted';
+  var lHashInside := "a # here is not a char literal";
+  var lMixed := "double" + 'single';
+
+  var lMultiLine := "double quoted strings may
+contain line breaks";
+
+  writeLn(lPlain + lDoubled + lEmpty + lApostrophe + lHashInside + lMixed + lMultiLine);
+end;
+
+end.

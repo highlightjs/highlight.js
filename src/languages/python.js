@@ -8,6 +8,15 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
+  const IMPORT_FROM = regex.concat(
+    /[ \t]*/,
+    regex.either(
+      regex.concat(/(?:\.[ \t]*)*/, MODULE_PATH, /[ \t]+/),
+      /(?:\.[ \t]*)+/
+    ),
+    /import\b/
+  );
   const RESERVED_WORDS = [
     'and',
     'as',
@@ -159,8 +168,16 @@ export default function(hljs) {
   };
 
   const PROMPT = {
-    className: 'meta',
-    begin: /^(>>>|\.\.\.) /
+    variants: [
+      {
+        match: [/^[ \t]{0,40}/, />>> /],
+        scope: { 2: 'meta' }
+      },
+      {
+        match: /^\.\.\. /,
+        scope: 'meta'
+      }
+    ]
   };
 
   const SUBST = {
@@ -171,9 +188,51 @@ export default function(hljs) {
     illegal: /#/
   };
 
+  // format spec after ':' in a replacement field, may hold nested fields
+  const FORMAT_SPEC = {
+    begin: /:/,
+    end: /(?=\})/,
+    contains: []
+  };
+
+  // dict or set literal inside an expression, not a replacement field
+  const BRACES = {
+    begin: /\{/,
+    end: /\}/,
+    keywords: KEYWORDS,
+    contains: []
+  };
+
+  // calls, grouping, slices, and subscripts. A ':' inside these is not a
+  // format spec (walrus, lambda, slice).
+  const PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: []
+  };
+  const BRACKETS = {
+    begin: /\[/,
+    end: /\]/,
+    keywords: KEYWORDS,
+    contains: []
+  };
+
   const LITERAL_BRACKET = {
     begin: /\{\{/,
     relevance: 0
+  };
+
+  // a backslash never escapes `{` in f-strings and t-strings: in `rf"\{x}"`
+  // (or `f"\{x}"`) the brace still opens a replacement field
+  const FSTRING_ESCAPE = {
+    begin: /\\[^{]/
+  };
+
+  // `\N{NAME}` is a named Unicode escape, not a replacement field
+  // (non-raw strings only)
+  const NAMED_UNICODE_ESCAPE = {
+    begin: /\\N\{[^{}\n]*\}/
   };
 
   const STRING = {
@@ -199,20 +258,42 @@ export default function(hljs) {
         relevance: 10
       },
       {
-        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])'''/,
+        begin: /[fFtT]'''/,
         end: /'''/,
         contains: [
-          hljs.BACKSLASH_ESCAPE,
+          NAMED_UNICODE_ESCAPE,
+          FSTRING_ESCAPE,
           PROMPT,
           LITERAL_BRACKET,
           SUBST
         ]
       },
       {
-        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])"""/,
+        begin: /[fFtT]"""/,
         end: /"""/,
         contains: [
-          hljs.BACKSLASH_ESCAPE,
+          NAMED_UNICODE_ESCAPE,
+          FSTRING_ESCAPE,
+          PROMPT,
+          LITERAL_BRACKET,
+          SUBST
+        ]
+      },
+      {
+        begin: /([fFtT][rR]|[rR][fFtT])'''/,
+        end: /'''/,
+        contains: [
+          FSTRING_ESCAPE,
+          PROMPT,
+          LITERAL_BRACKET,
+          SUBST
+        ]
+      },
+      {
+        begin: /([fFtT][rR]|[rR][fFtT])"""/,
+        end: /"""/,
+        contains: [
+          FSTRING_ESCAPE,
           PROMPT,
           LITERAL_BRACKET,
           SUBST
@@ -237,19 +318,39 @@ export default function(hljs) {
         end: /"/
       },
       {
-        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])'/,
+        begin: /[fFtT]'/,
         end: /'/,
         contains: [
-          hljs.BACKSLASH_ESCAPE,
+          NAMED_UNICODE_ESCAPE,
+          FSTRING_ESCAPE,
           LITERAL_BRACKET,
           SUBST
         ]
       },
       {
-        begin: /([fFtT][rR]|[rR][fFtT]|[fFtT])"/,
+        begin: /[fFtT]"/,
         end: /"/,
         contains: [
-          hljs.BACKSLASH_ESCAPE,
+          NAMED_UNICODE_ESCAPE,
+          FSTRING_ESCAPE,
+          LITERAL_BRACKET,
+          SUBST
+        ]
+      },
+      {
+        begin: /([fFtT][rR]|[rR][fFtT])'/,
+        end: /'/,
+        contains: [
+          FSTRING_ESCAPE,
+          LITERAL_BRACKET,
+          SUBST
+        ]
+      },
+      {
+        begin: /([fFtT][rR]|[rR][fFtT])"/,
+        end: /"/,
+        contains: [
+          FSTRING_ESCAPE,
           LITERAL_BRACKET,
           SUBST
         ]
@@ -357,7 +458,15 @@ export default function(hljs) {
       }
     ]
   };
+  FORMAT_SPEC.contains = [ SUBST, NUMBER ];
+  PARENS.contains = [ 'self', BRACKETS, BRACES, STRING, NUMBER, PROMPT ];
+  BRACKETS.contains = [ 'self', PARENS, BRACES, STRING, NUMBER, PROMPT ];
+  BRACES.contains = [ 'self', PARENS, BRACKETS, STRING, NUMBER, PROMPT ];
   SUBST.contains = [
+    FORMAT_SPEC,
+    PARENS,
+    BRACKETS,
+    BRACES,
     STRING,
     NUMBER,
     PROMPT
@@ -389,8 +498,12 @@ export default function(hljs) {
       },
       { match: /\bor\b/, scope: "keyword" },
       {
-        // convert this to negative lookbehind in v12
-        beginKeywords: "from import",
+        // Only enter import mode for `from` followed by a module and `import`.
+        // Leave `yield from` and `raise ... from` in expression mode.
+        begin: regex.either(
+          /\bimport\b/,
+          regex.concat(/\bfrom\b/, regex.lookahead(IMPORT_FROM))
+        ),
         end: /$/,
         keywords: "from import as",
         contains: [ hljs.HASH_COMMENT_MODE ]

@@ -1,0 +1,15 @@
+.edge {
+  --edge: bottom;
+  --span: span-all;
+  --label: "bottom; color: red";
+  --width: 2px; /* keep this comment */
+  color: red;
+  bottom: 0;
+}
+
+.edge-multiline {
+  --edge
+: bottom; color: red;
+  --span
+  : span-all; width: 2px;
+}

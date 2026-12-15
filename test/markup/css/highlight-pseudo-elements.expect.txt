@@ -1,0 +1,6 @@
+<span class="hljs-selector-class">.note</span><span class="hljs-selector-pseudo">::highlight</span>(search-hit) { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-pseudo">::target-text</span> { <span class="hljs-attribute">color</span>: blue; }
+<span class="hljs-selector-pseudo">::search-text</span><span class="hljs-selector-pseudo">:current</span> { <span class="hljs-attribute">color</span>: green; }
+<span class="hljs-selector-pseudo">::spelling-error</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-pseudo">::grammar-error</span> { <span class="hljs-attribute">color</span>: green; }
+<span class="hljs-selector-pseudo">::selection</span> { <span class="hljs-attribute">color</span>: black; }

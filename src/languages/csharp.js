@@ -372,7 +372,7 @@ export default function(hljs) {
         scope: 'function',
         // a method's own type parameters never nest, so `<[^<>=]+>` stops at the
         // first '>': in `Task<int> Run<T>(` the name is `Run`, not `Task`
-        begin: '(' + TYPE_IDENT_RE + '\\s+)+' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
+        begin: '\\b(' + TYPE_IDENT_RE + '\\s+){1,10}' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
         returnBegin: true,
         end: /\s*[{;=]/,
         excludeEnd: true,

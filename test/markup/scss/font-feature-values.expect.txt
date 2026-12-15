@@ -1,0 +1,8 @@
+<span class="hljs-keyword">@font-feature-values</span> <span class="hljs-string">&quot;Reader Sans&quot;</span> <span class="hljs-comment">/* family */</span> {
+  <span class="hljs-keyword">@annotation</span> { circled: <span class="hljs-number">1</span>; }
+  <span class="hljs-keyword">@character-variant</span> { serif-alt: <span class="hljs-number">2</span>; }
+  <span class="hljs-keyword">@ornaments</span> { ornate: <span class="hljs-number">3</span>; }
+  <span class="hljs-keyword">@styleset</span> { editorial: <span class="hljs-number">4</span>; }
+  <span class="hljs-keyword">@stylistic</span> { alternate: <span class="hljs-number">5</span>; }
+  <span class="hljs-keyword">@swash</span> { flourish: <span class="hljs-number">6</span>; }
+}
