@@ -263,7 +263,7 @@ export default function(hljs) {
   };
   const ATTR = {
     scope: 'attr',
-    match: /\s+:\s*\w+(\s*\(.*?\))?/,
+    match: /\s:\s*\w+(\s*\(.*?\))?/,
   };
   const VAR = {
     scope: 'variable',
@@ -409,7 +409,7 @@ export default function(hljs) {
           relevance: 0
         },
         {
-          begin: '-?\\w+\\s*=>',
+          begin: '-?\\b\\w+\\s*=>',
           relevance: 0
         }
       ]
@@ -455,9 +455,9 @@ export default function(hljs) {
       ]
     },
     {
-      className: 'function',
+      scope: 'function',
       beginKeywords: 'sub method',
-      end: '(\\s*\\(.*?\\))?[;{]',
+      end: /(?:\([^()\n]*\))?[;{]/,
       excludeEnd: true,
       relevance: 5,
       contains: [ hljs.TITLE_MODE, ATTR ]

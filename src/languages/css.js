@@ -31,6 +31,7 @@ export default function(hljs) {
       keyframePosition: "selector-tag" },
     contains: [
       modes.BLOCK_COMMENT,
+      css.COUNTER_STYLE_AT_RULE(hljs, modes),
       VENDOR_PREFIX,
       // to recognize keyframe 40% etc which are outside the scope of our
       // attribute value mode
@@ -78,35 +79,17 @@ export default function(hljs) {
           modes.CSS_NUMBER_MODE,
           modes.UNICODE_RANGE,
           ...STRINGS,
-          // needed to highlight these as strings and to avoid issues with
-          // illegal characters that might be inside urls that would trigger the
-          // languages illegal stack
-          {
-            begin: /(url|data-uri)\(/,
-            end: /\)/,
-            relevance: 0, // from keywords
-            keywords: { built_in: "url data-uri" },
-            contains: [
-              ...STRINGS,
-              {
-                className: "string",
-                // any character other than `)` as in `url()` will be the start
-                // of a string, which ends with `)` (from the parent mode)
-                begin: /[^)]/,
-                endsWithParent: true,
-                excludeEnd: true
-              }
-            ]
-          },
+          // Swallow URL tokens before illegal `=`, `'`, or `$` can see them.
+          modes.URL_FUNCTION,
           modes.FUNCTION_DISPATCH,
           // after functions, so `var`/`calc` stay built_in; see CSS_IDENTIFIER
           modes.CSS_IDENTIFIER
         ]
       },
+      css.SCOPE_AT_RULE(hljs, modes),
       {
         begin: regex.lookahead(/@/),
         end: '[{;]',
-        relevance: 0,
         illegal: /:/, // break on Less variables @var: ...
         contains: [
           {
@@ -114,16 +97,22 @@ export default function(hljs) {
             begin: AT_PROPERTY_RE
           },
           {
-            begin: /\s/,
+            // Prelude starts at whitespace, `(`, or a comment — not `:`, so
+            // `@supports:` still hits illegal and stays a Less variable.
+            begin: /(?=[\s(/])/,
             endsWithParent: true,
             excludeEnd: true,
-            relevance: 0,
             keywords: {
               $pattern: /[a-z-]+/,
               keyword: AT_MODIFIERS,
               attribute: css.MEDIA_FEATURES.join(" ")
             },
             contains: [
+              modes.BLOCK_COMMENT,
+              {
+                match: /\bselector(?=\()/,
+                scope: 'built_in'
+              },
               {
                 begin: /[a-z-]+(?=:)/,
                 className: "attribute"

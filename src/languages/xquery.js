@@ -10,7 +10,8 @@ Audit: 2020
 */
 
 /** @type LanguageFn */
-export default function(_hljs) {
+export default function(hljs) {
+  const regex = hljs.regex;
   // see https://www.w3.org/TR/xquery/#id-terminal-delimitation
   const KEYWORDS = [
     "module",
@@ -312,8 +313,16 @@ export default function(_hljs) {
   };
 
   // mocha: direct_method
+  // XQuery escapes a quote by doubling it. The two alternatives do not overlap
+  // with the closer, and neither can cross a newline, so this stays linear.
+  const ATTR_VALUE = regex.either(
+    /"(?:[^"\n]|"")*"/,
+    /'(?:[^'\n]|'')*'/
+  );
+  // Optional space around `=` (`y = "2"`). The name class stops at space and `=`.
+  const ATTR = regex.concat(/\s+[^\s=>"'/]+/, /\s*=\s*/, ATTR_VALUE);
   const DIRECT = {
-    begin: /<([\w._:-]+)(\s+\S*=('|").*('|"))?>/,
+    begin: regex.concat(/<[\w._:-]+/, regex.anyNumberOfTimes(ATTR), /\s*>/),
     end: /(\/[\w._:-]+>)/,
     subLanguage: 'xml',
     contains: [

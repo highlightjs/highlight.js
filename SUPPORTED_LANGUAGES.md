@@ -300,11 +300,12 @@ The table below shows the full list of languages (and corresponding classes/alia
 | VBScript                | vbscript, vbs          |         |
 | VBScript in HTML        | vbscript-html          |         |
 | Verilog                 | verilog, v, sv, svh    |         |
-| Verse                   | verse                  | [highlightjs-verse](https://github.com/simnJS/highlightjs-verse) |
+| Verse                   | verse                  | [highlightjs-verse](https://github.com/vukefn/highlightjs-verse) |
 | Veryl                   | veryl                  | [highlightjs-veryl](https://github.com/veryl-lang/veryl/tree/master/support/highlightjs) |
 | VHDL                    | vhdl                   |         |
 | Vim Script              | vim                    |         |
 | VoltScript              | voltscript, vss, lotusscript, lss | [highlightjs-voltscript](https://github.com/HCL-TECH-SOFTWARE/highlightjs-voltscript) |
+| Wang                    | wang                   | [wang-highlighters](https://github.com/neko233-com/wang-highlighters#highlightjs) |
 | WebAssembly             | wasm                   |         |
 | WGSL                    | wgsl                   | [highlightjs-wgsl](https://github.com/highlightjs/highlightjs-wgsl) |
 | Why3                    | whyml, mlw             | [highlightjs-why3](https://github.com/JGalego/highlightjs-why3) |
