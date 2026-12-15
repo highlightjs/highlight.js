@@ -6,3 +6,10 @@
   background: data-uri('image/jpeg;base64', '../data/image.jpg');
   background: myurl(nope);
 }
+
+.a {
+  background: url(oops
+}
+.b {
+  color: red;
+}
