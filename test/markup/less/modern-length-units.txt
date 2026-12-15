@@ -1,0 +1,16 @@
+.small { margin: 1svw 2svh 3svi 4svb; padding: 5svmin 6svmax; }
+.large { margin: 1lvw 2lvh 3lvi 4lvb; padding: 5lvmin 6lvmax; }
+.dynamic { margin: 1dvw 2dvh 3dvi 4dvb; padding: 5dvmin 6dvmax; }
+.logical { margin: 1vi 2vb; }
+.container { margin: 1cqw 2cqh 3cqi 4cqb; padding: 5cqmin 6cqmax; }
+.legacy {
+  margin: 1% 2em 3ex 4ch 5rem;
+  padding: 1vw 2vh 3vmin 4vmax;
+  border-width: 1cm 2mm 3in 4pt 5pc 6px;
+  transform: rotate(1deg) skew(2grad) rotate(3rad) rotate(4turn);
+  transition-duration: 1s 150ms;
+  width: 1Hz 2kHz;
+  height: 1dpi 2dpcm 3dppx;
+}
+.subtract { width: (12px-4px); }
+.suffix { width: 12dvh-extra; height: 12cqi-extra; }

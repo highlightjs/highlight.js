@@ -85,6 +85,7 @@ export default function(hljs) {
           hljs.QUOTE_STRING_MODE,
           hljs.APOS_STRING_MODE,
           modes.IMPORTANT,
+          modes.URL_FUNCTION,
           modes.FUNCTION_DISPATCH,
           // property values only; @media uses its own number mode
           modes.CSS_IDENTIFIER
