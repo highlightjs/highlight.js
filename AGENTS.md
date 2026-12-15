@@ -152,6 +152,7 @@ Same idea applies to “after `:` type” rules, `class`/`enum` titles, etc. See
 - Prefer regex literals or template strings; hljs accepts string patterns without `new RegExp(...)`.
 - Prefer `regex.concat(...)` when joining lookarounds and `IDENT_RE`-style fragments.
 - Mirror style in nearby grammars (e.g. `src/languages/lib/java.js` number variants use template strings, not `new RegExp`).
+- **Do not match `\f` (form feed, U+000C) or `\v` (vertical tab, U+000B)** in grammar regexes. They are legal white space in some languages (e.g. C17 §6.4.1), but are effectively extinct in real source and are **not welcome** here. Use `[ \t]` for horizontal whitespace, or `\s` when spanning line endings is genuinely intended. Engine-side normalization of these characters before highlighting is tracked in #4686.
 
 ## Running tests
 
@@ -194,3 +195,9 @@ Notes:
 unless you are already editing that exact line for a real change. Do not open
 cleanup-only commits or block reviews on trailing spaces. Prefer leaving
 historical noise alone over drive-by whitespace diffs.
+
+### Do not edit `CHANGES.md` in PRs
+
+PRs should **not** modify `CHANGES.md`. Maintainers update `CHANGES.md` at
+release time (see `MAINTAINERS_GUIDE.md`). When reviewing PRs that touch
+`CHANGES.md`, revert or ask to remove the `CHANGES.md` diff before merging.
