@@ -414,8 +414,8 @@ export default function(hljs) {
   //   https://learn.microsoft.com/en-us/cpp/c-language/c-keywords
   // Single-underscore aliases (`_stdcall`) and `__declspec` arguments
   // (`dllexport`) are omitted; those collide with ordinary identifiers.
-  // `__builtin_*` is omitted on purpose. C++-only names (`__try`, `__super`,
-  // …) live in cpp.js.
+  // `__builtin_*` is omitted on purpose. C++-only names (`__super`,
+  // `__thiscall`, `__uuidof`) live in cpp.js.
   const C_COMPILER_EXTENSIONS = [
     "__alignof__",
     "__asm__",
@@ -424,8 +424,10 @@ export default function(hljs) {
     "__cdecl",
     "__const__",
     "__declspec",
+    "__except",
     "__extension__",
     "__fastcall",
+    "__finally",
     "__forceinline",
     "__inline",
     "__inline__",
@@ -433,9 +435,12 @@ export default function(hljs) {
     "__int32",
     "__int64",
     "__int8",
+    "__leave",
+    "__pragma",
     "__restrict",
     "__restrict__",
     "__stdcall",
+    "__try",
     "__typeof__",
     "__vectorcall",
     "__volatile__"

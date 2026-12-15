@@ -21,9 +21,12 @@ __int8 a8;
 __int16 a16;
 __int32 a32;
 __int64 a64;
+__pragma(warning(push))
+__try {
+} __except(1) {
+}
 __try {
   __leave;
-} __except(1) {
 } __finally {
 }
 auto id = __uuidof(Widget);

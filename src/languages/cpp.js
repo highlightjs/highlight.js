@@ -505,9 +505,9 @@ export default function(hljs) {
   // Shared names are the same set as c.js: GCC/Clang spellings from Vim's
   // opt-in `c_gnu` set, plus common MSVC extensions from
   // https://learn.microsoft.com/en-us/cpp/cpp/keywords-cpp
-  // C++-only additions are SEH (`__try` / `__except` / `__finally` / `__leave`)
-  // and `__super`, `__thiscall`, `__uuidof`. Single-underscore aliases and
-  // `__declspec` arguments are omitted. `__builtin_*` is omitted on purpose.
+  // C++-only additions are `__super`, `__thiscall`, and `__uuidof`.
+  // Single-underscore aliases and `__declspec` arguments are omitted.
+  // `__builtin_*` is omitted on purpose.
   const CPP_COMPILER_EXTENSIONS = [
     '__alignof__',
     '__asm__',
@@ -528,6 +528,7 @@ export default function(hljs) {
     '__int64',
     '__int8',
     '__leave',
+    '__pragma',
     '__restrict',
     '__restrict__',
     '__stdcall',

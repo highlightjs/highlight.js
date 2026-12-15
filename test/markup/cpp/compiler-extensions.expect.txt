@@ -21,9 +21,12 @@
 <span class="hljs-built_in">__int16</span> a16;
 <span class="hljs-built_in">__int32</span> a32;
 <span class="hljs-built_in">__int64</span> a64;
+<span class="hljs-built_in">__pragma</span>(<span class="hljs-built_in">warning</span>(push))
+<span class="hljs-built_in">__try</span> {
+} <span class="hljs-built_in">__except</span>(<span class="hljs-number">1</span>) {
+}
 <span class="hljs-built_in">__try</span> {
   <span class="hljs-built_in">__leave</span>;
-} <span class="hljs-built_in">__except</span>(<span class="hljs-number">1</span>) {
 } <span class="hljs-built_in">__finally</span> {
 }
 <span class="hljs-keyword">auto</span> id = <span class="hljs-built_in">__uuidof</span>(Widget);

@@ -20,6 +20,14 @@
 <span class="hljs-built_in">__int16</span> a16;
 <span class="hljs-built_in">__int32</span> a32;
 <span class="hljs-built_in">__int64</span> a64;
+<span class="hljs-built_in">__pragma</span>(warning(push))
+<span class="hljs-built_in">__try</span> {
+} <span class="hljs-built_in">__except</span>(<span class="hljs-number">1</span>) {
+}
+<span class="hljs-built_in">__try</span> {
+  <span class="hljs-built_in">__leave</span>;
+} <span class="hljs-built_in">__finally</span> {
+}
 
 __copy(__first, __last, __result);
 __n = __first;
