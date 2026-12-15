@@ -1,0 +1,1 @@
+BEGIN { suffix = "end"; print (/x/suffix) }
