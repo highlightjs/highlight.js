@@ -1,0 +1,13 @@
+@property --tone {
+  syntax: '<color> | <length>';
+  inherits: false;
+  initial-value: red;
+}
+
+@property --gap {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 2px;
+}
+
+.card { color: red; }

@@ -1,0 +1,31 @@
+@media (dynamic-range) {
+  .card { color: red; }
+}
+
+@media (dynamic-range: high) {
+  .card { color: blue; }
+}
+
+@media (prefers-reduced-data) {
+  .card { color: red; }
+}
+
+@media (prefers-reduced-data: reduce) {
+  .card { color: blue; }
+}
+
+@media (video-dynamic-range) {
+  .card { color: red; }
+}
+
+@media (video-dynamic-range: high) {
+  .card { color: blue; }
+}
+
+@media (forced-colors: active) {
+  .card { color: green; }
+}
+
+@media (video-dynamic-range-extra) {
+  .card { color: blue; }
+}

@@ -1,0 +1,9 @@
+@name: card;
+@scope: { color: red; padding: 7px; };
+
+.map { @scope [color]; }
+.call { @scope(); }
+
+@scope (.root-@{name}) to (#end-@{name}) {
+  .content { opacity: 1; }
+}

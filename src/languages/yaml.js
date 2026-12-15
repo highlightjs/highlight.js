@@ -33,15 +33,48 @@ export default function(hljs) {
     if (!NODE_START_BEFORE_RE.test(before)) response.ignoreMatch();
   };
 
+  // The bounded KEY run below can also start in the middle of a long plain
+  // scalar, so a run of key characters longer than the limit that ends in a
+  // colon would otherwise highlight its trailing slice as a key - a misleading
+  // suffix scope on invalid YAML. Reject such suffixes: the run of key
+  // characters ending at this colon (whatever precedes the match plus the
+  // match's own key characters) must fit inside the 1024-character limit.
+  // Bounded window probe: T key characters immediately before the match.
+  // The window is raw text, so leading indentation counts toward the budget
+  // too - a conservative bias of at most an indent's width near the limit.
+  // (A callback because grammars may not use look-behind; Safari.)
+  const KEY_RUN_CHAR_CLASS = '[\\w*@ :()\\./-]';
+  const runProbes = new Map(); // T -> RegExp; <= 1024 immutable entries, safe to share
+  const withinImplicitKeyLimit = (match, response) => {
+    const keyChars = match[0].length - 1; // the match is the key run plus its colon
+    const T = 1025 - keyChars;
+    if (match.index < T) return; // not enough room before the match to be too long
+    let probe = runProbes.get(T);
+    if (!probe) {
+      probe = new RegExp('^' + KEY_RUN_CHAR_CLASS + '{' + T + '}$');
+      runProbes.set(T, probe);
+    }
+    if (probe.test(match.input.slice(match.index - T, match.index))) {
+      response.ignoreMatch();
+    }
+  };
+
   // Define keys as starting with a word character
   // ...containing word chars, spaces, colons, forward-slashes, hyphens and periods
   // ...and ending with a colon followed immediately by a space, tab or newline.
   // The YAML spec allows for much more than this, but this covers most use-cases.
   const KEY = {
-    className: 'attr',
+    scope: 'attr',
     variants: [
       // added brackets support and special char support
-      { begin: /[\w*@][\w*@ :()\./-]*:(?=[ \t]|$)/ },
+      // Bounded on purpose: YAML caps an implicit key at 1024 characters
+      // (spec 1.2.2, sections 7.4.2 and 8.2.2). Unbounded, a long line with no
+      // key was rescanned to its end from every word - quadratic in the length
+      // of the line. See #4582.
+      {
+        begin: /[\w*@][\w*@ :()\./-]{0,1023}:(?=[ \t]|$)/,
+        'on:begin': withinImplicitKeyLimit
+      },
       { // double quoted keys - with brackets and special char support
         begin: /"[\w*@][\w*@ :()\./-]*":(?=[ \t]|$)/ },
       { // single quoted keys - with brackets and special char support

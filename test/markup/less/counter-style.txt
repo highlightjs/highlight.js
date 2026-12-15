@@ -1,0 +1,17 @@
+@counter-style: 7;
+
+@counter-style triangles /* marker */ {
+  system: fixed 1;
+  symbols: ">" ">>";
+  prefix: "(";
+  suffix: ") ";
+  negative: "-" "";
+  range: 1 2;
+  pad: 2 "0";
+  fallback: decimal;
+  speak-as: numbers;
+}
+
+@counter-style weight { system: additive; additive-symbols: 2 "B", 1 "A"; }
+@counter-style decorated { system: cyclic; symbols: "x"; suffix/* separator */: "{} "; fallback: decimal; }
+.list { list-style: triangles; }

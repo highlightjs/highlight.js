@@ -1,0 +1,9 @@
+<span class="hljs-variable">@name:</span> card;
+<span class="hljs-variable">@scope:</span> { <span class="hljs-attribute">color</span>: red; <span class="hljs-attribute">padding</span>: <span class="hljs-number">7px</span>; };
+
+<span class="hljs-selector-class">.map</span> { <span class="hljs-variable">@scope</span> [color]; }
+<span class="hljs-selector-class">.call</span> { <span class="hljs-variable">@scope</span>(); }
+
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-class">.root-</span><span class="hljs-variable">@{name}</span>) <span class="hljs-keyword">to</span> (<span class="hljs-selector-id">#end-</span><span class="hljs-variable">@{name}</span>) {
+  <span class="hljs-selector-class">.content</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
+}

@@ -1,0 +1,7 @@
+@property: red;
+.card { color: @property; }
+
+.demo {
+  @property: { color: blue; };
+  @property();
+}

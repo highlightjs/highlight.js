@@ -61,6 +61,16 @@ export default function(hljs) {
     built_in: ECMAScript.BUILT_INS.concat(LIVESCRIPT_BUILT_INS)
   };
   const JS_IDENT_RE = '[A-Za-z$_](?:-[0-9A-Za-z$_]|[0-9A-Za-z$_])*';
+  const BOUNDED_IDENT_RE = '(?:\\b[A-Za-z_]|\\$)(?:-[0-9A-Za-z$_]|[0-9A-Za-z$_]){0,63}';
+  // Quoted parens are string content, not nesting. Two call levels covers
+  // `(opts = defaults(config()))` without the old `\(.*\)` rescan.
+  // Exclude backslash from the plain class so only the escape branch consumes it.
+  const LS_STRING = '(?:"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\')';
+  const LS_ATOM = '(?:[^()\'"\\n]|' + LS_STRING + ')';
+  const parenGroup = (inner) => '\\((?:' + inner + ')*\\)';
+  const CALL1 = parenGroup(LS_ATOM);
+  const CALL2 = parenGroup(LS_ATOM + '|' + CALL1);
+  const PARAMS_RE = parenGroup(LS_ATOM + '|' + CALL2);
   const TITLE = hljs.inherit(hljs.TITLE_MODE, { begin: JS_IDENT_RE });
   const SUBST = {
     className: 'subst',
@@ -204,7 +214,7 @@ export default function(hljs) {
       hljs.HASH_COMMENT_MODE,
       SYMBOLS, // relevance booster
       {
-        className: 'function',
+        scope: 'function',
         contains: [
           TITLE,
           PARAMS
@@ -212,22 +222,22 @@ export default function(hljs) {
         returnBegin: true,
         variants: [
           {
-            begin: '(' + JS_IDENT_RE + '\\s*(?:=|:=)\\s*)?(\\(.*\\)\\s*)?\\B->\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?(' + PARAMS_RE + '\\s*)?\\B->\\*?',
             end: '->\\*?'
           },
           {
-            begin: '(' + JS_IDENT_RE + '\\s*(?:=|:=)\\s*)?!?(\\(.*\\)\\s*)?\\B[-~]{1,2}>\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?!?(' + PARAMS_RE + '\\s*)?\\B[-~]{1,2}>\\*?',
             end: '[-~]{1,2}>\\*?'
           },
           {
-            begin: '(' + JS_IDENT_RE + '\\s*(?:=|:=)\\s*)?(\\(.*\\)\\s*)?\\B!?[-~]{1,2}>\\*?',
+            begin: '(' + BOUNDED_IDENT_RE + '\\s*(?:=|:=)\\s*)?(' + PARAMS_RE + '\\s*)?\\B!?[-~]{1,2}>\\*?',
             end: '!?[-~]{1,2}>\\*?'
           }
         ]
       },
       CLASS_DEFINITION,
       {
-        begin: JS_IDENT_RE + ':',
+        begin: BOUNDED_IDENT_RE + ':',
         end: ':',
         returnBegin: true,
         returnEnd: true,

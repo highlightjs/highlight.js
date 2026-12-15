@@ -1,0 +1,15 @@
+@scope: 7;
+@scope-options: { color: red; };
+
+@scope (.article, :is(.feature, .maybe)) /* limit */ to (#end) {
+  .card { color: red; }
+}
+
+@scope /* keep */ ([data-label="a{b}"]) to (.limit) {
+  .card { opacity: 1; }
+}
+
+@scope to (.edge) { .card { color: red; } }
+@scope { .card { color: red; } }
+
+.control { @scope-options(); }

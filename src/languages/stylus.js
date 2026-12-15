@@ -18,6 +18,26 @@ export default function(hljs) {
     begin: '\\$' + hljs.IDENT_RE
   };
 
+  const PROPERTY_VALUE_MODES = [
+    modes.HEXCOLOR,
+    VARIABLE,
+    hljs.APOS_STRING_MODE,
+    hljs.QUOTE_STRING_MODE,
+    modes.CSS_NUMBER_MODE,
+    hljs.C_BLOCK_COMMENT_MODE,
+    modes.IMPORTANT,
+    modes.URL_FUNCTION,
+    modes.FUNCTION_DISPATCH,
+    // property values only; not @media or top-level numbers
+    modes.CSS_IDENTIFIER
+  ];
+
+  const CUSTOM_PROPERTY_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [ 'self', modes.CSS_VARIABLE, ...PROPERTY_VALUE_MODES ]
+  };
+
   const AT_KEYWORDS = [
     'charset',
     'css',
@@ -35,7 +55,49 @@ export default function(hljs) {
     'while'
   ];
 
-  const LOOKAHEAD_TAG_END = '(?=[.\\s\\n[:,(])';
+  const regex = hljs.regex;
+  const SELECTOR_IDENT_RE = css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]');
+  const LOOKAHEAD_TAG_END = /(?=[.\s\n[:,(])/;
+  const TAG_RE = regex.either(...css.TAGS);
+
+  const SELECTOR = (sigil, scope, boundary = '') => ({
+    scope,
+    begin: regex.concat(sigil, SELECTOR_IDENT_RE, boundary)
+  });
+  const TAG_SELECTOR = {
+    scope: 'selector-tag',
+    begin: regex.concat(/\b/, TAG_RE, LOOKAHEAD_TAG_END)
+  };
+  // Inside a compact chain, `>`, `+`, `~`, and `{` are legal followers, so the
+  // top-level lookahead would miss `:hover` and `::before`.
+  const COMPACT_PSEUDO = (sigil, names) => ({
+    scope: 'selector-pseudo',
+    begin: regex.concat(sigil, regex.either(...names))
+  });
+
+  // A line-start class or ID whose line has a compact combinator and a `{`.
+  // Native `>` / `+` stay outside this mode (`if a>1`, `opts.width+1px`).
+  const COMPACT_SELECTOR = {
+    begin: regex.concat(
+      /^[ \t]*[.#]/,
+      // No star before the lookahead: a starred ident here overlaps the scan
+      // and the ReDoS check flags it. The name is matched again in contains.
+      /(?=[A-Za-z_\\-][^>\n+~{]*[>+~][^{\n]*{)/
+    ),
+    returnBegin: true,
+    end: /(?={)/,
+    contains: [
+      SELECTOR(/\./, 'selector-class'),
+      SELECTOR(/#/, 'selector-id'),
+      {
+        scope: 'selector-tag',
+        match: regex.concat(/\b/, TAG_RE, /\b/)
+      },
+      COMPACT_PSEUDO(/&?:/, css.PSEUDO_CLASSES),
+      COMPACT_PSEUDO(/&?::?/, css.PSEUDO_ELEMENTS),
+      modes.ATTRIBUTE_SELECTOR_MODE
+    ]
+  };
 
   // illegals
   const ILLEGAL = [
@@ -68,26 +130,16 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
 
+      css.FONT_FEATURE_AT_RULE(hljs, { lineBounded: true }),
+
+      COMPACT_SELECTOR,
+
       // hex colors
       modes.HEXCOLOR,
 
-      // class tag
-      {
-        begin: '\\.' + css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]') + LOOKAHEAD_TAG_END,
-        className: 'selector-class'
-      },
-
-      // id tag
-      {
-        begin: '#' + css.SELECTOR_IDENT_RE('[a-zA-Z]', '[a-zA-Z0-9_-]') + LOOKAHEAD_TAG_END,
-        className: 'selector-id'
-      },
-
-      // tags
-      {
-        begin: '\\b(' + css.TAGS.join('|') + ')' + LOOKAHEAD_TAG_END,
-        className: 'selector-tag'
-      },
+      SELECTOR(/\./, 'selector-class', LOOKAHEAD_TAG_END),
+      SELECTOR(/#/, 'selector-id', LOOKAHEAD_TAG_END),
+      TAG_SELECTOR,
 
       // keyframe positions
       modes.KEYFRAME_POSITION,
@@ -95,11 +147,16 @@ export default function(hljs) {
       // psuedo selectors
       {
         className: 'selector-pseudo',
-        begin: '&?:(' + css.PSEUDO_CLASSES.join('|') + ')' + LOOKAHEAD_TAG_END
+        begin: regex.concat(/&?:/, regex.either(...css.PSEUDO_CLASSES), LOOKAHEAD_TAG_END)
       },
       {
         className: 'selector-pseudo',
-        begin: '&?:(:)?(' + css.PSEUDO_ELEMENTS.join('|') + ')' + LOOKAHEAD_TAG_END
+        begin: regex.concat(/&?::?/, regex.either(...css.PSEUDO_ELEMENTS), LOOKAHEAD_TAG_END)
+      },
+
+      {
+        match: /@property(?=\s+--)/,
+        scope: 'keyword'
       },
 
       modes.ATTRIBUTE_SELECTOR_MODE,
@@ -158,6 +215,12 @@ export default function(hljs) {
       // variables
       VARIABLE,
 
+      css.COUNTER_STYLE_AT_RULE(hljs, modes, { lineComments: true }),
+      {
+        match: /@counter-style(?=[ \t]+[A-Za-z_\u0080-\uFFFF-])/,
+        scope: 'keyword'
+      },
+
       // dimension
       modes.CSS_NUMBER_MODE,
 
@@ -189,32 +252,32 @@ export default function(hljs) {
         ]
       },
 
-      // css variables
+      // Custom property declarations have a value, unlike bare references.
+      {
+        scope: 'attr',
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:)/),
+        starts: {
+          end: /;|$|(?=})/,
+          contains: [
+            CUSTOM_PROPERTY_PARENS,
+            modes.CSS_VARIABLE,
+            ...PROPERTY_VALUE_MODES
+          ]
+        }
+      },
       modes.CSS_VARIABLE,
 
       // attributes
       //  - only from beginning of line + whitespace
       //  - must have whitespace after it
       {
-        className: 'attribute',
+        scope: 'attribute',
         begin: '\\b(' + css.ATTRIBUTES.join('|') + ')\\b',
         starts: {
           // value container
           end: /;|$/,
-          contains: [
-            modes.HEXCOLOR,
-            VARIABLE,
-            hljs.APOS_STRING_MODE,
-            hljs.QUOTE_STRING_MODE,
-            modes.CSS_NUMBER_MODE,
-            hljs.C_BLOCK_COMMENT_MODE,
-            modes.IMPORTANT,
-            modes.FUNCTION_DISPATCH,
-            // property values only; not @media or top-level numbers
-            modes.CSS_IDENTIFIER
-          ],
-          illegal: /\./,
-          relevance: 0
+          contains: PROPERTY_VALUE_MODES,
+          illegal: /\./
         }
       },
       modes.FUNCTION_DISPATCH

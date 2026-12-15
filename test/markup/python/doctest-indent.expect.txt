@@ -1,0 +1,5 @@
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">total</span>():
+    <span class="hljs-string">&quot;&quot;&quot;
+    <span class="hljs-meta">&gt;&gt;&gt; </span>1 + 2
+    3
+    &quot;&quot;&quot;</span>
