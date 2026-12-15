@@ -53,6 +53,23 @@ We provide a tool to auto-checking your theme to see that it provides good scope
 
 Follow the simple guidance provided to fix any issues.
 
+Comment styling checklist
+-------------------------
+
+* Start with ``.hljs-comment`` for the whole comment. A documentation comment
+  can contain a nested ``.hljs-doctag`` span, but the surrounding text is
+  still part of ``.hljs-comment``.
+* Decide whether documentation markup such as ``@param`` should inherit the
+  comment style or get a distinct style. To distinguish it only inside
+  comments, use ``.hljs-comment .hljs-doctag``. Without a separate rule,
+  the tag inherits the comment's color.
+* Preview a plain comment and a documentation comment in more than one
+  language against the theme's background. For example, try
+  ``/** @param name User name. */`` in Java and
+  ``/** @param {string} name - User name. */`` in JavaScript. Both mark
+  ``@param`` as a doctag. JavaScript also marks ``string`` and ``name``
+  with separate scopes, so check that your theme keeps those readable too.
+
 Theming dos and don'ts
 ------------------------------------
 
