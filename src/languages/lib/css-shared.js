@@ -127,14 +127,15 @@ export const MODES = (hljs) => {
       scope: "attr",
       match: /--[A-Za-z0-9_-]+/
     },
-    // `from` / `to` keyframe selectors (scoped like CSS does it), only as a
-    // whole word followed by `{`, `,` or the end of the line (allowing block
-    // comments in between). Leave `to right`, `@for $i from 1 through 3`,
-    // and `&-leave-to {}` alone.
+    // `from` / `to` keyframe selectors (scoped like CSS does it). Only a whole
+    // word whose next token is `{`, `,`, end of line, or the start of a
+    // comment. Comment rules already in the grammar consume the comment; do
+    // not lex it here. Leave `to right`, `@for $i from 1 through 3`, and
+    // `&-leave-to {}` alone.
     KEYFRAME_POSITION: {
       match: [
         /(?:^|[\s,{}])/,
-        /(?:from|to)(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:[{,]|$))/
+        /(?:from|to)(?=\s*(?:\/\*|\/\/|[{,]|$))/
       ],
       scope: { 2: "selector-tag" }
     }
