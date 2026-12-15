@@ -6,6 +6,7 @@ describe('hljs', function() {
   require('./look-ahead-end-matchers');
   require('./resume-scan');
   require('./markdown-links');
+  require('./stylus-descriptors');
   require('./reuse-endsWithParent');
   require('./should-not-destroyData');
   require('./compiler-extensions');

@@ -11,6 +11,9 @@ import * as css from "./lib/css-shared.js";
 /** @type LanguageFn */
 export default function(hljs) {
   const modes = css.MODES(hljs);
+  const { concat, either, lookahead } = hljs.regex;
+  const trivia = /(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\r\n]*(?=[\r\n]))/;
+  const block = lookahead(concat(trivia, '*', /\{/));
 
   const AT_MODIFIERS = "and or not only";
   const VARIABLE = {
@@ -157,6 +160,35 @@ export default function(hljs) {
         begin: '\@((-(o|moz|ms|webkit)-)?(' + AT_KEYWORDS.join('|') + '))\\b'
       },
 
+      // In braced descriptor blocks a semicolon terminates a declaration.
+      // Outside them it remains illegal for Stylus auto-detection.
+      {
+        begin: either(
+          concat(/@view-transition/, block),
+          concat(/@font-palette-values/, lookahead(concat(trivia, '+', /--[\w-]+/, block)))
+        ),
+        beginScope: 'keyword',
+        end: /\}/,
+        illegal: /;/,
+        contains: [
+          hljs.C_BLOCK_COMMENT_MODE,
+          hljs.C_LINE_COMMENT_MODE,
+          {
+            begin: /\b(?:navigation|types|font-family|base-palette|override-colors)(?=[ \t]*:)/,
+            beginScope: 'attribute',
+            end: /;|(?=\})/,
+            contains: [
+              hljs.C_BLOCK_COMMENT_MODE,
+              hljs.QUOTE_STRING_MODE,
+              hljs.APOS_STRING_MODE,
+              VARIABLE,
+              modes.CSS_NUMBER_MODE,
+              modes.HEXCOLOR,
+              modes.FUNCTION_DISPATCH
+            ]
+          }
+        ]
+      },
       css.MODERN_BLOCK_AT_RULE(hljs, { lineBounded: true }),
 
       // variables
