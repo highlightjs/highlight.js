@@ -61,21 +61,18 @@ export const MODES = (hljs) => {
     },
     CSS_NUMBER_MODE: {
       scope: 'number',
-      begin: hljs.NUMBER_RE + '(' +
-        '%|em|ex|ch|rem' +
-        '|vw|vh|vmin|vmax' +
-        '|(?:vi|vb' +
-        '|svw|svh|svi|svb|svmin|svmax' +
-        '|lvw|lvh|lvi|lvb|lvmin|lvmax' +
-        '|dvw|dvh|dvi|dvb|dvmin|dvmax' +
-        '|cqw|cqh|cqi|cqb|cqmin|cqmax)(?![\\w-])' +
-        '|cm|mm|in|pt|pc|px' +
-        '|deg|grad|rad|turn' +
-        '|s|ms' +
-        '|Hz|kHz' +
-        '|dpi|dpcm|dppx' +
-        ')?',
-      relevance: 0
+      begin: hljs.NUMBER_RE + '(?:' + [
+        '%|em|ex|ch|rem',
+        'vw|vh|vmin|vmax',
+        // Only the new units require a suffix boundary, to preserve legacy matches.
+        '(?:vi|vb|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax'
+          + '|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)(?![\\w-])',
+        'cm|mm|in|pt|pc|px',
+        'deg|grad|rad|turn',
+        's|ms',
+        'Hz|kHz',
+        'dpi|dpcm|dppx'
+      ].join('|') + ')?'
     },
     // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
     // preserve-3d / --gray-500 start at a letter; --3d starts at '--', before
