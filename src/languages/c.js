@@ -130,8 +130,17 @@ export default function(hljs) {
     hljs.C_BLOCK_COMMENT_MODE
   ];
   
-  // `#include` is the only preprocessor directive that takes an angle-bracket
-  // quoted header (`#include <header>`). Scoping that rule to `#include` keeps
+  // Horizontal whitespace within a directive line — `[ \t]` is the whole set:
+  // line endings are normalized before highlighting (#3298) and `\f`/`\v` are
+  // not welcome in grammar regexes (#4686; the generic `#\s*` rule still
+  // catches directives written with them).
+  const PP_WS = /[ \t]*/;
+
+  // Angle-bracket resource (e.g. `#include <header.h>`, `#embed <data.bin>`):
+  // at least one char, never contains `>`, never spans a line.
+  const PP_ANGLE_RESOURCE = /<[^>\n]+>/;
+
+  // Scoping the angle-bracket header rule to `#include` keeps
   // the greedy `<...>` match from eating a `>` that belongs to the body of
   // another directive (e.g. `#define what do { cout << ">"; } while (0)`),
   // which would otherwise leave an unbalanced `"` and break highlighting for
@@ -149,7 +158,7 @@ export default function(hljs) {
       STRINGS,
       {
         scope: 'string',
-        begin: /<.*?>/
+        begin: PP_ANGLE_RESOURCE
       },
       C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE
@@ -181,8 +190,29 @@ export default function(hljs) {
     ]
   };
 
+  // Scope only the directive token and its immediate resource. An
+  // `#embed` parameter can contain comparisons such as `limit(1 < 2)`, so
+  // the angle-bracket resource is anchored to the keyword in the begin
+  // match instead of matched anywhere on the line by PREPROCESSOR_CONTAINS.
+  const PREPROCESSOR_EMBED = {
+    scope: 'meta',
+    end: /$/,
+    contains: PREPROCESSOR_CONTAINS,
+    variants: [
+      {
+        begin: [/#[ \t]*/, /embed\b/, PP_WS, PP_ANGLE_RESOURCE],
+        beginScope: { 2: 'keyword', 4: 'string' }
+      },
+      {
+        begin: [/#[ \t]*/, /embed\b/],
+        beginScope: { 2: 'keyword' }
+      }
+    ]
+  };
+
   const PREPROCESSORS = [
     PREPROCESSOR_INCLUDE,
+    PREPROCESSOR_EMBED,
     PREPROCESSOR
   ];
 
