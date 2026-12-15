@@ -8,6 +8,6 @@
   }
 }
 
-<span class="hljs-keyword">@starting-style</span> /* before block */ {
+<span class="hljs-keyword">@starting-style</span> <span class="hljs-comment">/* before block */</span> {
   <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0</span>; }
 }
