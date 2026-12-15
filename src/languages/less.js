@@ -161,9 +161,9 @@ export default function(hljs) {
 
   const AT_RULE_MODE = {
     className: 'keyword',
-    // Match @layer directives, excluding Less variable declarations
-    // (@layer: ...) and detached ruleset calls (@layer()).
-    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace|page|viewport|host|layer(?!\\s*[:(])(?=[\\s;{]|/\\*|$))\\b',
+    // Distinguish CSS @namespace and @layer directives from Less variable
+    // declarations and detached ruleset calls with those names.
+    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace(?![\\w-]|\\s*[:(])|page|viewport|host|layer(?!\\s*[:(])(?=[\\s;{]|/\\*|$))\\b',
     starts: {
       end: '[;{}]',
       keywords: AT_KEYWORDS,
