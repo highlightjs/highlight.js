@@ -58,6 +58,13 @@ a[href*="example"] {}
        url("/fonts/OpenSans-Regular-webfont.woff") format("woff");
 }
 
+.icon {
+  background: url(icon.svg);
+  background: data-uri("mask.svg");
+  background: data-uri(mask.svg);
+  background: data-uri('image/jpeg;base64', '../data/image.jpg');
+}
+
 main {
   --color: red;
   color: var(--color);

@@ -217,6 +217,7 @@ export default function(hljs) {
             modes.CSS_NUMBER_MODE,
             hljs.C_BLOCK_COMMENT_MODE,
             modes.IMPORTANT,
+            modes.URL_FUNCTION,
             modes.FUNCTION_DISPATCH,
             // property values only; not @media or top-level numbers
             modes.CSS_IDENTIFIER

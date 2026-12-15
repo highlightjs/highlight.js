@@ -49,6 +49,26 @@ export const MODES = (hljs) => {
       className: "built_in",
       begin: /[\w-]+(?=\()/
     },
+    // url() and Less data-uri() take a quoted string or an unquoted URL token.
+    // The name is scoped here so it is not eaten before FUNCTION_DISPATCH, and
+    // the opening parenthesis is consumed but not scoped. Quoted arguments stay
+    // real strings, including data-uri's two-string form. An unquoted token may
+    // contain commas (data URLs). A comma does not start a token, so it stays
+    // plain between data-uri's quoted arguments.
+    URL_FUNCTION: {
+      begin: [/\b(?:url|data-uri)\b/, /\(/],
+      beginScope: { 1: 'built_in' },
+      end: /\)/,
+      contains: [
+        hljs.APOS_STRING_MODE,
+        hljs.QUOTE_STRING_MODE,
+        {
+          scope: 'string',
+          begin: /[^)\s,'"]/,
+          end: /(?=[)\s'"])/
+        }
+      ]
+    },
     ATTRIBUTE_SELECTOR_MODE: {
       scope: 'selector-attr',
       begin: /\[/,

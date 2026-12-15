@@ -1,5 +1,8 @@
 .icon {
+  background: url("/fonts/a.woff2") format("woff2");
   background: url(icon.svg);
-  mask: data-uri("mask.svg");
+  background: data-uri("mask.svg");
+  background: data-uri(mask.svg);
+  background: data-uri('image/jpeg;base64', '../data/image.jpg');
   background: myurl(nope);
 }
