@@ -1,22 +1,207 @@
-## Version 11.12.1
+## Version 11.13.0
 
-Documentation:
+Parser Engine:
 
-- docs: switch the Sphinx docs theme from ReadTheDocs to Shibuya [Haowei Hsu][]
-- docs: revamp the docs landing page using sphinx-design [Haowei Hsu][]
+- enh(api) add optional root scoping to `highlightAll()` [Dr. Shivakumara B. V.][]
+- refactor(parser) replace mode `Object.create` chain with explicit stack [Josh Goebel][]
+- refactor(parser) inline `deepFreeze` and drop `deep-freeze-es6` [Josh Goebel][]
+
+New Grammars:
+
+- Odin [xoxorwr][]
+
+New 3rd Party Grammars:
+
+- Astro [Chris Knepper][]
+- Jai [GufNZ][]
+- justfile [Jonáš Vacek][]
+- Kusto Query Language (KQL) [Ivan Duplenskikh][]
+- NLP++ [David de Hilster][]
+- Plumlang [Ayushman Bhattacharya][]
+- Pug [MichaB][]
+- RQL (RavenDB Query Language) [Lucas R. Tavares][]
+- SOML [Sindre Sorhus][]
+- Topaz and Lispex [Matt Park][]
+- Typst [Fabian Graßl][]
+- Verse [Simon GAY][], [VukeFN][]
+- Wang [neko233][]
 
 Core Grammars:
 
-- fix(swift) keep member names intact when they start with a keyword [amritkang165][]
+- fix(1c) keep inline query parameters out of metadata [Alen Cristen][]
+- fix(bash) improve command-line argument highlighting [Tuyen Pham][]
+- fix(bash) doctags in comments are highlighted again [cdytotoro-ctrl][]
+- fix(bash, csharp, ruby) stop three rules from scanning across blank lines (ReDoS), issue #4582 [Khagani Mamedov][]
+- fix(bash, csharp, dart, fsharp, perl, r, rust, scilab, zephir) eliminate ReDoS backtracking across 9 grammars, issue #4529 [Josh Goebel][]
+- fix(c) do not highlight C++ std types as built-ins, issue #4103 [Arron Zou][]
+- enh(coq) rename language to Rocq and add `rocq` alias [Martin Constantino–Bodin][]
+- enh(cpp) add C++26 keywords, `#embed`, and compiler-builtin types [Jan Schultke][]
+- fix(cpp) function highlighting for keyword prefixes [Puneet Dixit][]
+- fix(cpp) highlight digit separators in defines [Dhruv][]
+- fix(csharp) stop method type parameters at the first `<` or `>` (ReDoS), issue #4582 [Khagani Mamedov][]
+- fix(css) prevent digits in hyphenated identifiers from highlighting as numbers [Umut][]
+- fix(css, less, scss, stylus) keep escaped characters in selector names [Maxim Gagiev][]
+- enh(css, scss) highlight `selector()` inside `@supports` [Joshua Lernerman][]
+- fix(css-like) highlight digit- and hyphen-leading custom properties [Joshua Lernerman][]
+- enh(css-like) highlight cascade-layer directives [Joshua Lernerman][]
+- enh(css-like) highlight View Transition pseudo-elements [Joshua Lernerman][]
+- enh(css-like) recognize three Media Queries Level 5 features [Joshua Lernerman][]
+- enh(css-like) highlight anchor positioning and View Transition properties [Joshua Lernerman][]
+- enh(css-like) recognize CSS highlight pseudo-elements [Joshua Lernerman][]
+- enh(css-like) highlight details and form-control pseudo-elements [Joshua Lernerman][]
+- enh(css-like) highlight `@scope` selector preludes [Joshua Lernerman][]
+- enh(css-like) scope counter-style rules and descriptors [Joshua Lernerman][]
+- enh(css-like) highlight CSS font-feature rules in Less and Stylus [Joshua Lernerman][]
+- enh(css-like) highlight registered CSS properties in Less and Stylus [Joshua Lernerman][]
+- fix(css-like) highlight `url` and `data-uri` consistently [Bennett Payoyo][]
+- enh(css-like) highlight modern viewport and container units [Joshua Lernerman][]
+- fix(css-like) highlight keyframe selectors before comments [Joshua Lernerman][]
+- fix(css-like) preserve Less and Stylus custom property values [Joshua Lernerman][]
+- fix(dart) metadata highlighting [Slava Egorov][]
+- fix(dos) match labels as `:name` so drive switches do not break highlighting [Josh Goebel][]
+- enh(gml) overhaul GML highlighting [orca][]
+- fix(go) highlight the name of a method with a receiver [Ali Asghar][]
 - enh(go) add `min`, `max`, and `clear` built-in functions (Go 1.21) [Dylan Pulver][]
+- enh(go) add the predeclared identifiers `any` and `comparable` [Andy Yu][]
+- fix(haml) recognize implicit `div` tag lines starting with `.class` or `#id`, issue #3783 [pikammmmm][]
+- fix(haxe) restore highlighting of type after `new` keyword [Josh Tynjala][]
+- fix(haxe) after colon, highlight non-identifiers like numbers and strings [Josh Tynjala][]
+- fix(ini) don't highlight numbers inside larger bare tokens [cdytotoro-ctrl][]
+- fix(java) recognize fully qualified names in generic type arguments, issue #3677 [Konstantin Baltsat][]
+- fix(javascript) keep class references containing digit-then-letter (e.g. `Si18n`) [Francisco Guzmán][]
+- fix(javascript, typescript) recognize comments inside braced parameters [Piotr Kaminski][]
+- fix(javascript, typescript, qml) keep the `use strict` rule from scanning across blank lines (ReDoS), issue #4582 [Khagani Mamedov][]
+- fix(kotlin) fix number literals highlighting [Florian Freitag][]
+- fix(livescript, csharp) remove ReDoS-vulnerable patterns from grammars, issue #4529 [Bennett Payoyo][]
+- fix(livescript) eliminate remaining ReDoS backtracking in identifier rules and arrow-function parameter lists, issues #4529, #4616 [Josh Goebel][]
+- fix(markdown) scan link separators once per line (ReDoS) [Josh Goebel][]
+- fix(markdown) eliminate ReDoS backtracking in fenced code blocks, issue #4529 [Josh Goebel][]
+- enh(oxygene) update keywords and add string literal support [Iamfitz][]
+- fix(perl) eliminate quadratic ReDoS in `sub`/`method` end matcher, issue #4615 [Josh Goebel][]
+- fix(php) end one-line comments at the closing `?>` tag [Clark][]
+- fix(powershell) eliminate ReDoS backtracking in `PS_METHODS`, issue #4529 [Josh Goebel][]
+- enh(python) add better support for functions and properties [Philipp][]
+- fix(python) highlight the rest of the line after `yield from` and `raise ... from` [Andres Doncel][]
+- fix(python) handle nested `{}` replacement fields in f-string format specs [Karim Masmoudi][]
 - fix(python) `\N{...}` escapes and `\{` in raw f-strings no longer break replacement fields [Andres Doncel][]
+- fix(python) highlight indented doctest prompts [Joshua Lernerman][]
+- fix(ruby) properly highlight `%r{}` regex literals containing nested patterns [Jacques Erasmus][]
+- fix(ruby) do not read `Name::method` as a `Name:` symbol [Clark][]
+- fix(rust) ensure brackets are balanced within attributes [erin][]
+- fix(rust) reuse the string rules inside attributes [Maksim Zhukau][]
+- enh(scss, stylus) highlight `from`/`to` keyframe selectors [anying][]
+- fix(stan) eliminate ReDoS backtracking in distribution rules, issue #4529 [Josh Goebel][]
+- enh(stylus) highlight the `@supports` at-rule [Joshua Lernerman][]
+- fix(stylus) do not scope `@keyframes` identifier as CSS attribute [Dr. Shivakumara B. V.][]
+- fix(stylus) highlight compact combinators in braced selectors [Joshua Lernerman][]
+- enh(swift) highlight function and macro call usage [Bradley Mackey][]
+- fix(swift) keep member names intact when they start with a keyword [Amrit Kang][]
+- fix(swift) a name ending in a declaration keyword no longer starts a type declaration [tomnvt][]
+- enh(tcl) highlight Tcl 8.6 and 9.0 commands and namespaced keywords [Gabriel Albuquerque Alencar][]
+- fix(typescript) do not treat type assertions like `<string[]>` as HTML tags, issue #4301 [Arron Zou][]
+- enh(typescript) highlight generic function declarations [Karim Masmoudi][]
+- fix(x86asm, mipsasm, llvm) don't swallow the preceding blank line into label spans [Matt Godbolt][]
+- fix(xquery) eliminate ReDoS backtracking in `DIRECT` tag matcher, issue #4529 [Josh Goebel][]
+- fix(yaml) empty lines should not terminate block scalars [pikammmmm][]
+- fix(yaml) highlight anchors and aliases whose names contain `-` or `.` [AresWei][]
+- fix(yaml) cap keys at the 1024 characters YAML allows (ReDoS), issue #4582 [Khagani Mamedov][]
+
+Documentation:
+
+- switch the Sphinx docs theme from ReadTheDocs to Shibuya [Haowei Hsu][]
+- revamp the docs landing page using sphinx-design [Haowei Hsu][]
+- add AI-assisted contributions policy [Josh Goebel][]
+- link AI contribution guidance from the docs home page [Joshua Lernerman][]
+- stop asking contributors to update `CHANGES.md` [Josh Goebel][]
+- point 3rd-party guide at `highlightjs-grammar-template` [Josh Goebel][]
+- clarify third-party grammar hosting [Josh Goebel][]
+- sync `SUPPORTED_LANGUAGES` aliases with built-in grammars [Styx0x6][]
+- fix stale API anchors in the v11 upgrade guide [guitarmanchan911-byte][]
+- restore section links in the README and v11 upgrade guide [Joshua Lernerman][]
+- fix typos in security policy and contributor docs [NingLin Liu][]
+
+Themes:
+
+- added `ice`, `paper`, and `night` coder themes [Ashkan Shirpour][]
+- added "Tears of the Wild" theme [cornsnake][]
+- added adaptive GitHub theme using `light-dark(...)` [makl11][]
+- fix(styles) update Srcery palette values [Birger Johan Nordølum][]
+
+Build / Tooling:
+
+- CI: add Node 24.x and 26.x to CI and remove 18.x and 21.x [paladox][]
+- CI: run unminified browser build only on Node 26 [Josh Goebel][]
+- (test) allow skipped markup tests with `.skip` suffix [Josh Goebel][]
+- chore(deps): patch vulnerable transitive dependencies [Josh Goebel][]
+- chore: dependency updates
 
 CONTRIBUTORS
 
-[Haowei Hsu]: https://github.com/hwhsu1231
-[Dylan Pulver]: https://github.com/dylanpulver
-[amritkang165]: https://github.com/amritkang165
+[Alen Cristen]: https://github.com/alencristen
+[Ali Asghar]: https://github.com/alliasgher
+[Amrit Kang]: https://github.com/amritkang165
 [Andres Doncel]: https://github.com/Andres-devp
+[Andy Yu]: https://github.com/yu2971512385-ui
+[anying]: https://github.com/anyingiit
+[AresWei]: https://github.com/AresWei
+[Arron Zou]: https://github.com/arronKler
+[Ashkan Shirpour]: https://github.com/a5hk
+[Ayushman Bhattacharya]: https://github.com/Circuit-Overtime
+[Bennett Payoyo]: https://github.com/Yahiro025
+[Birger Johan Nordølum]: https://github.com/MindTooth
+[Bradley Mackey]: https://github.com/bradleymackey
+[cdytotoro-ctrl]: https://github.com/cdytotoro-ctrl
+[Chris Knepper]: https://github.com/chrisknepper
+[Clark]: https://github.com/clark719664
+[cornsnake]: https://github.com/corn-snake
+[David de Hilster]: https://github.com/ddehilster
+[Dhruv]: https://github.com/iamdhrv
+[Dr. Shivakumara B. V.]: https://github.com/shivakumar777-web
+[Dylan Pulver]: https://github.com/dylanpulver
+[erin]: https://github.com/ewwwin
+[Fabian Graßl]: https://github.com/fabeat
+[Florian Freitag]: https://github.com/flofriday
+[Francisco Guzmán]: https://github.com/fguzman-stack
+[Gabriel Albuquerque Alencar]: https://github.com/Gaalbu
+[GufNZ]: https://github.com/GufNZ
+[guitarmanchan911-byte]: https://github.com/guitarmanchan911-byte
+[Haowei Hsu]: https://github.com/hwhsu1231
+[Iamfitz]: https://github.com/Iamfittz
+[Ivan Duplenskikh]: https://github.com/ivanduplenskikh
+[Jacques Erasmus]: https://github.com/j-erasmus
+[Jan Schultke]: https://github.com/eisenwave
+[Jonáš Vacek]: https://github.com/jvacek
+[Josh Goebel]: https://github.com/joshgoebel
+[Josh Tynjala]: https://github.com/joshtynjala
+[Joshua Lernerman]: https://github.com/pv2cpa
+[Karim Masmoudi]: https://github.com/Kernel-Hunter
+[Khagani Mamedov]: https://github.com/prkomb
+[Konstantin Baltsat]: https://github.com/Baltsat
+[Lucas R. Tavares]: https://github.com/leadsoftlucas
+[makl11]: https://github.com/makl11
+[Maksim Zhukau]: https://github.com/MaksZhukov
+[Martin Constantino–Bodin]: https://github.com/Mbodin
+[Matt Godbolt]: https://github.com/mattgodbolt
+[Matt Park]: https://github.com/clavef
+[Maxim Gagiev]: https://github.com/maximilliangrand
+[MichaB]: https://github.com/seebaermichi
+[neko233]: https://github.com/neko233-com
+[NingLin Liu]: https://github.com/ninglinLiu
+[orca]: https://github.com/thennothinghappened
+[paladox]: https://github.com/paladox
+[Philipp]: https://github.com/fibbo
+[pikammmmm]: https://github.com/pikammmmm
+[Piotr Kaminski]: https://github.com/pkaminski
+[Puneet Dixit]: https://github.com/puneetdixit200
+[Simon GAY]: https://github.com/simnJS
+[Sindre Sorhus]: https://github.com/sindresorhus
+[Slava Egorov]: https://github.com/mraleph
+[Styx0x6]: https://github.com/styx0x6
+[tomnvt]: https://github.com/tomnvt
+[Tuyen Pham]: https://github.com/tuyen-at-work
+[Umut]: https://github.com/saiv0n
+[VukeFN]: https://github.com/vukefn
+[xoxorwr]: https://github.com/xoxorwr
 
 ## Version 11.12.0
 
@@ -44,7 +229,6 @@ New Grammars:
 Core Grammars:
 
 - fix(c) only match real `atomic_*` type names, not C11 atomic functions, issue #3837 [Mark Xian][]
-- fix(c) do not highlight C++ std types as built-ins, issue #4103 [Arron Zou][]
 - fix(c, cpp) bound the run of type tokens in front of a function name (ReDoS), issue #4362 [Jayesh Bhade][]
 - fix(c, cpp) scope angle-bracket header string to `#include`, issue #3505 [Pablo][]
 - fix(c, cpp) stop a raw string's closing delimiter from swallowing quotes, issue #3585 [David Pavlovschii][]
@@ -64,11 +248,9 @@ Core Grammars:
 - enh(gherkin) docstrings can use backticks [Hirse][]
 - enh(go) recognize binary integer literals [spokodev][]
 - enh(groovy) support underscores in numeric literals [greymoth][]
-- fix(haml) recognize implicit `div` tag lines starting with `.class` or `#id`, issue #3783 [pikammmmm][]
 - fix(haskell) highlight `where` in GADT and closed type-family declarations, issue #3753 [Konstantin Baltsat][]
 - enh(java) improve detection of types, including generic and array types [Hannes Wallnoefer][]
 - enh(javascript) add `self` to built-in variables [Dsaquel][]
-- fix(typescript) do not treat type assertions like `<string[]>` as HTML tags, issue #4301 [Arron Zou][]
 - enh(kotlin) add `ktm` and `ktx` aliases [DarkMatter-999][]
 - fix(leaf) fix bug in Leaf keyword highlighting [Francesco Paolo Severino][]
 - fix(lisp) preserve highlighting after quoted multiplication expressions [arturict][]
@@ -128,7 +310,6 @@ CONTRIBUTORS
 [patricksalo]: https://github.com/patricksalo
 [Styx0x6]: https://github.com/styx0x6
 [Mark Xian]: https://github.com/xianjianlf2
-[Arron Zou]: https://github.com/arronKler
 [Jayesh Bhade]: https://github.com/Jaybhade
 [Pablo]: https://github.com/MsfPablo
 [David Pavlovschii]: https://github.com/davidpavlovschi
@@ -143,7 +324,6 @@ CONTRIBUTORS
 [Hashim Khan]: https://github.com/Hashim1999164
 [Hirse]: https://github.com/Hirse
 [greymoth]: https://github.com/mahirhir
-[pikammmmm]: https://github.com/pikammmmm
 [Hannes Wallnoefer]: https://github.com/hns
 [Dsaquel]: https://github.com/Dsaquel
 [DarkMatter-999]: https://github.com/DarkMatter-999
@@ -173,7 +353,6 @@ CONTRIBUTORS
 [allejo]: https://github.com/allejo
 [KJyang-0114]: https://github.com/KJyang-0114
 [webdiscus]: https://github.com/webdiscus
-[Arron Zou]: https://github.com/arronKler
 
 
 ## Version 11.11.2

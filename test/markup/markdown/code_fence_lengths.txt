@@ -1,0 +1,15 @@
+````
+```
+inner short fence is content
+`````
+# After a longer close
+
+~~~~
+~~~
+inner short tilde fence is content
+~~~~~
+# After tilde close
+
+````
+```
+# Done is still code at EOF

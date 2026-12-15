@@ -85,6 +85,7 @@ export default function(hljs) {
           hljs.QUOTE_STRING_MODE,
           hljs.APOS_STRING_MODE,
           modes.IMPORTANT,
+          modes.URL_FUNCTION,
           modes.FUNCTION_DISPATCH,
           // property values only; @media uses its own number mode
           modes.CSS_IDENTIFIER
@@ -111,9 +112,15 @@ export default function(hljs) {
           attribute: css.MEDIA_FEATURES.join(" ")
         },
         contains: [
+          hljs.C_LINE_COMMENT_MODE,
+          hljs.C_BLOCK_COMMENT_MODE,
           {
             begin: AT_IDENTIFIER,
             className: "keyword"
+          },
+          {
+            match: /\bselector(?=\()/,
+            scope: 'built_in'
           },
           {
             begin: /[a-z-]+(?=:)/,
