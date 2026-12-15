@@ -1,0 +1,15 @@
+<span class="hljs-selector-class">.edge</span> {
+  <span class="hljs-attr">--edge</span>: bottom;
+  <span class="hljs-attr">--span</span>: span-all;
+  <span class="hljs-attr">--label</span>: <span class="hljs-string">&quot;bottom; color: red&quot;</span>;
+  <span class="hljs-attr">--width</span>: <span class="hljs-number">2px</span>; <span class="hljs-comment">/* keep this comment */</span>
+  <span class="hljs-attribute">color</span>: red;
+  <span class="hljs-attribute">bottom</span>: <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-selector-class">.edge-multiline</span> {
+  <span class="hljs-attr">--edge</span>
+: bottom; <span class="hljs-attribute">color</span>: red;
+  <span class="hljs-attr">--span</span>
+  : span-all; <span class="hljs-attribute">width</span>: <span class="hljs-number">2px</span>;
+}

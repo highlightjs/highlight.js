@@ -18,6 +18,26 @@ export default function(hljs) {
     begin: '\\$' + hljs.IDENT_RE
   };
 
+  const PROPERTY_VALUE_MODES = [
+    modes.HEXCOLOR,
+    VARIABLE,
+    hljs.APOS_STRING_MODE,
+    hljs.QUOTE_STRING_MODE,
+    modes.CSS_NUMBER_MODE,
+    hljs.C_BLOCK_COMMENT_MODE,
+    modes.IMPORTANT,
+    modes.URL_FUNCTION,
+    modes.FUNCTION_DISPATCH,
+    // property values only; not @media or top-level numbers
+    modes.CSS_IDENTIFIER
+  ];
+
+  const CUSTOM_PROPERTY_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [ 'self', modes.CSS_VARIABLE, ...PROPERTY_VALUE_MODES ]
+  };
+
   const AT_KEYWORDS = [
     'charset',
     'css',
@@ -227,32 +247,32 @@ export default function(hljs) {
         ]
       },
 
-      // css variables
+      // Custom property declarations have a value, unlike bare references.
+      {
+        scope: 'attr',
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:)/),
+        starts: {
+          end: /;|$|(?=})/,
+          contains: [
+            CUSTOM_PROPERTY_PARENS,
+            modes.CSS_VARIABLE,
+            ...PROPERTY_VALUE_MODES
+          ]
+        }
+      },
       modes.CSS_VARIABLE,
 
       // attributes
       //  - only from beginning of line + whitespace
       //  - must have whitespace after it
       {
-        className: 'attribute',
+        scope: 'attribute',
         begin: '\\b(' + css.ATTRIBUTES.join('|') + ')\\b',
         starts: {
           // value container
           end: /;|$/,
-          contains: [
-            modes.HEXCOLOR,
-            VARIABLE,
-            hljs.APOS_STRING_MODE,
-            hljs.QUOTE_STRING_MODE,
-            modes.CSS_NUMBER_MODE,
-            hljs.C_BLOCK_COMMENT_MODE,
-            modes.IMPORTANT,
-            modes.FUNCTION_DISPATCH,
-            // property values only; not @media or top-level numbers
-            modes.CSS_IDENTIFIER
-          ],
-          illegal: /\./,
-          relevance: 0
+          contains: PROPERTY_VALUE_MODES,
+          illegal: /\./
         }
       },
       modes.FUNCTION_DISPATCH

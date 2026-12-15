@@ -30,7 +30,31 @@ export const ESCAPE_RE = '\\\\(?:'
 export const SELECTOR_IDENT_RE = (first, rest) =>
   '(?:' + first + '|' + ESCAPE_RE + ')(?:' + rest + '|' + ESCAPE_RE + ')*';
 
+// Longest first. A shorter alternative wins if it is listed earlier (`s` before `svmin`).
+const CSS_LENGTH_UNITS = [
+  'svmin', 'svmax',
+  'lvmin', 'lvmax',
+  'dvmin', 'dvmax',
+  'cqmin', 'cqmax',
+  'vmin', 'vmax',
+  'dpcm', 'dppx',
+  'grad', 'turn',
+  'svw', 'svh', 'svi', 'svb',
+  'lvw', 'lvh', 'lvi', 'lvb',
+  'dvw', 'dvh', 'dvi', 'dvb',
+  'cqw', 'cqh', 'cqi', 'cqb',
+  'rem', 'dpi', 'kHz',
+  'deg', 'rad',
+  'em', 'ex', 'ch',
+  'vw', 'vh', 'vi', 'vb',
+  'cm', 'mm', 'in', 'pt', 'pc', 'px',
+  'Hz', 'ms',
+  '%', 's'
+];
+
 export const MODES = (hljs) => {
+  const regex = hljs.regex;
+
   return {
     IMPORTANT: {
       scope: 'meta',
@@ -49,6 +73,30 @@ export const MODES = (hljs) => {
       className: "built_in",
       begin: /[\w-]+(?=\()/
     },
+    // url() and Less data-uri() take a quoted string or an unquoted URL token.
+    // The name is scoped here so it is not eaten before FUNCTION_DISPATCH, and
+    // the opening parenthesis is consumed but not scoped. Quoted arguments stay
+    // real strings, including data-uri's two-string form. An unquoted token may
+    // contain commas (data URLs). A comma does not start a token, so it stays
+    // plain between data-uri's quoted arguments. The mode also ends at a newline
+    // so a missing ')' cannot consume the next rule.
+    URL_FUNCTION: {
+      begin: [/\b(?:url|data-uri)\b/, /\(/],
+      beginScope: { 1: 'built_in' },
+      end: /\)|\n/,
+      // A missing ')' must not scan into the next rule for a later parenthesis.
+      endsWithParent: true,
+      contains: [
+        hljs.APOS_STRING_MODE,
+        hljs.QUOTE_STRING_MODE,
+        {
+          scope: 'string',
+          // Do not start on a brace; that belongs to the surrounding rule.
+          begin: /[^)\s,'"{}]/,
+          end: /(?=[)\s'"{}])/
+        }
+      ]
+    },
     ATTRIBUTE_SELECTOR_MODE: {
       scope: 'selector-attr',
       begin: /\[/,
@@ -61,16 +109,10 @@ export const MODES = (hljs) => {
     },
     CSS_NUMBER_MODE: {
       scope: 'number',
-      begin: hljs.NUMBER_RE + '(' +
-        '%|em|ex|ch|rem' +
-        '|vw|vh|vmin|vmax' +
-        '|cm|mm|in|pt|pc|px' +
-        '|deg|grad|rad|turn' +
-        '|s|ms' +
-        '|Hz|kHz' +
-        '|dpi|dpcm|dppx' +
-        ')?',
-      relevance: 0
+      begin: regex.concat(
+        hljs.NUMBER_RE,
+        regex.optional(regex.either(...CSS_LENGTH_UNITS))
+      )
     },
     // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
     // preserve-3d / --gray-500 start at a letter; --3d starts at '--', before
@@ -85,13 +127,15 @@ export const MODES = (hljs) => {
       scope: "attr",
       match: /--[A-Za-z0-9_-]+/
     },
-    // `from` / `to` keyframe selectors (scoped like CSS does it), only as a
-    // whole word followed by `{`, `,` or the end of the line, so things like
-    // `to right`, `@for $i from 1 through 3` or `&-leave-to {}` are left alone
+    // `from` / `to` keyframe selectors (scoped like CSS does it). Only a whole
+    // word whose next token is `{`, `,`, end of line, or the start of a
+    // comment. Comment rules already in the grammar consume the comment; do
+    // not lex it here. Leave `to right`, `@for $i from 1 through 3`, and
+    // `&-leave-to {}` alone.
     KEYFRAME_POSITION: {
       match: [
         /(?:^|[\s,{}])/,
-        /(?:from|to)(?=\s*(?:[{,]|$))/
+        /(?:from|to)(?=\s*(?:\/\*|\/\/|[{,]|$))/
       ],
       scope: { 2: "selector-tag" }
     }

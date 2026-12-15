@@ -62,14 +62,7 @@ export default function(hljs) {
     STRING_MODE("'"),
     STRING_MODE('"'),
     modes.CSS_NUMBER_MODE, // fixme: it does not include dot for numbers like .5em :(
-    {
-      begin: '(url|data-uri)\\(',
-      starts: {
-        className: 'string',
-        end: '[\\)\\n]',
-        excludeEnd: true
-      }
-    },
+    modes.URL_FUNCTION,
     modes.UNICODE_RANGE,
     modes.HEXCOLOR,
     PARENS_MODE,
@@ -141,9 +134,16 @@ export default function(hljs) {
     begin: INTERP_IDENT_RE + '\\s*:',
     returnBegin: true,
     end: /[;}]/,
-    relevance: 0,
     contains: [
       { begin: /-(webkit|moz|ms|o)-/ },
+      {
+        scope: 'attr',
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=\s*:)/),
+        starts: {
+          endsWithParent: true,
+          contains: PROPERTY_VALUE_MODES
+        }
+      },
       modes.CSS_VARIABLE,
       {
         className: 'attribute',
