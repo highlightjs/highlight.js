@@ -30,7 +30,31 @@ export const ESCAPE_RE = '\\\\(?:'
 export const SELECTOR_IDENT_RE = (first, rest) =>
   '(?:' + first + '|' + ESCAPE_RE + ')(?:' + rest + '|' + ESCAPE_RE + ')*';
 
+// Longest first. A shorter alternative wins if it is listed earlier (`s` before `svmin`).
+const CSS_LENGTH_UNITS = [
+  'svmin', 'svmax',
+  'lvmin', 'lvmax',
+  'dvmin', 'dvmax',
+  'cqmin', 'cqmax',
+  'vmin', 'vmax',
+  'dpcm', 'dppx',
+  'grad', 'turn',
+  'svw', 'svh', 'svi', 'svb',
+  'lvw', 'lvh', 'lvi', 'lvb',
+  'dvw', 'dvh', 'dvi', 'dvb',
+  'cqw', 'cqh', 'cqi', 'cqb',
+  'rem', 'dpi', 'kHz',
+  'deg', 'rad',
+  'em', 'ex', 'ch',
+  'vw', 'vh', 'vi', 'vb',
+  'cm', 'mm', 'in', 'pt', 'pc', 'px',
+  'Hz', 'ms',
+  '%', 's'
+];
+
 export const MODES = (hljs) => {
+  const regex = hljs.regex;
+
   return {
     IMPORTANT: {
       scope: 'meta',
@@ -61,18 +85,10 @@ export const MODES = (hljs) => {
     },
     CSS_NUMBER_MODE: {
       scope: 'number',
-      begin: hljs.NUMBER_RE + '(?:' + [
-        '%|em|ex|ch|rem',
-        'vw|vh|vmin|vmax',
-        // Only the new units require a suffix boundary, to preserve legacy matches.
-        '(?:vi|vb|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax'
-          + '|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)(?![\\w-])',
-        'cm|mm|in|pt|pc|px',
-        'deg|grad|rad|turn',
-        's|ms',
-        'Hz|kHz',
-        'dpi|dpcm|dppx'
-      ].join('|') + ')?'
+      begin: regex.concat(
+        hljs.NUMBER_RE,
+        regex.optional(regex.either(...CSS_LENGTH_UNITS))
+      )
     },
     // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
     // preserve-3d / --gray-500 start at a letter; --3d starts at '--', before
