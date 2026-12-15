@@ -17,3 +17,11 @@ static const unsigned char d[] = {
 };
 #
 embed <not-a-resource>
+
+static const unsigned char separated[] = {
+#embed "data.bin" limit(1'000) suffix(, 'x')
+};
+static const unsigned char hex_limit[] = {
+#embed <data.bin> limit(0x1'00ULL)
+};
+int sentinel = 4;

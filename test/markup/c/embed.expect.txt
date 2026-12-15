@@ -17,3 +17,11 @@
 };
 <span class="hljs-meta">#
 embed &lt;not-a-resource&gt;</span>
+
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> separated[] = {
+<span class="hljs-meta">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&quot;data.bin&quot;</span> limit(1&#x27;000) suffix(, <span class="hljs-string">&#x27;x&#x27;</span>)</span>
+};
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> hex_limit[] = {
+<span class="hljs-meta">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&lt;data.bin&gt;</span> limit(0x1&#x27;00ULL)</span>
+};
+<span class="hljs-type">int</span> sentinel = <span class="hljs-number">4</span>;

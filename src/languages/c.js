@@ -197,7 +197,13 @@ export default function(hljs) {
   const PREPROCESSOR_EMBED = {
     scope: 'meta',
     end: /$/,
-    contains: PREPROCESSOR_CONTAINS,
+    contains: [
+      {
+        // Consume preprocessing numbers before the character literal rule.
+        match: /(?:\b\d|\B\.\d)(?:[eEpP][+-]|[\w.]|'\w)*/
+      },
+      ...PREPROCESSOR_CONTAINS
+    ],
     variants: [
       {
         begin: [/#[ \t]*/, /embed\b/, PP_WS, PP_ANGLE_RESOURCE],
