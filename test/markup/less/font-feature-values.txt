@@ -1,0 +1,25 @@
+@font-feature-values: 7;
+@styleset: { color: red; };
+
+@font-feature-values "Reader Sans" /* family */ {
+  @annotation { circled: 1; }
+  @character-variant { serif-alt: 2; }
+  @ornaments { ornate: 3; }
+  @styleset { editorial: 4; }
+  @stylistic { alternate: 5; }
+  @swash { flourish: 6; }
+}
+
+.control { @styleset(); }
+
+@font-feature-values "First Serif",
+  "Second Serif" {
+  @styleset { x: 1; }
+}
+
+@font-feature-values // family on the next line
+  "Third Serif" {
+  @styleset { y: 2; }
+}
+
+@font-feature-values"Fourth Serif" { @styleset { y: 2; } }

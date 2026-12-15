@@ -1,0 +1,22 @@
+@counter-style triangles /* marker */ {
+  system: fixed 1;
+  symbols: ">" ">>";
+  prefix: "(";
+  suffix: ") ";
+  negative: "-" "";
+  pad: 2 "0";
+  fallback: decimal;
+  speak-as: numbers;
+}
+
+@counter-style weight { system: additive; additive-symbols: 2 "B", 1 "A"; }
+.list { list-style: triangles; }
+
+@counter-style circles
+  system: cyclic
+  symbols: "o"
+
+@css {
+  @counter-style decorated { system: cyclic; symbols: "x"; suffix/* separator */: "{} "; fallback: decimal; }
+  @counter-style ranged { system: numeric; symbols: "0" "1"; range: 1 2; }
+}
