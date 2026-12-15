@@ -10,6 +10,7 @@
 +0x1.p2
 -0X1A.P2
 0x1.Ap2
+0x1p2f
 
 // Literal suffixes.
 1.F
@@ -22,6 +23,8 @@
 // Hexadecimal.
 +0x1
 0X1A
+0xFFFF'FFFFULL
+0x2LLU
 
 // Octal.
 +01
