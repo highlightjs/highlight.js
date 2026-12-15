@@ -38,4 +38,12 @@ header-comment: | # trailing comment
   ooo
 indent-after-chomp: |-2
   ppp
+plain-suffix: rating >2
+  # a comment, not part of the value
+team: R&D >2
+  # a comment
+question: why? |-2
+  # a comment
+digit-header: >2
+  # content, not a comment
 next: value

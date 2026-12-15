@@ -38,4 +38,12 @@
   ooo
 </span><span class="hljs-attr">indent-after-chomp:</span> <span class="hljs-string">|-2
   ppp
+</span><span class="hljs-attr">plain-suffix:</span> <span class="hljs-string">rating</span> <span class="hljs-string">&gt;2</span>
+  <span class="hljs-comment"># a comment, not part of the value</span>
+<span class="hljs-attr">team:</span> <span class="hljs-string">R&amp;D</span> <span class="hljs-string">&gt;2</span>
+  <span class="hljs-comment"># a comment</span>
+<span class="hljs-attr">question:</span> <span class="hljs-string">why?</span> <span class="hljs-string">|-2</span>
+  <span class="hljs-comment"># a comment</span>
+<span class="hljs-attr">digit-header:</span> <span class="hljs-string">&gt;2
+  # content, not a comment
 </span><span class="hljs-attr">next:</span> <span class="hljs-string">value</span>

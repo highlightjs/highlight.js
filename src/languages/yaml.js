@@ -25,12 +25,23 @@ export default function(hljs) {
   // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
   // (A callback because grammars may not use look-behind; Safari.)
   const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
-  const onlyAtNodeStart = (match, response) => {
+  // The text before a match on its own line.
+  const lineBefore = (match) => {
     // Slice first so finding the line break itself is also bounded.
     const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
-    const lineStart = lookback.lastIndexOf('\n') + 1;
-    const before = lookback.slice(lineStart);
-    if (!NODE_START_BEFORE_RE.test(before)) response.ignoreMatch();
+    return lookback.slice(lookback.lastIndexOf('\n') + 1);
+  };
+  const onlyAtNodeStart = (match, response) => {
+    if (!NODE_START_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
+  };
+
+  // A block scalar header `|` or `>` starts a block node: at the start of a
+  // line, after `---`, `- ` or `? ` indicators there, after `: `, or after a
+  // tag or anchor that follows whitespace. Flow collections can't hold one.
+  // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`.
+  const BLOCK_HEADER_BEFORE_RE = /(?:^[ \t]*(?:(?:---|[-?])[ \t]+)*|:[ \t]+|(?:^|[ \t])[!&]\S*[ \t]+)$/;
+  const onlyAtBlockNodeStart = (match, response) => {
+    if (!BLOCK_HEADER_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
   };
 
   // Define keys as starting with a word character
@@ -156,6 +167,7 @@ export default function(hljs) {
       // group `( +)`. Capturing them would make indent \3 and \2 empty,
       // so the block would swallow following keys.
       scope: 'string',
+      'on:begin': onlyAtBlockNodeStart,
       begin: regex.concat(
         /[\|>]/, // | or > indicator
         /([1-9][+-]?|[+-][1-9]?)?/, // optional indent / chomp indicators, either order
