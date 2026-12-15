@@ -39,4 +39,57 @@ describe("yaml key backtracking", function() {
     const result = hljs.highlight(`${key}: value`, { language: 'yaml' });
     result.value.should.not.containEql('hljs-attr');
   });
+
+  // Review request on #4585 (joshgoebel): an over-1024-character implicit key
+  // containing spaces.  The bounded KEY run can start mid-scalar, so without
+  // the suffix guard the trailing slice of the run gets a misleading attr
+  // scope while the earlier words stay plain strings.
+  it("should not scope the suffix of an over-limit run containing spaces", function() {
+    const run = 'word '.repeat(300) + 'tail'; // 1504 key characters
+
+    const result = hljs.highlight(`${run}: value`, { language: 'yaml' });
+    result.value.should.not.containEql('hljs-attr');
+  });
+
+  // The other side of the boundary: a multi-word key within the limit is
+  // still a key.
+  it("should still highlight a multi-word key within the limit", function() {
+    const key = 'word '.repeat(170) + 'tail'; // 854 key characters
+
+    const result = hljs.highlight(`${key}: value`, { language: 'yaml' });
+    result.value.should.containEql(`<span class="hljs-attr">${key}:</span>`);
+  });
+
+  // The exact boundary with spaces in the run: 1024 key characters is still
+  // a key, one more is not.  These pin the guard's arithmetic (T = 1025 -
+  // keyChars) on both sides; the single-character cases above cannot, since
+  // STRING's \S+ consumes an unbroken run before the guard ever sees it.
+  it("should scope a multi-word key of exactly 1024 characters", function() {
+    const key = 'word '.repeat(200) + 'x'.repeat(24); // 1024 key characters
+
+    const result = hljs.highlight(`${key}: v`, { language: 'yaml' });
+    result.value.should.containEql(`<span class="hljs-attr">${key}:</span>`);
+  });
+
+  it("should not scope a multi-word key of 1025 characters", function() {
+    const key = 'word '.repeat(200) + 'x'.repeat(25); // 1025 key characters
+
+    const result = hljs.highlight(`${key}: v`, { language: 'yaml' });
+    result.value.should.not.containEql('hljs-attr');
+  });
+
+  // The guard's own worst shape: long walls of key characters ending in
+  // colons, which exercise the bounded window probe at every candidate.
+  it("should highlight walls of key characters ending in colons in linear time", function() {
+    this.timeout(30000);
+
+    const attack = ('word '.repeat(200) + ': ').repeat(192); // ~192 KB
+    const start = process.hrtime.bigint();
+    hljs.highlight(attack, { language: 'yaml' });
+    const elapsed = Number(process.hrtime.bigint() - start) / 1e6;
+
+    elapsed.should.be.below(BUDGET_MS,
+      `highlighting ${attack.length} bytes took ${elapsed.toFixed(0)}ms `
+      + `(budget ${BUDGET_MS}ms) - the key suffix guard is likely quadratic`);
+  });
 });
