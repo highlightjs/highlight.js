@@ -130,8 +130,7 @@ export default function(hljs) {
     hljs.C_BLOCK_COMMENT_MODE
   ];
   
-  // `#include` is the only preprocessor directive that takes an angle-bracket
-  // quoted header (`#include <header>`). Scoping that rule to `#include` keeps
+  // Scoping the angle-bracket header rule to `#include` keeps
   // the greedy `<...>` match from eating a `>` that belongs to the body of
   // another directive (e.g. `#define what do { cout << ">"; } while (0)`),
   // which would otherwise leave an unbalanced `"` and break highlighting for
@@ -181,8 +180,27 @@ export default function(hljs) {
     ]
   };
 
+  // Scope only the directive token and its immediate angle resource. An
+  // `#embed` parameter can contain comparisons such as limit(1 < 2).
+  const PREPROCESSOR_EMBED = {
+    scope: 'meta',
+    end: /$/,
+    contains: PREPROCESSOR_CONTAINS,
+    variants: [
+      {
+        begin: [/#[ \t\f\v]*/, /embed\b/, /[ \t\f\v]*/, /<[^>\r\n]+>/],
+        beginScope: { 2: 'keyword', 4: 'string' }
+      },
+      {
+        begin: [/#[ \t\f\v]*/, /embed\b/],
+        beginScope: { 2: 'keyword' }
+      }
+    ]
+  };
+
   const PREPROCESSORS = [
     PREPROCESSOR_INCLUDE,
+    PREPROCESSOR_EMBED,
     PREPROCESSOR
   ];
 
