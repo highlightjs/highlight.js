@@ -134,9 +134,16 @@ export default function(hljs) {
     begin: INTERP_IDENT_RE + '\\s*:',
     returnBegin: true,
     end: /[;}]/,
-    relevance: 0,
     contains: [
       { begin: /-(webkit|moz|ms|o)-/ },
+      {
+        scope: 'attr',
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=\s*:)/),
+        starts: {
+          endsWithParent: true,
+          contains: PROPERTY_VALUE_MODES
+        }
+      },
       modes.CSS_VARIABLE,
       {
         className: 'attribute',
