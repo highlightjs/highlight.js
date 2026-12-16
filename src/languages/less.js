@@ -10,6 +10,7 @@ import * as css from "./lib/css-shared.js";
 
 /** @type LanguageFn */
 export default function(hljs) {
+  const { concat, either, lookahead, negativeLookahead } = hljs.regex;
   const modes = css.MODES(hljs);
   const PSEUDO_SELECTORS = css.PSEUDO_SELECTORS;
 
@@ -160,10 +161,28 @@ export default function(hljs) {
   };
 
   const AT_RULE_MODE = {
-    className: 'keyword',
+    scope: 'keyword',
     // Distinguish CSS @namespace and @layer directives from Less variable
     // declarations and detached ruleset calls with those names.
-    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace(?![\\w-]|\\s*[:(])|page|viewport|host|layer(?!\\s*[:(])(?=[\\s;{]|/\\*|$))\\b',
+    begin: concat(
+      "@",
+      either(
+        "import",
+        "media",
+        "charset",
+        "font-face",
+        concat(/(-[a-z]+-)?/, "keyframes"),
+        "supports",
+        "document",
+        concat("namespace", negativeLookahead(/[\w-]|\s*[:(]/)),
+        "page",
+        "viewport",
+        "host",
+        concat("layer", negativeLookahead(/\s*[:(]/), lookahead(/[\s;{]|\/\*|$/)),
+        { capture: true }
+      ),
+      /\b/
+    ),
     starts: {
       end: '[;{}]',
       keywords: AT_KEYWORDS,
