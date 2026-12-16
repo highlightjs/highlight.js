@@ -1,0 +1,8 @@
+<span class="hljs-variable">@view-transition:</span> red;
+<span class="hljs-variable">@position-try:</span> blue;
+<span class="hljs-variable">@font-palette-values:</span> green;
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: <span class="hljs-variable">@view-transition</span>; }
+<span class="hljs-selector-class">.demo</span> {
+  <span class="hljs-variable">@view-transition:</span> { <span class="hljs-attribute">color</span>: red; };
+  <span class="hljs-variable">@view-transition</span>();
+}

@@ -10,8 +10,8 @@ import * as css from "./lib/css-shared.js";
 
 /** @type LanguageFn */
 export default function(hljs) {
+  const { concat, either, lookahead, negativeLookahead } = hljs.regex;
   const modes = css.MODES(hljs);
-  const PSEUDO_SELECTORS = css.PSEUDO_SELECTORS;
 
   const AT_MODIFIERS = "and or not only";
   const IDENT_RE = '[\\w-]+'; // yes, Less identifiers may begin with a digit
@@ -22,7 +22,8 @@ export default function(hljs) {
 
   /* Generic Modes */
 
-  const RULES = []; const VALUE_MODES = []; // forward def. for recursive modes
+  const RULES = [ css.MODERN_BLOCK_AT_RULE(hljs) ];
+  const VALUE_MODES = []; // forward def. for recursive modes
 
   const STRING_MODE = function(c) {
     return {
@@ -160,16 +161,36 @@ export default function(hljs) {
   };
 
   const AT_RULE_MODE = {
-    className: 'keyword',
-    // Match @layer directives, excluding Less variable declarations
-    // (@layer: ...) and detached ruleset calls (@layer()).
-    begin: '@(import|media|charset|font-face|(-[a-z]+-)?keyframes|supports|document|namespace|page|viewport|host|layer(?!\\s*[:(])(?=[\\s;{]|/\\*|$))\\b',
+    scope: 'keyword',
+    // Distinguish CSS @namespace, @layer, and @container directives from Less
+    // variable declarations and detached ruleset calls with those names.
+    begin: concat(
+      "@",
+      either(
+        "import",
+        "media",
+        "charset",
+        "font-face",
+        concat(/(-[a-z]+-)?/, "keyframes"),
+        "supports",
+        "document",
+        concat("namespace", negativeLookahead(/[\w-]|\s*[:(]/)),
+        "page",
+        "viewport",
+        "host",
+        concat("container",
+          negativeLookahead(/\s*(?::|\(\s*\))/),
+          lookahead(/[\s(]|\/\*|$/)),
+        concat("layer", negativeLookahead(/\s*[:(]/), lookahead(/[\s;{]|\/\*|$/)),
+        { capture: true }
+      ),
+      /\b/
+    ),
     starts: {
       end: '[;{}]',
       keywords: AT_KEYWORDS,
       returnEnd: true,
-      contains: VALUE_MODES,
-      relevance: 0
+      contains: VALUE_MODES
     }
   };
 
@@ -230,8 +251,8 @@ export default function(hljs) {
       IDENT_MODE('selector-tag', '&', 0),
       modes.ATTRIBUTE_SELECTOR_MODE,
       {
-        className: 'selector-pseudo',
-        begin: ':(' + css.PSEUDO_CLASSES.join('|') + ')'
+        scope: 'selector-pseudo',
+        begin: ':(' + css.PSEUDO_CLASS_RE + ')'
       },
       {
         className: 'selector-pseudo',
@@ -249,7 +270,7 @@ export default function(hljs) {
   };
 
   const PSEUDO_SELECTOR_MODE = {
-    begin: IDENT_RE + ':(:)?' + `(${PSEUDO_SELECTORS.join('|')})`,
+    begin: IDENT_RE + ':(:)?' + `(${css.PSEUDO_SELECTOR_RE})`,
     returnBegin: true,
     contains: [ SELECTOR_MODE ]
   };
@@ -260,6 +281,9 @@ export default function(hljs) {
     AT_RULE_MODE,
     css.FONT_FEATURE_AT_RULE(hljs),
     VAR_RULE_MODE,
+    hljs.inherit(RULE_MODE, {
+      begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /\s*/, css.ADJACENT_STATE_VALUE_COLON)
+    }),
     PSEUDO_SELECTOR_MODE,
     RULE_MODE,
     SELECTOR_MODE,

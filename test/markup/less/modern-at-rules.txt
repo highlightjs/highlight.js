@@ -1,0 +1,29 @@
+@view-transition {
+  navigation: auto;
+}
+
+@view-transition// comment before block
+{
+  navigation: auto;
+}
+
+@position-try --below {
+  top: anchor(bottom);
+}
+
+@font-palette-values --brand {
+  font-family: "Demo";
+  base-palette: 1;
+  override-colors: 0 #f00;
+}
+
+.card { color: red; }
+
+@position-try
+  --position-area { top: 1px; }
+
+@position-try /* fallback */
+  --top { left: 2px; }
+
+@font-palette-values // palette on the next line
+  --font-family { font-family: Reader; }

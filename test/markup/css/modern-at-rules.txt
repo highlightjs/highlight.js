@@ -1,0 +1,15 @@
+@view-transition {
+  navigation: auto;
+}
+
+@position-try --below {
+  top: anchor(bottom);
+}
+
+@font-palette-values --brand {
+  font-family: "Demo";
+  base-palette: 1;
+  override-colors: 0 #f00;
+}
+
+.card { color: red; }

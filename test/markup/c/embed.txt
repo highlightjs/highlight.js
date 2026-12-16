@@ -24,4 +24,24 @@ static const unsigned char separated[] = {
 static const unsigned char hex_limit[] = {
 #embed <data.bin> limit(0x1'00ULL)
 };
+static const unsigned char char_limit[] = {
+#embed "data.bin" limit('a')
+};
+static const unsigned char repeated[] = {
+#embed <data.bin> limit(1'000'000)
+};
+static const unsigned char continued[] = {
+#embed <data.bin> limit(1'\
+000)
+};
+static const unsigned char comment_after_limit[] = {
+#embed "data.bin" limit(1) /* it's a comment */
+};
+#if 0x1'F'AcULL && 0B1'001u && 01'234UL && 10'000LL && 0x1'00ULL
+#pragma pack(0x0'04ULL)
+#if 0x1\
+'0ull && 0b1'\
+01U
+#endif
+#endif
 int sentinel = 4;

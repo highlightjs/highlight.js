@@ -3,5 +3,5 @@
     <span class="hljs-type">char</span>* b = <span class="hljs-string">&quot;2&quot;</span>, <span class="hljs-comment">// Line comment</span>
     <span class="hljs-type">double</span> c = <span class="hljs-number">3.0</span>, <span class="hljs-comment">/* Block comment */</span>
     ARRAY(<span class="hljs-type">int</span>, <span class="hljs-number">5</span>) d,
-    <span class="hljs-type">void</span>* e __attribute__((unused))
+    <span class="hljs-type">void</span>* e <span class="hljs-built_in">__attribute__</span>((unused))
 )</span></span>;
