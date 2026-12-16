@@ -258,7 +258,7 @@ export default function(hljs) {
     hljs.C_LINE_COMMENT_MODE,
     hljs.C_BLOCK_COMMENT_MODE,
     {
-      match: /@starting-style(?=(?:[ \t\r\n\f]|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\r\n]*[\r\n])*\{)/,
+      match: /@starting-style(?=(?:[ \t\r\n]|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\r\n]*[\r\n])*\{)/,
       scope: 'keyword'
     },
     AT_RULE_MODE,
