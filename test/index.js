@@ -10,6 +10,9 @@ require('./api');
 // Test weird bugs we've fixed over time
 require("./parser");
 
+// Asset URLs in the built Node themes must resolve relative to the stylesheet.
+require("./builds/theme_images");
+
 // Tests for auto detection of languages via `highlightAuto`.
 require('./detect');
 
