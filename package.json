@@ -92,5 +92,8 @@
     "terser": "^5.21.0",
     "typescript": "^5.2.2",
     "wcag-contrast": "^3.0.0"
+  },
+  "dependencies": {
+    "micromark": "^4.0.3"
   }
 }
