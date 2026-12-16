@@ -262,6 +262,7 @@ export default function(hljs) {
     ]
   };
   const TYPE_IDENT_RE = hljs.IDENT_RE + '(<' + hljs.IDENT_RE + '(\\s*,\\s*' + hljs.IDENT_RE + ')*>)?(\\[\\])?';
+  const PARAMETER_CONTENTS = [ STRING, NUMBERS, hljs.C_BLOCK_COMMENT_MODE ];
   const AT_IDENTIFIER = {
     // prevents expressions like `@class` from incorrect flagging
     // `class` as a keyword
@@ -394,17 +395,20 @@ export default function(hljs) {
           },
           { match: /\(\)/ },
           {
-            className: 'params',
+            scope: 'params',
             begin: /\(/,
             end: /\)/,
             excludeBegin: true,
             excludeEnd: true,
             keywords: KEYWORDS,
-            relevance: 0,
             contains: [
-              STRING,
-              NUMBERS,
-              hljs.C_BLOCK_COMMENT_MODE
+              {
+                begin: /\(/,
+                end: /\)/,
+                keywords: KEYWORDS,
+                contains: [ 'self', hljs.C_LINE_COMMENT_MODE, ...PARAMETER_CONTENTS ]
+              },
+              ...PARAMETER_CONTENTS
             ]
           },
           hljs.C_LINE_COMMENT_MODE,
