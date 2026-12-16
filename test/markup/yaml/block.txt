@@ -46,4 +46,19 @@ question: why? |-2
   # a comment
 digit-header: >2
   # content, not a comment
+tag-in-plain: rating !flag >2
+  # a comment
+anchor-in-plain: rating &flag >2
+  # a comment
+tag-and-anchor: !!str &flag >2
+  # content, not a comment
+literal-tag-in-plain: rating !flag |2
+  # a comment
+anchor-and-tag: &flag !!str |2
+  # content, not a comment
+- &item !!str |
+  # content, not a comment
+? key
+: - !!str |
+    # content, not a comment
 next: value
