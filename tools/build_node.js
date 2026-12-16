@@ -115,7 +115,8 @@ const generatePackageExports = () => ({
   "./types/*": "./types/*"
 });
 function buildPackageJSON(options) {
-  const packageJson = require("../package.json");
+  // The CDN target edits its copy before the Node target runs in --target all.
+  const packageJson = { ...require("../package.json") };
 
   if (options.esm) packageJson.exports = generatePackageExports();
 
