@@ -2,6 +2,7 @@ public async Task<IEnumerable<T>> GetAllAsync<T>() { }
 
 public ValueTask<(int, string)> Get<T>() { }
 
+// explicit interface impls are not matched yet: no function, no false titles
 void IFoo<T>.Bar<U>() { }
 
 public Task<ActionResult<IEnumerable<Product>>> List(int page) { }
