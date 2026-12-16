@@ -222,7 +222,9 @@ export default function(hljs) {
     relevance: 0
   };
 
-  const FUNCTION_TITLE = regex.optional(NAMESPACE_RE) + hljs.IDENT_RE + '\\s*\\(';
+  // Same leading `\b` as cpp.js. IDENT_RE cannot start with `_`, so without
+  // it `__attribute__(` is read as a function named `attribute__`.
+  const FUNCTION_TITLE = regex.optional(NAMESPACE_RE) + '\\b' + hljs.IDENT_RE + '\\s*\\(';
   // Bounded on purpose: an unbounded quantifier here consumes an arbitrarily
   // long run of words, and when no function title follows it the engine retries
   // the title at every token boundary of that run - quadratic in the size of
@@ -398,12 +400,58 @@ export default function(hljs) {
     "vsprintf"
   ];
 
+  // Compiler extensions, not standard keywords. An explicit list, not a `__*`
+  // wildcard: a name that contains `__` is a reserved identifier, and standard
+  // libraries use those as ordinary names (`__first`, `__n`, `__copy`). Matching
+  // all of them would highlight implementation code as syntax. See #2173.
+  //
+  // Drawn from spellings that show up in real user and system-header code, not
+  // from a full compiler keyword index:
+  // - GCC/Clang forms also highlighted by Vim's opt-in `c_gnu` set
+  //   (`__attribute__`, `__typeof__`, `__restrict__`, …)
+  // - the common Microsoft C extensions (calling conventions, `__declspec`,
+  //   `__intN`), from the MSVC keyword list:
+  //   https://learn.microsoft.com/en-us/cpp/c-language/c-keywords
+  // Single-underscore aliases (`_stdcall`) and `__declspec` arguments
+  // (`dllexport`) are omitted; those collide with ordinary identifiers.
+  // `__builtin_*` is omitted on purpose. C++-only names (`__super`,
+  // `__thiscall`, `__uuidof`) live in cpp.js.
+  const C_COMPILER_EXTENSIONS = [
+    "__alignof__",
+    "__asm__",
+    "__assume",
+    "__attribute__",
+    "__cdecl",
+    "__const__",
+    "__declspec",
+    "__except",
+    "__extension__",
+    "__fastcall",
+    "__finally",
+    "__forceinline",
+    "__inline",
+    "__inline__",
+    "__int16",
+    "__int32",
+    "__int64",
+    "__int8",
+    "__leave",
+    "__pragma",
+    "__restrict",
+    "__restrict__",
+    "__stdcall",
+    "__try",
+    "__typeof__",
+    "__vectorcall",
+    "__volatile__"
+  ];
+
   const KEYWORDS = {
     keyword: C_KEYWORDS,
     type: C_TYPES,
     literal: C_LITERALS,
     // TODO: apply hinting work similar to what was done in cpp.js
-    built_in: C_BUILT_INS
+    built_in: C_BUILT_INS.concat(C_COMPILER_EXTENSIONS)
   };
 
   const EXPRESSION_CONTAINS = [
