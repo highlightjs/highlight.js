@@ -67,7 +67,7 @@ export default function(hljs) {
       // attribute values
       {
         variants: [
-          { begin: [ modes.CSS_VARIABLE.match, /[ \t\r\n\f]*/, css.ADJACENT_STATE_VALUE_COLON ],
+          { begin: [ modes.CSS_VARIABLE.match, /[ \t\r\n]*/, css.ADJACENT_STATE_VALUE_COLON ],
             beginScope: { 1: 'attr' } },
           { begin: /:/ }
         ],
