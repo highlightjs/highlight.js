@@ -131,7 +131,7 @@ export default function(hljs) {
         // Decimal and octal share the digit matcher: this is not validation.
         PP_DIGIT_SEQUENCE(/[0-9]/)
       ),
-      /(?:(?:ll|LL|l|L|wb|WB)[uU]?|[uU](?:ll|LL|l|L|wb|WB)?)?/
+      /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
     )
   };
 
