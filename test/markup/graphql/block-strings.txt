@@ -1,0 +1,14 @@
+"""
+The height, in inches (5'11" is 71).
+"""
+type User {
+  "A one-line description"
+  name: String
+  """
+  An escaped \""" does not end the block string
+  """
+  height(unit: String = "inch"): Float
+}
+
+"""Single line block string"""
+scalar Date
