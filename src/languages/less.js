@@ -167,17 +167,23 @@ export default function(hljs) {
     begin: concat(
       "@",
       either(
-        "import",
-        "media",
-        "charset",
-        "font-face",
-        concat(/(-[a-z]+-)?/, "keyframes"),
-        "supports",
-        "document",
+        concat(
+          either(
+            "import",
+            "media",
+            "charset",
+            "font-face",
+            concat(/(-[a-z]+-)?/, "keyframes"),
+            "supports",
+            "document",
+            "viewport",
+            "host"
+          ),
+          negativeLookahead(/[\w-]|\s*(?::|\(\s*\))/)
+        ),
         concat("namespace", negativeLookahead(/[\w-]|\s*[:(]/)),
-        "page",
-        "viewport",
-        "host",
+        // A colon can introduce a pseudo-page, e.g. @page:left.
+        concat("page", negativeLookahead(/[\w-]/)),
         concat("container",
           negativeLookahead(/\s*(?::|\(\s*\))/),
           lookahead(/[\s(]|\/\*|$/)),
