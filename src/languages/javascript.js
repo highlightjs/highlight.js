@@ -230,6 +230,11 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE
     ]
   };
+  // the shared regexp mode only knows the ES2015 flags; add `s` (ES2018),
+  // `d` (ES2022) and `v` (ES2024) here so other grammars are unaffected.
+  // Bounded at 7 — the most flags that can legally combine at once (`u`
+  // and `v` are mutually exclusive) — rather than an unbounded `*`.
+  const REGEXP = hljs.inherit(hljs.REGEXP_MODE, { end: /\/[dgimsuvy]{0,7}/ });
   const VALUE_START_RE = '(' + hljs.RE_STARTERS_RE + '|\\b(case|return|throw)\\b)\\s*';
   const SUBST_INTERNALS = [
     hljs.APOS_STRING_MODE,
@@ -260,7 +265,7 @@ export default function(hljs) {
           begin: regex.concat(VALUE_START_RE, /(?=\/)/),
           end: /(?=\S)/,
           keywords: 'return throw case',
-          contains: [COMMENT, hljs.inherit(hljs.REGEXP_MODE, { endsParent: true })]
+          contains: [COMMENT, hljs.inherit(REGEXP, { endsParent: true })]
         }
       ].concat(SUBST_INTERNALS)
     });
@@ -498,10 +503,14 @@ export default function(hljs) {
       { // "value" container
         begin: VALUE_START_RE,
         keywords: 'return throw case',
+        // relevance: 0 is load-bearing: VALUE_START_RE matches operator
+        // starters (`{`, `(`, `:`, `<`, `?`…), so without it this container
+        // adds relevance to nearly every JS match and wins sub-language
+        // detection contests (HTTP bodies → javascript, not json).
         relevance: 0,
         contains: [
           COMMENT,
-          hljs.REGEXP_MODE,
+          REGEXP,
           {
             className: 'function',
             // we have to count the parens to make sure we actually have the

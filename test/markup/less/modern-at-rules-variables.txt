@@ -1,0 +1,8 @@
+@view-transition: red;
+@position-try: blue;
+@font-palette-values: green;
+.card { color: @view-transition; }
+.demo {
+  @view-transition: { color: red; };
+  @view-transition();
+}

@@ -46,6 +46,22 @@ Do not claim assistance on commits that were fully human.
 
 When a PR **touches** a mode that still sets `relevance`, remove `relevance` from that mode (or ask the author to remove it) as part of the change—same “touch it, modernize it” rule as `className` → `scope`.
 
+### Drop `.join(" ")` on keyword arrays
+
+`compileKeywords` accepts arrays natively (`src/lib/compile_keywords.js`), so a keyword category can simply *be* the array — the join-at-definition / split-at-compile round-trip is pointless.
+
+When you **touch** a `keywords` object that joins an array, pass the array directly (or ask the author to) — same “touch it, modernize it” rule as `className` → `scope`. Existing occurrences may be cleaned up slowly; do not block a PR over it.
+
+```js
+// good — array compiles directly
+keywords: { $pattern: /[a-z-]+/, attribute: css.MEDIA_FEATURES }
+
+// avoid in touched code
+keywords: { attribute: css.MEDIA_FEATURES.join(" ") }
+```
+
+Confirm the value really is an array before dropping the join (some categories are hand-written strings; string and array forms compile identically otherwise). Current occurrences: `grep -rn '\.join(" ")' src/languages` — e.g. the `MEDIA_FEATURES` preludes in css/less/scss/stylus.
+
 ### Prefer lookarounds over `on:begin` / `on:end` callbacks
 
 When a rule is really “match this, except these cases,” prefer **pure regex** (especially negative lookahead/lookbehind) over `"on:begin"` / `"on:end"` callbacks that call `ignoreMatch()`.
@@ -152,6 +168,13 @@ Same idea applies to “after `:` type” rules, `class`/`enum` titles, etc. See
 - Prefer regex literals or template strings; hljs accepts string patterns without `new RegExp(...)`.
 - Prefer `regex.concat(...)` when joining lookarounds and `IDENT_RE`-style fragments.
 - Mirror style in nearby grammars (e.g. `src/languages/lib/java.js` number variants use template strings, not `new RegExp`).
+- **Do not match `\f` (form feed, U+000C) or `\v` (vertical tab, U+000B)** in grammar regexes. They are legal white space in some languages (e.g. C17 §6.4.1), but are effectively extinct in real source and are **not welcome** here. Use `[ \t]` for horizontal whitespace, or `\s` when spanning line endings is genuinely intended. Engine-side normalization of these characters before highlighting is tracked in #4686.
+- Prefer the runtime `hljs.regex.*` helpers (`concat`, `lookahead`, `negativeLookahead`,
+  `either`, `optional`, `anyNumberOfTimes`) over `import … from '../lib/regex.js'`.
+  Rollup bundles each language on its own and inlines its whole import closure (no
+  shared chunk with the core), so a named import duplicates those helpers into the
+  language file; `hljs.regex.*` instead references the core at runtime (measured
+  ~2 KB raw / ~0.7 KB gzip smaller per language that imports 4 of them).
 
 ## Running tests
 
@@ -185,6 +208,15 @@ Notes:
   `<name>.expect.txt`. Expect files compare `hljs.highlight(...).value` (trimmed).
 - Do not commit `build/` artifacts from local rebuilds unless the project
   explicitly expects it (normally CI builds).
+- A **partial** build (`node tools/build.js -t node <langs>`) registers *only* the
+  named languages, so `test/api` (which loads all of them) fails until you run a full
+  `node tools/build.js -t node`. Markup tests only need the languages they cover.
+- `npm run test-detect` is currently a **no-op** — `test/detect` is entirely commented
+  out on main (0 tests), so there is nothing to run there.
+- `tsc --noEmit -p tsconfig.json` reports **~585 pre-existing errors** repo-wide;
+  leave them alone and just diff the count before/after to show your change added none.
+- Grammar syntax gate: `npm run lint-languages` (eslint with no rules — it only rejects
+  ES2018+ syntax), so keep grammar code ES2015-compatible.
 
 ## Style / hygiene
 
@@ -194,3 +226,9 @@ Notes:
 unless you are already editing that exact line for a real change. Do not open
 cleanup-only commits or block reviews on trailing spaces. Prefer leaving
 historical noise alone over drive-by whitespace diffs.
+
+### Do not edit `CHANGES.md` in PRs
+
+PRs should **not** modify `CHANGES.md`. Maintainers update `CHANGES.md` at
+release time (see `MAINTAINERS_GUIDE.md`). When reviewing PRs that touch
+`CHANGES.md`, revert or ask to remove the `CHANGES.md` diff before merging.

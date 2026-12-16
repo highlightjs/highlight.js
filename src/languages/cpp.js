@@ -497,7 +497,50 @@ export default function(hljs) {
   ];
 
   // https://en.cppreference.com/w/cpp/keyword
-  const BUILT_IN = [ '_Pragma' ];
+  // Compiler extensions, not standard keywords. An explicit list, not a `__*`
+  // wildcard: a name that contains `__` is a reserved identifier, and standard
+  // libraries use those as ordinary names (`__first`, `__n`, `__copy`). Matching
+  // all of them would highlight implementation code as syntax. See #2173.
+  //
+  // Shared names are the same set as c.js: GCC/Clang spellings from Vim's
+  // opt-in `c_gnu` set, plus common MSVC extensions from
+  // https://learn.microsoft.com/en-us/cpp/cpp/keywords-cpp
+  // C++-only additions are `__super`, `__thiscall`, and `__uuidof`.
+  // Single-underscore aliases and `__declspec` arguments are omitted.
+  // `__builtin_*` is omitted on purpose.
+  const CPP_COMPILER_EXTENSIONS = [
+    '__alignof__',
+    '__asm__',
+    '__assume',
+    '__attribute__',
+    '__cdecl',
+    '__const__',
+    '__declspec',
+    '__except',
+    '__extension__',
+    '__fastcall',
+    '__finally',
+    '__forceinline',
+    '__inline',
+    '__inline__',
+    '__int16',
+    '__int32',
+    '__int64',
+    '__int8',
+    '__leave',
+    '__pragma',
+    '__restrict',
+    '__restrict__',
+    '__stdcall',
+    '__super',
+    '__thiscall',
+    '__try',
+    '__typeof__',
+    '__uuidof',
+    '__vectorcall',
+    '__volatile__'
+  ];
+  const BUILT_IN = [ '_Pragma' ].concat(CPP_COMPILER_EXTENSIONS);
 
   const CPP_KEYWORDS = {
     type: RESERVED_TYPES,
@@ -670,6 +713,12 @@ export default function(hljs) {
             'self',
             CPP_PRIMITIVE_TYPES
           ]
+        },
+        {
+          // IDENT_RE cannot start with `_`, so the rule below matches
+          // `super::` inside `__super::` and the built-in never sees it.
+          match: [/\b__super/, /::/],
+          scope: { 1: 'built_in' }
         },
         {
           begin: hljs.IDENT_RE + '::',

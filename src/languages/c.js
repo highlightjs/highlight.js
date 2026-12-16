@@ -105,7 +105,7 @@ export default function(hljs) {
     variants: [
       { match: /\b(0b[01']+)/ },  
       { match: /(-?)\b([\d']+(\.[\d']*)?|\.[\d']+)((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F|b|B)/ },  
-      { match: /(-?)\b(0[xX][a-fA-F0-9]+(?:'[a-fA-F0-9]+)*(?:\.[a-fA-F0-9]*(?:'[a-fA-F0-9]*)*)?(?:[pP][-+]?[0-9]+)?(l|L)?(u|U)?)/ },  
+      { match: /(-?)\b(0[xX][a-fA-F0-9]+(?:'[a-fA-F0-9]+)*(?:\.[a-fA-F0-9]*(?:'[a-fA-F0-9]*)*)?(?:[pP][-+]?[0-9]+)?((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F)?)/ },  
       { match: /(-?)\b\d+(?:'\d+)*(?:\.\d*(?:'\d*)*)?(?:[eE][-+]?\d+)?/ }  
   ],
     relevance: 0
@@ -130,8 +130,17 @@ export default function(hljs) {
     hljs.C_BLOCK_COMMENT_MODE
   ];
   
-  // `#include` is the only preprocessor directive that takes an angle-bracket
-  // quoted header (`#include <header>`). Scoping that rule to `#include` keeps
+  // Horizontal whitespace within a directive line — `[ \t]` is the whole set:
+  // line endings are normalized before highlighting (#3298) and `\f`/`\v` are
+  // not welcome in grammar regexes (#4686; the generic `#\s*` rule still
+  // catches directives written with them).
+  const PP_WS = /[ \t]*/;
+
+  // Angle-bracket resource (e.g. `#include <header.h>`, `#embed <data.bin>`):
+  // at least one char, never contains `>`, never spans a line.
+  const PP_ANGLE_RESOURCE = /<[^>\n]+>/;
+
+  // Scoping the angle-bracket header rule to `#include` keeps
   // the greedy `<...>` match from eating a `>` that belongs to the body of
   // another directive (e.g. `#define what do { cout << ">"; } while (0)`),
   // which would otherwise leave an unbalanced `"` and break highlighting for
@@ -149,7 +158,7 @@ export default function(hljs) {
       STRINGS,
       {
         scope: 'string',
-        begin: /<.*?>/
+        begin: PP_ANGLE_RESOURCE
       },
       C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE
@@ -181,8 +190,29 @@ export default function(hljs) {
     ]
   };
 
+  // Scope only the directive token and its immediate resource. An
+  // `#embed` parameter can contain comparisons such as `limit(1 < 2)`, so
+  // the angle-bracket resource is anchored to the keyword in the begin
+  // match instead of matched anywhere on the line by PREPROCESSOR_CONTAINS.
+  const PREPROCESSOR_EMBED = {
+    scope: 'meta',
+    end: /$/,
+    contains: PREPROCESSOR_CONTAINS,
+    variants: [
+      {
+        begin: [/#[ \t]*/, /embed\b/, PP_WS, PP_ANGLE_RESOURCE],
+        beginScope: { 2: 'keyword', 4: 'string' }
+      },
+      {
+        begin: [/#[ \t]*/, /embed\b/],
+        beginScope: { 2: 'keyword' }
+      }
+    ]
+  };
+
   const PREPROCESSORS = [
     PREPROCESSOR_INCLUDE,
+    PREPROCESSOR_EMBED,
     PREPROCESSOR
   ];
 
@@ -192,7 +222,9 @@ export default function(hljs) {
     relevance: 0
   };
 
-  const FUNCTION_TITLE = regex.optional(NAMESPACE_RE) + hljs.IDENT_RE + '\\s*\\(';
+  // Same leading `\b` as cpp.js. IDENT_RE cannot start with `_`, so without
+  // it `__attribute__(` is read as a function named `attribute__`.
+  const FUNCTION_TITLE = regex.optional(NAMESPACE_RE) + '\\b' + hljs.IDENT_RE + '\\s*\\(';
   // Bounded on purpose: an unbounded quantifier here consumes an arbitrarily
   // long run of words, and when no function title follows it the engine retries
   // the title at every token boundary of that run - quadratic in the size of
@@ -284,7 +316,8 @@ export default function(hljs) {
   const C_LITERALS = [
     "true",
     "false",
-    "NULL"
+    "NULL",
+    "nullptr"
   ];
 
   // C library names only. C++ std types belong in cpp.js (#4103).
@@ -367,12 +400,58 @@ export default function(hljs) {
     "vsprintf"
   ];
 
+  // Compiler extensions, not standard keywords. An explicit list, not a `__*`
+  // wildcard: a name that contains `__` is a reserved identifier, and standard
+  // libraries use those as ordinary names (`__first`, `__n`, `__copy`). Matching
+  // all of them would highlight implementation code as syntax. See #2173.
+  //
+  // Drawn from spellings that show up in real user and system-header code, not
+  // from a full compiler keyword index:
+  // - GCC/Clang forms also highlighted by Vim's opt-in `c_gnu` set
+  //   (`__attribute__`, `__typeof__`, `__restrict__`, …)
+  // - the common Microsoft C extensions (calling conventions, `__declspec`,
+  //   `__intN`), from the MSVC keyword list:
+  //   https://learn.microsoft.com/en-us/cpp/c-language/c-keywords
+  // Single-underscore aliases (`_stdcall`) and `__declspec` arguments
+  // (`dllexport`) are omitted; those collide with ordinary identifiers.
+  // `__builtin_*` is omitted on purpose. C++-only names (`__super`,
+  // `__thiscall`, `__uuidof`) live in cpp.js.
+  const C_COMPILER_EXTENSIONS = [
+    "__alignof__",
+    "__asm__",
+    "__assume",
+    "__attribute__",
+    "__cdecl",
+    "__const__",
+    "__declspec",
+    "__except",
+    "__extension__",
+    "__fastcall",
+    "__finally",
+    "__forceinline",
+    "__inline",
+    "__inline__",
+    "__int16",
+    "__int32",
+    "__int64",
+    "__int8",
+    "__leave",
+    "__pragma",
+    "__restrict",
+    "__restrict__",
+    "__stdcall",
+    "__try",
+    "__typeof__",
+    "__vectorcall",
+    "__volatile__"
+  ];
+
   const KEYWORDS = {
     keyword: C_KEYWORDS,
     type: C_TYPES,
     literal: C_LITERALS,
     // TODO: apply hinting work similar to what was done in cpp.js
-    built_in: C_BUILT_INS
+    built_in: C_BUILT_INS.concat(C_COMPILER_EXTENSIONS)
   };
 
   const EXPRESSION_CONTAINS = [

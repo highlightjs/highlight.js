@@ -362,8 +362,18 @@ r.js -o name=hljs paths.hljs=/path/to/highlight out=highlight.js
 ### Fetch via CDN
 
 A prebuilt version of Highlight.js bundled with many common languages is hosted by several popular CDNs.
-When using Highlight.js via CDN you can use Subresource Integrity for additional security.  For details
-see [DIGESTS.md](https://github.com/highlightjs/cdn-release/blob/main/DIGESTS.md).
+
+#### Subresource Integrity
+
+To let the browser verify a CDN script before running it, copy the SHA-384 digest
+for that exact file from [DIGESTS.md](https://github.com/highlightjs/cdn-release/blob/main/DIGESTS.md).
+Select the tag matching your script version in the CDN repository first.
+Replace the placeholder below with the full digest, including `sha384-`:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/highlight.min.js"
+        integrity="HASHGOESHERE" crossorigin="anonymous"></script>
+```
 
 #### cdnjs ([link](https://cdnjs.com/libraries/highlight.js))
 
