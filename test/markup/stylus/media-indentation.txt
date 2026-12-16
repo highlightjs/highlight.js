@@ -1,0 +1,11 @@
+@media screen and (min-width: 30em)
+  .card
+    display flex
+
+.footer
+  margin 2px
+
+@media print,
+       screen and (max-width: 20em)
+  .badge
+    padding 1em

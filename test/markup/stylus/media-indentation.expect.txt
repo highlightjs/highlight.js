@@ -1,0 +1,11 @@
+<span class="hljs-keyword">@media</span> screen <span class="hljs-keyword">and</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">30em</span>)
+  <span class="hljs-selector-class">.card</span>
+    <span class="hljs-attribute">display</span> flex
+
+<span class="hljs-selector-class">.footer</span>
+  <span class="hljs-attribute">margin</span> <span class="hljs-number">2px</span>
+
+<span class="hljs-keyword">@media</span> print,
+       screen <span class="hljs-keyword">and</span> (<span class="hljs-attribute">max-width</span>: <span class="hljs-number">20em</span>)
+  <span class="hljs-selector-class">.badge</span>
+    <span class="hljs-attribute">padding</span> <span class="hljs-number">1em</span>
