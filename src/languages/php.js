@@ -552,7 +552,18 @@ export default function(hljs) {
       },
     ]
   };
-  PARAMS_MODE.contains.push(FUNCTION_DECLARATION);
+  // In an argument list, `function`/`fn` after `->`, `?->` or `::` is a member
+  // call — PHP allows reserved keywords as method names (`$o->function()`,
+  // `FooBar::fn()`) — not a declaration. Bounded manual lookback in a callback
+  // because grammars may not use look-behind (Safari); same pattern as yaml.js.
+  // Only the PARAMS_MODE copy is guarded; the top-level mode keeps main's
+  // (pre-existing) behavior.
+  const notAfterMemberAccess = (match, response) => {
+    let i = match.index;
+    while (i > 0 && /[ \t\r\n]/.test(match.input[i - 1])) i--;
+    if (i >= 2 && /(?:->|::)$/.test(match.input.slice(i - 2, i))) response.ignoreMatch();
+  };
+  PARAMS_MODE.contains.push(hljs.inherit(FUNCTION_DECLARATION, { 'on:begin': notAfterMemberAccess }));
 
   return {
     case_insensitive: false,

@@ -75,3 +75,12 @@ fn(
     /* C block comment */
     $y, # Contained hash comment
 ) => $x / $y;
+
+/**
+ * Member calls are not declarations (#4006 negative control):
+ * PHP allows reserved keywords as method names after ->, ?-> and ::
+ */
+run($o->function(), $tail);
+run(FooBar::fn(), $tail);
+run($o?->fn(), 'keep; this', $tail);
+run($o -> function(), $tail);
