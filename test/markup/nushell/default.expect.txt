@@ -1,0 +1,31 @@
+<span class="hljs-meta">#!/usr/bin/env nu</span>
+<span class="hljs-comment"># Filter and summarize recently modified files</span>
+<span class="hljs-meta">@category</span> filesystem
+<span class="hljs-meta">@example</span> <span class="hljs-string">&quot;list large files&quot;</span> { large-files <span class="hljs-number">10mb</span> }
+<span class="hljs-keyword">export def</span> <span class="hljs-attr">--env</span> <span class="hljs-title function_">&quot;large-files&quot;</span> [
+  <span class="hljs-attr">min_size</span><span class="hljs-operator">?</span>: <span class="hljs-type">filesize</span> <span class="hljs-operator">=</span> <span class="hljs-number">1_000kb</span>
+  <span class="hljs-attr">--ext</span> (<span class="hljs-attr">-e</span>): <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;nu&quot;</span>
+  <span class="hljs-operator">...</span><span class="hljs-attr">paths</span>: <span class="hljs-type">path</span>
+]: <span class="hljs-type">nothing</span> <span class="hljs-operator">-&gt;</span> <span class="hljs-type">table</span><span class="hljs-punctuation">&lt;</span><span class="hljs-attr">name</span>: <span class="hljs-type">string</span>, <span class="hljs-attr">size</span>: <span class="hljs-type">filesize</span><span class="hljs-punctuation">&gt;</span> {
+  <span class="hljs-keyword">type</span> <span class="hljs-title class_">Entry</span> <span class="hljs-operator">=</span> <span class="hljs-type">record</span><span class="hljs-punctuation">&lt;</span><span class="hljs-attr">name</span>: <span class="hljs-type">string</span>, <span class="hljs-attr">size</span>: <span class="hljs-type">filesize</span><span class="hljs-punctuation">&gt;</span>
+  <span class="hljs-keyword">let</span> <span class="hljs-variable">cutoff</span> <span class="hljs-operator">=</span> <span class="hljs-number">2026-01-15T12:30:00Z</span>
+  <span class="hljs-keyword">mut</span> <span class="hljs-variable">count</span>: <span class="hljs-type">int</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+  <span class="hljs-keyword">for</span> <span class="hljs-variable">p</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">$paths</span> {
+    <span class="hljs-variable">$count</span> <span class="hljs-operator">+=</span> <span class="hljs-number">1</span>
+  }
+  <span class="hljs-built_in">ls</span> <span class="hljs-operator">...</span>(<span class="hljs-keyword">if</span> (<span class="hljs-variable">$paths</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">is-empty</span>) { [<span class="hljs-string">&quot;.&quot;</span>] } <span class="hljs-keyword">else</span> { <span class="hljs-variable">$paths</span> })
+  <span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> type <span class="hljs-operator">==</span> file <span class="hljs-keyword">and</span> size <span class="hljs-operator">&gt;=</span> <span class="hljs-variable">$min_size</span> <span class="hljs-keyword">and</span> modified <span class="hljs-keyword">newer-than</span> <span class="hljs-number">7day</span>
+  <span class="hljs-operator">|</span> <span class="hljs-built_in">each</span> {<span class="hljs-punctuation">|</span><span class="hljs-variable">row</span><span class="hljs-punctuation">|</span>
+      <span class="hljs-keyword">let</span> <span class="hljs-variable">label</span> <span class="hljs-operator">=</span> <span class="hljs-string">$&quot;<span class="hljs-subst">(<span class="hljs-variable">$row</span>.<span class="hljs-property">name</span>)</span>: <span class="hljs-subst">((<span class="hljs-variable">$row</span>.<span class="hljs-property">size</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">into string</span>))</span><span class="hljs-char escape_">\n</span>&quot;</span>
+      { <span class="hljs-attr">name</span>: <span class="hljs-variable">$label</span>, <span class="hljs-attr">size</span>: <span class="hljs-variable">$row</span>.<span class="hljs-property">size</span>, <span class="hljs-attr">host</span>: <span class="hljs-variable language_">$env</span>.<span class="hljs-property">HOST</span><span class="hljs-operator">?</span>, <span class="hljs-attr">os</span>: <span class="hljs-variable language_">$nu</span>.<span class="hljs-property">os-info</span>.<span class="hljs-property">name</span> }
+    }
+  <span class="hljs-operator">|</span> <span class="hljs-built_in">sort-by</span> size <span class="hljs-attr">-r</span>
+}
+
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-meta">^</span><span class="hljs-title function_ invoke__">git</span> status <span class="hljs-operator">o+e&gt;|</span> <span class="hljs-built_in">lines</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">first</span> <span class="hljs-number">5</span>
+} <span class="hljs-keyword">catch</span> {<span class="hljs-punctuation">|</span><span class="hljs-variable">err</span><span class="hljs-punctuation">|</span>
+  <span class="hljs-built_in">error make</span> { <span class="hljs-attr">msg</span>: <span class="hljs-variable">$err</span>.<span class="hljs-property">msg</span> }
+} <span class="hljs-keyword">finally</span> {
+  <span class="hljs-built_in">print</span> <span class="hljs-string">r#&#x27;done!&#x27;#</span>
+}

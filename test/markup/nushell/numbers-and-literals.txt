@@ -1,0 +1,8 @@
+let ints = [0, -42, 1_000_000, 0xff_00, 0o755, 0b1010_0101]
+let floats = [3.14_15, -0.5, 1.5e-3, 2E+8, inf, -inf, nan, NaN]
+let bools = [true, false, null]
+let sizes = [512B, 10kb, 1.5GiB, 2TB, 64mib]
+let durations = [100ns, 50us, 10µs, 250ms, 30sec, 5min, 2hr, 7day, 4wk]
+let dates = [2026-04-15, 2026-04-15T09:30:00Z, 2026-04-15T09:30:00.123+02:00]
+let bytes = [0x[de ad be ef], 0b[1010 0101], 0o[377 144]]
+let ranges = [1..10, 1..<10, 1..=10, 0..2..20]

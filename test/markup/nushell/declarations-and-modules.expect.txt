@@ -1,0 +1,29 @@
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">utils</span> {
+  <span class="hljs-keyword">export-env</span> {
+    <span class="hljs-variable language_">$env</span>.<span class="hljs-property">APP_MODE</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;prod&quot;</span>
+  }
+
+  <span class="hljs-keyword">export const</span> <span class="hljs-variable">VERSION</span>: <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;0.117.0&quot;</span>
+  <span class="hljs-keyword">export type</span> <span class="hljs-title class_">Result</span> <span class="hljs-operator">=</span> <span class="hljs-type">oneof</span><span class="hljs-punctuation">&lt;</span><span class="hljs-type">record</span><span class="hljs-punctuation">&lt;</span><span class="hljs-attr">ok</span>: <span class="hljs-type">any</span><span class="hljs-punctuation">&gt;</span>, <span class="hljs-type">error</span><span class="hljs-punctuation">&gt;</span>
+  <span class="hljs-keyword">export alias</span> <span class="hljs-title function_">ll</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">ls</span> <span class="hljs-attr">--long</span>
+  <span class="hljs-keyword">export extern</span> <span class="hljs-attr">--strict</span> <span class="hljs-title function_">&quot;cargo test&quot;</span> [<span class="hljs-attr">--release</span> (<span class="hljs-attr">-r</span>)]
+
+  <span class="hljs-keyword">export def</span> <span class="hljs-attr">--wrapped</span> <span class="hljs-title function_">run-tool</span> [<span class="hljs-operator">...</span><span class="hljs-attr">rest</span>: <span class="hljs-type">string</span>]: <span class="hljs-type">nothing</span> <span class="hljs-operator">-&gt;</span> <span class="hljs-type">string</span> {
+    <span class="hljs-meta">^</span><span class="hljs-title function_ invoke__">tool</span> <span class="hljs-operator">...</span><span class="hljs-variable">$rest</span> <span class="hljs-operator">o&gt;</span> /dev/null
+    <span class="hljs-variable">$VERSION</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">into semver</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">into string</span>
+  }
+}
+
+<span class="hljs-keyword">use</span> utils <span class="hljs-operator">*</span>
+<span class="hljs-keyword">overlay new</span> work
+<span class="hljs-keyword">overlay use</span> utils <span class="hljs-keyword">as</span> u
+<span class="hljs-keyword">overlay hide</span> work <span class="hljs-attr">--keep-custom</span>
+
+<span class="hljs-keyword">match</span> [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>] {
+  [<span class="hljs-variable">$first</span>, <span class="hljs-operator">..</span><span class="hljs-variable">$middle</span>, <span class="hljs-variable">$last</span>] <span class="hljs-keyword">if</span> <span class="hljs-variable">$first</span> <span class="hljs-operator">==</span> <span class="hljs-number">1</span> <span class="hljs-operator">=&gt;</span> (<span class="hljs-variable">$middle</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">math sum</span>)
+  _ <span class="hljs-operator">=&gt;</span> <span class="hljs-number">0</span>
+}
+
+<span class="hljs-string">&quot;a: 1&quot;</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">from yaml</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">to nuon</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">str trim</span>
+<span class="hljs-string">&quot;hello&quot;</span> <span class="hljs-operator">|</span> <span class="hljs-keyword">run</span> <span class="hljs-attr">--full-reparse</span> <span class="hljs-literal">null</span>
+<span class="hljs-built_in">matrix identity</span> <span class="hljs-number">3</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">to kdl</span>

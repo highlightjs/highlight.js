@@ -1,0 +1,29 @@
+module utils {
+  export-env {
+    $env.APP_MODE = "prod"
+  }
+
+  export const VERSION: string = "0.117.0"
+  export type Result = oneof<record<ok: any>, error>
+  export alias ll = ls --long
+  export extern --strict "cargo test" [--release (-r)]
+
+  export def --wrapped run-tool [...rest: string]: nothing -> string {
+    ^tool ...$rest o> /dev/null
+    $VERSION | into semver | into string
+  }
+}
+
+use utils *
+overlay new work
+overlay use utils as u
+overlay hide work --keep-custom
+
+match [1, 2, 3, 4] {
+  [$first, ..$middle, $last] if $first == 1 => ($middle | math sum)
+  _ => 0
+}
+
+"a: 1" | from yaml | to nuon | str trim
+"hello" | run --full-reparse null
+matrix identity 3 | to kdl

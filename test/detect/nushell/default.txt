@@ -1,0 +1,31 @@
+#!/usr/bin/env nu
+# Filter and summarize recently modified files
+@category filesystem
+@example "list large files" { large-files 10mb }
+export def --env "large-files" [
+  min_size?: filesize = 1_000kb
+  --ext (-e): string = "nu"
+  ...paths: path
+]: nothing -> table<name: string, size: filesize> {
+  type Entry = record<name: string, size: filesize>
+  let cutoff = 2026-01-15T12:30:00Z
+  mut count: int = 0
+  for p in $paths {
+    $count += 1
+  }
+  ls ...(if ($paths | is-empty) { ["."] } else { $paths })
+  | where type == file and size >= $min_size and modified newer-than 7day
+  | each {|row|
+      let label = $"($row.name): (($row.size | into string))\n"
+      { name: $label, size: $row.size, host: $env.HOST?, os: $nu.os-info.name }
+    }
+  | sort-by size -r
+}
+
+try {
+  ^git status o+e>| lines | first 5
+} catch {|err|
+  error make { msg: $err.msg }
+} finally {
+  print r#'done!'#
+}

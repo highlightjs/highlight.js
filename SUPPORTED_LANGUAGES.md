@@ -195,6 +195,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | NLP++                   | nlpplus, nlp (and more) | [highlightjs-nlpplus](https://github.com/VisualText/highlightjs-nlpplus) |
 | Node REPL               | node-repl              |         |
 | NSIS                    | nsis                   |         |
+| Nushell                 | nushell, nu            |         |
 | Oak                     | oak                    | [highlightjs-oak](https://github.com/timlabs/highlightjs-oak) |
 | Object Constraint Language | ocl                 | [highlightjs-ocl](https://github.com/nhomble/highlightjs-ocl)        |
 | Objective C             | objectivec, mm, objc, obj-c, obj-c++, objective-c++ |    |
