@@ -500,16 +500,33 @@ export default function(hljs) {
     ]
   };
 
+  // The declaration region is not block-scoped: only the keyword and — for
+  // named declarations — the name get scopes (`title.function` on the name,
+  // per the javascript/python/etc. convention). `fn` never takes a name;
+  // `function` may, optionally after a `&` return-by-reference marker, and
+  // only when a parameter list follows.
   const FUNCTION_DECLARATION = {
-    scope: 'function',
-    relevance: 0,
-    beginKeywords: 'fn function',
+    variants: [
+      {
+        begin: [
+          /\bfunction\b/,
+          regex.concat("(?:", WHITESPACE, "*&)?", WHITESPACE, "*"),
+          IDENT_RE,
+          regex.lookahead(regex.concat(WHITESPACE, "*\\(")),
+        ],
+        beginScope: { 1: "keyword", 3: "title.function" },
+      },
+      {
+        // Anonymous closure or arrow function: `function (` / `fn(`
+        begin: /\b(?:fn|function)\b/,
+        beginScope: "keyword",
+      },
+    ],
     end: /[;{]/,
     excludeEnd: true,
     illegal: '[$%\\[]',
     contains: [
-      { beginKeywords: 'use', },
-      hljs.UNDERSCORE_TITLE_MODE,
+      { match: /\buse\b/, scope: "keyword" },
       {
         begin: '=>', // No markup, just a relevance booster
         endsParent: true
