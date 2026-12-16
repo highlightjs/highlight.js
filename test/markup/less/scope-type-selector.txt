@@ -1,0 +1,13 @@
+@scope (article, main > section) to (aside, footer > svg) {
+  .body { color: red; }
+}
+
+@scope (DIV.article#main[data-label="aside"], :lang(tr), x-div, div-widget)
+  /* section */ to (menu, nav) {
+  .body { opacity: 1; }
+}
+
+@tag: article;
+@scope (@{tag}[data-kind="section"]) to (:is(section, @{tag}), footer) {
+  .body { color: red; }
+}

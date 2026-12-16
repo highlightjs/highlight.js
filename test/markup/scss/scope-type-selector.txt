@@ -1,0 +1,19 @@
+@scope (article, main > section) to (aside, footer > svg) {
+  .body { color: red; }
+}
+
+@scope (DIV.article#main[data-label="aside"], :lang(tr), x-div, div-widget)
+  /* section */ to (menu, nav) {
+  .body { opacity: 1; }
+}
+
+$article: article;
+@scope (#{$article}[data-kind="section"], #{"section > article"}) to (:is(section, #{$article}), footer) {
+  .body { color: red; }
+}
+
+$suffix: -card;
+$prefix: x-;
+@scope (div#{$suffix}, #{$prefix}div) to (footer) {
+  .body { color: red; }
+}
