@@ -187,7 +187,7 @@ export default function(hljs) {
           keywords: {
             $pattern: /[a-z-]+/,
             keyword: AT_MODIFIERS,
-            attribute: css.MEDIA_FEATURES.join(" ")
+            attribute: css.MEDIA_FEATURES
           },
           contains: [
             hljs.C_BLOCK_COMMENT_MODE,
