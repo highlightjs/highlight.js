@@ -11,6 +11,15 @@
 .menu>button
   color: red
 
+.a+.b~.c
+  color blue
+
+.wrapper
+  .list>li:hover
+    color green
+  .next
+    opacity 1
+
 a = 3
 if a>1
   .warning

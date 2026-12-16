@@ -8,8 +8,17 @@
 <span class="hljs-selector-class">.menu</span>&gt;<span class="hljs-selector-tag">button</span><span class="hljs-selector-attr">[disabled]</span> { <span class="hljs-attribute">color</span>: red; }
 <span class="hljs-selector-class">.a</span>, <span class="hljs-selector-class">.b</span>&gt;<span class="hljs-selector-tag">span</span> { <span class="hljs-attribute">color</span>: red; }
 
-.menu&gt;<span class="hljs-selector-tag">button</span>
+<span class="hljs-selector-class">.menu</span>&gt;<span class="hljs-selector-tag">button</span>
   <span class="hljs-attribute">color</span>: red
+
+<span class="hljs-selector-class">.a</span>+<span class="hljs-selector-class">.b</span>~<span class="hljs-selector-class">.c</span>
+  <span class="hljs-attribute">color</span> blue
+
+<span class="hljs-selector-class">.wrapper</span>
+  <span class="hljs-selector-class">.list</span>&gt;<span class="hljs-selector-tag">li</span><span class="hljs-selector-pseudo">:hover</span>
+    <span class="hljs-attribute">color</span> green
+  <span class="hljs-selector-class">.next</span>
+    <span class="hljs-attribute">opacity</span> <span class="hljs-number">1</span>
 
 <span class="hljs-selector-tag">a</span> = <span class="hljs-number">3</span>
 <span class="hljs-keyword">if</span> a&gt;<span class="hljs-number">1</span>
