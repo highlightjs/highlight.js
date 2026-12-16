@@ -17,8 +17,10 @@
 
 <span class="hljs-comment">/* Integer literals. */</span>
 <span class="hljs-comment">// Binary.</span>
-+<span class="hljs-number">0b1</span> <span class="hljs-comment">// Note: Not standard C, but valid in some compilers</span>
-<span class="hljs-number">0B</span>01 <span class="hljs-comment">// Note: Not standard C, but valid in some compilers</span>
++<span class="hljs-number">0b1</span>
+<span class="hljs-number">0B01</span>
+<span class="hljs-number">0b1010&#x27;0110ULL</span>
+<span class="hljs-number">0B11lu</span>
 
 <span class="hljs-comment">// Hexadecimal.</span>
 +<span class="hljs-number">0x1</span>

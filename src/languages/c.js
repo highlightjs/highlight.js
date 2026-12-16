@@ -101,9 +101,9 @@ export default function(hljs) {
   };
 
   const NUMBERS = {
-    className: 'number',
+    scope: 'number',
     variants: [
-      { match: /\b(0b[01']+)/ },  
+      { match: /\b0[bB][01]+(?:'[01]+)*(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/ },
       { match: /(-?)\b([\d']+(\.[\d']*)?|\.[\d']+)((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F|b|B)/ },  
       { match: /(-?)\b(0[xX][a-fA-F0-9]+(?:'[a-fA-F0-9]+)*(?:\.[a-fA-F0-9]*(?:'[a-fA-F0-9]*)*)?(?:[pP][-+]?[0-9]+)?((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F)?)/ },  
       { match: /(-?)\b\d+(?:'\d+)*(?:\.\d*(?:'\d*)*)?(?:[eE][-+]?\d+)?/ }  

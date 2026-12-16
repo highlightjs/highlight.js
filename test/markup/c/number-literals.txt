@@ -17,8 +17,10 @@
 
 /* Integer literals. */
 // Binary.
-+0b1 // Note: Not standard C, but valid in some compilers
-0B01 // Note: Not standard C, but valid in some compilers
++0b1
+0B01
+0b1010'0110ULL
+0B11lu
 
 // Hexadecimal.
 +0x1
