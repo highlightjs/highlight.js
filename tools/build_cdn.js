@@ -28,6 +28,16 @@ async function installPackageJSON(options) {
 
 let shas = {};
 
+function selectLanguages(allLanguages, includes) {
+  // Emit one standalone file per name, but keep original categories for selection.
+  const byName = new Map(allLanguages.map(lang => [lang.name, lang]));
+  const languages = [...byName.values()];
+  const selected = includes?.length ? filter(allLanguages, includes) : [];
+  // Selecting everything means a core-only bundle with separate language files.
+  const embedLanguages = selected.length === languages.length ? [] : selected;
+  return { languages, embedLanguages };
+}
+
 async function buildCDN(options) {
   install("./LICENSE", "LICENSE");
   install("./README.CDN.md", "README.md");
@@ -35,23 +45,14 @@ async function buildCDN(options) {
 
   installStyles();
 
-  // all the languages are built for the CDN and placed into `/languages`
-  const languages = await getLanguages();
+  const allLanguages = await getLanguages();
+  const { languages, embedLanguages } = selectLanguages(allLanguages, options.languages);
+  const thirdParty = allLanguages.filter(l => l.third_party);
 
   let esmCoreSize = {};
   let esmCommonSize = {};
 
-  await installLanguages(languages, options);
-
-  // filter languages for inclusion in the highlight.js bundle
-  let embedLanguages = filter(languages, options.languages);
-
-  // it really makes no sense to embed ALL languages with the CDN build, it's
-  // more likely we want to embed NONE and have completely separate run-time
-  // loading of some sort
-  if (embedLanguages.length === languages.length) {
-    embedLanguages = [];
-  }
+  await installLanguages(languages, thirdParty, options);
 
   const size = await buildCore("highlight", embedLanguages, { minify: options.minify, format: "cjs" });
   if (options.esm) {
@@ -111,7 +112,7 @@ async function buildSRIDigests(shas) {
   fs.writeFile(`${process.env.BUILD_DIR}/DIGESTS.md`, out);
 }
 
-async function installLanguages(languages, options) {
+async function installLanguages(languages, thirdParty, options) {
   log("Building language files.");
   mkdir("languages");
   if (options.esm) mkdir("es/languages");
@@ -124,10 +125,11 @@ async function installLanguages(languages, options) {
   );
   log("");
 
-  await Promise.all(
-    languages.filter((l) => l.third_party)
-      .map(async(lang) => await buildDistributable(lang, options))
-  );
+  await Promise.all(thirdParty.map(async(lang) => {
+    // A shadowed extra still needs its own package's dist files.
+    if (!languages.includes(lang)) await lang.compile({ terser: config.terser });
+    await buildDistributable(lang, options);
+  }));
 
   log("");
 }
@@ -178,4 +180,5 @@ async function buildCDNLanguage(language, options) {
 }
 
 module.exports.build = buildCDN;
+module.exports.selectLanguages = selectLanguages;
 

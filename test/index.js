@@ -31,3 +31,4 @@ require('./regex');
 require('./special');
 
 require("./tools/dependencies");
+require("./tools/cdn.js");
