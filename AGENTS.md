@@ -46,6 +46,22 @@ Do not claim assistance on commits that were fully human.
 
 When a PR **touches** a mode that still sets `relevance`, remove `relevance` from that mode (or ask the author to remove it) as part of the change—same “touch it, modernize it” rule as `className` → `scope`.
 
+### Drop `.join(" ")` on keyword arrays
+
+`compileKeywords` accepts arrays natively (`src/lib/compile_keywords.js`), so a keyword category can simply *be* the array — the join-at-definition / split-at-compile round-trip is pointless.
+
+When you **touch** a `keywords` object that joins an array, pass the array directly (or ask the author to) — same “touch it, modernize it” rule as `className` → `scope`. Existing occurrences may be cleaned up slowly; do not block a PR over it.
+
+```js
+// good — array compiles directly
+keywords: { $pattern: /[a-z-]+/, attribute: css.MEDIA_FEATURES }
+
+// avoid in touched code
+keywords: { attribute: css.MEDIA_FEATURES.join(" ") }
+```
+
+Confirm the value really is an array before dropping the join (some categories are hand-written strings; string and array forms compile identically otherwise). Current occurrences: `grep -rn '\.join(" ")' src/languages` — e.g. the `MEDIA_FEATURES` preludes in css/less/scss/stylus.
+
 ### Prefer lookarounds over `on:begin` / `on:end` callbacks
 
 When a rule is really “match this, except these cases,” prefer **pure regex** (especially negative lookahead/lookbehind) over `"on:begin"` / `"on:end"` callbacks that call `ignoreMatch()`.
