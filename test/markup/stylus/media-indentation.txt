@@ -9,3 +9,20 @@
        screen and (max-width: 20em)
   .badge
     padding 1em
+
+@media print, /* tablets */
+       screen and (
+         orientation: landscape
+       ) and (pointer: fine) {
+  .grid { display: grid }
+}
+
+@media screen and \
+  (orientation:
+    portrait), // compact
+  (prefers-reduced-motion: reduce)
+  .dialog
+    animation none
+
+.footer
+  color red

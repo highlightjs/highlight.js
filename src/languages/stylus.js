@@ -196,15 +196,22 @@ export default function(hljs) {
           keywords: {
             $pattern: /[a-z-]+/,
             keyword: AT_MODIFIERS,
-            attribute: css.MEDIA_FEATURES.join(" ")
+            attribute: css.MEDIA_FEATURES
           },
           contains: [
-            // A comma continues the query list across a line break.
+            // Stylus joins a query across these line breaks before parsing.
             {
-              match: /,[ \t]*\r?\n/,
+              match: /[,(:\\][ \t]*\r?\n|\r?\n(?=[ \t]*[,)])/,
               skip: true
             },
+            {
+              // Comments may follow a continuation marker before the newline.
+              begin: /[,(:](?=[ \t]*\/[*/])/,
+              end: /\r?\n|(?=[^ \t])/,
+              contains: [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+            },
             hljs.C_BLOCK_COMMENT_MODE,
+            hljs.C_LINE_COMMENT_MODE,
             modes.CSS_NUMBER_MODE
           ]
         }
