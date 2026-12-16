@@ -1,0 +1,8 @@
+<span class="hljs-selector-class">.card</span>
+  <span class="hljs-attr">--width</span> <span class="hljs-built_in">calc</span>(<span class="hljs-built_in">var</span>(<span class="hljs-attr">--size</span>) * <span class="hljs-number">2</span>)
+  <span class="hljs-attr">--space</span> <span class="hljs-built_in">var</span>(
+    <span class="hljs-attr">--fallback</span>,
+    bottom
+  )
+  <span class="hljs-attribute">bottom</span> <span class="hljs-number">0</span>
+  <span class="hljs-attribute">color</span> red

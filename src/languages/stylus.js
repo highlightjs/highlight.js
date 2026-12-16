@@ -323,9 +323,10 @@ export default function(hljs) {
       },
 
       // Custom property declarations have a value, unlike bare references.
+      // In Stylus, a function-valued declaration can omit the colon.
       {
         scope: 'attr',
-        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:)/),
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:|[ \t]+[\w-]+\()/),
         starts: {
           end: /;|$|(?=})/,
           contains: [
