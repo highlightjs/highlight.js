@@ -345,7 +345,7 @@ export default function(hljs) {
         begin: '\\b(' + css.ATTRIBUTES.join('|') + ')\\b',
         starts: {
           // value container
-          end: /;|$/,
+          end: /;|$|(?=})/,
           contains: PROPERTY_VALUE_MODES,
           illegal: /\./
         }

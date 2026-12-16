@@ -1,0 +1,4 @@
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red } <span class="hljs-selector-class">.footer</span> { <span class="hljs-attribute">display</span>: flex }
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;}&quot;</span> } <span class="hljs-selector-id">#footer</span> { <span class="hljs-attribute">display</span>: flex }
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red <span class="hljs-comment">/* } */</span> } <span class="hljs-selector-tag">a</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">display</span>: flex }
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; } <span class="hljs-selector-class">.footer</span> { <span class="hljs-attribute">display</span>: flex; }

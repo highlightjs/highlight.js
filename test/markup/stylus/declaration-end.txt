@@ -1,0 +1,4 @@
+.card { color: red } .footer { display: flex }
+.card { content: "}" } #footer { display: flex }
+.card { color: red /* } */ } a:hover { display: flex }
+.card { color: red; } .footer { display: flex; }
