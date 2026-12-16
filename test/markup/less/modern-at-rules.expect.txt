@@ -1,0 +1,29 @@
+<span class="hljs-keyword">@view-transition</span> {
+  navigation: auto;
+}
+
+<span class="hljs-keyword">@view-transition</span><span class="hljs-comment">// comment before block</span>
+{
+  navigation: auto;
+}
+
+<span class="hljs-keyword">@position-try</span> --below {
+  <span class="hljs-attribute">top</span>: <span class="hljs-built_in">anchor</span>(bottom);
+}
+
+<span class="hljs-keyword">@font-palette-values</span> --brand {
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Demo&quot;</span>;
+  base-palette: 1;
+  override-colors: 0 #f00;
+}
+
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+
+<span class="hljs-keyword">@position-try</span>
+  --position-area { <span class="hljs-attribute">top</span>: <span class="hljs-number">1px</span>; }
+
+<span class="hljs-keyword">@position-try</span> <span class="hljs-comment">/* fallback */</span>
+  --top { <span class="hljs-attribute">left</span>: <span class="hljs-number">2px</span>; }
+
+<span class="hljs-keyword">@font-palette-values</span> <span class="hljs-comment">// palette on the next line</span>
+  --font-family { <span class="hljs-attribute">font-family</span>: Reader; }

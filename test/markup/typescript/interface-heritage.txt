@@ -1,0 +1,22 @@
+interface Exec extends Omit<ErrnoException, "code"> {
+  code?: string;
+}
+
+interface Options extends Pick<Base, 'cwd' | 'env'> {}
+
+interface Braces extends Omit<Base, "{" | "}"> {
+  open: string;
+}
+
+interface Events extends Record<`on${string}`, Handler> {
+  name: string;
+}
+
+interface FileSystem extends
+  // synchronous API
+  Pick<Fs, "existsSync">,
+  /* async API */ Pick<Fs, "promises"> {
+  readonly: boolean;
+}
+
+declare function Const</* const */ T>(value: T): T;

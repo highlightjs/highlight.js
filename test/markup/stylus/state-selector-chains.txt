@@ -1,0 +1,7 @@
+.a:open+.b:state(active) { color: red; }
+.a:open + .b:state(active) { color: red; }
+.a:modal#target { color: red; }
+.a:popover-open~.b:open { color: red; }
+.a:open-menu+.b:stateful(active) { color: red; }
+.a { --status:open; --mode:modal; }
+.a:hover+.b::before { color: red; }

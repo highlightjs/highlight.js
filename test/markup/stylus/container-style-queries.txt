@@ -1,0 +1,7 @@
+@container style(--theme: "dark")
+  .card
+    color red
+
+@container style(--theme: 'light//contrast') // width and min-width
+  .card
+    color blue

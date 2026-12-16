@@ -1,0 +1,16 @@
+<span class="hljs-code">````
+```
+inner short fence is content
+`````</span>
+<span class="hljs-section"># After a longer close</span>
+
+<span class="hljs-code">~~~~
+~~~
+inner short tilde fence is content
+~~~~~</span>
+<span class="hljs-section"># After tilde close</span>
+
+<span class="hljs-code">````
+```
+# Done is still code at EOF
+</span>

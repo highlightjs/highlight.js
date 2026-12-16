@@ -105,7 +105,7 @@ export default function(hljs) {
                 scope: 'variable',
                 variants: [
                   { match: IDENT_RE },
-                  { match: /`(?:\\.|[^`\\])+`/ }
+                  { match: /`(?:\\.|[^`\\]){1,1024}`/ }
                 ],
                 endsParent: true
               }

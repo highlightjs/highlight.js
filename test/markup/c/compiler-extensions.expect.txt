@@ -1,0 +1,36 @@
+<span class="hljs-type">void</span> <span class="hljs-title function_">delayShort</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> ms)</span> <span class="hljs-built_in">__attribute__</span><span class="hljs-params">((noinline))</span>;
+<span class="hljs-built_in">__declspec</span>(dllimport) <span class="hljs-type">void</span> <span class="hljs-title function_">exported</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;
+<span class="hljs-type">int</span> <span class="hljs-built_in">__stdcall</span> <span class="hljs-title function_">WinMain</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;
+<span class="hljs-type">int</span> <span class="hljs-built_in">__cdecl</span> <span class="hljs-title function_">c_main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;
+<span class="hljs-type">int</span> <span class="hljs-built_in">__fastcall</span> <span class="hljs-title function_">fast</span><span class="hljs-params">(<span class="hljs-type">int</span> a)</span>;
+<span class="hljs-type">int</span> <span class="hljs-built_in">__vectorcall</span> <span class="hljs-title function_">vec</span><span class="hljs-params">(<span class="hljs-type">int</span> a)</span>;
+<span class="hljs-built_in">__forceinline</span> <span class="hljs-type">int</span> <span class="hljs-title function_">forced</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;
+<span class="hljs-built_in">__inline</span> <span class="hljs-type">int</span> <span class="hljs-title function_">inl</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;
+<span class="hljs-built_in">__inline__</span> <span class="hljs-type">int</span> <span class="hljs-title function_">inl_gnu</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;
+<span class="hljs-built_in">__typeof__</span>(x) y;
+<span class="hljs-type">int</span> *<span class="hljs-built_in">__restrict</span> p;
+<span class="hljs-type">int</span> *<span class="hljs-built_in">__restrict__</span> q;
+<span class="hljs-built_in">__const__</span> <span class="hljs-type">int</span> c;
+<span class="hljs-built_in">__volatile__</span> <span class="hljs-type">int</span> v;
+<span class="hljs-built_in">__extension__</span> <span class="hljs-type">int</span> e;
+<span class="hljs-built_in">__alignof__</span>(<span class="hljs-type">int</span>) n;
+<span class="hljs-built_in">__asm__</span>(<span class="hljs-string">&quot;nop&quot;</span>);
+<span class="hljs-built_in">__assume</span>(p != <span class="hljs-number">0</span>);
+<span class="hljs-built_in">__int8</span> a8;
+<span class="hljs-built_in">__int16</span> a16;
+<span class="hljs-built_in">__int32</span> a32;
+<span class="hljs-built_in">__int64</span> a64;
+<span class="hljs-built_in">__pragma</span>(warning(push))
+<span class="hljs-built_in">__try</span> {
+} <span class="hljs-built_in">__except</span>(<span class="hljs-number">1</span>) {
+}
+<span class="hljs-built_in">__try</span> {
+  <span class="hljs-built_in">__leave</span>;
+} <span class="hljs-built_in">__finally</span> {
+}
+
+__copy(__first, __last, __result);
+__n = __first;
+__builtin_expect(p, <span class="hljs-number">0</span>);
+_stdcall alias;
+dllexport arg;

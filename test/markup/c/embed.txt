@@ -1,0 +1,19 @@
+static const unsigned char a[] = {
+#embed "data.bin" limit((1 < 2) && (2 > 1))
+};
+static const unsigned char b[] = {
+# embed <data.bin> limit(1) prefix(0,) suffix(,0)
+};
+#define RESOURCE "data.bin"
+static const unsigned char c[] = {
+#embed RESOURCE limit(1)
+};
+#define embed 1
+#embed_more <not-a-resource>
+#embedded <not-a-resource>
+#include <embed>
+static const unsigned char d[] = {
+#embed "embed" prefix(embed,)
+};
+#
+embed <not-a-resource>

@@ -7,3 +7,10 @@
 
 // https://github.com/highlightjs/highlight.js/issues/<span class="hljs-number">3514</span>
 div { <span class="hljs-attr">--custom-background-image-1</span>: <span class="hljs-built_in">url</span>(<span class="hljs-string">&#x27;/appearance/themes/Dark+/image/background (01).jpg&#x27;</span>); }
+
+<span class="hljs-selector-class">.a</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">url</span>(<span class="hljs-string">oops</span>
+}
+<span class="hljs-selector-class">.b</span> {
+  <span class="hljs-attribute">color</span>: red;
+}

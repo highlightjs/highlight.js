@@ -1,0 +1,7 @@
+<span class="hljs-keyword">@container</span> <span class="hljs-built_in">style</span>(--theme: <span class="hljs-string">&quot;dark&quot;</span>)
+  <span class="hljs-selector-class">.card</span>
+    <span class="hljs-attribute">color</span> red
+
+<span class="hljs-keyword">@container</span> <span class="hljs-built_in">style</span>(--theme: <span class="hljs-string">&#x27;light//contrast&#x27;</span>) <span class="hljs-comment">// width and min-width</span>
+  <span class="hljs-selector-class">.card</span>
+    <span class="hljs-attribute">color</span> blue

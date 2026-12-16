@@ -9,4 +9,6 @@ return
       }
     return to unhighlighted order of things.
     <test type="{$name}">"rooting" out root causes</test>
+    <a x="1" y = "2">{$var}</a>
+    <a x='it''s'>{$var}</a>
   </result>

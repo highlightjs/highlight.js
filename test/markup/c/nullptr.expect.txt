@@ -1,0 +1,2 @@
+<span class="hljs-type">void</span> *ptr = <span class="hljs-literal">nullptr</span>;
+<span class="hljs-type">int</span> nullptr_count;

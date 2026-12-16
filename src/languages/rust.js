@@ -165,10 +165,11 @@ export default function(hljs) {
     begin: /b?"/,
     illegal: null
   });
-  const RAW_STRING = {
+  const RAW_STRING = hljs.END_SAME_AS_BEGIN({
     scope: 'string',
-    begin: /b?r(#{0,255})"(.|\n)*?"\1(?!#)/
-  };
+    begin: /b?r(#{0,255})"/,
+    end: /"(#{0,255})/
+  });
   const CHARACTER = {
     scope: 'string',
     begin: /b?'/,

@@ -1,0 +1,7 @@
+<span class="hljs-selector-class">.a</span><span class="hljs-selector-pseudo">:open</span>+<span class="hljs-selector-class">.b</span><span class="hljs-selector-pseudo">:state</span>(active) { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.a</span><span class="hljs-selector-pseudo">:open</span> + <span class="hljs-selector-class">.b</span><span class="hljs-selector-pseudo">:state</span>(active) { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.a</span><span class="hljs-selector-pseudo">:modal</span><span class="hljs-selector-id">#target</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.a</span><span class="hljs-selector-pseudo">:popover-open</span>~<span class="hljs-selector-class">.b</span><span class="hljs-selector-pseudo">:open</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.a</span>:open-<span class="hljs-selector-tag">menu</span>+<span class="hljs-selector-class">.b</span>:stateful(active) { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.a</span> { <span class="hljs-attr">--status</span>:open; <span class="hljs-attr">--mode</span>:modal; }
+<span class="hljs-selector-class">.a</span><span class="hljs-selector-pseudo">:hover</span>+<span class="hljs-selector-class">.b</span><span class="hljs-selector-pseudo">::before</span> { <span class="hljs-attribute">color</span>: red; }

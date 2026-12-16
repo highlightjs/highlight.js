@@ -1,0 +1,7 @@
+@container: red;
+.card { color: @container; }
+
+.demo {
+  @container: { color: red; };
+  @container();
+}

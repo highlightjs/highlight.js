@@ -1,0 +1,20 @@
+total = <span class="hljs-string">f&quot;&quot;&quot;<span class="hljs-subst">{
+    a + b  <span class="hljs-comment"># the sum</span>
+}</span>&quot;&quot;&quot;</span>
+
+pair = <span class="hljs-string">t&#x27;&#x27;&#x27;<span class="hljs-subst">{(
+    <span class="hljs-number">1</span>,  <span class="hljs-comment"># keep it a tuple</span>
+    <span class="hljs-string">&quot;#&quot;</span>)}</span>&#x27;&#x27;&#x27;</span>
+
+text = <span class="hljs-string">f&quot;<span class="hljs-subst">{
+    value  <span class="hljs-comment"># a } here does not close the field</span>
+}</span>&quot;</span> + <span class="hljs-string">&quot;after&quot;</span>
+
+items = <span class="hljs-string">f&quot;<span class="hljs-subst">{[
+    <span class="hljs-number">1</span>,  <span class="hljs-comment"># one</span>
+    <span class="hljs-number">2</span>,
+]}</span> <span class="hljs-subst">{ {
+    <span class="hljs-string">&#x27;k&#x27;</span>: <span class="hljs-number">1</span>,  <span class="hljs-comment"># key</span>
+}[<span class="hljs-string">&#x27;k&#x27;</span>] }</span>&quot;</span>
+
+spec = <span class="hljs-string">f&quot;<span class="hljs-subst">{x:#&gt;<span class="hljs-number">10</span>}</span> <span class="hljs-subst">{y!r:#x}</span> <span class="hljs-subst">{<span class="hljs-string">&#x27;#&#x27;</span>}</span>&quot;</span>

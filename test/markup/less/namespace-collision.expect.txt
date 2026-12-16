@@ -1,0 +1,11 @@
+<span class="hljs-keyword">@namespace</span> svg <span class="hljs-built_in">url</span>(<span class="hljs-string">&quot;http://www.w3.org/2000/svg&quot;</span>);
+<span class="hljs-keyword">@namespace</span><span class="hljs-string">&quot;urn:default&quot;</span>;
+<span class="hljs-keyword">@namespace</span><span class="hljs-comment">/* comment */</span> print <span class="hljs-string">&quot;urn:print&quot;</span>;
+
+<span class="hljs-selector-class">.card</span> { <span class="hljs-variable">@namespace:</span> <span class="hljs-string">&quot;internal&quot;</span>; <span class="hljs-attribute">content</span>: <span class="hljs-variable">@namespace</span>; }
+
+<span class="hljs-variable">@namespace :</span> { <span class="hljs-attribute">color</span>: red; };
+<span class="hljs-selector-class">.panel</span> { <span class="hljs-variable">@namespace</span>(); }
+
+<span class="hljs-variable">@namespace-extra:</span> blue;
+<span class="hljs-selector-class">.banner</span> { <span class="hljs-attribute">color</span>: <span class="hljs-variable">@namespace-extra</span>; }

@@ -25,12 +25,49 @@ export default function(hljs) {
   // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
   // (A callback because grammars may not use look-behind; Safari.)
   const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
-  const onlyAtNodeStart = (match, response) => {
+  // The text before a match on its own line.
+  const lineBefore = (match) => {
     // Slice first so finding the line break itself is also bounded.
     const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
-    const lineStart = lookback.lastIndexOf('\n') + 1;
-    const before = lookback.slice(lineStart);
-    if (!NODE_START_BEFORE_RE.test(before)) response.ignoreMatch();
+    return lookback.slice(lookback.lastIndexOf('\n') + 1);
+  };
+  const onlyAtNodeStart = (match, response) => {
+    if (!NODE_START_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
+  };
+
+  // A block scalar header `|` or `>` starts a block node: at the start of a
+  // line, after `---`, `- ` or `? ` indicators there, after `: `, or after a
+  // tag or anchor that follows whitespace. Flow collections can't hold one.
+  // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`.
+  const BLOCK_HEADER_BEFORE_RE = /(?:^[ \t]*(?:(?:---|[-?])[ \t]+)*|:[ \t]+|(?:^|[ \t])[!&]\S*[ \t]+)$/;
+  const onlyAtBlockNodeStart = (match, response) => {
+    if (!BLOCK_HEADER_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
+  };
+
+  // The bounded KEY run below can also start in the middle of a long plain
+  // scalar, so a run of key characters longer than the limit that ends in a
+  // colon would otherwise highlight its trailing slice as a key - a misleading
+  // suffix scope on invalid YAML. Reject such suffixes: the run of key
+  // characters ending at this colon (whatever precedes the match plus the
+  // match's own key characters) must fit inside the 1024-character limit.
+  // Bounded window probe: T key characters immediately before the match.
+  // The window is raw text, so leading indentation counts toward the budget
+  // too - a conservative bias of at most an indent's width near the limit.
+  // (A callback because grammars may not use look-behind; Safari.)
+  const KEY_RUN_CHAR_CLASS = '[\\w*@ :()\\./-]';
+  const runProbes = new Map(); // T -> RegExp; <= 1024 immutable entries, safe to share
+  const withinImplicitKeyLimit = (match, response) => {
+    const keyChars = match[0].length - 1; // the match is the key run plus its colon
+    const T = 1025 - keyChars;
+    if (match.index < T) return; // not enough room before the match to be too long
+    let probe = runProbes.get(T);
+    if (!probe) {
+      probe = new RegExp('^' + KEY_RUN_CHAR_CLASS + '{' + T + '}$');
+      runProbes.set(T, probe);
+    }
+    if (probe.test(match.input.slice(match.index - T, match.index))) {
+      response.ignoreMatch();
+    }
   };
 
   // Define keys as starting with a word character
@@ -38,10 +75,17 @@ export default function(hljs) {
   // ...and ending with a colon followed immediately by a space, tab or newline.
   // The YAML spec allows for much more than this, but this covers most use-cases.
   const KEY = {
-    className: 'attr',
+    scope: 'attr',
     variants: [
       // added brackets support and special char support
-      { begin: /[\w*@][\w*@ :()\./-]*:(?=[ \t]|$)/ },
+      // Bounded on purpose: YAML caps an implicit key at 1024 characters
+      // (spec 1.2.2, sections 7.4.2 and 8.2.2). Unbounded, a long line with no
+      // key was rescanned to its end from every word - quadratic in the length
+      // of the line. See #4582.
+      {
+        begin: /[\w*@][\w*@ :()\./-]{0,1023}:(?=[ \t]|$)/,
+        'on:begin': withinImplicitKeyLimit
+      },
       { // double quoted keys - with brackets and special char support
         begin: /"[\w*@][\w*@ :()\./-]*":(?=[ \t]|$)/ },
       { // single quoted keys - with brackets and special char support
@@ -156,10 +200,12 @@ export default function(hljs) {
       // group `( +)`. Capturing them would make indent \3 and \2 empty,
       // so the block would swallow following keys.
       scope: 'string',
+      'on:begin': onlyAtBlockNodeStart,
       begin: regex.concat(
         /[\|>]/, // | or > indicator
-        /([1-9]?[+-])?/, // optional chomp / indent indicator
-        /(?:[ ]*\n)+/, // header newline plus leading blank lines
+        /([1-9][+-]?|[+-][1-9]?)?/, // optional indent / chomp indicators, either order
+        /(?:[ \t]+#[^\n]*|[ \t]*)\n/, // end of the header line, optionally a comment
+        /(?:[ ]*\n)*/, // leading blank lines
         /( +)/, // indent of the first content line (\2)
         /[^ ][^\n]*\n/, // first non-blank content line
         regex.anyNumberOfTimes(regex.concat(

@@ -48,9 +48,9 @@ export default function(hljs) {
       },
       modes.ATTRIBUTE_SELECTOR_MODE,
       {
-        className: 'selector-pseudo',
+        scope: 'selector-pseudo',
         variants: [
-          { begin: ':(' + css.PSEUDO_CLASSES.join('|') + ')' },
+          { begin: ':(' + css.PSEUDO_CLASS_RE + ')' },
           { begin: ':(:)?(' + css.PSEUDO_ELEMENTS.join('|') + ')' }
         ]
       },
@@ -60,14 +60,17 @@ export default function(hljs) {
       //   end: /\)/,
       //   contains: [ hljs.CSS_NUMBER_MODE ]
       // },
-      modes.CSS_VARIABLE,
       {
         className: 'attribute',
         begin: '\\b(' + css.ATTRIBUTES.join('|') + ')\\b'
       },
       // attribute values
       {
-        begin: /:/,
+        variants: [
+          { begin: [ modes.CSS_VARIABLE.match, /[ \t\r\n]*/, css.ADJACENT_STATE_VALUE_COLON ],
+            beginScope: { 1: 'attr' } },
+          { begin: /:/ }
+        ],
         end: /[;}{]/,
         contains: [
           modes.BLOCK_COMMENT,
@@ -76,26 +79,8 @@ export default function(hljs) {
           modes.CSS_NUMBER_MODE,
           modes.UNICODE_RANGE,
           ...STRINGS,
-          // needed to highlight these as strings and to avoid issues with
-          // illegal characters that might be inside urls that would trigger the
-          // languages illegal stack
-          {
-            begin: /(url|data-uri)\(/,
-            end: /\)/,
-            relevance: 0, // from keywords
-            keywords: { built_in: "url data-uri" },
-            contains: [
-              ...STRINGS,
-              {
-                className: "string",
-                // any character other than `)` as in `url()` will be the start
-                // of a string, which ends with `)` (from the parent mode)
-                begin: /[^)]/,
-                endsWithParent: true,
-                excludeEnd: true
-              }
-            ]
-          },
+          // Swallow URL tokens before illegal `=`, `'`, or `$` can see them.
+          modes.URL_FUNCTION,
           modes.FUNCTION_DISPATCH,
           // after functions, so `var`/`calc` stay built_in; see CSS_IDENTIFIER
           modes.CSS_IDENTIFIER
@@ -105,7 +90,6 @@ export default function(hljs) {
       {
         begin: regex.lookahead(/@/),
         end: '[{;]',
-        relevance: 0,
         illegal: /:/, // break on Less variables @var: ...
         contains: [
           {
@@ -113,16 +97,22 @@ export default function(hljs) {
             begin: AT_PROPERTY_RE
           },
           {
-            begin: /\s/,
+            // Prelude starts at whitespace, `(`, or a comment — not `:`, so
+            // `@supports:` still hits illegal and stays a Less variable.
+            begin: /(?=[\s(/])/,
             endsWithParent: true,
             excludeEnd: true,
-            relevance: 0,
             keywords: {
               $pattern: /[a-z-]+/,
               keyword: AT_MODIFIERS,
               attribute: css.MEDIA_FEATURES.join(" ")
             },
             contains: [
+              modes.BLOCK_COMMENT,
+              {
+                match: /\bselector(?=\()/,
+                scope: 'built_in'
+              },
               {
                 begin: /[a-z-]+(?=:)/,
                 className: "attribute"
@@ -133,6 +123,7 @@ export default function(hljs) {
           }
         ]
       },
+      modes.CSS_VARIABLE,
       {
         className: 'selector-tag',
         begin: '\\b(' + css.TAGS.join('|') + ')\\b'

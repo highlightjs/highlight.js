@@ -47,7 +47,16 @@ export default function(hljs) {
       keyword: 'interface extends',
       built_in: TYPES
     },
-    contains: [ tsLanguage.exports.CLASS_REFERENCE ]
+    contains: [
+      tsLanguage.exports.CLASS_REFERENCE,
+      // `interface A extends Omit<B, "key">`: string literal types and
+      // comments may also contain a `{` that would end the header early
+      hljs.APOS_STRING_MODE,
+      hljs.QUOTE_STRING_MODE,
+      tsLanguage.exports.TEMPLATE_STRING,
+      hljs.C_LINE_COMMENT_MODE,
+      hljs.C_BLOCK_COMMENT_MODE
+    ]
   };
   const USE_STRICT = {
     scope: 'meta',
@@ -146,6 +155,8 @@ export default function(hljs) {
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,
       tsLanguage.exports.TEMPLATE_STRING,
+      hljs.C_LINE_COMMENT_MODE,
+      hljs.C_BLOCK_COMMENT_MODE,
       tsLanguage.exports.CLASS_REFERENCE,
       'self'
     ]

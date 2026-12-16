@@ -1,0 +1,11 @@
+@namespace svg url("http://www.w3.org/2000/svg");
+@namespace"urn:default";
+@namespace/* comment */ print "urn:print";
+
+.card { @namespace: "internal"; content: @namespace; }
+
+@namespace : { color: red; };
+.panel { @namespace(); }
+
+@namespace-extra: blue;
+.banner { color: @namespace-extra; }

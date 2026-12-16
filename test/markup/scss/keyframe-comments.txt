@@ -1,0 +1,6 @@
+@keyframes comment-fade {
+  from/* first */, 50% { opacity: 0; }
+  to /** previous */ /* last */ { opacity: 1; }
+  from // line
+  { opacity: 0; }
+}

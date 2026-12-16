@@ -1,0 +1,20 @@
+total = f"""{
+    a + b  # the sum
+}"""
+
+pair = t'''{(
+    1,  # keep it a tuple
+    "#")}'''
+
+text = f"{
+    value  # a } here does not close the field
+}" + "after"
+
+items = f"{[
+    1,  # one
+    2,
+]} { {
+    'k': 1,  # key
+}['k'] }"
+
+spec = f"{x:#>10} {y!r:#x} {'#'}"

@@ -1,0 +1,4 @@
+<span class="hljs-function"><span class="hljs-title">parse</span> = <span class="hljs-params">(opts = defaults(config()))</span> -&gt;</span> opts
+<span class="hljs-function"><span class="hljs-title">get</span> = <span class="hljs-params">(sep = <span class="hljs-string">&quot;(&quot;</span>)</span> -&gt;</span> sep
+<span class="hljs-function"><span class="hljs-title">add</span> = <span class="hljs-params">(x, y)</span> -&gt;</span> x + y
+<span class="hljs-function"><span class="hljs-title">esc</span> = <span class="hljs-params">(q = <span class="hljs-string">&quot;\&quot;&quot;</span>, slash = <span class="hljs-string">&quot;\\&quot;</span>)</span> -&gt;</span> q + slash

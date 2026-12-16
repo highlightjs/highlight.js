@@ -1,0 +1,7 @@
+<span class="hljs-keyword">@container</span> sidebar (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">30em</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@container</span> (<span class="hljs-attribute">width</span> &gt; <span class="hljs-number">20rem</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">display</span>: block; }
+}
