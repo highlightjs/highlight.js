@@ -1,0 +1,9 @@
+my $a = q{hello {nested} world};
+my $b = q(hello (nested) world);
+my $c = q[hello [nested] world];
+my $d = q<hello <nested> world>;
+my $e = qq{hello {nested} $name};
+my @f = qw(a (b) c);
+my $g = q{a {b {c} d} e};
+my $h = q{a \{ b} c};
+my $i = q{a \} b {c} d};
