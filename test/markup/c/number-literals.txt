@@ -21,6 +21,13 @@
 0B01
 0b1010'0110ULL
 0B11lu
+-0B10'01L
+#define MASK 0b10'\
+01ULL
+int sentinel = 4;
+#define OTHER 0B10\
+'01u
+char marker = 'x';
 
 // Hexadecimal.
 +0x1

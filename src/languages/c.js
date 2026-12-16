@@ -103,7 +103,14 @@ export default function(hljs) {
   const NUMBERS = {
     scope: 'number',
     variants: [
-      { match: /\b0[bB][01]+(?:'[01]+)*(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/ },
+      {
+        match: regex.concat(
+          /-?\b0[bB][01]/,
+          // A line splice on either side of a separator must not start a character literal.
+          /(?:(?:\\\n)?(?:'(?:\\\n)?)?[01])*/,
+          /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
+        )
+      },
       { match: /(-?)\b([\d']+(\.[\d']*)?|\.[\d']+)((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F|b|B)/ },  
       { match: /(-?)\b(0[xX][a-fA-F0-9]+(?:'[a-fA-F0-9]+)*(?:\.[a-fA-F0-9]*(?:'[a-fA-F0-9]*)*)?(?:[pP][-+]?[0-9]+)?((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F)?)/ },  
       { match: /(-?)\b\d+(?:'\d+)*(?:\.\d*(?:'\d*)*)?(?:[eE][-+]?\d+)?/ }  
