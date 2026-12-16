@@ -147,6 +147,20 @@ const CORE_FILES = [
   "types/index.d.ts"
 ];
 
+function selectLanguages(allLanguages, includes) {
+  const languages = filter(allLanguages, includes);
+  // An override need not repeat the built-in grammar's category.
+  const commonNames = new Set(allLanguages
+    .filter(l => l.categories.includes("common"))
+    .map(l => l.name));
+  // Dependencies come first, so walk backwards to include their prerequisites too.
+  for (const lang of [...languages].reverse()) {
+    if (commonNames.has(lang.name)) lang.requires.forEach(name => commonNames.add(name));
+  }
+  const common = languages.filter(l => commonNames.has(l.name));
+  return { languages, common };
+}
+
 async function buildNode(options) {
   mkdir("lib/languages");
   mkdir("scss/base16");
@@ -182,10 +196,7 @@ async function buildNode(options) {
     }
   });
 
-  let languages = await getLanguages();
-  // filter languages for inclusion in the highlight.js bundle
-  languages = filter(languages, options.languages);
-  const common = languages.filter(l => l.categories.includes("common"));
+  const { languages, common } = selectLanguages(await getLanguages(), options.languages);
 
   log("Writing package.json.");
   await writePackageJSON(buildPackageJSON(options));
@@ -205,5 +216,6 @@ async function buildNode(options) {
 }
 
 module.exports.build = buildNode;
+module.exports.selectLanguages = selectLanguages;
 module.exports.buildPackageJSON = buildPackageJSON;
 module.exports.writePackageJSON = writePackageJSON;
