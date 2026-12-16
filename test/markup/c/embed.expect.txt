@@ -17,3 +17,31 @@
 };
 <span class="hljs-meta">#
 embed &lt;not-a-resource&gt;</span>
+
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> separated[] = {
+<span class="hljs-meta">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&quot;data.bin&quot;</span> limit(1&#x27;000) suffix(, <span class="hljs-string">&#x27;x&#x27;</span>)</span>
+};
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> hex_limit[] = {
+<span class="hljs-meta">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&lt;data.bin&gt;</span> limit(0x1&#x27;00ULL)</span>
+};
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> char_limit[] = {
+<span class="hljs-meta">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&quot;data.bin&quot;</span> limit(<span class="hljs-string">&#x27;a&#x27;</span>)</span>
+};
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> repeated[] = {
+<span class="hljs-meta">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&lt;data.bin&gt;</span> limit(1&#x27;000&#x27;000)</span>
+};
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> continued[] = {
+<span class="hljs-meta">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&lt;data.bin&gt;</span> limit(1&#x27;\
+000)</span>
+};
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> comment_after_limit[] = {
+<span class="hljs-meta">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&quot;data.bin&quot;</span> limit(1) <span class="hljs-comment">/* it&#x27;s a comment */</span></span>
+};
+<span class="hljs-meta">#<span class="hljs-keyword">if</span> 0x1&#x27;F&#x27;AcULL &amp;&amp; 0B1&#x27;001u &amp;&amp; 01&#x27;234UL &amp;&amp; 10&#x27;000LL &amp;&amp; 0x1&#x27;00ULL</span>
+<span class="hljs-meta">#<span class="hljs-keyword">pragma</span> pack(0x0&#x27;04ULL)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">if</span> 0x1\
+&#x27;0ull &amp;&amp; 0b1&#x27;\
+01U</span>
+<span class="hljs-meta">#<span class="hljs-keyword">endif</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">endif</span></span>
+<span class="hljs-type">int</span> sentinel = <span class="hljs-number">4</span>;

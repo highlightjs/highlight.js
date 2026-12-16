@@ -116,8 +116,23 @@ export default function(hljs) {
     begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)+/
   };
 
+  // Keep numbers in the surrounding directive scope and consume digit
+  // separators before STRINGS can interpret them as character quotes.
+  const PP_DIGIT_SEQUENCE = (digit) => regex.concat(
+    digit,
+    regex.anyNumberOfTimes(regex.concat(/(?:\\\n)?(?:'(?:\\\n)?)?/, digit))
+  );
   const UNHIGHLIGHTED_PREPROCESSOR_NUMBER = {
-    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)*/
+    begin: regex.concat(
+      /[+-]?\b/,
+      regex.either(
+        regex.concat(/0[xX]/, PP_DIGIT_SEQUENCE(/[0-9a-fA-F]/)),
+        regex.concat(/0[bB]/, PP_DIGIT_SEQUENCE(/[01]/)),
+        // Decimal and octal share the digit matcher: this is not validation.
+        PP_DIGIT_SEQUENCE(/[0-9]/)
+      ),
+      /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
+    )
   };
 
   const PREPROCESSOR_CONTAINS = [
@@ -197,7 +212,10 @@ export default function(hljs) {
   const PREPROCESSOR_EMBED = {
     scope: 'meta',
     end: /$/,
-    contains: PREPROCESSOR_CONTAINS,
+    contains: [
+      UNHIGHLIGHTED_PREPROCESSOR_NUMBER,
+      ...PREPROCESSOR_CONTAINS
+    ],
     variants: [
       {
         begin: [/#[ \t]*/, /embed\b/, PP_WS, PP_ANGLE_RESOURCE],
