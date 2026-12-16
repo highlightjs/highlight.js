@@ -1,5 +1,6 @@
 /*
 Language: Markdown
+Requires: xml.js
 Author: John Crepezzi <john.crepezzi@gmail.com>
 Website: https://daringfireball.net/projects/markdown/
 Category: common, markup
@@ -16,7 +17,6 @@ const SCOPE_MAP = {
   codeFenced: 'code',
   codeIndented: 'code',
   blockQuote: 'quote',
-  listItemMarker: 'bullet',
   labelText: 'string',
   resourceDestinationString: 'link',
   referenceString: 'symbol',
@@ -27,7 +27,7 @@ const SCOPE_MAP = {
   characterReference: 'literal'
 };
 
-export default function() {
+export default function(hljs) {
   return {
     name: 'Markdown',
     aliases: [
@@ -40,28 +40,51 @@ export default function() {
       const events = postprocess(parse().document().write(chunks));
 
       let pos = 0;
+      const flush = (to) => {
+        if (to > pos) {
+          emitter.addText(code.slice(pos, to));
+          pos = to;
+        }
+      };
+
       for (const [kind, token] of events) {
+        if (token.start.offset === token.end.offset) continue;
+
+        if ((token.type === 'htmlFlow' || token.type === 'htmlText') && kind === 'enter') {
+          if (hljs.getLanguage('xml')) {
+            flush(token.start.offset);
+            const slice = code.slice(token.start.offset, token.end.offset);
+            const res = hljs.highlight(slice, { language: 'xml', ignoreIllegals: true });
+            emitter.__addSublanguage(res._emitter, 'xml');
+            pos = token.end.offset;
+          }
+          continue;
+        }
+
+        if (token.type === 'listItemPrefix' && kind === 'enter') {
+          flush(token.start.offset);
+          emitter.startScope('bullet');
+          continue;
+        }
+        if (token.type === 'listItemMarker' && kind === 'exit') {
+          flush(token.end.offset);
+          emitter.endScope();
+          continue;
+        }
+
         const scope = SCOPE_MAP[token.type];
         if (!scope) continue;
 
         if (kind === 'enter') {
-          if (token.start.offset > pos) {
-            emitter.addText(code.slice(pos, token.start.offset));
-            pos = token.start.offset;
-          }
+          flush(token.start.offset);
           emitter.startScope(scope);
         } else if (kind === 'exit') {
-          if (token.end.offset > pos) {
-            emitter.addText(code.slice(pos, token.end.offset));
-            pos = token.end.offset;
-          }
+          flush(token.end.offset);
           emitter.endScope();
         }
       }
 
-      if (pos < code.length) {
-        emitter.addText(code.slice(pos));
-      }
+      flush(code.length);
     }
   };
 }
