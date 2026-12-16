@@ -29,5 +29,7 @@
 <span class="hljs-meta">#[doc = <span class="hljs-string">b&quot;bytes&quot;</span>]</span>
 <span class="hljs-meta">#[doc = <span class="hljs-string">r##&quot;multi
 line &quot;# raw&quot;##</span>]</span>
-<span class="hljs-meta">#[foo(Bar&lt;<span class="hljs-string">&#x27;a&gt;)]
-</span></span>
+<span class="hljs-meta">#[foo(Bar&lt;<span class="hljs-symbol">&#x27;a</span>&gt;)]</span>
+
+<span class="hljs-meta">#[cfg_attr(any(), foo(Bar&lt;<span class="hljs-symbol">&#x27;a</span>&gt;, <span class="hljs-string">&#x27;x&#x27;</span>, <span class="hljs-string">b&#x27;]&#x27;</span>, [<span class="hljs-symbol">&#x27;static</span>, <span class="hljs-symbol">&#x27;_</span>]))]</span>
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">after</span>() {}

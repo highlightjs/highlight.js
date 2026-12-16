@@ -30,3 +30,6 @@ r################"many hashes"################;
 #[doc = r##"multi
 line "# raw"##]
 #[foo(Bar<'a>)]
+
+#[cfg_attr(any(), foo(Bar<'a>, 'x', b']', ['static, '_]))]
+fn after() {}
