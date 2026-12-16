@@ -1,0 +1,6 @@
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">M</span>(<span class="hljs-params">(<span class="hljs-built_in">int</span> a, <span class="hljs-built_in">int</span> b) item</span>)</span> {}
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">M</span>(<span class="hljs-params">(<span class="hljs-built_in">int</span> a, (<span class="hljs-built_in">int</span> b, <span class="hljs-built_in">string</span> c) inner) item, <span class="hljs-built_in">int</span> n</span>)</span> {}
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Comments</span>(<span class="hljs-params">(<span class="hljs-built_in">int</span> first, <span class="hljs-comment">// ) inside a comment</span>
+    <span class="hljs-built_in">int</span> second) item</span>)</span> {}

@@ -1,0 +1,6 @@
+public void M((int a, int b) item) {}
+
+public void M((int a, (int b, string c) inner) item, int n) {}
+
+public void Comments((int first, // ) inside a comment
+    int second) item) {}
