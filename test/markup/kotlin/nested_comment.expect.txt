@@ -7,3 +7,7 @@
         another multiline nested comment LEVEL 1
     */</span>
 end comment at LEVEL 0 */</span>
+
+<span class="hljs-comment">/* outer <span class="hljs-comment">/* middle <span class="hljs-comment">/* inner */</span> */</span> val hidden = 1 */</span>
+<span class="hljs-comment">/** <span class="hljs-comment">/* example */</span> <span class="hljs-doctag">@return</span> result */</span>
+<span class="hljs-keyword">val</span> visible = <span class="hljs-number">2</span>
