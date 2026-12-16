@@ -23,7 +23,8 @@ export default function(hljs) {
 
   /* Generic Modes */
 
-  const RULES = []; const VALUE_MODES = []; // forward def. for recursive modes
+  const RULES = [ css.MODERN_BLOCK_AT_RULE(hljs) ];
+  const VALUE_MODES = []; // forward def. for recursive modes
 
   const STRING_MODE = function(c) {
     return {

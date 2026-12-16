@@ -30,6 +30,16 @@ export const ESCAPE_RE = '\\\\(?:'
 export const SELECTOR_IDENT_RE = (first, rest) =>
   '(?:' + first + '|' + ESCAPE_RE + ')(?:' + rest + '|' + ESCAPE_RE + ')*';
 
+// CSS preprocessors share these directives. End before the block (or a Stylus
+// indentation line) so a dashed name in the header is not parsed as a selector.
+export const MODERN_BLOCK_AT_RULE = (hljs, { lineBounded = false } = {}) => ({
+  begin: /@(?:view-transition|position-try|font-palette-values)(?!\s*[:(])(?=[\s{]|\/[*/]|$)/,
+  beginScope: 'keyword',
+  // Indented Stylus treats the next line as the body; Less waits for a delimiter.
+  end: lineBounded ? /(?=[{;}\r\n]|$)/ : /(?=[{;}])/,
+  contains: [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+});
+
 // Longest first. A shorter alternative wins if it is listed earlier (`s` before `svmin`).
 const CSS_LENGTH_UNITS = [
   'svmin', 'svmax',
