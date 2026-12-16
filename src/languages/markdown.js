@@ -47,8 +47,44 @@ export default function(hljs) {
         }
       };
 
+      let fencedLang = null;
+      let fencedBodyStart = -1;
+      const emitFencedBody = (bodyEnd) => {
+        if (!fencedLang || fencedBodyStart === -1) return;
+        if (bodyEnd > fencedBodyStart) {
+          flush(fencedBodyStart);
+          const slice = code.slice(fencedBodyStart, bodyEnd);
+          const res = hljs.highlight(slice, { language: fencedLang, ignoreIllegals: true });
+          emitter.__addSublanguage(res._emitter, fencedLang);
+          pos = bodyEnd;
+        }
+        fencedLang = null;
+        fencedBodyStart = -1;
+      };
+
       for (const [kind, token] of events) {
         if (token.start.offset === token.end.offset) continue;
+
+        if (token.type === 'codeFenced') {
+          if (kind === 'enter') {
+            fencedLang = null;
+            fencedBodyStart = -1;
+          } else {
+            emitFencedBody(token.end.offset);
+          }
+        } else if (token.type === 'codeFencedFenceInfo' && kind === 'exit') {
+          const lang = code.slice(token.start.offset, token.end.offset);
+          if (hljs.getLanguage(lang)) fencedLang = lang;
+        } else if (token.type === 'codeFencedFence') {
+          if (kind === 'exit' && fencedLang && fencedBodyStart === -1) {
+            let start = token.end.offset;
+            if (code[start] === '\r' && code[start + 1] === '\n') start += 2;
+            else if (code[start] === '\n') start += 1;
+            fencedBodyStart = start;
+          } else if (kind === 'enter' && fencedLang && fencedBodyStart !== -1) {
+            emitFencedBody(token.start.offset);
+          }
+        }
 
         if ((token.type === 'htmlFlow' || token.type === 'htmlText') && kind === 'enter') {
           if (hljs.getLanguage('xml')) {
