@@ -278,7 +278,9 @@ export default function(hljs) {
       if (match.input[i] !== "{" || match.input[i - 1] !== "$") response.ignoreMatch();
     }
   });
-  SUBST.contains = SUBST_CODE.concat(SUBST_FIRST_REGEXP, SUBST_INTERNALS, SUBST_BRACES);
+  // SUBST_BRACES goes first: the value position rule would otherwise take the
+  // `{` of `{ /* c */ }` and leave its `}` to end the substitution
+  SUBST.contains = [SUBST_BRACES].concat(SUBST_CODE, SUBST_FIRST_REGEXP, SUBST_INTERNALS);
   const SUBST_AND_COMMENTS = [].concat(COMMENT, SUBST_INTERNALS, SUBST_BRACES);
   const PARAMS_CONTAINS = SUBST_AND_COMMENTS.concat([
     // eat recursive parens in sub expressions
