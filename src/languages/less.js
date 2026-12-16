@@ -12,7 +12,6 @@ import * as css from "./lib/css-shared.js";
 export default function(hljs) {
   const { concat, either, lookahead, negativeLookahead } = hljs.regex;
   const modes = css.MODES(hljs);
-  const PSEUDO_SELECTORS = css.PSEUDO_SELECTORS;
 
   const AT_MODIFIERS = "and or not only";
   const IDENT_RE = '[\\w-]+'; // yes, Less identifiers may begin with a digit
@@ -252,8 +251,8 @@ export default function(hljs) {
       IDENT_MODE('selector-tag', '&', 0),
       modes.ATTRIBUTE_SELECTOR_MODE,
       {
-        className: 'selector-pseudo',
-        begin: ':(' + css.PSEUDO_CLASSES.join('|') + ')'
+        scope: 'selector-pseudo',
+        begin: ':(' + css.PSEUDO_CLASS_RE + ')'
       },
       {
         className: 'selector-pseudo',
@@ -271,7 +270,7 @@ export default function(hljs) {
   };
 
   const PSEUDO_SELECTOR_MODE = {
-    begin: IDENT_RE + ':(:)?' + `(${PSEUDO_SELECTORS.join('|')})`,
+    begin: IDENT_RE + ':(:)?' + `(${css.PSEUDO_SELECTOR_RE})`,
     returnBegin: true,
     contains: [ SELECTOR_MODE ]
   };
@@ -282,6 +281,9 @@ export default function(hljs) {
     AT_RULE_MODE,
     css.FONT_FEATURE_AT_RULE(hljs),
     VAR_RULE_MODE,
+    hljs.inherit(RULE_MODE, {
+      begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /\s*/, css.ADJACENT_STATE_VALUE_COLON)
+    }),
     PSEUDO_SELECTOR_MODE,
     RULE_MODE,
     SELECTOR_MODE,

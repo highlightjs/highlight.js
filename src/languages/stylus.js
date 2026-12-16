@@ -97,6 +97,7 @@ export default function(hljs) {
         match: regex.concat(/\b/, TAG_RE, /\b/)
       },
       COMPACT_PSEUDO(/&?:/, css.PSEUDO_CLASSES),
+      COMPACT_PSEUDO(/&?:/, [css.STATE_PSEUDO_CLASS_PATTERN]),
       COMPACT_PSEUDO(/&?::?/, css.PSEUDO_ELEMENTS),
       modes.ATTRIBUTE_SELECTOR_MODE
     ]
@@ -149,8 +150,26 @@ export default function(hljs) {
 
       // psuedo selectors
       {
-        className: 'selector-pseudo',
-        begin: regex.concat(/&?:/, regex.either(...css.PSEUDO_CLASSES), LOOKAHEAD_TAG_END)
+        scope: 'selector-pseudo',
+        variants: [
+          { begin: regex.concat(/&?:/, regex.either(...css.PSEUDO_CLASSES), LOOKAHEAD_TAG_END) },
+          {
+            begin: regex.concat(/&?:/, regex.either(css.STATE_PSEUDO_CLASS_PATTERN), /(?=[.#\s[:,(])/),
+            'on:begin': (match, response) => {
+              // Inspect only the preceding name, not the rest of the line.
+              const input = match.input;
+              let end = match.index;
+              while (input[end - 1] === ' ' || input[end - 1] === '\t') end--;
+              let start = end;
+              while (start > 0 && /[a-zA-Z0-9_-]/.test(input[start - 1])) start--;
+              const prefix = input[start - 1];
+              if (end - start > 2 && input.startsWith('--', start)
+                && prefix !== '.' && prefix !== '#' && prefix !== '\\') {
+                response.ignoreMatch();
+              }
+            }
+          }
+        ]
       },
       {
         className: 'selector-pseudo',

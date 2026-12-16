@@ -1,0 +1,12 @@
+.toggle:state(on) { color: green; }
+[popover]:popover-open { opacity: 1; }
+details:open { display: block; }
+dialog:modal { color: blue; }
+.card:hover { color: red; }
+
+.card:stateful(on) { color: red; }
+.card:open-menu { color: red; }
+.card:popover-opened { color: red; }
+.card:modal-dialog { color: red; }
+
+.card { --status:open !important; --state:state(on); color: red; }
