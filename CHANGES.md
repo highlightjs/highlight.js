@@ -1,13 +1,3 @@
-## Version 11.13.1
-
-Core Grammars:
-
-- fix(yaml) highlight block scalars with an indentation indicator alone (`|2`), after the chomping indicator (`|-2`), or with a comment on the header line [AresWei][]
-
-CONTRIBUTORS
-
-[AresWei]: https://github.com/AresWei
-
 ## Version 11.13.0
 
 Parser Engine:
