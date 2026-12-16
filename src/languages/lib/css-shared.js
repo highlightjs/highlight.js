@@ -286,6 +286,27 @@ const FONT_FEATURE_AT_RULES = [
   'swash'
 ];
 
+// Check the preceding directive without consuming its prelude or changing
+// unrelated at-rules. Lookbehind is not available in all v11 targets.
+/** @type {import('highlight.js').ModeCallback} */
+const requireImportPrefix = (match, response) => {
+  let end = match.index;
+  while (end > 0 && /[ \t\r\n]/.test(match.input[end - 1])) end--;
+  if (end === match.index || match.input.slice(end - 7, end).toLowerCase() !== '@import') {
+    response.ignoreMatch();
+  }
+};
+
+/**
+ * A literal @import target is a URL, not an attribute or a line comment.
+ * @param {import('highlight.js').HLJSApi} hljs
+ * @param {ReturnType<typeof MODES>} modes
+ */
+export const IMPORT_URL_FUNCTION = (hljs, modes) => hljs.inherit(modes.URL_FUNCTION, {
+  begin: [/\burl\b/, /\(/],
+  'on:begin': requireImportPrefix
+});
+
 // Keep font names and comments in the header rather than treating them as selectors.
 export const FONT_FEATURE_AT_RULE = (hljs, { lineBounded = false } = {}) => ({
   begin: hljs.regex.either(

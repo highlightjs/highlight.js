@@ -109,6 +109,7 @@ export default function(hljs) {
             },
             contains: [
               modes.BLOCK_COMMENT,
+              css.IMPORT_URL_FUNCTION(hljs, modes),
               {
                 match: /\bselector(?=\()/,
                 scope: 'built_in'

@@ -245,6 +245,8 @@ export default function(hljs) {
         }
       },
 
+      css.IMPORT_URL_FUNCTION(hljs, modes),
+
       // @ keywords
       {
         className: 'keyword',
