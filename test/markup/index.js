@@ -6,6 +6,8 @@ const hljs = require('../../build');
 const path = require('path');
 const utility = require('../utility');
 
+require('./yaml-empty-block-scalars');
+
 hljs.debugMode();
 
 const { getThirdPartyPackages } = require("../../tools/lib/external_language")

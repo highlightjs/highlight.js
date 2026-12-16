@@ -41,7 +41,27 @@ export default function(hljs) {
   // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`.
   const BLOCK_HEADER_BEFORE_RE = /(?:^[ \t]*(?:(?:---|[-?])[ \t]+)*|:[ \t]+|(?:^|[ \t])[!&]\S*[ \t]+)$/;
   const onlyAtBlockNodeStart = (match, response) => {
-    if (!BLOCK_HEADER_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
+    const before = lineBefore(match);
+    if (!BLOCK_HEADER_BEFORE_RE.test(before)) {
+      response.ignoreMatch();
+      return;
+    }
+
+    // A long key can start outside the bounded lookback. In that case,
+    // do not infer indentation from an incomplete prefix.
+    const lineStart = match.index - before.length;
+    if (lineStart > 0 && match.input[lineStart - 1] !== '\n') return;
+
+    // A compact sequence can contain a scalar directly or a mapping on
+    // the same line. The last dash owns the scalar in the first case; the
+    // mapping key starts after the dash in the second.
+    const prefix = /^ *(?:-[ \t]+)*/.exec(before)[0];
+    const lastDash = prefix.lastIndexOf('-');
+    const parentIndent = lastDash !== -1 && /^(?:[!&]\S+[ \t]+)*$/.test(before.slice(prefix.length))
+      ? lastDash
+      : prefix.length;
+
+    if (match[2].length <= parentIndent) response.ignoreMatch();
   };
 
   // The bounded KEY run below can also start in the middle of a long plain
@@ -207,7 +227,7 @@ export default function(hljs) {
         /(?:[ \t]+#[^\n]*|[ \t]*)\n/, // end of the header line, optionally a comment
         /(?:[ ]*\n)*/, // leading blank lines
         /( +)/, // indent of the first content line (\2)
-        /[^ ][^\n]*\n/, // first non-blank content line
+        /[^ \n][^\n]*\n/, // first non-blank content line
         regex.anyNumberOfTimes(regex.concat(
           regex.anyNumberOfTimes(/[ ]*\n/), // blank lines between content
           /\2[^\n]+\n?/ // same indent; final newline optional
