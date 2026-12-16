@@ -669,6 +669,7 @@ export default function (hljs) {
     scope: "string",
     begin: /'/,
     end: /'/,
+    contains: [{ match: /''/ }],
   };
 
   const BACKTICK_STRING = {
@@ -711,7 +712,10 @@ export default function (hljs) {
     scope: "string",
     begin: /\$'/,
     end: /'/,
-    contains: [SUBST],
+    contains: [
+      { match: /''/ },
+      SUBST,
+    ],
   };
 
   const BINARY_LITERAL = {
@@ -763,6 +767,7 @@ export default function (hljs) {
         scope: "string",
         begin: /\.'/,
         end: /'[?!]?/,
+        contains: [{ match: /''/ }],
       },
       {
         match: [

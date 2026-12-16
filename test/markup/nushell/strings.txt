@@ -1,8 +1,10 @@
 let double = "hello \"world\"\t\u{1f980}\n"
 let single = 'literal \n without escapes'
+let single_paired = 'a''b'
 let backtick = `path/with spaces/file.txt`
 let raw1 = r#'raw 'quoted' string'#
 let raw2 = r##'contains '# inside'##
 let interp_double = $"sum = ((1 + 2) * 3), escaped \(paren\), status = (if true { "ok" } else { "err" })"
 let interp_single = $'os: ($nu.os-info.family), item: ($.users.0.email!)'
+let interp_single_paired = $'a''b ($name)'
 ^nix build nixpkgs#hello # trailing comment
