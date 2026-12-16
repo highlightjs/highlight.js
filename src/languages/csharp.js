@@ -287,11 +287,6 @@ export default function(hljs) {
   // `Task<ActionResult<IEnumerable<Product>>>` is three levels
   const TYPE_DEPTH = 3;
   const TYPE_RE = typeRe(TYPE_DEPTH);
-  // `IFoo<T>.` / `Ns.IFoo<List<T>>.` in front of the name of an explicit
-  // interface implementation. At most four segments, so a run of
-  // `a.a.a.a.` is not scanned to its end from every start position.
-  const INTERFACE_QUALIFIER_RE = '(?:' + hljs.IDENT_RE
-    + '(?:<\\s*' + typeRe(1) + '(?:\\s*,\\s*' + typeRe(1) + ')*\\s*>)?\\.){0,4}';
   // The parentheses of a tuple in the return type, so that they are not taken
   // for the parameter list. A tuple type is followed by `>`, `,`, `)` or `[`
   // (nested in a type) or by the method name, which the parameter list never is.
@@ -414,7 +409,7 @@ export default function(hljs) {
         // Up to 10 words (modifiers and the return type) in front of the name,
         // so a long run of words is not rescanned from every position of it.
         // The match starts at a word or at the `(` of a tuple return type.
-        begin: '(?:\\b|(?=\\())(' + TYPE_RE + '\\s+){1,10}' + INTERFACE_QUALIFIER_RE + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
+        begin: '(?:\\b|(?=\\())(' + TYPE_RE + '\\s+){1,10}' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
         returnBegin: true,
         end: /\s*[{;=]/,
         excludeEnd: true,
