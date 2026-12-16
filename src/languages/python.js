@@ -180,12 +180,13 @@ export default function(hljs) {
     ]
   };
 
+  // since Python 3.12 (PEP 701) a replacement field may span lines and hold
+  // `#` comments, which run to the end of the line (a `}` in them is text)
   const SUBST = {
-    className: 'subst',
+    scope: 'subst',
     begin: /\{/,
     end: /\}/,
-    keywords: KEYWORDS,
-    illegal: /#/
+    keywords: KEYWORDS
   };
 
   // format spec after ':' in a replacement field, may hold nested fields
@@ -459,9 +460,10 @@ export default function(hljs) {
     ]
   };
   FORMAT_SPEC.contains = [ SUBST, NUMBER ];
-  PARENS.contains = [ 'self', BRACKETS, BRACES, STRING, NUMBER, PROMPT ];
-  BRACKETS.contains = [ 'self', PARENS, BRACES, STRING, NUMBER, PROMPT ];
-  BRACES.contains = [ 'self', PARENS, BRACKETS, STRING, NUMBER, PROMPT ];
+  const COMMENT = hljs.HASH_COMMENT_MODE;
+  PARENS.contains = [ 'self', BRACKETS, BRACES, STRING, NUMBER, PROMPT, COMMENT ];
+  BRACKETS.contains = [ 'self', PARENS, BRACES, STRING, NUMBER, PROMPT, COMMENT ];
+  BRACES.contains = [ 'self', PARENS, BRACKETS, STRING, NUMBER, PROMPT, COMMENT ];
   SUBST.contains = [
     FORMAT_SPEC,
     PARENS,
@@ -469,7 +471,8 @@ export default function(hljs) {
     BRACES,
     STRING,
     NUMBER,
-    PROMPT
+    PROMPT,
+    COMMENT
   ];
 
   return {
