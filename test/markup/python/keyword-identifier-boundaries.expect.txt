@@ -1,0 +1,6 @@
+returné = <span class="hljs-number">1</span>
+éreturn = <span class="hljs-number">2</span>
+_print = <span class="hljs-number">3</span>
+Trueé = <span class="hljs-number">4</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">example</span>():
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">print</span>(<span class="hljs-literal">True</span>)
