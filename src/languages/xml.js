@@ -118,10 +118,11 @@ export default function(hljs) {
           }
         ]
       },
+      // HTML5 also ends comments at `--!>` (the comment-end-bang state, kept
+      // for legacy compatibility); this grammar serves html, so accept both.
       hljs.COMMENT(
         /<!--/,
-        /-->/,
-        { relevance: 10 }
+        /--!?>/
       ),
       {
         begin: /<!\[CDATA\[/,
