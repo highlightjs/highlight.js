@@ -44,7 +44,11 @@ class Language {
   get samplePath() {
     if (this.moduleDir) {
       // this is the 'extras' case.
-      return `${this.moduleDir}/test/detect/${this.name}/default.txt`;
+      const nested = `${this.moduleDir}/test/detect/${this.name}/default.txt`;
+      if (this.singleGrammarPackage && !fs.existsSync(nested)) {
+        return `${this.moduleDir}/test/detect/default.txt`;
+      }
+      return nested;
     } else {
       // this is the common/built-in case.
       return `./test/detect/${this.name}/default.txt`;
@@ -116,6 +120,7 @@ async function getLanguages() {
       l.loader = ext.loader;
       l.third_party = true;
       l.moduleDir = ext.dir;
+      l.singleGrammarPackage = !ext.bundle;
       languages.push(l);
     }
   }
