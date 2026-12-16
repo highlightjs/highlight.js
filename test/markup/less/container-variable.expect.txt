@@ -1,0 +1,7 @@
+<span class="hljs-variable">@container:</span> red;
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: <span class="hljs-variable">@container</span>; }
+
+<span class="hljs-selector-class">.demo</span> {
+  <span class="hljs-variable">@container:</span> { <span class="hljs-attribute">color</span>: red; };
+  <span class="hljs-variable">@container</span>();
+}

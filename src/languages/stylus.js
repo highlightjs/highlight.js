@@ -178,6 +178,28 @@ export default function(hljs) {
         }
       },
 
+      {
+        scope: 'keyword',
+        begin: /@container(?=[\s(]|\/\*|$)/,
+        starts: {
+          // Indentation can begin the body without an opening brace.
+          end: /[{;}\r\n]/,
+          keywords: {
+            $pattern: /[a-z-]+/,
+            keyword: AT_MODIFIERS,
+            attribute: css.MEDIA_FEATURES
+          },
+          contains: [
+            hljs.C_BLOCK_COMMENT_MODE,
+            hljs.C_LINE_COMMENT_MODE,
+            hljs.QUOTE_STRING_MODE,
+            hljs.APOS_STRING_MODE,
+            modes.CSS_NUMBER_MODE,
+            modes.FUNCTION_DISPATCH
+          ]
+        }
+      },
+
       // @keyframes / @layer: scope only the keyword, then park the prelude (the
       // name, any comments, variables) in a sub-mode so a name that collides
       // with a CSS property (e.g. `@keyframes animation`) is not captured by
