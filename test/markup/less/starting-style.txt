@@ -1,0 +1,18 @@
+@starting-style {
+  .card { opacity: 0; }
+}
+
+.dialog {
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@starting-style /* before block */ {
+  .card { opacity: 0; }
+}
+
+@starting-style// before block
+{
+  .card { opacity: 0; }
+}
