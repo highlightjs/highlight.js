@@ -35,8 +35,7 @@
   "sideEffects": [
     "./es/common.js",
     "./lib/common.js",
-    "*.css",
-    "*.scss"
+    "*.css"
   ],
   "scripts": {
     "mocha": "mocha",
