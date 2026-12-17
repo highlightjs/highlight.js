@@ -2,6 +2,10 @@
   puts num
 end
 
+[1, 2, 3].each do|n|
+  puts n
+end
+
 names |= users.map do |user|
   user.name
 end

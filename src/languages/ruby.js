@@ -274,7 +274,7 @@ export default function(hljs) {
 
   const BLOCK_PARAMS = {
     className: 'params',
-    begin: /(\bdo[ \t]+|\{[ \t]*)\|(?!=)/,
+    begin: /(\bdo[ \t]*|\{[ \t]*)\|(?!=)/,
     end: /\|/,
     excludeBegin: true,
     excludeEnd: true,
