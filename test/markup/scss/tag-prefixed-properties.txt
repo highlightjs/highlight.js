@@ -1,0 +1,2 @@
+.card { line-height: 1.5; text-align: center; object-fit: cover; mask-position: 5%; }
+svg line, svg text, table { color: red; }
