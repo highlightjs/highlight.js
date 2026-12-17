@@ -1,0 +1,13 @@
+<span class="hljs-keyword">local</span> a = <span class="hljs-string">[[level 0]]</span>
+<span class="hljs-keyword">local</span> b = <span class="hljs-string">[=[level 1 ]] still ]=]</span>
+<span class="hljs-keyword">local</span> c = <span class="hljs-string">[==[level 2 ]] and ]=] and [[ still ]==]</span>
+<span class="hljs-comment">--[[ comment 0 ]]</span>
+<span class="hljs-comment">--[=[ comment 1 ]] still ]=]</span>
+<span class="hljs-comment">--[==[ comment 2 ]] and ]=] and [[ still ]==]</span>
+<span class="hljs-keyword">local</span> p = <span class="hljs-string">[=[[%w]]=]</span>
+<span class="hljs-keyword">local</span> q = <span class="hljs-string">[==[a]=]==]</span>
+<span class="hljs-keyword">local</span> k = t[ <span class="hljs-string">[=[key]=]</span>]
+<span class="hljs-comment">--[=[ see t[1]]=]</span>
+<span class="hljs-keyword">local</span> m = <span class="hljs-string">[=[first ]]
+second]=]</span>
+<span class="hljs-keyword">local</span> d = <span class="hljs-number">1</span>
