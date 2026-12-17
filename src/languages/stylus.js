@@ -138,9 +138,9 @@ export default function(hljs) {
 
       // A namespace prefix can also be a tag name; keep it in the prelude.
       {
-        begin: /@namespace(?=[ \t"']|\/\*|$)/,
+        begin: /@namespace(?=[ \t"'\n]|\/[*/]|$)/,
         beginScope: 'keyword',
-        end: /;|(?=[\r\n]|$)/,
+        end: /;|(?=\n|$)/,
         contains: [
           hljs.QUOTE_STRING_MODE,
           hljs.APOS_STRING_MODE,

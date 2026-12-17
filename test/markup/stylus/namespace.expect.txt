@@ -1,6 +1,7 @@
 <span class="hljs-keyword">@namespace</span> svg <span class="hljs-string">&quot;http://www.w3.org/2000/svg&quot;</span>;
 <span class="hljs-keyword">@namespace</span> <span class="hljs-comment">/* note */</span> math <span class="hljs-built_in">url</span>(<span class="hljs-string">http://www.w3.org/1998/Math/MathML</span>)
 <span class="hljs-keyword">@namespace</span> <span class="hljs-built_in">url</span>(<span class="hljs-string">&quot;http://www.w3.org/1999/xhtml&quot;</span>)
+<span class="hljs-keyword">@namespace</span> svg <span class="hljs-string">&quot;http://www.w3.org/2000/svg&quot;</span> <span class="hljs-comment">// trailing comment</span>
 @namespace-extra <span class="hljs-string">&quot;example&quot;</span>
 
 <span class="hljs-selector-tag">a</span>
