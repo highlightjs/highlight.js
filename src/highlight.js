@@ -248,10 +248,9 @@ const HighlightJS = function() {
    * Core highlighting function.
    *
    * OLD API
-   * highlight(lang, code, ignoreIllegals, continuation)
+   * highlight(code, { language })
    *
    * NEW API
-   * highlight(code, {lang, ignoreIllegals})
    *
    * @param {string} code - the language to use for highlighting
    * @param {HighlightOptions} options - the code to highlight
@@ -264,12 +263,7 @@ const HighlightJS = function() {
    * @property {boolean} illegal - indicates whether any illegal matches were found
   */
   function highlight(code, options) {
-    let ignoreIllegals = options.ignoreIllegals;
     const languageName = options.language;
-
-    // https://github.com/highlightjs/highlight.js/issues/3149
-    // eslint-disable-next-line no-undefined
-    if (ignoreIllegals === undefined) { ignoreIllegals = true; }
 
     /** @type {BeforeHighlightContext} */
     const context = {
@@ -289,7 +283,7 @@ const HighlightJS = function() {
     // in which case we don't even need to call highlight
     const result = context.result
       ? context.result
-      : _highlight(context.language, context.code, ignoreIllegals);
+      : _highlight(context.language, context.code);
 
     result.code = context.code;
     // the plugin can change anything in result to suite it
@@ -303,11 +297,10 @@ const HighlightJS = function() {
    *
    * @param {string} languageName - the language to use for highlighting
    * @param {string} codeToHighlight - the code to highlight
-   * @param {boolean?} [ignoreIllegals] - whether to ignore illegal matches, default is to bail
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
     * @returns {HighlightResult} - result of the highlight operation
    */
-  function _highlight(languageName, codeToHighlight, ignoreIllegals, continuation) {
+  function _highlight(languageName, codeToHighlight, continuation) {
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
@@ -349,7 +342,7 @@ const HighlightJS = function() {
           emitter.addText(modeBuffer);
           return;
         }
-        result = _highlight(top.subLanguage, modeBuffer, true, continuations[top.subLanguage]);
+        result = _highlight(top.subLanguage, modeBuffer, continuations[top.subLanguage]);
         continuations[top.subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       } else {
         // TODO: hook for language detector
@@ -609,12 +602,6 @@ const HighlightJS = function() {
 
       if (match.type === "begin") {
         return doBeginMatch(match);
-      } else if (match.type === "illegal" && !ignoreIllegals) {
-        // illegal match, we do not continue processing
-        /** @type {AnnotatedError} */
-        const err = new Error('Illegal lexeme "' + lexeme + '" for mode "' + (top.scope || '<unnamed>') + '"');
-        err.mode = top;
-        throw err;
       } else if (match.type === "end") {
         const processed = doEndMatch(match);
         if (processed !== NO_MATCH) {
@@ -624,7 +611,7 @@ const HighlightJS = function() {
 
       // edge case for when illegal matches $ (end of line/text) which is technically
       // a 0 width match but not a begin/end match so it's not caught by the
-      // first handler (when `ignoreIllegals` is true)
+      // ignored illegal matches remain ordinary text in the current mode
       if (match.type === "illegal" && lexeme === "") {
         if (match.index === codeToHighlight.length) {
           // we have matched the end of the text, so we can stop without
@@ -803,7 +790,7 @@ const HighlightJS = function() {
 
     node = element;
     const text = node.textContent;
-    const result = highlight(text, { language, ignoreIllegals: true });
+    const result = highlight(text, { language });
 
     element.innerHTML = result.value;
     element.dataset.highlighted = "yes";

@@ -78,20 +78,20 @@ Related removals in the same area:
 highlight(language, code, ignore_illegals) {
 
 // The new API takes an options object literal to pass options
-highlight(code, { language, ignoreIllegals}) {
+highlight(code, { language }) {
 ```
 
 Your code before might have looked like:
 
 ```js
-result = highlight("vbscript","your code goes here", true)
+result = highlight("vbscript", "your code goes here")
 ```
 
 Where as the new API would require:
 
 ```js
 result = highlight("your code goes here", 
-  {language: "vbscript", ignoreIllegals: true })
+  {language: "vbscript" })
 ```
 
 ### Grammar: `classNameAliases` => `scopeAliases`

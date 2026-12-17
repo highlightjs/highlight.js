@@ -10,20 +10,12 @@ highlight
 
 ::
 
-  highlight(code, {language, ignoreIllegals})
+  highlight(code, {language})
 
 Core highlighting function.  Accepts the code to highlight (string) and a list of options (object).
 The ``language`` parameter must be present and specify the language name or alias
 of the grammar to be used for highlighting.
-The optional ``ignoreIllegals`` parameter defaults to ``true``. When it is
-``true``, highlighting continues past matches that the grammar marks as illegal.
-When it is ``false``, an illegal match stops highlighting: ``highlight()``
-returns the HTML-escaped source without highlighting and sets ``illegal`` to
-``true`` rather than throwing for that match.
-
-*This option is semi-private.* It exists to support ``highlightAuto``
-internally and will be removed in v12. For normal use, leave it at its
-default of ``true``.
+Grammar-level illegal matches are always ignored and highlighting continues.
 
 Returns an object with the following properties:
 
@@ -292,6 +284,6 @@ The following APIs were removed in Highlight.js 12.0:
 * ``highlightAuto`` (language auto-detection)
 * ``highlightBlock`` (use ``highlightElement``)
 * ``initHighlighting`` / ``initHighlightingOnLoad`` (use ``highlightAll``)
-* the older ``highlight(language, code, ignoreIllegals)`` signature
+* the older ``highlight(language, code)`` signature
 * ``autoDetection``
 * ``configure({ languages })`` auto-detection subsetting

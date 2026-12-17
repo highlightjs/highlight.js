@@ -143,7 +143,6 @@ declare module 'highlight.js' {
 
     export interface HighlightOptions {
         language: string
-        ignoreIllegals?: boolean
     }
 
     export interface HLJSOptions {
