@@ -694,7 +694,7 @@ const HighlightJS = function() {
     let node = null;
     const language = blockLanguage(element);
 
-    if (shouldNotHighlight(language)) return;
+    if (!language || shouldNotHighlight(language)) return;
 
     fire("before:highlightElement",
       { el: element, language });
