@@ -155,6 +155,7 @@ export default function(hljs) {
         '/\\*\\*',
         '\\*/',
         {
+          relevance: 0,
           contains: [
             KOTLIN_NESTED_COMMENT,
             {
