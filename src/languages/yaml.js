@@ -25,10 +25,11 @@ export default function(hljs) {
   // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
   // (A callback because grammars may not use look-behind; Safari.)
   const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
+  const NODE_LOOKBACK = 128;
   // The text before a match on its own line.
   const lineBefore = (match) => {
     // Slice first so finding the line break itself is also bounded.
-    const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
+    const lookback = match.input.slice(Math.max(0, match.index - NODE_LOOKBACK), match.index);
     return lookback.slice(lookback.lastIndexOf('\n') + 1);
   };
   const onlyAtNodeStart = (match, response) => {
@@ -47,21 +48,25 @@ export default function(hljs) {
       return;
     }
 
-    // A long key can start outside the bounded lookback. In that case,
-    // do not infer indentation from an incomplete prefix.
-    const lineStart = match.index - before.length;
-    if (lineStart > 0 && match.input[lineStart - 1] !== '\n') return;
+    // The key or list marker may be above a header on its own line.
+    // Skip blank, comment and property-only lines, never guessing the
+    // indentation of a line clipped by the bounded lookback.
+    const start = Math.max(0, match.index - NODE_LOOKBACK);
+    const lines = match.input.slice(start, match.index).split('\n');
+    if (start > 0 && match.input[start - 1] !== '\n') lines.shift();
 
-    // A compact sequence can contain a scalar directly or a mapping on
-    // the same line. The last dash owns the scalar in the first case; the
-    // mapping key starts after the dash in the second.
-    const prefix = /^ *(?:-[ \t]+)*/.exec(before)[0];
-    const lastDash = prefix.lastIndexOf('-');
-    const parentIndent = lastDash !== -1 && /^(?:[!&]\S+[ \t]+)*$/.test(before.slice(prefix.length))
-      ? lastDash
-      : prefix.length;
-
-    if (match[2].length <= parentIndent) response.ignoreMatch();
+    while (lines.length) {
+      // Append a space so a final list marker is treated like "- |".
+      const line = lines.pop().replace(/(?:^|[ \t])#.*/, '') + ' ';
+      const prefix = /^[ \t]*(?:[-?:][ \t]+)*/.exec(line)[0];
+      // The last marker owns a direct scalar. A compact mapping instead
+      // starts at its key, after any preceding list or mapping markers.
+      const direct = /^(?:[!&]\S*[ \t]+)*$/.test(line.slice(prefix.length));
+      const indent = direct ? prefix.search(/[-?:][ \t]+$/) : prefix.length;
+      if (indent < 0) continue;
+      if (match[2].length <= indent) response.ignoreMatch();
+      return;
+    }
   };
 
   // The bounded KEY run below can also start in the middle of a long plain
