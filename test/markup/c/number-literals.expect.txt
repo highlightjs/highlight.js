@@ -22,10 +22,10 @@
 <span class="hljs-number">0b1010&#x27;0110ULL</span>
 <span class="hljs-number">0B11lu</span>
 <span class="hljs-number">-0B10&#x27;01L</span>
-<span class="hljs-meta">#<span class="hljs-keyword">define</span> MASK <span class="hljs-number">0b10&#x27;\
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> MASK <span class="hljs-number">0b10&#x27;\
 01ULL</span></span>
 <span class="hljs-type">int</span> sentinel = <span class="hljs-number">4</span>;
-<span class="hljs-meta">#<span class="hljs-keyword">define</span> OTHER <span class="hljs-number">0B10\
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> OTHER <span class="hljs-number">0B10\
 &#x27;01u</span></span>
 <span class="hljs-type">char</span> marker = <span class="hljs-string">&#x27;x&#x27;</span>;
 
