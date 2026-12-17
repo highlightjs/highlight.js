@@ -290,8 +290,8 @@ const HighlightJS = function() {
     // just be changing the object it was passed
     fire("before:highlight", context);
 
-    // normalize newlines so grammars only see LF (#3298)
-    context.code = context.code.replace(/\r\n?/g, "\n");
+    // Normalize newlines to LF (#3298) and preserve separation around FF/VT (#4686).
+    context.code = context.code.replace(/\r\n?/g, "\n").replace(/[\f\v]/g, " ");
 
     // a before plugin can usurp the result completely by providing it's own
     // in which case we don't even need to call highlight
