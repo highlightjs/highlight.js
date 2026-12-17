@@ -204,7 +204,11 @@ export default function(hljs) {
    *
    * @type {Object}
    */
-  const D_HASHBANG_MODE = hljs.SHEBANG();
+  // relevance: 5 (not the SHEBANG default 0) keeps shebang-led D files
+  // detecting as D — the shared shebang mode alone scores 0 and such files
+  // fell through to C++. Restores the pre-refactor D_HASHBANG_MODE relevance
+  // (the old mode was a generic `^#!` at relevance 5).
+  const D_HASHBANG_MODE = hljs.SHEBANG({ relevance: 5 });
 
   /**
    * D special token sequence

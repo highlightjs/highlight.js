@@ -158,7 +158,10 @@ export default function(hljs) {
         begin: '\\[',
         relevance: 0
       },
-      hljs.SHEBANG({ binary: 'lasso9' })
+    // relevance: 10 (not the SHEBANG default 0) keeps `#!/usr/bin/env lasso9`
+    // files detecting as Lasso; the shared shebang mode alone scores 0 and such
+    // files fell through to Apache. Scoped to the lasso9-qualified call only.
+    hljs.SHEBANG({ binary: 'lasso9', relevance: 10 })
     ].concat(LASSO_CODE)
   };
 }
