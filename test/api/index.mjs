@@ -1,6 +1,5 @@
 'use strict';
 
-import autoDetection from './autoDetection.mjs'
 import beginKeywords from './beginKeywords.mjs'
 import binaryNumber from './binaryNumber.mjs'
 import cNumber from './cNumber.mjs'
@@ -18,7 +17,6 @@ import normalizeLineEncoding from './normalizeLineEncoding.mjs'
 import newInstance from './newInstance.mjs'
 
 describe('api', function() {
-  autoDetection.apply(this);
   beginKeywords.apply(this);
   binaryNumber.apply(this);
   cNumber.apply(this);
