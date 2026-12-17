@@ -9,7 +9,7 @@ Website: https://www.scala-lang.org
 export default function(hljs) {
   const regex = hljs.regex;
   const ANNOTATION = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@[A-Za-z]+'
   };
 

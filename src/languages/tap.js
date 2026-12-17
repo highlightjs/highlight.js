@@ -14,7 +14,7 @@ export default function(hljs) {
       hljs.HASH_COMMENT_MODE,
       // version of format and total amount of testcases
       {
-        className: 'meta',
+        scope: 'meta.processing',
         variants: [
           { begin: '^TAP version (\\d+)$' },
           { begin: '^1\\.\\.(\\d+)$' }

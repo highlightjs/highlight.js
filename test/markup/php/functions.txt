@@ -7,6 +7,20 @@ $fn2 = function ($x) use ($y) {
     return $x + $y;
 };
 
+function hello(string $name) {
+    // Anonymous function passed as argument
+    return trim(function() use ($name) {
+        echo "Hello; $name";
+    });
+}
+
+DB::transaction(function () use ($user): void {
+    if (static::$currentMutator !== null) {
+        throw new LoggingMutatorException('Already in a mutation; nested mutations are not supported.');
+    }
+    $operationLogger = new OperationLogger($user);
+});
+
 /**
  * Function invoke
  */
@@ -61,3 +75,12 @@ fn(
     /* C block comment */
     $y, # Contained hash comment
 ) => $x / $y;
+
+/**
+ * Member calls are not declarations (#4006 negative control):
+ * PHP allows reserved keywords as method names after ->, ?-> and ::
+ */
+run($o->function(), $tail);
+run(FooBar::fn(), $tail);
+run($o?->fn(), 'keep; this', $tail);
+run($o -> function(), $tail);

@@ -264,7 +264,7 @@ export default function(hljs) {
         }
       },
       {
-        scope: 'meta',
+        scope: 'meta.annotation',
         begin: '#!?\\[',
         end: '\\]',
         contains: [

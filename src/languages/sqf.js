@@ -2772,7 +2772,7 @@ export default function(hljs) {
   // list of keywords from:
   // https://community.bistudio.com/wiki/PreProcessor_Commands
   const PREPROCESSOR = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: /#\s*[a-z]+\b/,
     end: /$/,
     keywords: 'define undef ifdef ifndef else endif include if',

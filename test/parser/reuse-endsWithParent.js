@@ -23,5 +23,62 @@ describe("bugs", function () {
         '<span class="hljs-tag">(<span class="hljs-name">abc</span> 123)</span>'
       )
     })
+
+    const independent = { scope: 'string', match: /note/ };
+    const nestedVariants = [
+      {
+        description: 'on the common mode',
+        createMode: () => ({
+          endsWithParent: true,
+          variants: [{ begin: /foo/ }, { begin: /bar/ }, { ...independent, endsWithParent: false }]
+        })
+      },
+      {
+        description: 'on individual variants',
+        createMode: () => ({
+          variants: [
+            { begin: /foo/, endsWithParent: true },
+            { begin: /bar/, endsWithParent: true },
+            independent
+          ]
+        })
+      },
+      {
+        description: 'in a starts mode',
+        createMode: () => ({
+          starts: { endsWithParent: true },
+          variants: [{ match: /foo/ }, { match: /bar/ }, { ...independent, starts: null }]
+        })
+      }
+    ];
+
+    for (const { description, createMode } of nestedVariants) {
+      it('should use each parent variant end when declared ' + description, () => {
+        for (const reverse of [false, true]) {
+          const instance = hljs.newInstance();
+          const variants = [{ begin: /\(/, end: /\)/ }, { begin: /\[/, end: /\]/ }];
+          if (reverse) variants.reverse();
+
+          instance.registerLanguage('nested-variants', () => ({
+            contains: [
+              { scope: 'tag', variants, contains: [createMode()] },
+              { scope: 'keyword', match: /done/ }
+            ]
+          }));
+
+          const options = { language: 'nested-variants' };
+          instance.highlight('(foo) done [bar] done', options).value.should.equal(
+            '<span class="hljs-tag">(foo)</span> <span class="hljs-keyword">done</span> ' +
+            '<span class="hljs-tag">[bar]</span> <span class="hljs-keyword">done</span>'
+          );
+          instance.highlight('(note) done [note] done', options).value.should.equal(
+            '<span class="hljs-tag">(<span class="hljs-string">note</span>)</span> ' +
+            '<span class="hljs-keyword">done</span> ' +
+            '<span class="hljs-tag">[<span class="hljs-string">note</span>]</span> ' +
+            '<span class="hljs-keyword">done</span>'
+          );
+        }
+      });
+    }
   })
 })

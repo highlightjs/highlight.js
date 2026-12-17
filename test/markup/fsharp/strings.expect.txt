@@ -117,8 +117,8 @@ verbatim<span class="hljs-subst">{<span class="hljs-number">1</span> <span class
 <span class="hljs-number">17</span>
 <span class="hljs-string">$&quot;&quot;&quot;test
 <span class="hljs-subst">{
-    <span class="hljs-meta">#if</span> DEBUG
-    <span class="hljs-meta">#endif</span>
+    <span class="hljs-meta preprocessor_">#if</span> DEBUG
+    <span class="hljs-meta preprocessor_">#endif</span>
     <span class="hljs-keyword">let</span> asdf <span class="hljs-operator">=</span> <span class="hljs-string">&quot;}&quot;</span> <span class="hljs-comment">// &quot;&quot;&quot; does it break?</span>
     <span class="hljs-keyword">let</span> x <span class="hljs-operator">=</span> <span class="hljs-string">$@&quot;test<span class="hljs-subst">{<span class="hljs-number">2</span><span class="hljs-operator">+</span><span class="hljs-number">2</span> <span class="hljs-comment">(* &quot; what about double nesting? &quot; *)</span> }</span>test&quot;</span>
     <span class="hljs-keyword">let</span> lit <span class="hljs-operator">=</span> <span class="hljs-number">0</span>

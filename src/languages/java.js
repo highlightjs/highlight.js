@@ -127,7 +127,7 @@ export default function(hljs) {
   };
 
   const ANNOTATION = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@' + JAVA_IDENT_RE,
     contains: [
       {
