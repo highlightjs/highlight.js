@@ -26,3 +26,18 @@ if a>1
     opts = { width: 1px }
     width: opts.width+1px
     color: #f00
+
+.menu>button // .hint
+  color red
+.nav>span /* .badge */
+  display block
+
+.menu>button // {
+  opacity 1
+.next
+  margin 2px
+
+.menu>button[title="{"]
+  opacity 1
+.next
+  margin 2px

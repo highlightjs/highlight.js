@@ -85,8 +85,7 @@ export default function(hljs) {
         begin: regex.concat(
           /^[ \t]*[.#]/,
           /(?=[A-Za-z_\\-][^>\n+~{]*[>+~][^{\n]*{)/
-        ),
-        end: /(?={)/
+        )
       },
       {
         // Without a brace, require a leading class next to the combinator
@@ -95,15 +94,19 @@ export default function(hljs) {
           /^([ \t]*)\./,
           lookahead(concat(
             SELECTOR_IDENT_RE,
-            // \1 is the selector's indent; the body must add whitespace.
-            /[>+~][ \t]*(?=[.#*:_A-Za-z\\]|\[)[^{};\r\n]*\r?\n\1[ \t]+\S/
+            // \1 names the indent capture in the complete begin expression.
+            '[>+~][ \\t]*(?=[.#*:_A-Za-z\\\\]|\\[)[^{};\\n]*\\n\\1[ \\t]+\\S'
           ))
-        ),
-        end: /(?=[\r\n])/
+        )
       }
     ],
     returnBegin: true,
+    // Quoted attribute values and comments may themselves contain a brace.
+    // End on the header line even when such a brace wasn't a block opener.
+    end: /(?={)|$/,
     contains: [
+      hljs.C_LINE_COMMENT_MODE,
+      hljs.C_BLOCK_COMMENT_MODE,
       SELECTOR(/\./, 'selector-class'),
       SELECTOR(/#/, 'selector-id'),
       {

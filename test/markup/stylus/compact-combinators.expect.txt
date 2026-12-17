@@ -26,3 +26,18 @@
     opts = { <span class="hljs-attribute">width</span>: <span class="hljs-number">1px</span> }
     <span class="hljs-attribute">width</span>: opts.width+<span class="hljs-number">1px</span>
     <span class="hljs-attribute">color</span>: <span class="hljs-number">#f00</span>
+
+<span class="hljs-selector-class">.menu</span>&gt;<span class="hljs-selector-tag">button</span> <span class="hljs-comment">// .hint</span>
+  <span class="hljs-attribute">color</span> red
+<span class="hljs-selector-class">.nav</span>&gt;<span class="hljs-selector-tag">span</span> <span class="hljs-comment">/* .badge */</span>
+  <span class="hljs-attribute">display</span> block
+
+<span class="hljs-selector-class">.menu</span>&gt;<span class="hljs-selector-tag">button</span> <span class="hljs-comment">// {</span>
+  <span class="hljs-attribute">opacity</span> <span class="hljs-number">1</span>
+<span class="hljs-selector-class">.next</span>
+  <span class="hljs-attribute">margin</span> <span class="hljs-number">2px</span>
+
+<span class="hljs-selector-class">.menu</span>&gt;<span class="hljs-selector-tag">button</span><span class="hljs-selector-attr">[title=<span class="hljs-string">&quot;{&quot;</span>]</span>
+  <span class="hljs-attribute">opacity</span> <span class="hljs-number">1</span>
+<span class="hljs-selector-class">.next</span>
+  <span class="hljs-attribute">margin</span> <span class="hljs-number">2px</span>
