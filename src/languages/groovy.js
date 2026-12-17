@@ -151,7 +151,7 @@ export default function(hljs) {
       NUMBER,
       CLASS_DEFINITION,
       {
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: '@[A-Za-z]+',
         relevance: 0
       },

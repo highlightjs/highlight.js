@@ -367,7 +367,7 @@ export default function(hljs) {
       regex.concat(/#/, regex.either(...PREPROCESSOR_KEYWORDS)),
       /\b/
     ],
-    beginScope: { 2: 'meta' },
+    beginScope: { 2: 'meta.preprocessor' },
     end: regex.lookahead(/\s|$/)
   };
 
@@ -531,7 +531,7 @@ export default function(hljs) {
       {
         // e.g. [<Attributes("")>] or [<``module``: MyCustomAttributeThatWorksOnModules>]
         // or [<Sealed; NoEquality; NoComparison; CompiledName("FSharpAsync`1")>]
-        scope: 'meta',
+        scope: 'meta.annotation',
         begin: /\[</,
         end: />\]/,
         relevance: 2,

@@ -49,11 +49,11 @@
 <span class="hljs-number">0x1ULL</span> <span class="hljs-number">0x1Ull</span> <span class="hljs-number">0x1uLL</span> <span class="hljs-number">0x1ull</span>
 <span class="hljs-number">0x1LLU</span> <span class="hljs-number">0x1LLu</span> <span class="hljs-number">0x1llU</span> <span class="hljs-number">0x1llu</span>
 
-<span class="hljs-meta">#<span class="hljs-keyword">define</span> C23_DIGIT_SEPARATOR <span class="hljs-number">10&#x27;000</span></span>
-<span class="hljs-meta">#<span class="hljs-keyword">define</span> CONTINUED_DIGIT_SEPARATOR <span class="hljs-number">10&#x27;\
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> C23_DIGIT_SEPARATOR <span class="hljs-number">10&#x27;000</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> CONTINUED_DIGIT_SEPARATOR <span class="hljs-number">10&#x27;\
 000</span></span>
-<span class="hljs-meta">#<span class="hljs-keyword">if</span> 1&#x27;000 &gt; 0</span>
-<span class="hljs-meta">#<span class="hljs-keyword">endif</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">if</span> 1&#x27;000 &gt; 0</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">endif</span></span>
 
 <span class="hljs-comment">// Character array.</span>
 <span class="hljs-type">char</span> word[] = { <span class="hljs-string">&#x27;3&#x27;</span>, <span class="hljs-string">&#x27;\0&#x27;</span> };

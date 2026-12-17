@@ -1,12 +1,12 @@
 <span class="hljs-keyword">package</span> my.<span class="hljs-keyword">package</span>;
 
-<span class="hljs-meta">#<span class="hljs-keyword">if</span> js</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">if</span> js</span>
 <span class="hljs-keyword">import</span> js.Browser;
-<span class="hljs-meta">#<span class="hljs-keyword">elseif</span> sys</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">elseif</span> sys</span>
 <span class="hljs-keyword">import</span> Sys;
-<span class="hljs-meta">#<span class="hljs-keyword">else</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">else</span></span>
 <span class="hljs-keyword">import</span> Date;
-<span class="hljs-meta">#<span class="hljs-keyword">end</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">end</span></span>
 
 <span class="hljs-keyword">import</span> Lambda;
 <span class="hljs-keyword">using</span> Main.IntExtender;
@@ -28,7 +28,7 @@
         <span class="hljs-built_in">this</span> = i;
     }
 
-    <span class="hljs-meta">@:op</span>(A * B)
+    <span class="hljs-meta annotation_">@:op</span>(A * B)
     <span class="hljs-keyword">public</span> <span class="hljs-title function_"><span class="hljs-keyword">function</span> <span class="hljs-title">multiply</span></span>(rhs:<span class="hljs-type">MyAbstract</span>) {
         <span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span> * rhs;
     }
@@ -42,7 +42,7 @@
     Rgb(r:<span class="hljs-type">Int</span>, g:<span class="hljs-type">Int</span>, b:<span class="hljs-type">Int</span>);
 }
 
-<span class="hljs-meta">@author</span>(<span class="hljs-string">&quot;Santa&quot;</span>, <span class="hljs-number">24</span> - <span class="hljs-number">12</span>)
+<span class="hljs-meta annotation_">@author</span>(<span class="hljs-string">&quot;Santa&quot;</span>, <span class="hljs-number">24</span> - <span class="hljs-number">12</span>)
 <span class="hljs-title function_"><span class="hljs-keyword">function</span> <span class="hljs-title">makeWinter</span></span>(callback: () -&gt; <span class="hljs-keyword">Void</span>) {
     <span class="hljs-built_in">trace</span>(<span class="hljs-string">&#x27;it is winter.&#x27;</span>);
     callback();
@@ -66,7 +66,7 @@
     }
 }
 
-<span class="hljs-meta">@:generic</span>
+<span class="hljs-meta annotation_">@:generic</span>
 <span class="hljs-title class_"><span class="hljs-keyword">class</span> <span class="hljs-title">Gen</span>&lt;<span class="hljs-title">T</span>&gt; </span>{
     <span class="hljs-keyword">var</span> v:<span class="hljs-type">T</span>;
     <span class="hljs-keyword">public</span> <span class="hljs-title function_"><span class="hljs-keyword">function</span> <span class="hljs-title">new</span></span>(v:<span class="hljs-type">T</span>) {

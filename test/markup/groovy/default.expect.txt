@@ -1,4 +1,4 @@
-<span class="hljs-meta">#!/usr/bin/env groovy</span>
+<span class="hljs-meta shebang_">#!/usr/bin/env groovy</span>
 <span class="hljs-keyword">package</span> model
 
 <span class="hljs-keyword">import</span> groovy.transform.CompileStatic
@@ -8,7 +8,7 @@
     <span class="hljs-type">void</span> distribute(String version) {}
 }
 
-<span class="hljs-meta">@CompileStatic</span>
+<span class="hljs-meta annotation_">@CompileStatic</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Distribution</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Distributable</span> {
     <span class="hljs-type">double</span> number = <span class="hljs-number">1234.234</span> / <span class="hljs-number">567</span>
     <span class="hljs-keyword">def</span> otherNumber = <span class="hljs-number">3</span> / <span class="hljs-number">4</span>

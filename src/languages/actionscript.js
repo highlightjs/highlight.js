@@ -117,7 +117,7 @@ export default function(hljs) {
         }
       },
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         beginKeywords: 'import include',
         end: /;/,
         keywords: { keyword: 'import include' }

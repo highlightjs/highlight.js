@@ -161,7 +161,7 @@ export default function(hljs) {
   // which would otherwise leave an unbalanced `"` and break highlighting for
   // the rest of the file. See issue #3505.
   const PREPROCESSOR_INCLUDE = {
-    scope: 'meta',
+    scope: 'meta.preprocessor',
     begin: /#\s*include\b/,
     end: /$/,
     keywords: { keyword: 'include' },
@@ -181,7 +181,7 @@ export default function(hljs) {
   };
 
   const PREPROCESSOR = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     end: /$/,
     keywords: { keyword:
         'if else elif endif define undef warning error line '

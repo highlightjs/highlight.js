@@ -40,11 +40,11 @@ Do not claim assistance on commits that were fully human.
 { match: /\bfoo\b/, className: "keyword" }
 ```
 
-### Drop `relevance` when touching a mode
+### `relevance` is deprecated — but don’t drop it where it carries detection
 
-`relevance` on modes is **deprecated**. Do not add new `relevance` fields.
+`relevance` on modes is **deprecated** (v12 will replace relevance-based auto-detection with a proper engine). Do not add new `relevance` fields.
 
-When a PR **touches** a mode that still sets `relevance`, remove `relevance` from that mode (or ask the author to remove it) as part of the change—same “touch it, modernize it” rule as `className` → `scope`.
+The former “drop `relevance` when you touch a mode” rule is **suspended for now**. `relevance` is frequently load-bearing for auto-detection, and dropping it regresses detection silently — e.g. a shared shebang mode at `relevance: 0` made `#!/usr/bin/env lasso9` files detect as Apache and shebang-led D files detect as C++ (#4675). When you touch a mode that sets `relevance`, leave it in place unless you have verified the removal does not change detection. We’ll revisit this once the v12 detection engine lands.
 
 ### Drop `.join(" ")` on keyword arrays
 

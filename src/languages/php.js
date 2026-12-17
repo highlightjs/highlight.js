@@ -39,7 +39,7 @@ export default function(hljs) {
   const C_LINE_COMMENT_MODE = hljs.COMMENT('//', LINE_COMMENT_END);
   const HASH_COMMENT_MODE = hljs.COMMENT('#', LINE_COMMENT_END);
   const PREPROCESSOR = {
-    scope: "meta",
+    scope: "meta.processing",
     variants: [
       { begin: /<\?php/, relevance: 10 }, // boost for obvious PHP
       { begin: /<\?=/ },
@@ -463,9 +463,9 @@ export default function(hljs) {
         UPCASE_NAME_RE
       )
     ),
-    beginScope: "meta",
+    beginScope: "meta.annotation",
     end: /]/,
-    endScope: "meta",
+    endScope: "meta.annotation",
     keywords: {
       literal: LITERALS,
       keyword: [
@@ -491,7 +491,7 @@ export default function(hljs) {
       },
       ...ATTRIBUTE_CONTAINS,
       {
-        scope: 'meta',
+        scope: 'meta.annotation',
         variants: [
           { match: PASCAL_CASE_CLASS_NAME_RE },
           { match: UPCASE_NAME_RE }
@@ -591,7 +591,7 @@ export default function(hljs) {
           contains: [
             {
               match: /\?>/,
-              scope: "meta",
+              scope: "meta.processing",
               endsParent: true
             }
           ]

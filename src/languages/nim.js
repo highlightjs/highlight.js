@@ -147,7 +147,7 @@ export default function(hljs) {
     },
     contains: [
       {
-        className: 'meta', // Actually pragma
+        scope: 'meta.preprocessor', // Actually pragma
         begin: /\{\./,
         end: /\.\}/,
         relevance: 10

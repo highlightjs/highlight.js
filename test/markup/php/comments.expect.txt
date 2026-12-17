@@ -1,4 +1,4 @@
-<span class="hljs-meta">&lt;?php</span>
+<span class="hljs-meta processing_">&lt;?php</span>
 
 <span class="hljs-comment">/**
  * <span class="hljs-doctag">@param</span> int $a
