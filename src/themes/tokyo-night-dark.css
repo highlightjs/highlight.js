@@ -1,16 +1,8 @@
-/*!
-  Theme: Tokyo-night-Dark
-  origin: https://github.com/enkia/tokyo-night-vscode-theme
-  Description: Original highlight.js style
-  Author: (c) Henri Vandersleyen <hvandersleyen@gmail.com>
-  License: see project LICENSE
-  Touched: 2022
-*/
-
-/*  Comment */
-.hljs-meta,
-.hljs-comment {
+.hljs-meta {
   color: #565f89;
+}
+.hljs-comment {
+  color: #adb3cc;
 }
 
 /* Red */

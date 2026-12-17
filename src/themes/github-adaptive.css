@@ -62,10 +62,13 @@
 	color: light-dark(#e36209, #ffa657);
 }
 
-.hljs-comment,
 .hljs-code,
 .hljs-formula {
 	color: light-dark(#6a737d, #8b949e);
+}
+
+.hljs-comment {
+	color: light-dark(#6a737d, #acb3ba);
 }
 
 .hljs-name,

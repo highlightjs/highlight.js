@@ -8,12 +8,11 @@
 .hljs {
   background: #fbebd4;
   color: #84613d;
-}
-
-/* Kimbie Comment */
-.hljs-comment,
-.hljs-quote {
+}.hljs-quote {
   color: #a57a4c;
+}
+.hljs-comment {
+  color: #977046;
 }
 
 /* Kimbie Red */

@@ -45,11 +45,12 @@
 .hljs-params,
 .hljs-formula {
   color: #DCDCDC;
-}
-
-.hljs-comment,
-.hljs-quote {
+}.hljs-quote {
   color: #57A64A;
+  font-style: italic;
+}
+.hljs-comment {
+  color: #84c47a;
   font-style: italic;
 }
 

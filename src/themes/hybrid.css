@@ -24,13 +24,12 @@ vim-hybrid theme by w0ng (https://github.com/w0ng/vim-hybrid)
 .hljs-title,
 .hljs-name {
   color: #f0c674;
-}
-
-/*color: fg_comment*/
-.hljs-comment,
-.hljs-meta,
+}.hljs-meta,
 .hljs-meta .hljs-keyword {
   color: #707880;
+}
+.hljs-comment {
+  color: #b0b5ba;
 }
 
 /*color: fg_red*/

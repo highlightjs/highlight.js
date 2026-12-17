@@ -23,10 +23,9 @@
   /* var(--highlight-color) */
   color: #ffffff;
 }
-
 .hljs-comment {
   /* var(--highlight-comment) */
-  color: #999999;
+  color: #b4b4b4;
 }
 
 .hljs-keyword,

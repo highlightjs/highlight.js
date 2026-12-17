@@ -15,12 +15,12 @@
 .hljs ::selection {
   color: #1d1c21;
   background-color: #ba9cef;
-}
-
-.hljs-comment,
-.hljs-code,
+}.hljs-code,
 .hljs-quote {
   color: #9e9da4;
+}
+.hljs-comment {
+  color: #b5b4b9;
 }
 
 .hljs-number,

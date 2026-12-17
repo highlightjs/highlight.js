@@ -34,13 +34,13 @@ FAR Style (c) MajestiC <majestic2k@gmail.com>
 .hljs-selector-class,
 .hljs-variable {
   color: #fff;
-}
-
-.hljs-comment,
-.hljs-quote,
+}.hljs-quote,
 .hljs-doctag,
 .hljs-deletion {
   color: #888;
+}
+.hljs-comment {
+  color: #b8b8b8;
 }
 
 .hljs-number,

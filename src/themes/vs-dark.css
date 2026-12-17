@@ -6,13 +6,13 @@ VS Dark theme based off the theme distributed with the Monaco editor by Twineee 
 .hljs {
   background: #202020;
   color: #CCCCCC;
-}
-
-.hljs-comment,
-.hljs-doctag,
+}.hljs-doctag,
 .hljs-quote,
 .hljs-variable {
   color: #6A9954;
+}
+.hljs-comment {
+  color: #9bbf8a;
 }
 
 .hljs-keyword,

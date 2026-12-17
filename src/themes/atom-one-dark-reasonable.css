@@ -35,9 +35,12 @@ Original One Dark Syntax theme from https://github.com/atom/one-dark-syntax
 }
 .hljs-constructor .hljs-string {
   color: #9CCC65;
-}
-.hljs-comment, .hljs-quote {
+}.hljs-quote {
   color: #b18eb1;
+  font-style: italic;
+}
+.hljs-comment {
+  color: #cab2ca;
   font-style: italic;
 }
 .hljs-doctag, .hljs-formula {

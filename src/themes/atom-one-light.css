@@ -21,11 +21,12 @@ hue-6-2: #c18401
 .hljs {
   color: #383a42;
   background: #fafafa;
-}
-
-.hljs-comment,
-.hljs-quote {
+}.hljs-quote {
   color: #a0a1a7;
+  font-style: italic;
+}
+.hljs-comment {
+  color: #86888f;
   font-style: italic;
 }
 

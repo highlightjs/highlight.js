@@ -75,10 +75,8 @@ SOFTWARE.
 .hljs-params {
   color: #7fdbca;
 }
-
-/* Meta */
 .hljs-comment {
-  color: #637777;
+  color: #a7b6b6;
   font-style: italic;
 }
 .hljs-doctag {

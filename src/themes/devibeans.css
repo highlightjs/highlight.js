@@ -14,12 +14,12 @@
 .hljs-attr,
 .hljs-template-tag {
   color: #8787d7;
-}
-
-.hljs-comment,
-.hljs-doctag,
+}.hljs-doctag,
 .hljs-quote {
   color: #339966;
+}
+.hljs-comment {
+  color: #51c58b;
 }
 
 .hljs-params {

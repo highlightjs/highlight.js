@@ -1,11 +1,8 @@
-/* Tomorrow Night Bright Theme */
-/* Original theme - https://github.com/chriskempson/tomorrow-theme */
-/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
-
-/* Tomorrow Comment */
-.hljs-comment,
 .hljs-quote {
   color: #969896;
+}
+.hljs-comment {
+  color: #b0b2b0;
 }
 
 /* Tomorrow Red */

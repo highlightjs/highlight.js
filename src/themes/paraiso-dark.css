@@ -7,12 +7,11 @@
 .hljs {
   background: #2f1e2e;
   color: #a39e9b;
-}
-
-/* Paraíso Comment */
-.hljs-comment,
-.hljs-quote {
+}.hljs-quote {
   color: #8d8687;
+}
+.hljs-comment {
+  color: #b9b5b5;
 }
 
 /* Paraíso Red */

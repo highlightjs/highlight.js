@@ -51,12 +51,12 @@
 .hljs-string,
 .hljs-symbol {
   color: #ec7600;
-}
-
-.hljs-comment,
-.hljs-quote,
+}.hljs-quote,
 .hljs-deletion {
   color: #818e96;
+}
+.hljs-comment {
+  color: #b2babf;
 }
 
 .hljs-selector-class {

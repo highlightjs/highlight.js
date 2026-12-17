@@ -58,13 +58,14 @@
 .hljs-symbol {
   /* prettylights-syntax-variable */
   color: #ffa657;
-}
-
-.hljs-comment,
-.hljs-code,
+}.hljs-code,
 .hljs-formula {
   /* prettylights-syntax-comment */
   color: #8b949e;
+}
+.hljs-comment {
+  /* prettylights-syntax-comment */
+  color: #acb3ba;
 }
 
 .hljs-name,

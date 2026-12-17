@@ -13,14 +13,13 @@ color:#250482;
 
 .hljs-subtr{
 color:#01958B;
-}
-
-.hljs-doctag,
+}.hljs-doctag,
 .hljs-meta,
-.hljs-comment,
-.hljs-quote
-{
+.hljs-quote {
   color:#CB7200;
+}
+.hljs-comment {
+  color:#8d4f00;
 }
 
 .hljs-selector-tag,

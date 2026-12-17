@@ -35,13 +35,13 @@ Brown Paper style from goldblog.com.ua (c) Zaripov Yura <yur4ik7@ukr.net>
 .hljs-link,
 .hljs-name {
   color: #2c009f;
-}
-
-.hljs-comment,
-.hljs-quote,
+}.hljs-quote,
 .hljs-meta,
 .hljs-deletion {
   color: #802022;
+}
+.hljs-comment {
+  color: #000000;
 }
 
 .hljs-keyword,
