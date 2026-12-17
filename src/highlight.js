@@ -184,6 +184,8 @@ const HLJS = function(hljs) {
     * @returns {HighlightResult} - result of the highlight operation
    */
   function _highlight(languageName, codeToHighlight, ignoreIllegals, continuation) {
+    // Shared by callbacks in this parse, never stored on the compiled grammar.
+    const context = Object.create(null);
     const keywordHits = Object.create(null);
 
     /**
@@ -342,7 +344,7 @@ const HLJS = function(hljs) {
 
       if (matched) {
         if (mode["on:end"]) {
-          const resp = new Response(mode);
+          const resp = new Response(mode, context);
           mode["on:end"](match, resp);
           if (resp.isMatchIgnored) matched = false;
         }
@@ -391,7 +393,7 @@ const HLJS = function(hljs) {
       const lexeme = match[0];
       const newMode = match.rule;
 
-      const resp = new Response(newMode);
+      const resp = new Response(newMode, context);
       // first internal before callbacks, then the public ones
       const beforeCallbacks = [newMode.__beforeBegin, newMode["on:begin"]];
       for (const cb of beforeCallbacks) {

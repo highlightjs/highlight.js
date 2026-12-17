@@ -5,12 +5,14 @@
 export default class Response {
   /**
    * @param {CompiledMode} mode
+   * @param {Record<string, any>} context
    */
-  constructor(mode) {
+  constructor(mode, context) {
     // eslint-disable-next-line no-undefined
     if (mode.data === undefined) mode.data = {};
 
     this.data = mode.data;
+    this.context = context;
     this.isMatchIgnored = false;
   }
 
