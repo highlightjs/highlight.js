@@ -204,6 +204,14 @@ function colorSwatch(value) {
 
 const round2 = (x) => Math.round(x * 100) / 100;
 
+function packedRGB(value) {
+  const hexValue = String(value).trim().replace(/^#/, '');
+  const rgb = hexValue.length === 3
+    ? hexValue.split('').map(x => x + x).join('')
+    : hexValue.slice(0, 6);
+  return parseInt(rgb, 16);
+}
+
 class CSSRule {
   constructor(rule, body) {
     this.rule = rule;
@@ -295,19 +303,31 @@ class CSSRule {
 
     return round2(wcagContrast.hex(this.foreground, this.background));
   }
+
+  apcaContrast(calcAPCA) {
+    if (!this.foreground || !this.background) return "unknown";
+    if (this.hasLightDark) {
+      const light = calcAPCA(packedRGB(this.foreground), packedRGB(this.background));
+      const dark = this.foregroundDark && this.backgroundDark
+        ? calcAPCA(packedRGB(this.foregroundDark), packedRGB(this.backgroundDark))
+        : "unknown";
+      return [round2(light), typeof dark === "number" ? round2(dark) : dark];
+    }
+    return round2(calcAPCA(packedRGB(this.foreground), packedRGB(this.background)));
+  }
 }
 
-function contrast_report(rules) {
+function contrast_report(rules, calcAPCA) {
   console.log(yellow`Accessibility Report`);
 
   const hljs = rules.find(x => x.selectors && x.selectors.includes(".hljs"));
   const body = new CSSRule(hljs);
   const head = body.hasLightDark
-    ? ['ratio light', 'ratio dark', 'selector', 'fg light', 'bg light', 'fg dark', 'bg dark']
-    : ['ratio', 'selector', 'fg', 'bg'];
+    ? ['ratio light', 'ratio dark', 'APCA light', 'APCA dark', 'selector', 'fg light', 'bg light', 'fg dark', 'bg dark']
+    : ['ratio', 'APCA', 'selector', 'fg', 'bg'];
   const colWidths = body.hasLightDark
-    ? [13, 12, 40, 12, 12, 12, 12]
-    : [7, 40, 12, 12];
+    ? [13, 12, 13, 12, 40, 12, 12, 12, 12]
+    : [7, 10, 40, 12, 12];
 
   const table = new Table({
     chars: { mid: '', 'left-mid': '', 'mid-mid': '', 'right-mid': '' },
@@ -324,6 +344,7 @@ function contrast_report(rules) {
     if (color.hasLightDark) {
       table.push([
         ...color.contrastRatio(),
+        ...color.apcaContrast(calcAPCA),
         rule.selectors,
         colorSwatch(color.foreground),
         colorSwatch(color.background),
@@ -333,6 +354,7 @@ function contrast_report(rules) {
     } else {
       table.push([
         color.contrastRatio(),
+        color.apcaContrast(calcAPCA),
         rule.selectors,
         colorSwatch(color.foreground),
         colorSwatch(color.background)
@@ -343,7 +365,7 @@ function contrast_report(rules) {
   console.log(table.toString());
 }
 
-function validate(data) {
+function validate(data, calcAPCA) {
   const rules = data.stylesheet.rules;
 
   check_group(DIFF, rules);
@@ -356,14 +378,20 @@ function validate(data) {
   check_group(HIGH_FIDELITY, rules);
 
 
-  contrast_report(rules);
+  contrast_report(rules, calcAPCA);
 }
 
-process.argv.shift();
-process.argv.shift();
+async function main() {
+  const { calcAPCA } = await import('apca-w3');
+  process.argv.shift();
+  process.argv.shift();
+  const file = process.argv[0];
+  const content = fs.readFileSync(file).toString();
+  const parsed = css.parse(content, {});
+  validate(parsed, calcAPCA);
+}
 
-const file = process.argv[0];
-const content = fs.readFileSync(file).toString();
-const parsed = css.parse(content, {});
-
-validate(parsed);
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
