@@ -60,7 +60,7 @@ async function buildNodeLanguage(language, options) {
     await rollupWrite(input, {
       ...output,
       format: "es",
-      file: output.file.replace("/lib/", "/es/")
+      file: `${process.env.BUILD_DIR}/es/languages/${language.name}.js`
     });
   }
 }
