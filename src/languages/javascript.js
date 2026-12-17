@@ -482,6 +482,8 @@ export default function(hljs) {
         binary: "node",
         relevance: 5
       }),
+      // other runtimes (`bun`, `deno`, `tsx`...); without this the `#` is illegal
+      hljs.SHEBANG(),
       USE_STRICT,
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,

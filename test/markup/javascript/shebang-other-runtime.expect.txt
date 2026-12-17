@@ -1,0 +1,3 @@
+<span class="hljs-meta shebang_">#!/usr/bin/env -S deno run --allow-net</span>
+
+<span class="hljs-keyword">const</span> port = <span class="hljs-number">8080</span>;
