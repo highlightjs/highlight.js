@@ -1028,6 +1028,9 @@ const HLJS = function(hljs) {
   hljs.debugMode = function() { SAFE_MODE = false; };
   hljs.safeMode = function() { SAFE_MODE = true; };
   hljs.versionString = packageJSON.version;
+  // returns a new instance of the highlighter to be used for extensions
+  // check https://github.com/wooorm/lowlight/issues/47
+  hljs.newInstance = () => HLJS({});
 
   hljs.regex = {
     concat: regex.concat,
@@ -1054,10 +1057,6 @@ const HLJS = function(hljs) {
 
 // Other names for the variable may break build script
 const highlight = HLJS({});
-
-// returns a new instance of the highlighter to be used for extensions
-// check https://github.com/wooorm/lowlight/issues/47
-highlight.newInstance = () => HLJS({});
 
 // export an "instance" of the highlighter
 export default highlight;

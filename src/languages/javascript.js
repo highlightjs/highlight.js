@@ -356,7 +356,7 @@ export default function(hljs) {
 
   const USE_STRICT = {
     label: "use_strict",
-    scope: 'meta',
+    scope: 'meta.preprocessor',
     relevance: 10,
     // whitespace on the directive's own line only, never across a line break (#4582)
     match: /^[^\S\r\n\u2028\u2029]*['"]use (strict|asm)['"]/

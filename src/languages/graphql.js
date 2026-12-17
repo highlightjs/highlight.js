@@ -9,10 +9,23 @@
 export default function(hljs) {
   const regex = hljs.regex;
   const GQL_NAME = /[_A-Za-z][_0-9A-Za-z]*/;
+  // https://spec.graphql.org/draft/#sec-String-Value
+  // a block string can span lines and contain `"`; its only escape is `\"""`
+  const BLOCK_STRING = {
+    scope: "string",
+    begin: /"""/,
+    end: /"""/,
+    contains: [
+      {
+        scope: "char.escape",
+        match: /\\"""/
+      }
+    ]
+  };
   return {
     name: "GraphQL",
     aliases: [ "gql" ],
-    case_insensitive: true,
+    // names are case-sensitive: `Query` or `Type` is a type name, not a keyword
     disableAutodetect: false,
     keywords: {
       keyword: [
@@ -28,7 +41,10 @@ export default function(hljs) {
         "scalar",
         "fragment",
         "enum",
-        "on"
+        "on",
+        "extend",
+        "implements",
+        "repeatable"
       ],
       literal: [
         "true",
@@ -38,6 +54,7 @@ export default function(hljs) {
     },
     contains: [
       hljs.HASH_COMMENT_MODE,
+      BLOCK_STRING,
       hljs.QUOTE_STRING_MODE,
       hljs.NUMBER_MODE,
       {
@@ -58,7 +75,7 @@ export default function(hljs) {
         relevance: 0
       },
       {
-        scope: "meta",
+        scope: "meta.annotation",
         match: /@\w+/,
         excludeEnd: true
       },

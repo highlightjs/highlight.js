@@ -136,6 +136,20 @@ export default function(hljs) {
 
       css.FONT_FEATURE_AT_RULE(hljs, { lineBounded: true }),
 
+      // A namespace prefix can also be a tag name; keep it in the prelude.
+      {
+        begin: /@namespace(?=[ \t"'\n]|\/[*/]|$)/,
+        beginScope: 'keyword',
+        end: /;|(?=\n|$)/,
+        contains: [
+          hljs.QUOTE_STRING_MODE,
+          hljs.APOS_STRING_MODE,
+          hljs.C_BLOCK_COMMENT_MODE,
+          hljs.C_LINE_COMMENT_MODE,
+          modes.URL_FUNCTION
+        ]
+      },
+
       COMPACT_SELECTOR,
 
       // hex colors
@@ -246,6 +260,11 @@ export default function(hljs) {
       },
 
       css.IMPORT_URL_FUNCTION(hljs, modes),
+
+      {
+        match: /@starting-style(?=[\s{]|\/[*/]|$)/,
+        scope: 'keyword'
+      },
 
       // @ keywords
       {

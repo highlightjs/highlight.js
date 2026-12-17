@@ -41,13 +41,13 @@ export default function(hljs) {
   ] };
 
   const PRAGMA = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: /\{-#/,
     end: /#-\}/
   };
 
   const PREPROCESSOR = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: '^#',
     end: '$'
   };
@@ -178,11 +178,7 @@ export default function(hljs) {
           COMMENT
         ]
       },
-      {
-        className: 'meta',
-        begin: '#!\\/usr\\/bin\\/env\ runhaskell',
-        end: '$'
-      },
+      hljs.SHEBANG({ binary: 'runhaskell' }),
       // "Whitespaces".
       PRAGMA,
       PREPROCESSOR,

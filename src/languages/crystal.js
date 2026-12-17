@@ -210,7 +210,7 @@ export default function(hljs) {
     relevance: 0
   };
   const ATTRIBUTE = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@\\[',
     end: '\\]',
     contains: [ hljs.inherit(hljs.QUOTE_STRING_MODE, { className: 'string' }) ]

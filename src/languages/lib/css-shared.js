@@ -291,14 +291,14 @@ const FONT_FEATURE_AT_RULES = [
 /** @type {import('highlight.js').ModeCallback} */
 const requireImportPrefix = (match, response) => {
   let end = match.index;
-  while (end > 0 && /[ \t\r\n]/.test(match.input[end - 1])) end--;
+  while (end > 0 && /[ \t\n]/.test(match.input[end - 1])) end--;
   if (end === match.index || match.input.slice(end - 7, end).toLowerCase() !== '@import') {
     response.ignoreMatch();
   }
 };
 
 /**
- * A literal @import target is a URL, not an attribute or a line comment.
+ * A literal import target is a URL, not an attribute or a line comment.
  * @param {import('highlight.js').HLJSApi} hljs
  * @param {ReturnType<typeof MODES>} modes
  */

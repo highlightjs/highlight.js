@@ -158,7 +158,7 @@ export default function(hljs) {
         begin: /\b(self|super)\b/
       },
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: /\s*#/,
         end: '$',
         keywords: { keyword: 'if else elseif endif end then' }
@@ -168,7 +168,7 @@ export default function(hljs) {
           /^\s*/,
           /strict\b/
         ],
-        scope: { 2: "meta" }
+        scope: { 2: "meta.preprocessor" }
       },
       {
         beginKeywords: 'alias',

@@ -283,7 +283,7 @@ export default function(hljs) {
       FUNCTION_REFERENCE,
       NUMBER,
       {
-        scope: 'meta',
+        scope: 'meta.annotation',
         match: regex.concat(
           /@/,
           IDENT_RE,

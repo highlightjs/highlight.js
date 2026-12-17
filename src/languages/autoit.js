@@ -41,7 +41,9 @@ export default function(hljs) {
     hljs.COMMENT('#comments-start', '#comments-end')
   ] };
 
-  const VARIABLE = { begin: '\\$[A-z0-9_]+' };
+  // [A-Za-z0-9_] — the [A-z] range would also match [ \ ] ^ and backtick,
+  // swallowing array subscripts like $a[0] into the variable span.
+  const VARIABLE = { begin: '\\$[A-Za-z0-9_]+' };
 
   const STRING = {
     className: 'string',
@@ -75,7 +77,7 @@ export default function(hljs) {
   ] };
 
   const PREPROCESSOR = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: '#',
     end: '$',
     keywords: { keyword: DIRECTIVES },
@@ -127,12 +129,12 @@ export default function(hljs) {
   };
 
   const CONSTANT = {
-    className: 'symbol',
+    scope: 'symbol',
     // begin: '@',
     // end: '$',
     // keywords: 'AppDataCommonDir AppDataDir AutoItExe AutoItPID AutoItVersion AutoItX64 COM_EventObj CommonFilesDir Compiled ComputerName ComSpec CPUArch CR CRLF DesktopCommonDir DesktopDepth DesktopDir DesktopHeight DesktopRefresh DesktopWidth DocumentsCommonDir error exitCode exitMethod extended FavoritesCommonDir FavoritesDir GUI_CtrlHandle GUI_CtrlId GUI_DragFile GUI_DragId GUI_DropId GUI_WinHandle HomeDrive HomePath HomeShare HotKeyPressed HOUR IPAddress1 IPAddress2 IPAddress3 IPAddress4 KBLayout LF LocalAppDataDir LogonDNSDomain LogonDomain LogonServer MDAY MIN MON MSEC MUILang MyDocumentsDir NumParams OSArch OSBuild OSLang OSServicePack OSType OSVersion ProgramFilesDir ProgramsCommonDir ProgramsDir ScriptDir ScriptFullPath ScriptLineNumber ScriptName SEC StartMenuCommonDir StartMenuDir StartupCommonDir StartupDir SW_DISABLE SW_ENABLE SW_HIDE SW_LOCK SW_MAXIMIZE SW_MINIMIZE SW_RESTORE SW_SHOW SW_SHOWDEFAULT SW_SHOWMAXIMIZED SW_SHOWMINIMIZED SW_SHOWMINNOACTIVE SW_SHOWNA SW_SHOWNOACTIVATE SW_SHOWNORMAL SW_UNLOCK SystemDir TAB TempDir TRAY_ID TrayIconFlashing TrayIconVisible UserName UserProfileDir WDAY WindowsDir WorkingDir YDAY YEAR',
     // relevance: 5
-    begin: '@[A-z0-9_]+'
+    begin: '@[A-Za-z0-9_]+'
   };
 
   const FUNCTION = {

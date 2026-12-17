@@ -63,7 +63,7 @@ export default function(hljs) {
         begin: '^[A-Za-z0-9_.$]+:'
       },
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '#',
         end: '$'
       },

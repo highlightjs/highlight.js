@@ -26,7 +26,7 @@ export const SHEBANG = (opts = {}) => {
       /\b.*/);
   }
   return inherit({
-    scope: 'meta',
+    scope: 'meta.shebang',
     begin: beginShebang,
     end: /$/,
     relevance: 0,

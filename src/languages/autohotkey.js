@@ -56,7 +56,7 @@ export default function(hljs) {
         ]
       },
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '^\\s*#\\w+',
         end: '$',
         relevance: 0
