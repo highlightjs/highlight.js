@@ -25,6 +25,16 @@ export default function() {
       should.exist(instance.getLanguage('odinlang'));
     });
 
+    it('returns a registered grammar with no aliases or loadable module', async () => {
+      const instance = hljs.newInstance();
+      instance.registerLanguage('notes', () => ({ keywords: 'record' }));
+      const registered = instance.getLanguage('notes');
+
+      should.strictEqual(await instance.loadLanguage('notes'), registered);
+      const [mixedCase] = await instance.loadLanguages(['NOTES']);
+      should.strictEqual(mixedCase, registered);
+    });
+
     it('loads Rocq through its canonical id and Coq alias', async function() {
       if (!hasLangs) this.skip();
       const instance = hljs.newInstance();
