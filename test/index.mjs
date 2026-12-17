@@ -10,9 +10,6 @@ import './api/index.mjs';
 // Test weird bugs we've fixed over time
 import "./parser/index.mjs";
 
-// Tests for auto detection of languages via `highlightAuto`.
-// import './detect/index.mjs';
-
 // HTML markup tests for particular languages. Usually when there is an
 // incorrect highlighting of one language, once the bug get fixed, the
 // expected markup will be added into the `test/markup` folder to keep
