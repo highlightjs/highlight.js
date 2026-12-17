@@ -109,7 +109,6 @@ export default function(hljs) {
   ];
 
   // https://docs.swift.org/swift-book/ReferenceManual/LexicalStructure.html#grammar_numeric-literal
-  // TODO: Update for leading `-` after lookbehind is supported everywhere
   const decimalDigits = '([0-9]_*)+';
   const hexDigits = '([0-9a-fA-F]_*)+';
   const NUMBER = {
