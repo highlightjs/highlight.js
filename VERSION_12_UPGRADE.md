@@ -33,6 +33,13 @@ The built-in Flix grammar was removed in v12. Use the maintained
 [`highlightjs-flix`](https://github.com/flix/highlightjs-flix) package instead.
 
 
+### 1C:Enterprise grammar moved out of the core package
+
+The built-in 1C:Enterprise grammar was removed in v12. Use the maintained
+[`highlightjs-1c-enterprise`](https://github.com/highlightjs/highlightjs-1c-enterprise)
+package instead.
+
+
 ### DOM highlighting is async; grammars can load on demand
 
 `highlightElement` and `highlightAll` now return promises and may dynamically
