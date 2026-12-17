@@ -25,13 +25,19 @@ export default function() {
       should.exist(instance.getLanguage('odinlang'));
     });
 
-    it('uses configured grammarPath', async function() {
+    it('loads Rocq through its canonical id and Coq alias', async function() {
       if (!hasLangs) this.skip();
       const instance = hljs.newInstance();
       instance.configure({ grammarPath: pathToFileURL(langDir + path.sep).href });
       await instance.loadLanguage('rocq');
-      should.exist(instance.getLanguage('coq'));
       should.exist(instance.getLanguage('rocq'));
+      should.exist(instance.getLanguage('coq'));
+
+      const aliasInstance = hljs.newInstance();
+      aliasInstance.configure({ grammarPath: pathToFileURL(langDir + path.sep).href });
+      await aliasInstance.loadLanguage('coq');
+      should.exist(aliasInstance.getLanguage('rocq'));
+      should.exist(aliasInstance.getLanguage('coq'));
     });
 
     it('rejects unknown languages and invalid grammarPath', async () => {

@@ -440,7 +440,7 @@ export default function(hljs) {
   ];
   return {
     name: 'Rocq',
-    aliases: [ 'rocq' ],
+    aliases: [ 'coq' ],
     keywords: {
       keyword: KEYWORDS,
       built_in: BUILT_INS
