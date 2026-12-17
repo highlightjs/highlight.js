@@ -5,10 +5,12 @@ module.exports = {
     node: true
   },
   parserOptions: {
-    ecmaVersion: 2015,
+    ecmaVersion: 2018,
     sourceType: "module"
   },
   // no rules, this file exists only to lint the grammars and check
-  // that no ES2018 or newer syntax has crept in by accident
+  // that no ES2019 or newer syntax has crept in by accident. (ES2018 is
+  // the deliberate floor — grammars use \p{...} unicode property escapes
+  // in regex, e.g. IDENT_RE. Revisit the baseline for v12.)
   rules: {}
 };
