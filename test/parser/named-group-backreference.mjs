@@ -1,8 +1,8 @@
 'use strict';
 
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 
-describe('named capture group backreference', () => {
+export default function() {
   before(() => {
     hljs.registerLanguage('named-backref-test', () => ({
       contains: [
@@ -22,4 +22,4 @@ describe('named capture group backreference', () => {
     const result = hljs.highlight('hello', { language: 'named-backref-test' }).value;
     result.should.equal('he<span class="hljs-keyword">ll</span>o');
   });
-});
+}
