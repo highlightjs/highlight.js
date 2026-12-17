@@ -279,6 +279,11 @@ declare module 'highlight.js' {
     export default _default;
 }
 
+declare module 'highlight.js/highlight.js' {
+    export { default } from "highlight.js";
+    export * from "highlight.js";
+}
+
 // v12 package layout: highlight.js/languages/<id>.js
 declare module 'highlight.js/languages/*' {
     import { LanguageFn } from "highlight.js";
