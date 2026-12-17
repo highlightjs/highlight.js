@@ -195,7 +195,7 @@ export default function(hljs) {
   const VAR_RULE_MODE = {
     className: 'variable',
     variants: [
-      // (prior) using more strict pattern for higher relevance to increase chances of Less detection.
+      // Use a strict pattern to avoid matching ordinary CSS identifiers.
       {
         begin: '@' + IDENT_RE + '\\s*:',
       },

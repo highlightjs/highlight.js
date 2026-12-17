@@ -199,7 +199,7 @@ export default function(hljs) {
    *
    * @type {Object}
    */
-  // relevance: 5 (not the SHEBANG default 0) keeps shebang-led D files
+  // Keep this shebang form distinct from unrelated shell scripts.
   const D_HASHBANG_MODE = hljs.SHEBANG();
 
   /**

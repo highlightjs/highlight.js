@@ -170,7 +170,7 @@ export default function(hljs) {
 
       // Operators/punctuation when they're not directly followed by numbers
       {
-        // Relevance boost for the most common assignment form.
+        // Scope the most common assignment form.
         scope: { 3: 'operator' },
         match: [
           IDENT_RE,

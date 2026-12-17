@@ -483,10 +483,9 @@ export default function(hljs) {
       { // "value" container
         begin: VALUE_START_RE,
         keywords: 'return throw case',
-        // relevance: 0 is load-bearing: VALUE_START_RE matches operator
-        // starters (`{`, `(`, `:`, `<`, `?`…), so without it this container
-        // adds relevance to nearly every JS match and wins sub-language
-        // detection contests (HTTP bodies → javascript, not json).
+        // VALUE_START_RE matches operator starters (`{`, `(`, `:`, `<`, `?`…),
+        // so this container keeps common expression syntax together without
+        // changing the scopes of the contained constructs.
         contains: [
           COMMENT,
           REGEXP,

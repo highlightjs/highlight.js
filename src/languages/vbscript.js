@@ -121,7 +121,6 @@ export default function(hljs) {
 
   const BUILT_IN_CALL = {
     begin: regex.concat(regex.either(...BUILT_IN_FUNCTIONS), "\\s*\\("),
-    // relevance 0 because this is acting as a beginKeywords really
     keywords: { built_in: BUILT_IN_FUNCTIONS }
   };
 

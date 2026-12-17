@@ -525,7 +525,7 @@ export default function(hljs) {
     contains: [
       { match: /\buse\b/, scope: "keyword" },
       {
-        begin: '=>', // No markup, (prior) just a relevance booster
+        begin: '=>', // No markup; this ends the parent mode
         endsParent: true
       },
       {

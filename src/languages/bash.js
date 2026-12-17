@@ -407,7 +407,7 @@ export default function(hljs) {
       ]
     },
     contains: [
-      KNOWN_SHEBANG, // to catch known shells and boost relevancy
+      KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang
       FUNCTION,
       ARITHMETIC,
