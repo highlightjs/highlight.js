@@ -10,6 +10,8 @@ describe('hljs', function() {
   require('./reuse-endsWithParent');
   require('./should-not-destroyData');
   require('./compiler-extensions');
+  require('./beginEndScope');
+  require('./named-group-backreference');
   require('./max_keyword_hits');
   require('./function-declaration-backtracking');
   require('./blank-lines-backtracking');
