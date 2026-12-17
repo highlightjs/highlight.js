@@ -15,6 +15,10 @@ function install(file, dest = file) {
 }
 
 const DEFAULT_CSS = `
+.hljs {
+  font-size: 16px;
+}
+
 pre code.hljs {
   display: block;
   overflow-x: auto;
