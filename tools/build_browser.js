@@ -7,7 +7,7 @@ const zlib = require('zlib');
 const Terser = require("terser");
 const child_process = require('child_process');
 const { getLanguages } = require("./lib/language.js");
-const { filter } = require("./lib/dependencies.js");
+const { filter, reorderDependencies } = require("./lib/dependencies.js");
 const config = require("./build_config.js");
 const { install, installCleanCSS, mkdir, renderTemplate } = require("./lib/makestuff.js");
 const log = (...args) => console.log(...args);
@@ -189,11 +189,20 @@ const builtInLanguagesPlugin = (languages) => ({
     return null; // other ids should be handled as usually
   },
   load(id) {
-    const escape = (s) => "grmr_" + s.replace("-", "_");
     if (id === "builtInLanguages") {
-      return languages.map((lang) =>
-        `export { default as ${escape(lang.name)} } from ${JSON.stringify(lang.path)};`
-      ).join("\n");
+      // Keep the old namespace-key order except where a dependency must
+      // be registered first. An ES module namespace always sorts its keys,
+      // so export a list instead of relying on the import namespace order.
+      const byNamespaceKey = sortByKey(languages.map(lang => ({
+        lang,
+        key: lang.name.replace("-", "_")
+      })), "key");
+      const ordered = reorderDependencies(byNamespaceKey.map(({ lang }) => lang));
+      const imports = ordered.map((lang, index) =>
+        `import grammar${index} from ${JSON.stringify(lang.path)};`);
+      const pairs = ordered.map((lang, index) =>
+        `[${JSON.stringify(lang.name)}, grammar${index}]`);
+      return `${imports.join("\n")}\nexport default [${pairs.join(", ")}];`;
     }
     return null;
   }
