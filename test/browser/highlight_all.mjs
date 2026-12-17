@@ -1,8 +1,8 @@
 'use strict';
 
-const fs = require('fs');
-const { JSDOM } = require('jsdom');
-const { findLibrary } = require('./test_case');
+import fs from "fs";
+import { JSDOM } from 'jsdom';
+import { findLibrary } from './test_case.mjs';
 
 async function createDOM(html) {
   const filePath = await findLibrary();
