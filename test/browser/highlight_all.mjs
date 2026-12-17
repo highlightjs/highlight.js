@@ -121,4 +121,21 @@ describe('highlightAll', function() {
     await assert.rejects(hljs.highlightAll(), /Could not find/);
     document.querySelector('code').innerHTML.should.equal(CODE);
   });
+
+  it('allows plain mark annotations', async function() {
+    const { document, hljs } = await createDOM(
+      `<pre><code class="language-javascript">var <mark>answer</mark> = 42;</code></pre>`
+    );
+
+    await hljs.highlightAll();
+    document.querySelector('code').textContent.should.equal('var answer = 42;');
+  });
+
+  it('rejects other pre-existing markup', async function() {
+    const { document, hljs } = await createDOM(
+      `<pre><code class="language-javascript">var <span>answer</span> = 42;</code></pre>`
+    );
+
+    await assert.rejects(hljs.highlightAll(), /unescaped HTML/);
+  });
 });

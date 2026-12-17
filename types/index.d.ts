@@ -157,8 +157,6 @@ declare module 'highlight.js' {
          */
         grammarPath?: string | null
         __emitter: EmitterConstructor
-        ignoreUnescapedHTML?: boolean
-        throwUnescapedHTML?: boolean
     }
 
     export interface CallbackResponse {

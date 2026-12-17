@@ -69,8 +69,6 @@ const HighlightJS = function() {
   // calling the `hljs.configure` function.
   /** @type HLJSOptions */
   let options = {
-    ignoreUnescapedHTML: false,
-    throwUnescapedHTML: false,
     noHighlightRe: /^(no-?highlight)$/i,
     languageDetectRe: /\blang(?:uage)?-([\w-]+)\b/i,
     classPrefix: 'hljs-',
@@ -94,6 +92,13 @@ const HighlightJS = function() {
    */
   function shouldNotHighlight(languageName) {
     return options.noHighlightRe.test(languageName);
+  }
+
+  function hasOnlyPlainMarkElements(element) {
+    return Array.from(element.children).every((child) => {
+      if (child.tagName !== 'MARK' || child.attributes.length !== 0) return false;
+      return Array.from(child.childNodes).every((node) => node.nodeType === 3);
+    });
   }
 
   /**
@@ -775,25 +780,18 @@ const HighlightJS = function() {
       return;
     }
 
-    // we should be all text, no child nodes (unescaped HTML) - this is possibly
-    // an HTML injection attack - it's likely too late if this is already in
-    // production (the code has likely already done its damage by the time
-    // we're seeing it)... but we yell loudly about this so that hopefully it's
-    // more likely to be caught in development before making it to production
-    if (element.children.length > 0) {
-      if (!options.ignoreUnescapedHTML) {
-        console.warn("One of your code blocks includes unescaped HTML. This is a potentially serious security risk.");
-        console.warn("https://github.com/highlightjs/highlight.js/wiki/security");
-        console.warn("The element with unescaped HTML:");
-        console.warn(element);
-      }
-      if (options.throwUnescapedHTML) {
-        const err = new HTMLInjectionError(
-          "One of your code blocks includes unescaped HTML.",
-          element.innerHTML
-        );
-        throw err;
-      }
+    // Existing markup is potentially an HTML injection attack. Plain mark
+    // elements are allowed as semantic annotations; everything else throws.
+    if (element.children.length > 0 && !hasOnlyPlainMarkElements(element)) {
+      console.warn("One of your code blocks includes unescaped HTML. This is a potentially serious security risk.");
+      console.warn("https://github.com/highlightjs/highlight.js/wiki/security");
+      console.warn("The element with unescaped HTML:");
+      console.warn(element);
+      const err = new HTMLInjectionError(
+        "One of your code blocks includes unescaped HTML.",
+        element.innerHTML
+      );
+      throw err;
     }
 
     if (!getLanguage(language)) {

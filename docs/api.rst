@@ -109,8 +109,10 @@ Configures global options:
   (derived from ``import.meta.url``), which matches the normal npm/CDN layout.
   Override when grammars are hosted elsewhere, or pass a per-call
   ``grammarPath`` / ``registerAliases({ url })``.
-* ``ignoreUnescapedHTML``: do not log warnings to console about unescaped HTML in code blocks
-* ``throwUnescapedHTML``: throw a ``HTMLInjectionError`` when ``highlightElement`` is asked to highlight content that includes unescaped HTML
+Pre-existing markup in code blocks is treated as a potential HTML injection and
+throws ``HTMLInjectionError`` after logging the security warning. Plain,
+attribute-free ``<mark>`` elements containing only text are allowed as semantic
+annotations; all other tags, attributes, and nested elements are rejected.
 
 
 Accepts an object representing options with the values to updated. Other options don't change
