@@ -57,6 +57,17 @@ await hljs.loadLanguage('uc');
 See the API docs for `registerAliases`, `loadLanguage`, and `grammarPath`.
 
 
+### The Coq grammar is now published as Rocq
+
+Use `highlight.js/languages/rocq` when importing the grammar directly from the
+v12 package. If you load the grammar by filename, the new file is
+`languages/rocq.js`. The old `coq` module path isn't shipped.
+
+The names `rocq` and `coq` both work with `loadLanguage` and, once the grammar is
+registered, with `highlight`. Existing `class="language-coq"` code blocks also
+continue working with `highlightElement` and `highlightAll`.
+
+
 ### Language auto-detection (`highlightAuto`) has been removed
 
 `hljs.highlightAuto()` is no longer available. Highlight.js no longer performs

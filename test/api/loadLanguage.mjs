@@ -3,6 +3,7 @@
 import { pathToFileURL } from 'url';
 import path from 'path';
 import fs from 'fs';
+import { JSDOM } from 'jsdom';
 import { hljs } from "../../build/lib/all.js";
 
 export default function() {
@@ -62,6 +63,44 @@ export default function() {
       should.exist(core.getLanguage('xml'));
       const r = core.highlight('<a/>', { language: 'xml' });
       r.value.should.match(/hljs-tag|hljs-name/);
+    });
+    for (const name of ['rocq', 'coq']) {
+      it(`loads Rocq from a fresh instance by ${name}`, async function() {
+        if (!hasLangs) this.skip();
+
+        const { HighlightJS } = await import('../../build/lib/core.js');
+        const core = HighlightJS();
+        should.not.exist(core.getLanguage('rocq'));
+        should.not.exist(core.getLanguage('coq'));
+
+        const lang = await core.loadLanguage(name);
+        lang.name.should.equal('Rocq');
+        core.getLanguage('rocq').should.equal(lang);
+        core.getLanguage('coq').should.equal(lang);
+        const code = 'Theorem demo : True.';
+        for (const id of ['rocq', 'coq']) {
+          core.highlight(code, { language: id }).value.should.equal(
+            '<span class="hljs-keyword">Theorem</span> demo : True.'
+          );
+        }
+      });
+    }
+
+    it('highlights a legacy language-coq element without pre-registering Rocq', async function() {
+      if (!hasLangs) this.skip();
+
+      const { HighlightJS } = await import('../../build/lib/core.js');
+      const core = HighlightJS();
+      const { window } = new JSDOM('<pre><code class="language-coq">Theorem demo : True.</code></pre>');
+      try {
+        const code = window.document.querySelector('code');
+        await core.highlightElement(code);
+        code.innerHTML.should.equal('<span class="hljs-keyword">Theorem</span> demo : True.');
+        code.classList.contains('language-coq').should.equal(true);
+        code.classList.contains('language-rocq').should.equal(true);
+      } finally {
+        window.close();
+      }
     });
   });
 }

@@ -248,7 +248,8 @@ Aurora
   color: #EBCB8B;
 }
 
-.language-coq .hljs-built_in {
+.language-coq .hljs-built_in,
+.language-rocq .hljs-built_in {
   color: #88C0D0;
 }
 
