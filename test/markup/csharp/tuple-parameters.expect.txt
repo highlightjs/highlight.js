@@ -4,3 +4,7 @@
 
 <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Comments</span>(<span class="hljs-params">(<span class="hljs-built_in">int</span> first, <span class="hljs-comment">// ) inside a comment</span>
     <span class="hljs-built_in">int</span> second) item</span>)</span> {}
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">M</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> lower, <span class="hljs-comment">// interval (0, 10]</span>
+    (<span class="hljs-built_in">int</span> x, <span class="hljs-built_in">int</span> y) item</span>)</span> {}
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> <span class="hljs-title">Next</span>()</span> =&gt; <span class="hljs-number">0</span>;

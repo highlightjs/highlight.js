@@ -4,3 +4,7 @@ public void M((int a, (int b, string c) inner) item, int n) {}
 
 public void Comments((int first, // ) inside a comment
     int second) item) {}
+
+public void M(int lower, // interval (0, 10]
+    (int x, int y) item) {}
+public int Next() => 0;
