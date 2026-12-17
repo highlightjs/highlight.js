@@ -263,7 +263,7 @@ export default function(hljs) {
   };
 
   const USER_DEFINED_ATTRIBUTE = {
-    scope: 'meta',
+    scope: 'meta.annotation',
     match: concat(/@/, Swift.identifier)
   };
 

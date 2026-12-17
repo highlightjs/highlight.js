@@ -90,7 +90,7 @@ export default function(hljs) {
     unicodeRegex: true,
     contains: [
       {
-        className: 'meta',
+        scope: 'meta.processing',
         begin: /<![a-z]/,
         end: />/,
         relevance: 10,
@@ -104,7 +104,7 @@ export default function(hljs) {
             end: /\]/,
             contains: [
               {
-                className: 'meta',
+                scope: 'meta.processing',
                 begin: /<![a-z]/,
                 end: />/,
                 contains: [
@@ -118,10 +118,11 @@ export default function(hljs) {
           }
         ]
       },
+      // HTML5 also ends comments at `--!>` (the comment-end-bang state, kept
+      // for legacy compatibility); this grammar serves html, so accept both.
       hljs.COMMENT(
         /<!--/,
-        /-->/,
-        { relevance: 10 }
+        /--!?>/
       ),
       {
         begin: /<!\[CDATA\[/,
@@ -131,7 +132,7 @@ export default function(hljs) {
       XML_ENTITIES,
       // xml processing instructions
       {
-        className: 'meta',
+        scope: 'meta.processing',
         end: /\?>/,
         variants: [
           {

@@ -1,6 +1,6 @@
 <span class="hljs-keyword">use</span> std::fmt::<span class="hljs-built_in">Debug</span>; <span class="hljs-comment">// Trait to bound with.</span>
 
-<span class="hljs-meta">#[derive(Debug)]</span>
+<span class="hljs-meta annotation_">#[derive(Debug)]</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Ref</span>&lt;<span class="hljs-symbol">&#x27;a</span>, T: <span class="hljs-symbol">&#x27;a</span>&gt;(&amp;<span class="hljs-symbol">&#x27;a</span> T);
 <span class="hljs-comment">// `Ref` contains a reference to a generic type `T` that has</span>
 <span class="hljs-comment">// some lifetime `&#x27;a` unknown by `Ref`. `T` is bounded such that any</span>

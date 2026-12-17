@@ -59,8 +59,7 @@ export default function(hljs) {
     ]
   };
   const USE_STRICT = {
-    scope: 'meta',
-    relevance: 10,
+    scope: 'meta.preprocessor',
     // whitespace on the directive's own line only, never across a line break (#4582)
     match: /^[^\S\r\n\u2028\u2029]*['"]use strict['"]/
   };
@@ -93,7 +92,7 @@ export default function(hljs) {
   };
 
   const DECORATOR = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@' + IDENT_RE,
   };
 

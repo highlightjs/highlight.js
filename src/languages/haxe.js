@@ -61,13 +61,13 @@ export default function(hljs) {
         begin: "\\$" + IDENT_RE,
       },
       {
-        className: 'meta', // compiler meta
+        scope: 'meta.annotation', // compiler meta
         begin: /@:?/,
         end: /\(|$/,
         excludeEnd: true,
       },
       {
-        className: 'meta', // compiler conditionals
+        scope: 'meta.preprocessor', // compiler conditionals
         begin: '#',
         end: '$',
         keywords: { keyword: 'if else elseif end error' }

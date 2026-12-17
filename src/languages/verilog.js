@@ -537,7 +537,7 @@ export default function(hljs) {
         match: regex.concat(/`/, regex.either(...BUILT_IN_CONSTANTS)),
       },
       {
-        scope: 'meta',
+        scope: 'meta.preprocessor',
         begin: regex.concat(/`/, regex.either(...DIRECTIVES)),
         end: /$|\/\/|\/\*/,
         returnEnd: true,

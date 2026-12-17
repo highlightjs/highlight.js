@@ -1,0 +1,13 @@
+local a = [[level 0]]
+local b = [=[level 1 ]] still ]=]
+local c = [==[level 2 ]] and ]=] and [[ still ]==]
+--[[ comment 0 ]]
+--[=[ comment 1 ]] still ]=]
+--[==[ comment 2 ]] and ]=] and [[ still ]==]
+local p = [=[[%w]]=]
+local q = [==[a]=]==]
+local k = t[ [=[key]=]]
+--[=[ see t[1]]=]
+local m = [=[first ]]
+second]=]
+local d = 1

@@ -80,11 +80,11 @@ export default function(hljs) {
   SUBST.contains.push(STRING);
 
   const ANNOTATION_USE_SITE = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@(?:file|property|field|get|set|receiver|param|setparam|delegate)\\s*:(?:\\s*' + hljs.UNDERSCORE_IDENT_RE + ')?'
   };
   const ANNOTATION = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@' + hljs.UNDERSCORE_IDENT_RE,
     contains: [
       {
@@ -258,12 +258,7 @@ export default function(hljs) {
         ]
       },
       STRING,
-      {
-        className: 'meta',
-        begin: "^#!/usr/bin/env",
-        end: '$',
-        illegal: '\n'
-      },
+      hljs.SHEBANG(),
       KOTLIN_NUMBER_MODE
     ]
   };

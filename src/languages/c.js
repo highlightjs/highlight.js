@@ -101,9 +101,16 @@ export default function(hljs) {
   };
 
   const NUMBERS = {
-    className: 'number',
+    scope: 'number',
     variants: [
-      { match: /\b(0b[01']+)/ },  
+      {
+        match: regex.concat(
+          /-?\b0[bB][01]/,
+          // A line splice on either side of a separator must not start a character literal.
+          /(?:(?:\\\n)?(?:'(?:\\\n)?)?[01])*/,
+          /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
+        )
+      },
       { match: /(-?)\b([\d']+(\.[\d']*)?|\.[\d']+)((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F|b|B)/ },  
       { match: /(-?)\b(0[xX][a-fA-F0-9]+(?:'[a-fA-F0-9]+)*(?:\.[a-fA-F0-9]*(?:'[a-fA-F0-9]*)*)?(?:[pP][-+]?[0-9]+)?((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F)?)/ },  
       { match: /(-?)\b\d+(?:'\d+)*(?:\.\d*(?:'\d*)*)?(?:[eE][-+]?\d+)?/ }  
@@ -116,8 +123,23 @@ export default function(hljs) {
     begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)+/
   };
 
+  // Keep numbers in the surrounding directive scope and consume digit
+  // separators before STRINGS can interpret them as character quotes.
+  const PP_DIGIT_SEQUENCE = (digit) => regex.concat(
+    digit,
+    regex.anyNumberOfTimes(regex.concat(/(?:\\\n)?(?:'(?:\\\n)?)?/, digit))
+  );
   const UNHIGHLIGHTED_PREPROCESSOR_NUMBER = {
-    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)*/
+    begin: regex.concat(
+      /[+-]?\b/,
+      regex.either(
+        regex.concat(/0[xX]/, PP_DIGIT_SEQUENCE(/[0-9a-fA-F]/)),
+        regex.concat(/0[bB]/, PP_DIGIT_SEQUENCE(/[01]/)),
+        // Decimal and octal share the digit matcher: this is not validation.
+        PP_DIGIT_SEQUENCE(/[0-9]/)
+      ),
+      /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
+    )
   };
 
   const PREPROCESSOR_CONTAINS = [
@@ -146,7 +168,7 @@ export default function(hljs) {
   // which would otherwise leave an unbalanced `"` and break highlighting for
   // the rest of the file. See issue #3505.
   const PREPROCESSOR_INCLUDE = {
-    scope: 'meta',
+    scope: 'meta.preprocessor',
     begin: /#\s*include\b/,
     end: /$/,
     keywords: { keyword: 'include' },
@@ -166,7 +188,7 @@ export default function(hljs) {
   };
 
   const PREPROCESSOR = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     end: /$/,
     keywords: { keyword:
         'if else elif endif define undef warning error line '
@@ -197,7 +219,10 @@ export default function(hljs) {
   const PREPROCESSOR_EMBED = {
     scope: 'meta',
     end: /$/,
-    contains: PREPROCESSOR_CONTAINS,
+    contains: [
+      UNHIGHLIGHTED_PREPROCESSOR_NUMBER,
+      ...PREPROCESSOR_CONTAINS
+    ],
     variants: [
       {
         begin: [/#[ \t]*/, /embed\b/, PP_WS, PP_ANGLE_RESOURCE],

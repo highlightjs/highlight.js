@@ -27,9 +27,9 @@
 <span class="hljs-keyword">var</span> i = <span class="hljs-number">10</span>;               <span class="hljs-comment">// same as: int i = 10;</span>
 
 
-<span class="hljs-meta">#if (ololo)</span>
+<span class="hljs-meta preprocessor_">#if (ololo)</span>
 Regex regex = /foo/;
-<span class="hljs-meta">#endif</span>
+<span class="hljs-meta preprocessor_">#endif</span>
 
 <span class="hljs-comment">/*
  * Entry point can be outside class

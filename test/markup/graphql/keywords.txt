@@ -1,0 +1,23 @@
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
+
+type Query {
+  node(id: ID!): Node
+}
+
+interface Node {
+  id: ID!
+}
+
+extend type User implements Node & Entity {
+  status: Status
+}
+
+enum Status { ACTIVE TRUE NULL }
+
+input Filter { status: Status = ACTIVE, deleted: Boolean = false }
+
+directive @cached(ttl: Int) repeatable on FIELD_DEFINITION | OBJECT

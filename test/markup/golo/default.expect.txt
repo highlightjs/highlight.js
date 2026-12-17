@@ -4,7 +4,7 @@
 
 <span class="hljs-keyword">struct</span> human = { name }
 
-<span class="hljs-meta">@annotated</span>
+<span class="hljs-meta annotation_">@annotated</span>
 <span class="hljs-keyword">function</span> main = |args| {
     <span class="hljs-keyword">let</span> a = <span class="hljs-number">1</span>
     <span class="hljs-keyword">var</span> b = <span class="hljs-number">2</span>
