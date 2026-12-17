@@ -220,7 +220,7 @@ const HighlightJS = function() {
       } else {
         // TODO: hook for language detector
         let lang = top.subLanguage.length ? top.subLanguage[0] : null;
-        result = highlight(modeBuffer, {language: lang} )
+        result = highlight(modeBuffer, {language: lang} );
         // result = highlightAuto(modeBuffer, top.subLanguage.length ? top.subLanguage : null);
       }
 
