@@ -1,0 +1,6 @@
+<span class="hljs-selector-class">.café</span>, <span class="hljs-selector-id">#主题</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.класс</span> <span class="hljs-selector-id">#é</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.élan</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.🍃</span> &gt; <span class="hljs-selector-tag">button</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-id">#🍃</span> <span class="hljs-selector-class">.fooéBar</span> { <span class="hljs-attribute">color</span>: red; }
+<span class="hljs-selector-class">.card-2</span> { <span class="hljs-attribute">color</span>: red; }
