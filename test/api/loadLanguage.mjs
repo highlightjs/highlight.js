@@ -34,10 +34,13 @@ export default function() {
       should.exist(instance.getLanguage('rocq'));
     });
 
-    it('rejects unknown languages and missing grammarPath', async () => {
+    it('rejects unknown languages and invalid grammarPath', async () => {
       const instance = hljs.newInstance();
       await assert.rejects(instance.loadLanguage('not-a-real-grammar'), /Could not find|language/i);
-      await assert.rejects(instance.loadLanguage('odin'), /grammarPath/i);
+      await assert.rejects(
+        instance.loadLanguage('odin', { grammarPath: 'file:///not-a-real-directory/' }),
+        /Cannot find|ENOENT|not found/i
+      );
     });
 
     it('loads a registered URL alias and deduplicates concurrent loads', async function() {
