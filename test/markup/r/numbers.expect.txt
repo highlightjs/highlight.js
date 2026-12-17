@@ -7,6 +7,7 @@
 <span class="hljs-comment"># Integers</span>
 
 <span class="hljs-number">123L</span><span class="hljs-punctuation">,</span> <span class="hljs-operator">-</span><span class="hljs-number">50L</span>
+foo123<span class="hljs-punctuation">,</span> _456<span class="hljs-punctuation">,</span> foo.789
 
 <span class="hljs-comment"># Imaginary numbers</span>
 

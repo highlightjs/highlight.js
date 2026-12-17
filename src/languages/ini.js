@@ -9,31 +9,14 @@ Website: https://github.com/toml-lang/toml
 export default function(hljs) {
   const regex = hljs.regex;
 
-  // TODO: post v12 lets use look-behind, until then a callback filter is used
-  // const VALUE_BOUNDARY_RE = /(?<![\w.])/;
-  function VALUE_BOUNDARY_CALLBACK(matchdata, response) {
-    if (matchdata.index > 0) {
-      const charBeforeMatch = matchdata.input[matchdata.index - 1];
-      if (/[\w.]/.test(charBeforeMatch)) {
-        // a number inside a larger bare token, like the `2` of `TLSv1.2`,
-        // is not a value of its own
-        response.ignoreMatch();
-        return;
-      }
-    }
-
-    // a number followed by `.digits` is part of a dotted token like `1.2.3`
-    const nextTwo = matchdata.input.slice(matchdata.index + matchdata[0].length, matchdata.index + matchdata[0].length + 2);
-    if (/^\.\d$/.test(nextTwo)) {
-      response.ignoreMatch();
-    }
-  }
+  const VALUE_BOUNDARY_RE = /(?<![\w.])/;
+  const VALUE_END_RE = /(?!\.\d)/;
 
   const NUMBERS = {
     scope: 'number',
     variants: [
-      { begin: /([+-]+)?[\d]+_[\d_]+/, 'on:begin': VALUE_BOUNDARY_CALLBACK },
-      { begin: hljs.NUMBER_RE, 'on:begin': VALUE_BOUNDARY_CALLBACK }
+      { begin: regex.concat(VALUE_BOUNDARY_RE, /([+-]+)?[\d]+_[\d_]+/, VALUE_END_RE) },
+      { begin: regex.concat(VALUE_BOUNDARY_RE, hljs.NUMBER_RE, VALUE_END_RE) }
     ]
   };
   const COMMENTS = hljs.COMMENT();

@@ -84,3 +84,5 @@ DB::<span class="hljs-title function_ invoke__">transaction</span>(<span class="
 <span class="hljs-title function_ invoke__">run</span>(<span class="hljs-title class_">FooBar</span>::fn(), <span class="hljs-variable">$tail</span>);
 <span class="hljs-title function_ invoke__">run</span>(<span class="hljs-variable">$o</span>?-&gt;fn(), <span class="hljs-string">&#x27;keep; this&#x27;</span>, <span class="hljs-variable">$tail</span>);
 <span class="hljs-title function_ invoke__">run</span>(<span class="hljs-variable">$o</span> -&gt; function(), <span class="hljs-variable">$tail</span>);
+<span class="hljs-title function_ invoke__">run</span>(<span class="hljs-variable">$o</span>-&gt;
+    function(), <span class="hljs-variable">$tail</span>);

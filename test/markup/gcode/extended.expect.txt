@@ -83,4 +83,5 @@ SAVE_CONFIG
 
 SKEW_PROFILE SAVE=some_ <span class="hljs-title function_">G123</span>
 SKEW_PROFILE SAVE=some_<span class="hljs-title function_">G123</span>
+XG0 QX0 AF1 XO100 AT0 _<span class="hljs-title function_">G0</span> _<span class="hljs-property">X0</span> _<span class="hljs-params">F1</span> _<span class="hljs-symbol">O100</span> _<span class="hljs-title function_">T0</span>
 <span class="hljs-keyword">%</span>

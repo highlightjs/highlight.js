@@ -12,4 +12,5 @@ notinline <span class="hljs-keyword">given</span> <span class="hljs-type">Int</s
   x.inline
   x.inline(y)
   x.inline[<span class="hljs-type">T</span>]
+  x.inline call
   `inline` + <span class="hljs-number">1</span>
