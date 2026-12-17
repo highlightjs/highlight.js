@@ -147,8 +147,7 @@ export default function(hljs) {
       PREPROCESSOR,
       PUNC,
       {
-        begin: hljs.IDENT_RE + '::',
-        keywords: ""
+        begin: hljs.IDENT_RE + '::'
       }
     ]
   };

@@ -108,8 +108,8 @@ export default function cos(hljs) {
         begin: /\^%?[a-zA-Z][\w]*/
       },
       { // Some control constructions: do ##class(Package.ClassName).Method(), ##super()
-        className: "keyword",
-        begin: /##class|##super|#define|#dim/
+        scope: "keyword",
+        match: /##class|##super|#define|#dim/
       },
       // sub-languages: are not fully supported by hljs by 11/15/2015
       // left for the future implementation.
