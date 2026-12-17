@@ -104,7 +104,6 @@ export default {
   "f95": "fortran",
   "feature": "gherkin",
   "fix": "fix",
-  "flix": "flix",
   "fortran": "fortran",
   "freedesktop": "freedesktop",
   "fs": "fsharp",

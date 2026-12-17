@@ -27,6 +27,12 @@ Themes may include changes to improve accessibility (increase contrast).  If you
 TODO: complete
 
 
+### Flix grammar moved out of the core package
+
+The built-in Flix grammar was removed in v12. Use the maintained
+[`highlightjs-flix`](https://github.com/flix/highlightjs-flix) package instead.
+
+
 ### DOM highlighting is async; grammars can load on demand
 
 `highlightElement` and `highlightAll` now return promises and may dynamically
