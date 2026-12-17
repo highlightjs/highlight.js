@@ -45,9 +45,20 @@ const result = hljs.highlight('<span>Hello</span>', { language: 'xml' });
 From a CommonJS module, use `await import('highlight.js')` inside an async
 function to get the ES module.
 
-In a browser with no bundler, serve the built package's `highlight.js`,
-`languages/`, and `themes/` together from an HTTP server. The core loads the
-specified grammar from its sibling `languages/` directory:
+To try the v12 ESM layout from a source checkout, build it explicitly:
+
+```sh
+npm ci
+npm run build-esm -- --no-minify xml
+```
+
+This example writes `build/esm/` with the XML grammar. Omit `xml` to build all
+grammars. On the v12 development branch, `npm run build` produces a different
+layout.
+
+In a browser with no bundler, serve `highlight.js`, `languages/`, and `themes/`
+from the ESM build together from an HTTP server. The core loads the specified
+grammar from its sibling `languages/` directory:
 
 ```html
 <link rel="stylesheet" href="./assets/highlight/themes/default.css">
