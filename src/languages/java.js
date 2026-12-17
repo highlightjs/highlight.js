@@ -134,6 +134,9 @@ export default function(hljs) {
         begin: /\(/,
         end: /\)/,
         contains: [
+          // Quotes and parentheses in comments are not argument delimiters.
+          { begin: /\/\*/, end: /\*\//, skip: true },
+          { begin: /\/\//, end: /$/, skip: true },
           {
             // Consume literals without adding a scope inside the annotation.
             skip: true,

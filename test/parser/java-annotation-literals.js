@@ -8,6 +8,9 @@ describe('Java annotation literals', () => {
     ['a closing parenthesis in a string', '@Name("one ) two")'],
     ['an opening parenthesis in a string', '@Name("one ( two")'],
     ['an escaped quote before a parenthesis', String.raw`@Name("one \" ) two")`],
+    ['an apostrophe in a block comment', '@Name(/* don\'t translate */ "ID")'],
+    ['a quote in a line comment', '@Name(// " is reserved\n    "ID")'],
+    ['a parenthesis in a comment', '@Name("ID" /* closing ) */)'],
     ['a character literal', "@Delimiter(')')"],
     ['a text block', '@Name("""\n    one " ) two (\n    """)'],
     ['nested annotation arguments', '@Names({@Name("one ("), @Name("two )")})']
