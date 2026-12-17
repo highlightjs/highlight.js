@@ -291,7 +291,8 @@ const FONT_FEATURE_AT_RULES = [
 /** @type {import('highlight.js').ModeCallback} */
 const requireImportPrefix = (match, response) => {
   let end = match.index;
-  while (end > 0 && /[ \t\n]/.test(match.input[end - 1])) end--;
+  // CSS also treats carriage returns and form feeds as line breaks.
+  while (end > 0 && /[ \t\r\n\f]/.test(match.input[end - 1])) end--;
   if (end === match.index || match.input.slice(end - 7, end).toLowerCase() !== '@import') {
     response.ignoreMatch();
   }
