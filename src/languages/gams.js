@@ -108,7 +108,7 @@ export default function(hljs) {
     contains: [
       hljs.COMMENT(/^\$ontext/, /^\$offtext/),
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '^\\$[a-z0-9]+',
         end: '$',
         returnBegin: true,

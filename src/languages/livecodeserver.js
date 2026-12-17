@@ -150,7 +150,7 @@ export default function(hljs) {
         ]
       },
       {
-        className: 'meta',
+        scope: 'meta.processing',
         variants: [
           {
             begin: '<\\?(rev|lc|livecode)',

@@ -49,7 +49,9 @@ export default function(hljs) {
     + '-split|-wildcard|-xor';
 
   const KEYWORDS = {
-    $pattern: /-?[A-z\.\-]+\b/,
+    // [A-Za-z_] rather than the [A-z] range, which also matches [ \ ] ^ and
+    // backtick; `_` is a legal name character (Get-My_Var, $my_var).
+    $pattern: /-?[A-Za-z_\.\-]+\b/,
     keyword:
       'if else foreach return do while until elseif begin for trap data dynamicparam '
       + 'end break throw param continue finally in switch exit filter try process catch '
@@ -105,12 +107,7 @@ export default function(hljs) {
     ],
     contains: [
       BACKTICK_ESCAPE,
-      VAR,
-      {
-        className: 'variable',
-        begin: /\$[A-z]/,
-        end: /[^A-z]/
-      }
+      VAR
     ]
   };
 

@@ -102,7 +102,7 @@ export default function(hljs) {
   ] });
 
   const DIRECTIVES = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     // TODO: Use multi-class for indentation once available
     begin: /[\t ]*#(const|disable|else|elseif|enable|end|externalsource|if|region)\b/,
     end: /$/,

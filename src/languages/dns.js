@@ -107,7 +107,7 @@ export default function(hljs) {
         }
       },
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: /^\$(TTL|GENERATE|INCLUDE|ORIGIN)\b/
       },
       PUNCTUATION,

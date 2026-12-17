@@ -35,7 +35,7 @@ export default function(hljs) {
   };
 
   const PREPROCESSOR = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: '#',
     end: '$',
     keywords: { keyword: 'if else elif endif define undef ifdef ifndef' },

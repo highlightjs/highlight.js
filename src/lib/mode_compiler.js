@@ -392,6 +392,14 @@ function dependencyOnParent(mode) {
 }
 
 /**
+ * @param {Mode} mode
+ * @returns {Mode}
+ */
+function cloneParentDependentMode(mode) {
+  return inherit(mode, { starts: mode.starts ? inherit(mode.starts) : null });
+}
+
+/**
  * Expands a mode or clones it if necessary
  *
  * This is necessary for modes with parental dependenceis (see notes on
@@ -412,7 +420,10 @@ function expandOrCloneMode(mode) {
   // if we have variants then essentially "replace" the mode with the variants
   // this happens in compileMode, where this function is called from
   if (mode.cachedVariants) {
-    return mode.cachedVariants;
+    // Leave parent-dependent variants uncompiled in the cache so each parent
+    // gets its own end matcher.
+    return mode.cachedVariants.map((variant) =>
+      dependencyOnParent(variant) ? cloneParentDependentMode(variant) : variant);
   }
 
   // CLONE
@@ -420,7 +431,7 @@ function expandOrCloneMode(mode) {
   // instance of ourselves, so we can be reused with many
   // different parents without issue
   if (dependencyOnParent(mode)) {
-    return inherit(mode, { starts: mode.starts ? inherit(mode.starts) : null });
+    return cloneParentDependentMode(mode);
   }
 
   if (Object.isFrozen(mode)) {

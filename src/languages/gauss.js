@@ -113,7 +113,7 @@ export default function(hljs) {
 
   const PREPROCESSOR =
   {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: '#',
     end: '$',
     keywords: { keyword: 'define definecs|10 undef ifdef ifndef iflight ifdllcall ifmac ifos2win ifunix else endif lineson linesoff srcfile srcline' },

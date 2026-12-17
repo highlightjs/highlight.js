@@ -24,20 +24,21 @@ Types of plugins
 Class based plugins
 ^^^^^^^^^^^^^^^^^^^
 
-This approach is useful for more complex plugins that need to deal with
-configuration options or managing state.  Highlight.js will instantiate
-a single instance of
-your class and execute it's callbacks as necessary.
+This approach is useful for plugins that need configuration or state. Pass an
+instance to ``addPlugin``; Highlight.js calls the plugin's methods on that
+instance.
 
 ::
 
   class DataLanguagePlugin {
     constructor(options) {
-      self.prefix = options.dataPrefix;
+      this.prefix = options.dataPrefix;
     }
 
-    'after:highlightElement'({ el, result, text }) {
-      // ...
+    'after:highlightElement'({ el, result }) {
+      if (result.language) {
+        el.setAttribute(`data-${this.prefix}-language`, result.language);
+      }
     }
   }
 
@@ -108,7 +109,7 @@ after:highlightElement
 
 ``after:highlightElement({el, result, text})``
 
-This callback function is passed an object with two keys:
+This callback function is passed an object with three keys:
 
 el
   The HTML element that's been highlighted.

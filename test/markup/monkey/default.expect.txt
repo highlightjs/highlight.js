@@ -1,6 +1,6 @@
-<span class="hljs-meta">#IMAGE_FILES=&quot;*.png|*.jpg&quot;</span><span class="hljs-meta">
-#SOUND_FILES=&quot;*.wav|*.ogg&quot;</span><span class="hljs-meta">
-#MUSIC_FILES=&quot;*.wav|*.ogg&quot;</span><span class="hljs-meta">
+<span class="hljs-meta preprocessor_">#IMAGE_FILES=&quot;*.png|*.jpg&quot;</span><span class="hljs-meta preprocessor_">
+#SOUND_FILES=&quot;*.wav|*.ogg&quot;</span><span class="hljs-meta preprocessor_">
+#MUSIC_FILES=&quot;*.wav|*.ogg&quot;</span><span class="hljs-meta preprocessor_">
 #BINARY_FILES=&quot;*.bin|*.dat&quot;</span>
 
 <span class="hljs-keyword">Import</span> mojo

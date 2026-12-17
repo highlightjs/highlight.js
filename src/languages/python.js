@@ -160,7 +160,7 @@ export default function(hljs) {
   ];
 
   const KEYWORDS = {
-    $pattern: /[A-Za-z]\w+|__\w+__/,
+    $pattern: IDENT_RE,
     keyword: RESERVED_WORDS,
     built_in: BUILT_INS,
     literal: LITERALS,
@@ -171,11 +171,11 @@ export default function(hljs) {
     variants: [
       {
         match: [/^[ \t]{0,40}/, />>> /],
-        scope: { 2: 'meta' }
+        scope: { 2: 'meta.prompt' }
       },
       {
         match: /^\.\.\. /,
-        scope: 'meta'
+        scope: 'meta.prompt'
       }
     ]
   };
@@ -568,7 +568,7 @@ export default function(hljs) {
         }
       },
       {
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: /^[\t ]*@/,
         end: /(?=#)|$/,
         contains: [

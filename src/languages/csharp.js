@@ -304,7 +304,7 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '#',
         end: '$',
         keywords: { keyword: 'if else elif endif define undef warning error line region endregion pragma checksum' }
@@ -349,7 +349,7 @@ export default function(hljs) {
       },
       {
         // [Attributes("")]
-        scope: 'meta',
+        scope: 'meta.annotation',
         begin: /^[^\S\r\n\u2028\u2029]*\[(?=\w)/,
         excludeBegin: true,
         end: /\]/,

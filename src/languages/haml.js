@@ -68,7 +68,7 @@ export default function(hljs) {
     case_insensitive: true,
     contains: [
       {
-        className: 'meta',
+        scope: 'meta.processing',
         begin: '^!!!( (5|1\\.1|Strict|Frameset|Basic|Mobile|RDFa|XML\\b.*))?$',
         relevance: 10
       },

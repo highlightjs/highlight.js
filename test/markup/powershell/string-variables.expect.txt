@@ -1,0 +1,2 @@
+<span class="hljs-string">&quot;cost: <span class="hljs-variable">$my_var</span> and <span class="hljs-variable">$_special</span>&quot;</span>
+<span class="hljs-string">&quot;<span class="hljs-variable">$</span>[notavar] stays plain&quot;</span>

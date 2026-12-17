@@ -143,7 +143,7 @@ export default function(hljs) {
         relevance: 0
       },
       {
-        scope: 'meta',
+        scope: 'meta.preprocessor',
         begin: /^[ \t]*\.[\w_-]+/
       }
     ]

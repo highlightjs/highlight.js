@@ -1,5 +1,5 @@
 <span class="hljs-comment">// vertex shader</span>
-<span class="hljs-meta">#version 150</span>
+<span class="hljs-meta preprocessor_">#version 150</span>
 <span class="hljs-keyword">in</span>  <span class="hljs-type">vec2</span> in_Position;
 <span class="hljs-keyword">in</span>  <span class="hljs-type">vec3</span> in_Color;
 
@@ -11,7 +11,7 @@
 
 
 <span class="hljs-comment">// geometry shader</span>
-<span class="hljs-meta">#version 150</span>
+<span class="hljs-meta preprocessor_">#version 150</span>
 
 <span class="hljs-keyword">layout</span>(<span class="hljs-keyword">triangles</span>) <span class="hljs-keyword">in</span>;
 <span class="hljs-keyword">layout</span>(<span class="hljs-keyword">triangle_strip</span>, <span class="hljs-keyword">max_vertices</span> = <span class="hljs-number">3</span>) <span class="hljs-keyword">out</span>;
@@ -26,7 +26,7 @@
 
 
 <span class="hljs-comment">// fragment shader</span>
-<span class="hljs-meta">#version 150</span>
+<span class="hljs-meta preprocessor_">#version 150</span>
 <span class="hljs-keyword">precision</span> <span class="hljs-keyword">highp</span> <span class="hljs-type">float</span>;
 
 <span class="hljs-keyword">in</span>  <span class="hljs-type">vec3</span> ex_Color;

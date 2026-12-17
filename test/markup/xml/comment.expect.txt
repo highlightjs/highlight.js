@@ -1,0 +1,4 @@
+<span class="hljs-comment">&lt;!-- normal comment --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>after normal<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span>
+<span class="hljs-comment">&lt;!-- legacy comment --!&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>after bang<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span>

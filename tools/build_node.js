@@ -60,7 +60,7 @@ async function buildNodeLanguage(language, options) {
     await rollupWrite(input, {
       ...output,
       format: "es",
-      file: output.file.replace("/lib/", "/es/")
+      file: `${process.env.BUILD_DIR}/es/languages/${language.name}.js`
     });
   }
 }
@@ -115,7 +115,8 @@ const generatePackageExports = () => ({
   "./types/*": "./types/*"
 });
 function buildPackageJSON(options) {
-  const packageJson = require("../package.json");
+  // The CDN target edits its copy before the Node target runs in --target all.
+  const packageJson = { ...require("../package.json") };
 
   if (options.esm) packageJson.exports = generatePackageExports();
 
@@ -177,8 +178,9 @@ async function buildNode(options) {
       installCleanCSS(`./src/styles/${file}`, `styles/${file.replace(".css", ".min.css")}`, { minify: true });
       installCleanCSS(`./src/styles/${file}`, `scss/${file.replace(".css", ".scss")}`, { minify: false });
     } else {
-      // images, etc.
+      // Both stylesheet formats retain their relative image URLs.
       install(`./src/styles/${file}`, `styles/${file}`);
+      install(`./src/styles/${file}`, `scss/${file}`);
     }
   });
 

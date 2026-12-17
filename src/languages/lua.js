@@ -9,6 +9,13 @@ Website: https://www.lua.org
 export default function(hljs) {
   const OPENING_LONG_BRACKET = '\\[=*\\[';
   const CLOSING_LONG_BRACKET = '\\]=*\\]';
+  // A long bracket of level n is closed only by `]`, n `=` and `]`. Levels 1
+  // and up are matched whole with a backreference. END_SAME_AS_BEGIN can't
+  // do it: a rejected end match skips the whole `]]`, which may hold the
+  // first `]` of the real closer (`[=[[%w]]=]`). An unclosed one runs to the
+  // end of the input, so the failed search isn't repeated at each later `[=[`.
+  const LEVELED_LONG_BRACKET = '\\[(=+)\\[[\\s\\S]*?\\]\\1\\]';
+  const UNCLOSED_LEVELED_LONG_BRACKET = '\\[=+\\[';
   const LONG_BRACKETS = {
     begin: OPENING_LONG_BRACKET,
     end: CLOSING_LONG_BRACKET,
@@ -16,6 +23,15 @@ export default function(hljs) {
   };
   const COMMENTS = [
     hljs.COMMENT('--(?!' + OPENING_LONG_BRACKET + ')', '$'),
+    {
+      scope: 'comment',
+      match: '--' + LEVELED_LONG_BRACKET
+    },
+    {
+      scope: 'comment',
+      begin: '--' + UNCLOSED_LEVELED_LONG_BRACKET,
+      end: hljs.MATCH_NOTHING_RE
+    },
     hljs.COMMENT(
       '--' + OPENING_LONG_BRACKET,
       CLOSING_LONG_BRACKET,
@@ -67,6 +83,15 @@ export default function(hljs) {
       hljs.C_NUMBER_MODE,
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,
+      {
+        scope: 'string',
+        match: LEVELED_LONG_BRACKET
+      },
+      {
+        scope: 'string',
+        begin: UNCLOSED_LEVELED_LONG_BRACKET,
+        end: hljs.MATCH_NOTHING_RE
+      },
       {
         className: 'string',
         begin: OPENING_LONG_BRACKET,

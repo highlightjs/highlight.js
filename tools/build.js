@@ -102,11 +102,16 @@ async function doBuild() {
       await doTarget(target, buildDir);
     }
   } else if (TARGETS.includes(TARGET)) {
-    doTarget(TARGET, dir.buildRoot);
+    await doTarget(TARGET, dir.buildRoot);
   } else {
-    log(`ERROR: I do not know how to build '${TARGET}'`);
+    console.error(`ERROR: I do not know how to build '${TARGET}'`);
+    process.exitCode = 1;
+    return;
   }
   log("Finished build.");
 }
 
-doBuild();
+doBuild().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

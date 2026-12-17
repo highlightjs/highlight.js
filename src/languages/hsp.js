@@ -31,7 +31,7 @@ export default function(hljs) {
 
       {
         // pre-processor
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '#',
         end: '$',
         keywords: { keyword: 'addion cfunc cmd cmpopt comfunc const defcfunc deffunc define else endif enum epack func global if ifdef ifndef include modcfunc modfunc modinit modterm module pack packopt regcmd runtime undef usecom uselib' },

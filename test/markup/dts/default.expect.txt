@@ -33,8 +33,8 @@
 <span class="hljs-symbol">
 	amba:</span> <span class="hljs-title class_">amba</span> <span class="hljs-punctuation">{</span>
 		<span class="hljs-attr">compatible</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;simple-bus&quot;</span><span class="hljs-punctuation">;</span>
-		<span class="hljs-meta">#address-cells = &lt;1&gt;;</span>
-		<span class="hljs-meta">#size-cells = &lt;1&gt;;</span>
+		<span class="hljs-meta preprocessor_">#address-cells = &lt;1&gt;;</span>
+		<span class="hljs-meta preprocessor_">#size-cells = &lt;1&gt;;</span>
 		<span class="hljs-attr">interrupt-parent</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-variable">&amp;intc</span>&gt;</span><span class="hljs-punctuation">;</span>
 		<span class="hljs-attr">ranges</span><span class="hljs-punctuation">;</span>
 <span class="hljs-symbol">
@@ -53,8 +53,8 @@
 			<span class="hljs-attr">interrupt-parent</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-variable">&amp;intc</span>&gt;</span><span class="hljs-punctuation">;</span>
 			<span class="hljs-attr">interrupts</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-number">0</span> <span class="hljs-number">25</span> <span class="hljs-number">4</span>&gt;</span><span class="hljs-punctuation">;</span>
 			<span class="hljs-attr">reg</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-number">0xe0004000</span> <span class="hljs-number">0x1000</span>&gt;</span><span class="hljs-punctuation">;</span>
-			<span class="hljs-meta">#address-cells = &lt;1&gt;;</span>
-			<span class="hljs-meta">#size-cells = &lt;0&gt;;</span>
+			<span class="hljs-meta preprocessor_">#address-cells = &lt;1&gt;;</span>
+			<span class="hljs-meta preprocessor_">#size-cells = &lt;0&gt;;</span>
 		<span class="hljs-punctuation">};</span>
 <span class="hljs-symbol">
 		L2:</span> <span class="hljs-title class_">cache-controller@f8f02000</span> <span class="hljs-punctuation">{</span>

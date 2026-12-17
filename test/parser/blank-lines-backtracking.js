@@ -49,7 +49,7 @@ describe("blank lines backtracking", function() {
   it("should keep matching after other whitespace on the same line", function() {
     ['\uFEFF', '\u00A0', '\f', '\t', '  '].forEach((space) => {
       hljs.highlight(`${space}[Obsolete]`, { language: 'csharp' }).value
-        .should.containEql('<span class="hljs-meta">Obsolete</span>');
+        .should.containEql('<span class="hljs-meta annotation_">Obsolete</span>');
       // IRB results should highlight Ruby literals as values.
       hljs.highlight(`${space}=> nil`, { language: 'ruby' }).value
         .should.containEql('<span class="hljs-literal">nil</span>');
@@ -57,7 +57,7 @@ describe("blank lines backtracking", function() {
         .should.containEql('<span class="hljs-attr">-la</span>');
       ['javascript', 'typescript', 'qml'].forEach((language) => {
         hljs.highlight(`${space}'use strict';`, { language }).value
-          .should.startWith('<span class="hljs-meta">');
+          .should.startWith('<span class="hljs-meta preprocessor_">');
       });
     });
   });

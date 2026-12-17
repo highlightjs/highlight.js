@@ -1,0 +1,8 @@
+@namespace svg "http://www.w3.org/2000/svg";
+@namespace /* note */ math url(http://www.w3.org/1998/Math/MathML)
+@namespace url("http://www.w3.org/1999/xhtml")
+@namespace svg "http://www.w3.org/2000/svg" // trailing comment
+@namespace-extra "example"
+
+a
+  color red

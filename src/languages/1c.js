@@ -454,7 +454,7 @@ export default function(hljs) {
 
   // meta : инструкции препроцессора, директивы компиляции
   const META = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     // convert to lookbehind in v12: begin: /(?<=^[ \t]*)[#&]/
     begin: /^[ \t]*(?=[#&])/,
     excludeBegin: true,

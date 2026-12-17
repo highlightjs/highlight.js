@@ -1,0 +1,3 @@
+$a[<span class="hljs-number">0</span>] = <span class="hljs-string">&quot;text&quot;</span>
+$x = <span class="hljs-symbol">@SystemDir</span>
+$_count = $x[<span class="hljs-number">1</span>]

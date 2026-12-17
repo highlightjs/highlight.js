@@ -1,4 +1,4 @@
-<span class="hljs-meta">&lt;?php</span>
+<span class="hljs-meta processing_">&lt;?php</span>
 
 <span class="hljs-variable">$decimal</span> = <span class="hljs-number">12398</span>;
 <span class="hljs-variable">$binary</span> = <span class="hljs-number">0b10101</span>;

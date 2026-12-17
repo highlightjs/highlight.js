@@ -22,7 +22,7 @@ export default function(hljs) {
   };
   const STRING = hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null });
   const PREPRO = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     keywords: { keyword: 'include use' },
     begin: 'include|use <',
     end: '>'

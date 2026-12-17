@@ -1,0 +1,6 @@
+returné = 1
+éreturn = 2
+_print = 3
+Trueé = 4
+def example():
+    return print(True)

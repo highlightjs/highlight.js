@@ -1,4 +1,4 @@
-<span class="hljs-meta">#!/usr/bin/env hy</span>
+<span class="hljs-meta shebang_">#!/usr/bin/env hy</span>
 
 (<span class="hljs-name"><span class="hljs-built_in">import</span></span> os.path)
 

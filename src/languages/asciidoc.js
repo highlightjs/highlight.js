@@ -153,7 +153,7 @@ export default function(hljs) {
       },
       // document attributes
       {
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: '^:.+?:',
         end: '\\s',
         excludeEnd: true,
@@ -161,7 +161,7 @@ export default function(hljs) {
       },
       // block attributes
       {
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: '^\\[.+?\\]$',
         relevance: 0
       },

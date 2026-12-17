@@ -40,11 +40,11 @@ Do not claim assistance on commits that were fully human.
 { match: /\bfoo\b/, className: "keyword" }
 ```
 
-### Drop `relevance` when touching a mode
+### `relevance` is deprecated — but don’t drop it where it carries detection
 
-`relevance` on modes is **deprecated**. Do not add new `relevance` fields.
+`relevance` on modes is **deprecated** (v12 will replace relevance-based auto-detection with a proper engine). Do not add new `relevance` fields.
 
-When a PR **touches** a mode that still sets `relevance`, remove `relevance` from that mode (or ask the author to remove it) as part of the change—same “touch it, modernize it” rule as `className` → `scope`.
+The former “drop `relevance` when you touch a mode” rule is **suspended for now**. `relevance` is frequently load-bearing for auto-detection, and dropping it regresses detection silently — e.g. a shared shebang mode at `relevance: 0` made `#!/usr/bin/env lasso9` files detect as Apache and shebang-led D files detect as C++ (#4675). When you touch a mode that sets `relevance`, leave it in place unless you have verified the removal does not change detection. We’ll revisit this once the v12 detection engine lands.
 
 ### Drop `.join(" ")` on keyword arrays
 
@@ -169,6 +169,7 @@ Same idea applies to “after `:` type” rules, `class`/`enum` titles, etc. See
 - Prefer `regex.concat(...)` when joining lookarounds and `IDENT_RE`-style fragments.
 - Mirror style in nearby grammars (e.g. `src/languages/lib/java.js` number variants use template strings, not `new RegExp`).
 - **Do not match `\f` (form feed, U+000C) or `\v` (vertical tab, U+000B)** in grammar regexes. They are legal white space in some languages (e.g. C17 §6.4.1), but are effectively extinct in real source and are **not welcome** here. Use `[ \t]` for horizontal whitespace, or `\s` when spanning line endings is genuinely intended. Engine-side normalization of these characters before highlighting is tracked in #4686.
+- **Grammars acknowledge `\n` as the only line ending.** Do not write `\r` into grammar regexes — no `[\r\n]` character classes, no `(?=[\r\n]|$)` end patterns. (hljs compiles every grammar pattern with the `m` flag — `langRe` in `src/lib/mode_compiler.js` — so `$` already matches just before CR as well as LF; `[\r\n]` classes are redundant as well as unwanted.) highlight.js is not a text normalizer: callers highlighting CRLF/CR files normalize before calling us (v12 does this in core — #3298, fixed on `main_12`; `\f`/`\v` normalization is tracked in #4686). Canonical forms: end patterns `(?=\n|$)`; lookaheads use `[ \t]` for horizontal whitespace plus an explicit `\n` when a bare end-of-line case must trigger. `\s` also matches `\r\f\v` — reach for it only when genuinely spanning line endings (see above), never as a shortcut.
 - Prefer the runtime `hljs.regex.*` helpers (`concat`, `lookahead`, `negativeLookahead`,
   `either`, `optional`, `anyNumberOfTimes`) over `import … from '../lib/regex.js'`.
   Rollup bundles each language on its own and inlines its whole import closure (no

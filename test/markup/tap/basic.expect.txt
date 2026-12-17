@@ -1,4 +1,4 @@
-<span class="hljs-meta">1..4</span>
+<span class="hljs-meta processing_">1..4</span>
 <span class="hljs-symbol">ok</span><span class="hljs-number"> 1 </span>- Input file opened
 <span class="hljs-symbol">not ok</span><span class="hljs-number"> 2 </span>- First line of the input valid
 <span class="hljs-symbol">ok</span><span class="hljs-number"> 3 </span>- Read the rest of the file

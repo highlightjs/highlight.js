@@ -39,7 +39,7 @@ export default function(hljs) {
   const C_LINE_COMMENT_MODE = hljs.COMMENT('//', LINE_COMMENT_END);
   const HASH_COMMENT_MODE = hljs.COMMENT('#', LINE_COMMENT_END);
   const PREPROCESSOR = {
-    scope: "meta",
+    scope: "meta.processing",
     variants: [
       { begin: /<\?php/, relevance: 10 }, // boost for obvious PHP
       { begin: /<\?=/ },
@@ -463,9 +463,9 @@ export default function(hljs) {
         UPCASE_NAME_RE
       )
     ),
-    beginScope: "meta",
+    beginScope: "meta.annotation",
     end: /]/,
-    endScope: "meta",
+    endScope: "meta.annotation",
     keywords: {
       literal: LITERALS,
       keyword: [
@@ -491,7 +491,7 @@ export default function(hljs) {
       },
       ...ATTRIBUTE_CONTAINS,
       {
-        scope: 'meta',
+        scope: 'meta.annotation',
         variants: [
           { match: PASCAL_CASE_CLASS_NAME_RE },
           { match: UPCASE_NAME_RE }
@@ -499,6 +499,71 @@ export default function(hljs) {
       }
     ]
   };
+
+  // The declaration region is not block-scoped: only the keyword and — for
+  // named declarations — the name get scopes (`title.function` on the name,
+  // per the javascript/python/etc. convention). `fn` never takes a name;
+  // `function` may, optionally after a `&` return-by-reference marker, and
+  // only when a parameter list follows.
+  const FUNCTION_DECLARATION = {
+    variants: [
+      {
+        begin: [
+          /\bfunction\b/,
+          regex.concat("(?:", WHITESPACE, "*&)?", WHITESPACE, "*"),
+          IDENT_RE,
+          regex.lookahead(regex.concat(WHITESPACE, "*\\(")),
+        ],
+        beginScope: { 1: "keyword", 3: "title.function" },
+      },
+      {
+        // Anonymous closure or arrow function: `function (` / `fn(`
+        begin: /\b(?:fn|function)\b/,
+        beginScope: "keyword",
+      },
+    ],
+    end: /[;{]/,
+    excludeEnd: true,
+    illegal: '[$%\\[]',
+    contains: [
+      { match: /\buse\b/, scope: "keyword" },
+      {
+        begin: '=>', // No markup, just a relevance booster
+        endsParent: true
+      },
+      {
+        scope: 'params',
+        begin: '\\(',
+        end: '\\)',
+        excludeBegin: true,
+        excludeEnd: true,
+        keywords: KEYWORDS,
+        contains: [
+          'self',
+          ATTRIBUTES,
+          VARIABLE,
+          LEFT_AND_RIGHT_SIDE_OF_DOUBLE_COLON,
+          hljs.C_BLOCK_COMMENT_MODE,
+          C_LINE_COMMENT_MODE,
+          HASH_COMMENT_MODE,
+          STRING,
+          NUMBER
+        ]
+      },
+    ]
+  };
+  // In an argument list, `function`/`fn` after `->`, `?->` or `::` is a member
+  // call — PHP allows reserved keywords as method names (`$o->function()`,
+  // `FooBar::fn()`) — not a declaration. Bounded manual lookback in a callback
+  // because grammars may not use look-behind (Safari); same pattern as yaml.js.
+  // Only the PARAMS_MODE copy is guarded; the top-level mode keeps main's
+  // (pre-existing) behavior.
+  const notAfterMemberAccess = (match, response) => {
+    let i = match.index;
+    while (i > 0 && /[ \t\r\n]/.test(match.input[i - 1])) i--;
+    if (i >= 2 && /(?:->|::)$/.test(match.input.slice(i - 2, i))) response.ignoreMatch();
+  };
+  PARAMS_MODE.contains.push(hljs.inherit(FUNCTION_DECLARATION, { 'on:begin': notAfterMemberAccess }));
 
   return {
     case_insensitive: false,
@@ -526,7 +591,7 @@ export default function(hljs) {
           contains: [
             {
               match: /\?>/,
-              scope: "meta",
+              scope: "meta.processing",
               endsParent: true
             }
           ]
@@ -552,41 +617,7 @@ export default function(hljs) {
         },
       },
       CONSTRUCTOR_CALL,
-      {
-        scope: 'function',
-        relevance: 0,
-        beginKeywords: 'fn function',
-        end: /[;{]/,
-        excludeEnd: true,
-        illegal: '[$%\\[]',
-        contains: [
-          { beginKeywords: 'use', },
-          hljs.UNDERSCORE_TITLE_MODE,
-          {
-            begin: '=>', // No markup, just a relevance booster
-            endsParent: true
-          },
-          {
-            scope: 'params',
-            begin: '\\(',
-            end: '\\)',
-            excludeBegin: true,
-            excludeEnd: true,
-            keywords: KEYWORDS,
-            contains: [
-              'self',
-              ATTRIBUTES,
-              VARIABLE,
-              LEFT_AND_RIGHT_SIDE_OF_DOUBLE_COLON,
-              hljs.C_BLOCK_COMMENT_MODE,
-              C_LINE_COMMENT_MODE,
-              HASH_COMMENT_MODE,
-              STRING,
-              NUMBER
-            ]
-          },
-        ]
-      },
+      FUNCTION_DECLARATION,
       {
         scope: 'class',
         variants: [

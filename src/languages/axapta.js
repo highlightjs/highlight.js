@@ -176,7 +176,7 @@ export default function(hljs) {
       hljs.QUOTE_STRING_MODE,
       hljs.C_NUMBER_MODE,
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '#',
         end: '$'
       },

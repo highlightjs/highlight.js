@@ -102,7 +102,7 @@ export default function(hljs) {
     begin: /[$&^_]/
   };
   const MAGIC_COMMENT = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: /% ?!(T[eE]X|tex|BIB|bib)/,
     end: '$',
     relevance: 10

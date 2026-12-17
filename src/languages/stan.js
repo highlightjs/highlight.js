@@ -403,7 +403,7 @@ export default function(hljs) {
   );
 
   const INCLUDE = {
-    scope: 'meta',
+    scope: 'meta.preprocessor',
     begin: /#include\b/,
     end: /$/,
     contains: [

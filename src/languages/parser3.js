@@ -27,7 +27,7 @@ export default function(hljs) {
         }
       ),
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '^@(?:BASE|USE|CLASS|OPTIONS)$',
         relevance: 10
       },

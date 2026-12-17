@@ -86,6 +86,15 @@ in mind so a better choice (for best theme support) might possibly be ``string``
 +--------------------------+-------------------------------------------------------------+
 | meta.prompt              | REPL or shell prompts or similar                            |
 +--------------------------+-------------------------------------------------------------+
+| meta.shebang             | script interpreter shebang lines (e.g. ``#!/usr/bin/env``)  |
++--------------------------+-------------------------------------------------------------+
+| meta.preprocessor        | preprocessor directives, pragmas, compiler directives       |
++--------------------------+-------------------------------------------------------------+
+| meta.annotation          | annotations, attributes, decorators, tags                   |
++--------------------------+-------------------------------------------------------------+
+| meta.processing          | document declarations, processing instructions, open/close  |
+|                          | processing tags (e.g. ``<!DOCTYPE>``, ``<?php``)            |
++--------------------------+-------------------------------------------------------------+
 | meta keyword             | a keyword inside a meta block                               |
 |                          | (note this is nested, not subscoped)                        |
 +--------------------------+-------------------------------------------------------------+

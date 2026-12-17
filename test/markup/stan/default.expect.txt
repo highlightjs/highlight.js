@@ -1,5 +1,5 @@
 <span class="hljs-title">functions</span> {
-  <span class="hljs-meta">#include <span class="hljs-string">normal_copula.stanfunctions</span></span>
+  <span class="hljs-meta preprocessor_">#include <span class="hljs-string">normal_copula.stanfunctions</span></span>
 }
 <span class="hljs-title">data</span> {
   <span class="hljs-type">int</span>&lt;<span class="hljs-keyword">lower</span>=<span class="hljs-number">0</span>&gt; N;

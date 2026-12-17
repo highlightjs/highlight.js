@@ -1,0 +1,3 @@
+local d = 1
+local s = [==[ never closed ]] or ]=]
+local e = 2

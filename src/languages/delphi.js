@@ -141,7 +141,7 @@ export default function(hljs) {
     hljs.COMMENT(/\(\*/, /\*\)/, { relevance: 10 })
   ];
   const DIRECTIVE = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     variants: [
       {
         begin: /\{\$/,

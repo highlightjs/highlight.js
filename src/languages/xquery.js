@@ -286,7 +286,7 @@ export default function(hljs) {
   };
 
   const ANNOTATION = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: /%[\w\-:]+/
   };
 
