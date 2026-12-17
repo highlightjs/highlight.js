@@ -27,6 +27,41 @@ Themes may include changes to improve accessibility (increase contrast).  If you
 TODO: complete
 
 
+### The npm package uses ES modules
+
+Import the core from `highlight.js`, not `highlight.js/lib/core`. Individual
+grammars now live under `highlight.js/languages/`, without the old `lib/` prefix.
+The core no longer registers every language when you import it. Register the
+grammar explicitly if you want to call the synchronous `highlight` API:
+
+```js
+import hljs from 'highlight.js';
+import xml from 'highlight.js/languages/xml';
+
+hljs.registerLanguage('xml', xml);
+const result = hljs.highlight('<span>Hello</span>', { language: 'xml' });
+```
+
+From a CommonJS module, use `await import('highlight.js')` inside an async
+function to get the ES module.
+
+In a browser with no bundler, serve the built package's `highlight.js`,
+`languages/`, and `themes/` together from an HTTP server. The core loads the
+specified grammar from its sibling `languages/` directory:
+
+```html
+<link rel="stylesheet" href="./assets/highlight/themes/default.css">
+<pre><code class="language-xml">&lt;span&gt;Hello&lt;/span&gt;</code></pre>
+<script type="module">
+  import hljs from './assets/highlight/highlight.js';
+  await hljs.highlightAll();
+</script>
+```
+
+The unminified `highlight.js` and `languages/*.js` files are still built
+artifacts, not copies of the source tree.
+
+
 ### DOM highlighting is async; grammars can load on demand
 
 `highlightElement` and `highlightAll` return **Promises**. They may dynamically
