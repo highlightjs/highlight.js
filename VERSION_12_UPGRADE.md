@@ -27,6 +27,22 @@ Themes may include changes to improve accessibility (increase contrast).  If you
 TODO: complete
 
 
+### DOM highlighting is async; grammars can load on demand
+
+`highlightElement` and `highlightAll` now return promises and may dynamically
+import grammar modules when a requested language has not been registered.
+
+```js
+hljs.configure({ grammarPath: '/assets/languages/' });
+await hljs.highlightAll();
+await hljs.highlightElement(document.querySelector('pre code'));
+```
+
+`highlight(code, { language })` remains synchronous. Built-in aliases are baked
+into core for loading, while third-party grammars can register aliases and an
+optional module URL with `registerAliases`.
+
+
 ### Language auto-detection (`highlightAuto`) has been removed
 
 `hljs.highlightAuto()` is no longer available. Highlight.js no longer performs

@@ -40,9 +40,10 @@ highlightElement
 
 ::
 
-  highlightElement(element)
+  await highlightElement(element)
 
-Applies highlighting to a DOM node containing code.
+Applies highlighting to a DOM node containing code. Returns a ``Promise`` that
+resolves when highlighting is finished.
 
 This function is the one to use to apply highlighting dynamically after page load
 or within initialization code of third-party JavaScript frameworks.
@@ -50,6 +51,10 @@ or within initialization code of third-party JavaScript frameworks.
 The language must be specified via the ``class`` attribute of the DOM node
 (for example ``language-python`` or ``lang-python``). See the :doc:`scopes reference
 </scope-reference>` for all available language names and scopes.
+
+If the grammar is not yet registered, Highlight.js tries to load it dynamically.
+Configure ``grammarPath`` or register a module URL via ``registerAliases``. The
+promise rejects if the language cannot be resolved or loaded.
 
 
 
@@ -59,11 +64,13 @@ highlightAll
 
 ::
 
-  highlightAll(options)
+  await highlightAll(options)
 
 Applies highlighting to all elements on a page (or within a specified ``root``) matching the configured ``cssSelector``.
+Returns a ``Promise`` that resolves when every matching element has been processed.
 The default ``cssSelector`` value is ``'pre code'``, which highlights all code blocks.
-This can be called before or after the page's ``onload`` event has fired.
+This can be called before or after the page's ``onload`` event has fired. For the
+main document, the promise waits for ``DOMContentLoaded`` when necessary.
 
 Accepts an optional options object:
 
@@ -72,7 +79,7 @@ Accepts an optional options object:
 ::
 
   const shadowRoot = document.getElementById('widget').shadowRoot;
-  hljs.highlightAll({ root: shadowRoot });
+  await hljs.highlightAll({ root: shadowRoot });
 
 
 newInstance
@@ -94,6 +101,8 @@ Configures global options:
 * ``languageDetectRe``: a regex to configure how CSS class names map to language (allows class names like say `color-as-php` vs the default of `language-php`, etc.)
 * ``noHighlightRe``: a regex to configure which CSS classes are to be skipped completely.
 * ``cssSelector``: a CSS selector to configure which elements are affected by ``hljs.highlightAll``. Defaults to ``'pre code'``.
+* ``grammarPath``: URL/path prefix for dynamically imported grammar modules.
+  The loader appends the canonical language id and ``.js``. There is no default.
 * ``ignoreUnescapedHTML``: do not log warnings to console about unescaped HTML in code blocks
 * ``throwUnescapedHTML``: throw a ``HTMLInjectionError`` when ``highlightElement`` is asked to highlight content that includes unescaped HTML
 
@@ -104,6 +113,7 @@ Accepts an object representing options with the values to updated. Other options
   hljs.configure({
     noHighlightRe: /^do-not-highlightme$/i,
     languageDetectRe: /\bgrammar-([\w-]+)\b/i, // for `grammar-swift` style CSS naming
+    grammarPath: '/assets/hljs/languages/',
     classPrefix: ''     // don't append class prefix
                         // … other options aren't changed
   });
@@ -136,17 +146,55 @@ Removes a language and its aliases from the library. Used mostly internally.
 * ``languageName``: a string with the name of the language being removed.
 
 
+.. _registerAliases:
+
 registerAliases
 ---------------
 
 ::
 
-  registerAliases(alias|aliases, {languageName})
+  registerAliases(alias|aliases, { languageName, url })
 
-Adds new language alias or aliases to the library for the specified language name defined under ``languageName`` key.
+Adds aliases for a language and teaches the dynamic loader how to resolve them.
 
 * ``alias|aliases``: a string or array with the name of alias being registered
-* ``languageName``: the language name as specified by ``registerLanguage``.
+* ``languageName``: the canonical name used by ``registerLanguage`` and as the
+  default filename under ``grammarPath``.
+* ``url``: an optional full module URL. This takes precedence over ``grammarPath``.
+
+::
+
+  hljs.registerAliases('uc', {
+    languageName: 'unicorn',
+    url: 'https://cdn.example/vendor/unicorn.js'
+  });
+  await hljs.loadLanguage('uc');
+
+
+.. _loadLanguage:
+
+loadLanguage
+------------
+
+::
+
+  await loadLanguage(nameOrAlias, { grammarPath } = {})
+
+Dynamically imports and registers a grammar module, returning its language object.
+The per-call ``grammarPath`` overrides the configured path. Built-in aliases are
+available before their grammars are loaded, concurrent loads of the same canonical
+grammar are deduplicated, and already registered grammars resolve immediately.
+The promise rejects for unknown names, missing paths, invalid modules, or import errors.
+
+
+loadLanguages
+-------------
+
+::
+
+  await loadLanguages(namesOrAliases, { grammarPath } = {})
+
+Loads multiple languages in parallel and returns their language objects.
 
 
 listLanguages

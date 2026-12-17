@@ -12,6 +12,7 @@ import { compileLanguage } from './lib/mode_compiler.js';
 import * as packageJSON from '../package.json';
 import * as logger from "./lib/logger.js";
 import HTMLInjectionError from "./lib/html_injection_error.js";
+import GRAMMAR_ALIASES from './lib/grammar_aliases.js';
 
 
 /**
@@ -52,6 +53,8 @@ const HighlightJS = function() {
   const languages = Object.create(null);
   /** @type {Record<string, string>} */
   const aliases = Object.create(null);
+  /** @type {Record<string, { id: string, url?: string }>} */
+  const grammarModules = Object.create(null);
   /** @type {HLJSPlugin[]} */
   const plugins = [];
 
@@ -72,10 +75,14 @@ const HighlightJS = function() {
     languageDetectRe: /\blang(?:uage)?-([\w-]+)\b/i,
     classPrefix: 'hljs-',
     cssSelector: 'pre code',
+    grammarPath: null,
     // beta configuration options, subject to change, welcome to discuss
     // https://github.com/highlightjs/highlight.js/issues/1086
     __emitter: TokenTreeEmitter
   };
+
+  /** @type {Map<string, Promise<Language|undefined>>} */
+  const languageLoads = new Map();
 
   /* Utility functions */
 
@@ -88,7 +95,10 @@ const HighlightJS = function() {
   }
 
   /**
-   * @param {HighlightedHTMLElement} block - the HTML element to determine language for
+   * Detect a requested language from element classes without requiring its
+   * grammar to be registered yet.
+   * @param {HighlightedHTMLElement} block
+   * @returns {string|undefined}
    */
   function blockLanguage(block) {
     let classes = block.className + ' ';
@@ -98,17 +108,125 @@ const HighlightJS = function() {
     // language-* takes precedence over non-prefixed class names.
     const match = options.languageDetectRe.exec(classes);
     if (match) {
-      const language = getLanguage(match[1]);
-      if (!language) {
-        logger.warn(LANGUAGE_NOT_FOUND.replace("{}", match[1]));
-        logger.warn("Falling back to no-highlight mode for this block.", block);
-      }
-      return language ? match[1] : 'no-highlight';
+      return match[1];
     }
 
     return classes
       .split(/\s+/)
-      .find((_class) => shouldNotHighlight(_class) || getLanguage(_class));
+      .find((_class) => shouldNotHighlight(_class) || getLanguage(_class) || resolveGrammarId(_class));
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @returns {string|undefined}
+   */
+  function resolveGrammarId(nameOrAlias) {
+    if (!nameOrAlias) return;
+    const key = String(nameOrAlias).toLowerCase();
+    if (grammarModules[key]) return grammarModules[key].id;
+    if (GRAMMAR_ALIASES[key]) return GRAMMAR_ALIASES[key];
+    if (aliases[key]) return aliases[key];
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @param {string} canonicalId
+   * @returns {string|undefined}
+   */
+  function resolveGrammarUrl(nameOrAlias, canonicalId) {
+    const keys = [
+      String(nameOrAlias || '').toLowerCase(),
+      String(canonicalId || '').toLowerCase()
+    ];
+    for (const key of keys) {
+      if (key && grammarModules[key] && grammarModules[key].url) {
+        return grammarModules[key].url;
+      }
+    }
+  }
+
+  /** @param {string} [path] */
+  function normalizeGrammarPath(path) {
+    if (path == null || path === '') {
+      throw new Error(
+        'grammarPath is not configured. '
+        + 'Call hljs.configure({ grammarPath: "https://example/languages/" }) '
+        + 'or pass { grammarPath } to loadLanguage(), '
+        + 'or registerAliases(name, { languageName, url }).'
+      );
+    }
+    return path.endsWith('/') ? path : `${path}/`;
+  }
+
+  /**
+   * @param {string} lookupName
+   * @param {string} languageName
+   * @param {string} [url]
+   */
+  function rememberGrammarModule(lookupName, languageName, url) {
+    const key = String(lookupName).toLowerCase();
+    const previous = grammarModules[key];
+    const entry = { id: languageName };
+    const resolvedUrl = url || (previous && previous.url);
+    // eslint-disable-next-line no-undefined
+    if (resolvedUrl !== undefined && resolvedUrl !== null && resolvedUrl !== '') {
+      entry.url = resolvedUrl;
+    }
+    grammarModules[key] = entry;
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @param {{ grammarPath?: string }} [opts]
+   * @returns {Promise<Language|undefined>}
+   */
+  function loadLanguage(nameOrAlias, opts = {}) {
+    const canonical = resolveGrammarId(nameOrAlias);
+    if (!canonical) {
+      return Promise.reject(new Error(LANGUAGE_NOT_FOUND.replace("{}", nameOrAlias)));
+    }
+
+    const registered = getLanguage(canonical) || getLanguage(nameOrAlias);
+    if (registered) return Promise.resolve(registered);
+
+    const existing = languageLoads.get(canonical);
+    if (existing) return existing;
+
+    let url = resolveGrammarUrl(nameOrAlias, canonical);
+    if (!url) {
+      try {
+        // eslint-disable-next-line no-undefined
+        const pathOpt = opts.grammarPath !== undefined ? opts.grammarPath : options.grammarPath;
+        url = `${normalizeGrammarPath(pathOpt)}${canonical}.js`;
+      } catch (err) {
+        return Promise.reject(err);
+      }
+    }
+
+    const pending = import(url)
+      .then((mod) => {
+        const fn = mod && mod.default;
+        if (typeof fn !== 'function') {
+          throw new Error(`Grammar module for '${canonical}' does not export a default language function (${url})`);
+        }
+        registerLanguage(canonical, fn);
+        return getLanguage(canonical);
+      })
+      .finally(() => {
+        languageLoads.delete(canonical);
+      });
+
+    languageLoads.set(canonical, pending);
+    return pending;
+  }
+
+  /**
+   * @param {string[]} namesOrAliases
+   * @param {{ grammarPath?: string }} [opts]
+   * @returns {Promise<Array<Language|undefined>>}
+   */
+  function loadLanguages(namesOrAliases, opts = {}) {
+    return Promise.all((namesOrAliases || []).map((name) => loadLanguage(name, opts)));
   }
 
   /**
@@ -630,8 +748,9 @@ const HighlightJS = function() {
    * Applies highlighting to a DOM node containing code.
    *
    * @param {HighlightedHTMLElement} element - the HTML element to highlight
+   * @returns {Promise<void>}
   */
-  function highlightElement(element) {
+  async function highlightElement(element) {
     /** @type HTMLElement */
     let node = null;
     const language = blockLanguage(element);
@@ -667,6 +786,10 @@ const HighlightJS = function() {
       }
     }
 
+    if (!getLanguage(language)) {
+      await loadLanguage(language);
+    }
+
     node = element;
     const text = node.textContent;
     const result = highlight(text, { language, ignoreIllegals: true });
@@ -690,33 +813,26 @@ const HighlightJS = function() {
     options = inherit(options, userOptions);
   }
 
-  let wantsHighlight = false;
-
   /**
    * auto-highlights all pre>code elements on the page (or within a given root)
    *
    * @param {HighlightAllOptions} [userOptions]
+   * @returns {Promise<void>}
    */
   function highlightAll(userOptions) {
     const root = (userOptions && userOptions.root) || document;
 
-    function boot() {
-      // if a highlight was requested before DOM was loaded, do now
-      highlightAll(userOptions);
-    }
-
     // if we are called too early in the loading process
     if (root === document && document.readyState === "loading") {
-      // make sure the event listener is only added once
-      if (!wantsHighlight) {
-        window.addEventListener('DOMContentLoaded', boot, false);
-      }
-      wantsHighlight = true;
-      return;
+      return new Promise((resolve, reject) => {
+        window.addEventListener('DOMContentLoaded', () => {
+          highlightAll(userOptions).then(resolve, reject);
+        }, { once: true });
+      });
     }
 
-    const blocks = root.querySelectorAll(options.cssSelector);
-    blocks.forEach(highlightElement);
+    const blocks = Array.from(root.querySelectorAll(options.cssSelector));
+    return Promise.all(blocks.map((element) => highlightElement(element))).then(() => {});
   }
 
   /**
@@ -761,6 +877,11 @@ const HighlightJS = function() {
         delete aliases[alias];
       }
     }
+    for (const key of Object.keys(grammarModules)) {
+      if (grammarModules[key].id === languageName) {
+        delete grammarModules[key];
+      }
+    }
   }
 
   /**
@@ -782,13 +903,22 @@ const HighlightJS = function() {
   /**
    *
    * @param {string|string[]} aliasList - single alias or list of aliases
-   * @param {{languageName: string}} opts
+   * @param {{languageName: string, url?: string}} opts
    */
-  function registerAliases(aliasList, { languageName }) {
+  function registerAliases(aliasList, { languageName, url } = {}) {
+    if (!languageName) {
+      throw new Error('registerAliases requires { languageName }');
+    }
     if (typeof aliasList === 'string') {
       aliasList = [aliasList];
     }
-    aliasList.forEach(alias => { aliases[alias.toLowerCase()] = languageName; });
+    if (!aliasList) aliasList = [];
+
+    rememberGrammarModule(languageName, languageName, url);
+    aliasList.forEach((alias) => {
+      aliases[alias.toLowerCase()] = languageName;
+      rememberGrammarModule(alias, languageName, url);
+    });
   }
 
   /**
@@ -833,6 +963,8 @@ const HighlightJS = function() {
     listLanguages,
     getLanguage,
     registerAliases,
+    loadLanguage,
+    loadLanguages,
     inherit,
     addPlugin,
     removePlugin

@@ -27,7 +27,7 @@ function newTestCase(opts) {
   test.html = test.html || `<pre><code class='language-${test.language}'>${test.code}</code></pre>`;
   test.runner = async function() {
     await buildFakeDOM.bind(this, test)();
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     const actual = this.block.innerHTML;
     actual.should.equal(test.expect);
   }
