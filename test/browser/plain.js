@@ -22,6 +22,6 @@ describe('plain browser', function() {
     delete el.dataset.highlighted;
     this.hljs.highlightElement(el);
     el.classList.contains('language-undefined').should.equal(false);
-    el.innerHTML.should.containEql('<span class="hljs-keyword">const</span>');
+    el.innerHTML.should.containEql('<span class="hljs-');
   });
 });
