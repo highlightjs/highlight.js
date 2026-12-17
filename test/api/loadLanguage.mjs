@@ -11,6 +11,17 @@ export default function() {
     const langDir = path.resolve('build/lib/languages');
     const hasLangs = fs.existsSync(path.join(langDir, 'javascript.js'));
 
+    it('returns a registered grammar with no aliases or loadable module', async () => {
+      const { HighlightJS } = await import('../../build/lib/core.js');
+      const core = HighlightJS();
+      core.registerLanguage('notes', () => ({ keywords: 'record' }));
+      const registered = core.getLanguage('notes');
+
+      should.strictEqual(await core.loadLanguage('notes'), registered);
+      const [mixedCase] = await core.loadLanguages(['NOTES']);
+      should.strictEqual(mixedCase, registered);
+    });
+
     it('rejects unknown language name', async () => {
       let err = null;
       try {
