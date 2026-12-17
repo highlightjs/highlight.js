@@ -254,6 +254,12 @@ export default function(hljs) {
     hljs.QUOTE_STRING_MODE
   ] };
 
+  const PARAMETER_CONTENTS = [
+    STRING,
+    NUMBERS,
+    hljs.C_LINE_COMMENT_MODE,
+    hljs.C_BLOCK_COMMENT_MODE
+  ];
   const GENERIC_MODIFIER = {
     begin: "<",
     end: ">",
@@ -306,7 +312,6 @@ export default function(hljs) {
     keywords: KEYWORDS,
     contains: [ TUPLE_PARENS ]
   };
-  const PARAMETER_CONTENTS = [ STRING, NUMBERS, hljs.C_BLOCK_COMMENT_MODE ];
   const AT_IDENTIFIER = {
     // prevents expressions like `@class` from incorrect flagging
     // `class` as a keyword
@@ -446,7 +451,7 @@ export default function(hljs) {
                 begin: /\(/,
                 end: /\)/,
                 keywords: KEYWORDS,
-                contains: [ 'self', hljs.C_LINE_COMMENT_MODE, ...PARAMETER_CONTENTS ]
+                contains: [ 'self', ...PARAMETER_CONTENTS ]
               },
               ...PARAMETER_CONTENTS
             ]
