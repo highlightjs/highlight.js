@@ -5,16 +5,20 @@
 Welcome to version 12.0.  This a major release and therefore contains breaking changes.  Below is a complete list of those such changes.
 
 
-### CRLF line endings are converted to CR line-endings
+### Line endings and uncommon whitespace are normalized
 
-During highligthing all `CRLF` line-endings are now normalized to unix style `CR`.  If you truly require CRLF you can do the tranform post-highlighting:
+Highlight.js converts CRLF and bare CR to LF and replaces each form feed or
+vertical tab with one space. Spaces, tabs, and LF are left as-is. The highlighted
+HTML and `result.code` contain that normalized text. Keep the original source
+separately if you need it unchanged. If you need CRLF in the HTML output, you can
+restore it after highlighting:
 
 ```js
 let result = hljs.highlight(code, {language: "ruby"});
 code = result.value.replace(/\n/g,"\r\n");
 ```
 
-Reference: https://github.com/highlightjs/highlight.js/issues/3298
+References: [#3298](https://github.com/highlightjs/highlight.js/issues/3298) and [#4686](https://github.com/highlightjs/highlight.js/issues/4686).
 
 
 ### Themes are now more accessible by default
