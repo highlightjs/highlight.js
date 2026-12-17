@@ -57,25 +57,29 @@ export default function(hljs) {
   };
   const LITERALS = {
     className: 'literal',
-    begin: /\bon|off|true|false|yes|no\b/
+    begin: /\b(?:on|off|true|false|yes|no)\b/
   };
+  // TOML literal strings ('...') have no escapes, so `'C:\dir\'` ends at the
+  // last quote. Up to two quotes may sit right before a multi-line closing
+  // delimiter (`""""` is a quote followed by the delimiter).
   const STRINGS = {
     className: "string",
-    contains: [ hljs.BACKSLASH_ESCAPE ],
     variants: [
       {
         begin: "'''",
-        end: "'''",
+        end: /'{3,5}/,
         relevance: 10
       },
       {
         begin: '"""',
-        end: '"""',
+        end: /"{3,5}/,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
         relevance: 10
       },
       {
         begin: '"',
-        end: '"'
+        end: '"',
+        contains: [ hljs.BACKSLASH_ESCAPE ]
       },
       {
         begin: "'",

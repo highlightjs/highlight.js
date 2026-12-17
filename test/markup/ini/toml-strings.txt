@@ -1,0 +1,8 @@
+path = 'C:\Users\'
+raw = '''no \escapes \'''
+next = 1
+
+str5 = """Here are three quotation marks: ""\"."""
+str7 = """"This," she said, "is just a pointless statement.""""
+lit = ''''That,' she said, 'is still pointless.''''
+after = true
