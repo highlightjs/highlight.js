@@ -55,7 +55,7 @@
     "typecheck": "tsc -p types/tsconfig.json"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0"
   },
   "overrides": {
     "mocha": {
