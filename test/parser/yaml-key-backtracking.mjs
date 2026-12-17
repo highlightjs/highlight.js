@@ -1,13 +1,12 @@
-'use strict';
 
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 hljs.debugMode(); // tests run in debug mode so errors are raised
 
 // While the run of key characters in the YAML `KEY` rule was unbounded, a long
 // line with no key took quadratic time to highlight: the engine retried the
 // key at every word and scanned to the end of the line each time.  192 KB of
 // it took ~4s.  See #4582.
-describe("yaml key backtracking", function() {
+export default function() {
   // 192 KB of words on one line, with no `:` to end a key.  The budget is
   // loose so a slow machine can't make this flaky.
   const attack = 'ab '.repeat(64 * 1024);
@@ -92,4 +91,4 @@ describe("yaml key backtracking", function() {
       `highlighting ${attack.length} bytes took ${elapsed.toFixed(0)}ms `
       + `(budget ${BUDGET_MS}ms) - the key suffix guard is likely quadratic`);
   });
-});
+}

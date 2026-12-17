@@ -1,6 +1,6 @@
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 
-describe('Stylus braced descriptors', () => {
+export default function() {
   const tail = '\n$accent = red\n.card\n  color $accent\n  width 10px';
   const strict = code => hljs.highlight(code, { language: 'stylus', ignoreIllegals: false });
   for (const block of [
@@ -18,4 +18,4 @@ describe('Stylus braced descriptors', () => {
     strict('@view-transition { navigation: auto; } unrelated;').illegal.should.equal(true);
     strict('@view-transition// {\nunrelated;').illegal.should.equal(true);
   });
-});
+}

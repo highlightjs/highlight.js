@@ -1,12 +1,11 @@
-'use strict';
 
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 hljs.debugMode(); // tests run in debug mode so errors are raised
 
 // The type parameters after a C# method name were matched with `<[^=]+>`, which
 // ran from every `<` to the end of the input looking for a `>` and a `(`, so
 // text with many `<` and no `>` took quadratic time.  See #4582.
-describe("csharp type parameters backtracking", function() {
+export default function() {
   // 256 KB with a `<` every four characters and no `>`.  The budget is loose so
   // a slow machine can't make this flaky; the bug took about 4s.
   const attack = 'a b<'.repeat(64 * 1024);
@@ -26,4 +25,4 @@ describe("csharp type parameters backtracking", function() {
       `highlighting ${attack.length} bytes took ${elapsed.toFixed(0)}ms `
       + `(budget ${BUDGET_MS}ms) - the type parameter list likely scans past '<' again`);
   });
-});
+}

@@ -8,6 +8,14 @@ import compilerExtensions from './compiler-extensions.mjs';
 import functionDeclarationBacktracking from './function-declaration-backtracking.mjs';
 import beginEndScope from './beginEndScope.mjs';
 import namedGroupBackref from './named-group-backreference.mjs';
+import markdownLinks from './markdown-links.mjs';
+import stylusDescriptors from './stylus-descriptors.mjs';
+import blankLinesBacktracking from './blank-lines-backtracking.mjs';
+import csharpTypeParametersBacktracking from './csharp-type-parameters-backtracking.mjs';
+import yamlAnchorLookback from './yaml-anchor-lookback.mjs';
+import oxygeneRawStringBacktracking from './oxygene-raw-string-backtracking.mjs';
+import redos4529Backtracking from './redos-4529-backtracking.mjs';
+import yamlKeyBacktracking from './yaml-key-backtracking.mjs';
 
 describe('hljs', function() {
   describe('look-ahead end matchers', lookAheadEndMatchers.bind(this));
@@ -20,4 +28,12 @@ describe('hljs', function() {
   describe('function declaration backtracking', functionDeclarationBacktracking.bind(this));
   describe('beginScope and endScope', beginEndScope.bind(this));
   describe('named capture group backreference', namedGroupBackref.bind(this));
+  describe('Markdown links', markdownLinks.bind(this));
+  describe('Stylus braced descriptors', stylusDescriptors.bind(this));
+  describe('blank lines backtracking', blankLinesBacktracking.bind(this));
+  describe('csharp type parameters backtracking', csharpTypeParametersBacktracking.bind(this));
+  describe('yaml anchor lookback', yamlAnchorLookback.bind(this));
+  describe('Oxygene raw string backtracking', oxygeneRawStringBacktracking.bind(this));
+  describe('redos #4529 backtracking', redos4529Backtracking.bind(this));
+  describe('yaml key backtracking', yamlKeyBacktracking.bind(this));
 });

@@ -1,9 +1,8 @@
-'use strict';
 
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 hljs.debugMode(); // raise errors instead of silently swallowing them
 
-describe('yaml anchor lookback', function() {
+export default function() {
   // Every alias in a flow mapping starts after a YAML indicator. The current
   // guard must inspect only a bounded amount of the preceding line per alias.
   const pairs = Array.from({ length: 64 * 1024 }, (_, i) =>
@@ -23,4 +22,4 @@ describe('yaml anchor lookback', function() {
       `highlighting ${attack.length} bytes took ${elapsed.toFixed(0)}ms `
       + `(budget ${BUDGET_MS}ms) - the anchor lookback may be unbounded`);
   });
-});
+}

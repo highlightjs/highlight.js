@@ -1,9 +1,8 @@
-'use strict';
 
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 hljs.debugMode(); // tests run in debug mode so errors are raised
 
-describe("Oxygene raw string backtracking", function() {
+export default function() {
   // A long run of '#' without a quote must not make the raw-string opener
   // retry its '#' quantifier from every position.
   const attack = '#'.repeat(128 * 1024);
@@ -23,4 +22,4 @@ describe("Oxygene raw string backtracking", function() {
       `highlighting ${attack.length} hashes took ${elapsed.toFixed(0)}ms `
       + `(budget ${BUDGET_MS}ms) - the raw-string opener likely scans the run repeatedly`);
   });
-});
+}

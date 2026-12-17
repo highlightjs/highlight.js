@@ -1,12 +1,11 @@
-'use strict';
 
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 hljs.debugMode(); // tests run in debug mode so errors are raised
 
 // Regression guards for the quadratic backtracking cases fixed for #4529.
 // Each payload scales quadratically (seconds at 40-64 KB) without the fix and
 // runs in milliseconds once anchored/bounded.
-describe("redos #4529 backtracking", function() {
+export default function() {
   const CASES = [
     {
       language: 'bash',
@@ -78,4 +77,4 @@ describe("redos #4529 backtracking", function() {
         + `took ${elapsed.toFixed(0)}ms (budget ${BUDGET_MS}ms)`);
     });
   });
-});
+}

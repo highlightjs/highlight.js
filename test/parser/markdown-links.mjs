@@ -1,6 +1,6 @@
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 
-describe('Markdown links', () => {
+export default function() {
   const render = text => hljs.highlight(text, { language: 'markdown' }).value;
 
   it('does not reuse link positions across documents', () => {
@@ -27,10 +27,12 @@ describe('Markdown links', () => {
   });
 
   it('keeps text, destinations and labels on one line', () => {
-    for (const separator of ['\n', '\r', '\u2028', '\u2029']) {
+    // v12: \r is normalized to \n upstream (#3298) — grammars never see it,
+    // so it is not part of this matrix (covered by the normalizeLineEncoding tests).
+    for (const separator of ['\n', '\u2028', '\u2029']) {
       for (const text of [`[a${separator}b](c)`, `[a](b${separator}c)`, `[a][b${separator}c]`]) {
         render(text).should.equal(text);
       }
     }
   });
-});
+}

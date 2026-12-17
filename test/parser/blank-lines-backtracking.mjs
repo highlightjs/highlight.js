@@ -1,6 +1,5 @@
-'use strict';
 
-const hljs = require('../../build');
+import { hljs } from "../../build/lib/all.js";
 hljs.debugMode(); // tests run in debug mode so errors are raised
 
 // Several rules let a run of whitespace come before the character they need,
@@ -10,7 +9,7 @@ hljs.debugMode(); // tests run in debug mode so errors are raised
 // bash's command-line flag rule began with `\s+`, and the `'use strict'` rule in
 // javascript, typescript and qml began with `^\s*`.  A run of blank lines took
 // quadratic time to highlight: 128 KB of them took 8-13s.  See #4582.
-describe("blank lines backtracking", function() {
+export default function() {
   const LANGUAGES = [
     'bash',
     'csharp',
@@ -61,4 +60,4 @@ describe("blank lines backtracking", function() {
       });
     });
   });
-});
+}
