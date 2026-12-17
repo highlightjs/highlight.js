@@ -435,7 +435,7 @@ export default function(hljs) {
     match: [
       /\b/,
       // to prevent keywords from being confused as the function title
-      regex.concat("(?!fn\\b|function\\b|", normalizeKeywords(KWS).join("\\b|"), "|", normalizeKeywords(BUILT_INS).join("\\b|"), "\\b)"),
+      regex.concat("(?!fn\\b|function\\b|", normalizeKeywords(KWS).join("\\b|"), "\\b|", normalizeKeywords(BUILT_INS).join("\\b|"), "\\b)"),
       IDENT_RE,
       regex.concat(WHITESPACE, "*"),
       regex.lookahead(/(?=\()/)

@@ -1,0 +1,7 @@
+file { '/etc/app.conf':
+  owner   => app10,
+  group   => web_,
+  backlog => 0,
+  workers => 10,
+  mode    => 0644,
+}

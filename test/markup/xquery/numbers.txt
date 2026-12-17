@@ -1,0 +1,2 @@
+let $limit := 10, $offset := 0
+return (item10, $limit + 0, ch_)
