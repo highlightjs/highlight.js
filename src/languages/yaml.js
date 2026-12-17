@@ -23,16 +23,13 @@ export default function(hljs) {
   // `&` and `*` are only node properties where a node can start: at the
   // start of a line, after `- `, `? ` or `: `, after a flow indicator, or
   // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
-  // (A callback because grammars may not use look-behind; Safari.)
-  const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
-  // The text before a match on its own line.
+  // A node property can start after indentation, a block indicator, a flow
+  // indicator, or a tag. Lookbehind keeps the guard in the regex engine.
+  const NODE_START_LOOKBEHIND = /(?<=^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|[ \t])!!?\S*[ \t]+|!!\S*[ \t]+)/;
+  // The text before a match on its own line, retained for block scalar guards.
   const lineBefore = (match) => {
-    // Slice first so finding the line break itself is also bounded.
     const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
     return lookback.slice(lookback.lastIndexOf('\n') + 1);
-  };
-  const onlyAtNodeStart = (match, response) => {
-    if (!NODE_START_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
   };
 
   // A block scalar header `|` or `>` starts a block node: at the start of a
@@ -232,13 +229,11 @@ export default function(hljs) {
     },
     { // anchor &ref
       scope: 'meta',
-      match: regex.concat('&', ANCHOR_NAME_RE),
-      'on:begin': onlyAtNodeStart
+       match: regex.concat(NODE_START_LOOKBEHIND, '&', ANCHOR_NAME_RE)
     },
     { // alias *ref
       scope: 'meta',
-      match: regex.concat(/\*/, ANCHOR_NAME_RE),
-      'on:begin': onlyAtNodeStart
+       match: regex.concat(NODE_START_LOOKBEHIND, /\*/, ANCHOR_NAME_RE)
     },
     { // array listing
       className: 'bullet',
