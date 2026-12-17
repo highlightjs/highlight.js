@@ -21,7 +21,6 @@ export default function(hljs) {
 
   const LSL_NUMBERS = {
     className: 'number',
-    relevance: 0,
     begin: hljs.C_NUMBER_RE
   };
 
@@ -53,7 +52,6 @@ export default function(hljs) {
           hljs.COMMENT('//', '$'),
           hljs.COMMENT('/\\*', '\\*/')
         ],
-        relevance: 0
       },
       LSL_NUMBERS,
       {

@@ -93,7 +93,6 @@ export default function(hljs) {
       {
         scope: 'literal',
         match: /\[(\|\|)?\]|\(\)/,
-        relevance: 0
       },
       hljs.C_LINE_COMMENT_MODE,
       hljs.COMMENT(/\/\*/, /\*\//, { illegal: /^(#,\/\/)/ }),
@@ -109,20 +108,16 @@ export default function(hljs) {
       { /* module or constructor */
         scope: 'type',
         match: /\b[A-Z][\w\']*/,
-        relevance: 0
       },
       { /* don't color identifiers, but safely catch all identifiers with ' */
       match: /[a-z_]\w*\'[\w\']*/,
-        relevance: 0
       },
       {
         scope: 'operator',
         match: /\s+(\|\||\+[\+\.]?|\*[\*\/\.]?|\/[\.]?|\.\.\.|\|>|&&|===?)\s+/,
-        relevance: 0
       },      
       hljs.inherit(hljs.APOS_STRING_MODE, {
         scope: 'string',
-        relevance: 0
       }),
       hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null }),
       {
@@ -133,7 +128,6 @@ export default function(hljs) {
           { match: /\b0[bB][01_]+[Lln]?/ },
           { match: /\b[0-9][0-9_]*([Lln]|(\.[0-9_]*)?([eE][-+]?[0-9_]+)?)/ },
         ],
-        relevance: 0
       },
     ]
   };

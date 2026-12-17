@@ -15,10 +15,10 @@ export default function(hljs) {
   };
 
   const COMMENT = { variants: [
-    hljs.COMMENT('!', '$', { relevance: 0 }),
+    hljs.COMMENT('!', '$'),
     // allow FORTRAN 77 style comments
-    hljs.COMMENT('^C[ ]', '$', { relevance: 0 }),
-    hljs.COMMENT('^C$', '$', { relevance: 0 })
+    hljs.COMMENT('^C[ ]', '$'),
+    hljs.COMMENT('^C$', '$')
   ] };
 
   // regex in both fortran and irpf90 should match
@@ -31,7 +31,6 @@ export default function(hljs) {
       { begin: regex.concat(/\b\d+/, OPTIONAL_NUMBER_EXP, OPTIONAL_NUMBER_SUFFIX) },
       { begin: regex.concat(/\.\d+/, OPTIONAL_NUMBER_EXP, OPTIONAL_NUMBER_SUFFIX) }
     ],
-    relevance: 0
   };
 
   const FUNCTION_DEF = {
@@ -46,7 +45,6 @@ export default function(hljs) {
 
   const STRING = {
     className: 'string',
-    relevance: 0,
     variants: [
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE
@@ -563,7 +561,6 @@ export default function(hljs) {
       // as Fortran 77 style comments
       {
         begin: /^C\s*=(?!=)/,
-        relevance: 0
       },
       COMMENT,
       NUMBER

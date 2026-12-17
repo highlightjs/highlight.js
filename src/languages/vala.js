@@ -44,7 +44,6 @@ export default function(hljs) {
         className: 'string',
         begin: '"""',
         end: '"""',
-        relevance: 5
       },
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,

@@ -64,7 +64,6 @@ export default function(hljs) {
         variants: [
           { // looks like #-comment
             begin: '#\\s+',
-            relevance: 0
           },
           { begin: '#[a-zA-Z .]+' }
         ]

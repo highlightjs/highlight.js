@@ -24,7 +24,6 @@ export default function(hljs) {
       },
       {
         match: /function calls(?=\s)/,
-        relevance: 2
       },
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,
@@ -37,7 +36,6 @@ export default function(hljs) {
         scope: {
           2: "string"
         },
-        relevance: 0
       }
     ]
   };

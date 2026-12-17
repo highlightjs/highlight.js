@@ -9,8 +9,7 @@ Category: scripting
 /** @type LanguageFn */
 export default function(hljs) {
   const COMMENT = hljs.COMMENT(
-    /^\s*@?rem\b/, /$/,
-    { relevance: 10 }
+    /^\s*@?rem\b/, /$/
   );
   const DOUBLE_COLON_COMMENT = hljs.COMMENT(
     /^\s*::/, /$/
@@ -18,12 +17,10 @@ export default function(hljs) {
   const LABEL = {
     scope: 'symbol',
     match: hljs.regex.concat(/^\s*/, /:[A-Za-z._?][A-Za-z0-9_$#@~.?]*/),
-    relevance: 0,
     starts: {
-      relevance: 0,
       contains: [
         // trailing content on a label line is ignored by cmd — scope it as a comment
-        { scope: 'comment', match: /.+(?=$)/, relevance: 0 }
+        { scope: 'comment', match: /.+(?=$)/ }
       ]
     }
   };
@@ -199,7 +196,6 @@ export default function(hljs) {
       {
         scope: 'number',
         begin: /\b\d+/,
-        relevance: 0
       }
     ]
   };

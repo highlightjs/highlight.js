@@ -30,7 +30,6 @@ export default function(hljs) {
         className: 'string',
         begin: '"',
         end: '"',
-        relevance: 0,
         contains: [
           {
             className: 'subst',

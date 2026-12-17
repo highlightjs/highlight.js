@@ -29,7 +29,6 @@ export default function(hljs) {
       {
         className: 'literal',
         begin: /\[(\|\|)?\]|\(\)/,
-        relevance: 0
       },
       hljs.COMMENT(
         '\\(\\*',
@@ -60,7 +59,6 @@ export default function(hljs) {
           + '0[oO][0-7_]+[Lln]?|'
           + '0[bB][01_]+[Lln]?|'
           + '[0-9][0-9_]*([Lln]|(\\.[0-9_]*)?([eE][-+]?[0-9_]+)?)?)',
-        relevance: 0
       },
       { begin: /[-=]>/ // relevance booster
       }

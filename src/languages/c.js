@@ -115,7 +115,6 @@ export default function(hljs) {
       { match: /(-?)\b(0[xX][a-fA-F0-9]+(?:'[a-fA-F0-9]+)*(?:\.[a-fA-F0-9]*(?:'[a-fA-F0-9]*)*)?(?:[pP][-+]?[0-9]+)?((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F)?)/ },  
       { match: /(-?)\b\d+(?:'\d+)*(?:\.\d*(?:'\d*)*)?(?:[eE][-+]?\d+)?/ }  
   ],
-    relevance: 0
   };  
 
   const CONTINUED_PREPROCESSOR_NUMBER = {
@@ -145,7 +144,6 @@ export default function(hljs) {
   const PREPROCESSOR_CONTAINS = [
     {
       begin: /\\\n/,
-      relevance: 0
     },
     hljs.inherit(STRINGS, { className: 'string' }),
     C_LINE_COMMENT_MODE,
@@ -244,7 +242,6 @@ export default function(hljs) {
   const TITLE_MODE = {
     className: 'title',
     begin: regex.optional(NAMESPACE_RE) + hljs.IDENT_RE,
-    relevance: 0
   };
 
   // Same leading `\b` as cpp.js. IDENT_RE cannot start with `_`, so without
@@ -513,10 +510,8 @@ export default function(hljs) {
         end: /\)/,
         keywords: KEYWORDS,
         contains: EXPRESSION_CONTAINS.concat([ 'self' ]),
-        relevance: 0
       }
     ]),
-    relevance: 0
   };
 
   const FUNCTION_DECLARATION = {
@@ -530,18 +525,15 @@ export default function(hljs) {
       { // to prevent it from being confused as the function title
         begin: DECLTYPE_AUTO_RE,
         keywords: KEYWORDS,
-        relevance: 0
       },
       {
         begin: FUNCTION_TITLE,
         returnBegin: true,
         contains: [ hljs.inherit(TITLE_MODE, { className: "title.function" }) ],
-        relevance: 0
       },
       // allow for multiple declarations, e.g.:
       // extern void f(int), g(char);
       {
-        relevance: 0,
         match: /,/
       },
       {
@@ -549,7 +541,6 @@ export default function(hljs) {
         begin: /\(/,
         end: /\)/,
         keywords: KEYWORDS,
-        relevance: 0,
         contains: [
           C_LINE_COMMENT_MODE,
           hljs.C_BLOCK_COMMENT_MODE,
@@ -561,7 +552,6 @@ export default function(hljs) {
             begin: /\(/,
             end: /\)/,
             keywords: KEYWORDS,
-            relevance: 0,
             contains: [
               'self',
               C_LINE_COMMENT_MODE,

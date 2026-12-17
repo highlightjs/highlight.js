@@ -23,22 +23,18 @@ export default function(hljs) {
       {
         begin: /(u|b)?r?'''/,
         end: /'''/,
-        relevance: 10
       },
       {
         begin: /(u|b)?r?"""/,
         end: /"""/,
-        relevance: 10
       },
       {
         begin: /(u|r|ur)'/,
         end: /'/,
-        relevance: 10
       },
       {
         begin: /(u|r|ur)"/,
         end: /"/,
-        relevance: 10
       },
       {
         begin: /(b|br)'/,

@@ -39,12 +39,10 @@ export default function(hljs) {
       {
         className: 'selector-id',
         begin: '#' + css.SELECTOR_IDENT_RE('[A-Za-z0-9_-]', '[A-Za-z0-9_-]'),
-        relevance: 0
       },
       {
         className: 'selector-class',
         begin: '\\.' + IDENT_RE,
-        relevance: 0
       },
       modes.ATTRIBUTE_SELECTOR_MODE,
       {

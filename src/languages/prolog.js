@@ -9,7 +9,6 @@ Category: functional
 export default function(hljs) {
   const ATOM = {
     begin: /[a-z][A-Za-z0-9_]*/,
-    relevance: 0
   };
 
   const VAR = {
@@ -18,13 +17,11 @@ export default function(hljs) {
       { begin: /[A-Z][a-zA-Z0-9_]*/ },
       { begin: /_[A-Za-z0-9_]*/ }
     ],
-    relevance: 0
   };
 
   const PARENTED = {
     begin: /\(/,
     end: /\)/,
-    relevance: 0
   };
 
   const LIST = {

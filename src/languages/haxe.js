@@ -54,7 +54,6 @@ export default function(hljs) {
       {
         className: 'number',
         begin: HAXE_NUMBER_RE,
-        relevance: 0
       },
       {
         className: 'variable',
@@ -144,7 +143,6 @@ export default function(hljs) {
               {
                 className: 'type',
                 begin: hljs.IDENT_RE,
-                relevance: 0
               }
             ]
           },

@@ -66,14 +66,12 @@ export default function(hljs) {
         className: 'string',
         begin: '\'',
         end: '[^\\\\]\'',
-        relevance: 0
       },
       {
         className: 'title',
         begin: '\\|',
         end: '\\|',
         illegal: '\\n',
-        relevance: 0
       },
       {
         className: 'number',
@@ -83,7 +81,6 @@ export default function(hljs) {
           { // bare number
             begin: '\\b-?\\d+' }
         ],
-        relevance: 0
       },
       {
         scope: 'symbol',
@@ -95,7 +92,6 @@ export default function(hljs) {
           { // number local label reference (backwards, forwards)
             begin: '[0-9]+[bf]' }
         ],
-        relevance: 0
       }
     ],
     // forward slashes are not allowed

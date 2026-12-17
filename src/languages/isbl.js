@@ -3061,7 +3061,6 @@ export default function(hljs) {
   const NUMBERS = {
     className: "number",
     begin: hljs.NUMBER_RE,
-    relevance: 0
   };
 
   // string : строки
@@ -3083,7 +3082,6 @@ export default function(hljs) {
   const DOCTAGS = {
     className: "doctag",
     begin: "\\b(?:TODO|DONE|BEGIN|END|STUB|CHG|FIXME|NOTE|BUG|XXX)\\b",
-    relevance: 0
   };
 
   // Однострочный комментарий
@@ -3091,7 +3089,6 @@ export default function(hljs) {
     className: "comment",
     begin: "//",
     end: "$",
-    relevance: 0,
     contains: [
       hljs.PHRASAL_WORDS_MODE,
       DOCTAGS
@@ -3103,7 +3100,6 @@ export default function(hljs) {
     className: "comment",
     begin: "/\\*",
     end: "\\*/",
-    relevance: 0,
     contains: [
       hljs.PHRASAL_WORDS_MODE,
       DOCTAGS
@@ -3129,7 +3125,6 @@ export default function(hljs) {
   const METHODS = {
     begin: "\\.\\s*" + hljs.UNDERSCORE_IDENT_RE,
     keywords: KEYWORDS,
-    relevance: 0
   };
 
   // type : встроенные типы
@@ -3145,7 +3140,6 @@ export default function(hljs) {
     className: "variable",
     keywords: KEYWORDS,
     begin: UNDERSCORE_IDENT_RE,
-    relevance: 0,
     contains: [
       TYPES,
       METHODS

@@ -10,7 +10,6 @@ export default function(hljs) {
   const PARAM = {
     begin: /[\w-]+ *=/,
     returnBegin: true,
-    relevance: 0,
     contains: [
       {
         className: 'attr',
@@ -23,12 +22,10 @@ export default function(hljs) {
     begin: /\(/,
     end: /\)/,
     contains: [ PARAM ],
-    relevance: 0
   };
   const OPERATION = {
     className: 'function',
     begin: /:[\w\-.]+/,
-    relevance: 0
   };
   const PATH = {
     className: 'string',

@@ -56,12 +56,10 @@ export default function(hljs) {
       // perhaps to prevent attributes from flagging as keywords?
       {
         begin: '\\b[a-zA-Z_][a-zA-Z_0-9]*[\\.\']+',
-        relevance: 0
       },
       {
         begin: '\\[',
         end: '\\][\\.\']*',
-        relevance: 0,
         contains: COMMON_CONTAINS
       },
       hljs.C_LINE_COMMENT_MODE,

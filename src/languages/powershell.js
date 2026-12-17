@@ -73,7 +73,6 @@ export default function(hljs) {
 
   const BACKTICK_ESCAPE = {
     begin: '`[\\s\\S]',
-    relevance: 0
   };
 
   const VAR = {
@@ -164,7 +163,6 @@ export default function(hljs) {
     beginKeywords: 'class enum',
     end: /\s*[{]/,
     excludeEnd: true,
-    relevance: 0,
     contains: [ hljs.TITLE_MODE ]
   };
 
@@ -174,23 +172,19 @@ export default function(hljs) {
     end: /\s*\{|$/,
     excludeEnd: true,
     returnBegin: true,
-    relevance: 0,
     contains: [
       {
         begin: "function",
-        relevance: 0,
         className: "keyword"
       },
       {
         className: "title",
         begin: TITLE_NAME_RE,
-        relevance: 0
       },
       {
         begin: /\(/,
         end: /\)/,
         className: "params",
-        relevance: 0,
         contains: [ VAR ]
       }
       // CMDLETS
@@ -222,7 +216,6 @@ export default function(hljs) {
     {
       className: 'literal',
       begin: /(-){1,2}[\w\d-]+/,
-      relevance: 0
     }
   ] };
 
@@ -243,7 +236,6 @@ export default function(hljs) {
   const HASH_SIGNS = {
     className: 'selector-tag',
     begin: /@\B/,
-    relevance: 0
   };
 
   const PS_NEW_OBJECT_TYPE = {
@@ -254,7 +246,6 @@ export default function(hljs) {
     contains: [
       {
         begin: /New-Object\s+/,
-        relevance: 0
       },
       {
         className: 'meta',
@@ -287,7 +278,6 @@ export default function(hljs) {
           KEYWORDS.keyword.toString().replace(/\s/g, '|'
           ), ')\\b'),
         endsParent: true,
-        relevance: 0
       },
       hljs.inherit(hljs.TITLE_MODE, { endsParent: true })
     ]
@@ -313,19 +303,16 @@ export default function(hljs) {
     end: /\]/,
     excludeBegin: true,
     excludeEnd: true,
-    relevance: 0,
     contains: [].concat(
       'self',
       GENTLEMANS_SET,
       {
         begin: "(" + TYPES.join("|") + ")",
         className: "built_in",
-        relevance: 0
       },
       {
         className: 'type',
         begin: /[\.\w\d]+/,
-        relevance: 0
       }
     )
   };

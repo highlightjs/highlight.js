@@ -64,7 +64,6 @@ export default function(hljs) {
   const NUMBER = {
     className: 'number',
     begin: '(\\b0o[0-7_]+)|(\\b0b[01_]+)|(\\b0x[0-9a-fA-F_]+)|(-?\\b[0-9][0-9_]*(\\.[0-9_]+([eE][-+]?[0-9]+)?)?)',
-    relevance: 0
   };
   // TODO: could be tightened
   // https://elixir-lang.readthedocs.io/en/latest/intro/18.html
@@ -76,7 +75,6 @@ export default function(hljs) {
   const BACKSLASH_ESCAPE = {
     match: ESCAPES_RE,
     scope: "char.escape",
-    relevance: 0
   };
   const SIGIL_DELIMITERS = '[/|([{<"\']';
   const SIGIL_DELIMITER_MODES = [
@@ -117,7 +115,6 @@ export default function(hljs) {
     return {
       scope: "char.escape",
       begin: regex.concat(/\\/, end),
-      relevance: 0
     };
   };
   const LOWERCASE_SIGIL = {
@@ -232,7 +229,6 @@ export default function(hljs) {
   const CHAR_LITERAL = {
     scope: 'string',
     match: /\?'/,
-    relevance: 0
   };
   const ELIXIR_DEFAULT_CONTAINS = [
     CHAR_LITERAL,
@@ -251,17 +247,14 @@ export default function(hljs) {
         STRING,
         { begin: ELIXIR_METHOD_RE }
       ],
-      relevance: 0
     },
     {
       className: 'symbol',
       begin: ELIXIR_IDENT_RE + ':(?!:)',
-      relevance: 0
     },
     { // Usage of a module, struct, etc.
       className: 'title.class',
       begin: /(\b[A-Z][a-zA-Z0-9_]+)/,
-      relevance: 0
     },
     NUMBER,
     {

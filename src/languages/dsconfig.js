@@ -21,13 +21,11 @@ export default function(hljs) {
     className: 'string',
     begin: /[\w\-?]+:\w+/,
     end: /\W/,
-    relevance: 0
   };
   const VALUELESS_PROPERTY = {
     className: 'string',
     begin: /\w+(\-\w+)*/,
     end: /(?=\W)/,
-    relevance: 0
   };
 
   return {
@@ -36,14 +34,12 @@ export default function(hljs) {
       {
         className: 'keyword',
         begin: /^dsconfig(?=\s)/,
-        relevance: 9
       },
       {
         className: 'built_in',
         begin: /(list|create|get|set|delete)-(\w+)/,
         end: /(?=\s)/,
         illegal: '!@#$%^&*()',
-        relevance: 1
       },
       {
         className: 'built_in',

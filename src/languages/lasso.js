@@ -40,8 +40,7 @@ export default function(hljs) {
   };
   const HTML_COMMENT = hljs.COMMENT(
     '<!--',
-    '-->',
-    { relevance: 0 }
+    '-->'
   );
   const LASSO_NOPROCESS = {
     scope: 'meta.processing',
@@ -91,14 +90,12 @@ export default function(hljs) {
       variants: [
         {
           begin: '-(?!infinity)' + LASSO_IDENT_RE,
-          relevance: 0
         },
         { begin: '(\\.\\.\\.)' }
       ]
     },
     {
       begin: /(->|\.)\s*/,
-      relevance: 0,
       contains: [ LASSO_DATAMEMBER ]
     },
     {
@@ -121,11 +118,9 @@ export default function(hljs) {
       {
         scope: 'meta.processing',
         begin: LASSO_CLOSE_RE,
-        relevance: 0,
         starts: { // markup
           end: '\\[|' + LASSO_ANGLE_RE,
           returnEnd: true,
-          relevance: 0,
           contains: [ HTML_COMMENT ]
         }
       },
@@ -141,7 +136,6 @@ export default function(hljs) {
             {
               scope: 'meta.processing',
               begin: LASSO_CLOSE_RE,
-              relevance: 0,
               starts: {
                 end: '\\[noprocess\\]|' + LASSO_ANGLE_RE,
                 returnEnd: true,
@@ -156,12 +150,8 @@ export default function(hljs) {
       {
         scope: 'meta.processing',
         begin: '\\[',
-        relevance: 0
       },
-    // relevance: 10 (not the SHEBANG default 0) keeps `#!/usr/bin/env lasso9`
-    // files detecting as Lasso; the shared shebang mode alone scores 0 and such
-    // files fell through to Apache. Scoped to the lasso9-qualified call only.
-    hljs.SHEBANG({ binary: 'lasso9', relevance: 10 })
+    hljs.SHEBANG({ binary: 'lasso9' })
     ].concat(LASSO_CODE)
   };
 }

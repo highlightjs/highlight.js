@@ -14,7 +14,7 @@ export default function(hljs) {
   const CLASS_NAME_RE = regex.either(
     /\b([A-Z]+[a-z0-9]+)+/,
     // ends in caps
-    /\b([A-Z]+[a-z0-9]+)+[A-Z]+/,
+    /\b([A-Z]+[a-z0-9]+)+[A-Z]+/
   )
   ;
   const CLASS_NAME_WITH_NAMESPACE_RE = regex.concat(CLASS_NAME_RE, /(::\w+)*/)
@@ -111,7 +111,6 @@ export default function(hljs) {
       '^=end',
       {
         contains: [ YARDOCTAG ],
-        relevance: 10
       }
     ),
     hljs.COMMENT('^__END__', hljs.MATCH_NOTHING_RE)
@@ -210,7 +209,6 @@ export default function(hljs) {
   const digits = '[0-9](_?[0-9])*';
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       // decimal integer/float, optionally exponential or rational, optionally imaginary
       { begin: `\\b(${decimal})(\\.(${digits}))?([eE][+-]?(${digits})|r)?i?\\b` },
@@ -278,7 +276,6 @@ export default function(hljs) {
     end: /\|/,
     excludeBegin: true,
     excludeEnd: true,
-    relevance: 0, // this could be a lot of things (in other languages) other than params
     keywords: RUBY_KEYWORDS
   };
 
@@ -318,7 +315,6 @@ export default function(hljs) {
   };
 
   const UPPER_CASE_CONSTANT = {
-    relevance: 0,
     match: /\b[A-Z][A-Z_0-9]+\b/,
     className: "variable.constant"
   };
@@ -338,7 +334,6 @@ export default function(hljs) {
   };
 
   const OBJECT_CREATION = {
-    relevance: 0,
     match: [
       CLASS_NAME_WITH_NAMESPACE_RE,
       /\.new[. (]/
@@ -350,7 +345,6 @@ export default function(hljs) {
 
   // CamelCase
   const CLASS_REFERENCE = {
-    relevance: 0,
     match: CLASS_NAME_RE,
     scope: "title.class"
   };
@@ -372,7 +366,6 @@ export default function(hljs) {
       scope: 'symbol',
       // `name:` is a symbol key, but `Name::method` is a scope resolution
       begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /(!|\?)?:(?!:)/),
-      relevance: 0
     },
     {
       className: 'symbol',
@@ -381,7 +374,6 @@ export default function(hljs) {
         STRING,
         { begin: RUBY_METHOD_RE }
       ],
-      relevance: 0
     },
     NUMBER,
     {
@@ -407,7 +399,6 @@ export default function(hljs) {
           ]
         }
       ].concat(IRB_OBJECT, COMMENT_MODES),
-      relevance: 0
     }
   ].concat(IRB_OBJECT, COMMENT_MODES);
 

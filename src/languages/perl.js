@@ -279,7 +279,6 @@ export default function(hljs) {
       {
         // Only $= is a special Perl variable and one can't declare @= or %=.
         begin: /[$%@](?!")[^\s\w{=]|\$=/,
-        relevance: 0
       }
     ],
     contains: [ ATTR ],
@@ -298,7 +297,6 @@ export default function(hljs) {
       { match: /\b0x[0-9a-fA-F][0-9a-fA-F_]*\b/ },
       { match: /\b0b[0-1][0-1_]*\b/ },
     ],
-    relevance: 0
   }
   const STRING_CONTAINS = [
     hljs.BACKSLASH_ESCAPE,
@@ -363,32 +361,26 @@ export default function(hljs) {
         {
           begin: 'q[qwxr]?\\s*\\(',
           end: '\\)',
-          relevance: 5
         },
         {
           begin: 'q[qwxr]?\\s*\\[',
           end: '\\]',
-          relevance: 5
         },
         {
           begin: 'q[qwxr]?\\s*\\{',
           end: '\\}',
-          relevance: 5
         },
         {
           begin: 'q[qwxr]?\\s*\\|',
           end: '\\|',
-          relevance: 5
         },
         {
           begin: 'q[qwxr]?\\s*<',
           end: '>',
-          relevance: 5
         },
         {
           begin: 'qw\\s+q',
           end: 'q',
-          relevance: 5
         },
         {
           begin: '\'',
@@ -406,11 +398,9 @@ export default function(hljs) {
         },
         {
           begin: /\{\w+\}/,
-          relevance: 0
         },
         {
           begin: '-?\\b\\w+\\s*=>',
-          relevance: 0
         }
       ]
     },
@@ -418,7 +408,6 @@ export default function(hljs) {
     { // regexp container
       begin: '(\\/\\/|' + hljs.RE_STARTERS_RE + '|\\b(split|return|print|reverse|grep)\\b)\\s*',
       keywords: 'split return print reverse grep',
-      relevance: 0,
       contains: [
         hljs.HASH_COMMENT_MODE,
         {
@@ -431,7 +420,6 @@ export default function(hljs) {
             { begin: PAIRED_DOUBLE_RE("s|tr|y", "\\[", "\\]") },
             { begin: PAIRED_DOUBLE_RE("s|tr|y", "\\{", "\\}") }
           ],
-          relevance: 2
         },
         {
           className: 'regexp',
@@ -440,7 +428,6 @@ export default function(hljs) {
               // could be a comment in many languages so do not count
               // as relevant
               begin: /(m|qr)\/\//,
-              relevance: 0
             },
             // prefix is optional with /regex/
             { begin: PAIRED_RE("(?:m|qr)?", /\//, /\//) },
@@ -459,7 +446,6 @@ export default function(hljs) {
       beginKeywords: 'sub method',
       end: /(?:\([^()\n]*\))?[;{]/,
       excludeEnd: true,
-      relevance: 5,
       contains: [ hljs.TITLE_MODE, ATTR ]
     },
     {
@@ -467,12 +453,10 @@ export default function(hljs) {
       beginKeywords: 'class',
       end: '[;{]',
       excludeEnd: true,
-      relevance: 5,
       contains: [ hljs.TITLE_MODE, ATTR, NUMBER ]
     },
     {
       begin: '-\\w\\b',
-      relevance: 0
     },
     {
       begin: "^__DATA__$",

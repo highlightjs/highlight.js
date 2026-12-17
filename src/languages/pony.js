@@ -25,7 +25,6 @@ export default function(hljs) {
     className: 'string',
     begin: '"""',
     end: '"""',
-    relevance: 10
   };
 
   const QUOTE_STRING_MODE = {
@@ -40,24 +39,20 @@ export default function(hljs) {
     begin: '\'',
     end: '\'',
     contains: [ hljs.BACKSLASH_ESCAPE ],
-    relevance: 0
   };
 
   const TYPE_NAME = {
     className: 'type',
     begin: '\\b_?[A-Z][\\w]*',
-    relevance: 0
   };
 
   const PRIMED_NAME = {
     begin: hljs.IDENT_RE + '\'',
-    relevance: 0
   };
 
   const NUMBER_MODE = {
     className: 'number',
     begin: '(-?)(\\b0[xX][a-fA-F0-9]+|\\b0[bB][01]+|(\\b\\d+(_\\d+)?(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)',
-    relevance: 0
   };
 
   /**

@@ -221,7 +221,6 @@ export default function(hljs) {
 
   const LITERAL_BRACKET = {
     begin: /\{\{/,
-    relevance: 0
   };
 
   // a backslash never escapes `{` in f-strings and t-strings: in `rf"\{x}"`
@@ -301,12 +300,10 @@ export default function(hljs) {
       {
         begin: /([uU]|[rR])'/,
         end: /'/,
-        relevance: 10
       },
       {
         begin: /([uU]|[rR])"/,
         end: /"/,
-        relevance: 10
       },
       {
         begin: /([bB]|[bB][rR]|[rR][bB])'/,
@@ -370,7 +367,6 @@ export default function(hljs) {
   const lookahead = `\\b|${RESERVED_WORDS.join('|')}`;
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       // exponentfloat, pointfloat
       // https://docs.python.org/3.9/reference/lexical_analysis.html#floating-point-literals

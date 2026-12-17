@@ -95,7 +95,6 @@ export default function(hljs) {
           // [ ] because \s would be too broad (matching newlines)
           regex.anyNumberOfTimes(regex.concat(/[ ]+/, COMMENT_WORD))
         ),
-        relevance: 0
       }
     ]
   };

@@ -47,11 +47,9 @@ export default function(hljs) {
 
   const SYMBOL = {
     begin: SYMBOL_RE,
-    relevance: 0
   };
   const NUMBER = {
     scope: 'number',
-    relevance: 0,
     variants: [
       { match: /[-+]?0[xX][0-9a-fA-F]+N?/ }, // hexadecimal                 // 0x2a
       { match: /[-+]?0[0-7]+N?/ }, // octal                       // 052
@@ -69,7 +67,6 @@ export default function(hljs) {
       { match: /\\(newline|space|tab|formfeed|backspace|return)/ }, // special characters
       {
         match: /\\\S/,
-        relevance: 0
       } // any non-whitespace char
     ]
   };
@@ -83,12 +80,10 @@ export default function(hljs) {
   const COMMA = {
     scope: 'punctuation',
     match: /,/,
-    relevance: 0
   };
   const COMMENT = hljs.COMMENT(
     ';',
-    '$',
-    { relevance: 0 }
+    '$'
   );
   const LITERAL = {
     className: 'literal',
@@ -97,7 +92,6 @@ export default function(hljs) {
   const COLLECTION = {
     begin: "\\[|(#::?" + SYMBOL_RE + ")?\\{",
     end: '[\\]\\}]',
-    relevance: 0
   };
   const KEY = {
     className: 'symbol',
@@ -109,13 +103,11 @@ export default function(hljs) {
   };
   const BODY = {
     endsWithParent: true,
-    relevance: 0
   };
   const NAME = {
     keywords: keywords,
     className: 'name',
     begin: SYMBOL_RE,
-    relevance: 0,
     starts: BODY
   };
   const DEFAULT_CONTAINS = [
@@ -143,7 +135,6 @@ export default function(hljs) {
       {
         className: 'title',
         begin: SYMBOL_RE,
-        relevance: 0,
         excludeEnd: true,
         // we can only have a single title
         endsParent: true

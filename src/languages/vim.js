@@ -105,7 +105,6 @@ export default function(hljs) {
           3: "title.function"
         },
         end: '$',
-        relevance: 0,
         contains: [
           {
             className: 'params',

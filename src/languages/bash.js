@@ -116,7 +116,6 @@ export default function(hljs) {
   ];
   const KNOWN_SHEBANG = hljs.SHEBANG({
     binary: `(${SH_LIKE_SHELLS.join("|")})`,
-    relevance: 10
   });
   const FUNCTION = {
     scope: 'title.function',

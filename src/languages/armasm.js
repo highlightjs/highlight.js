@@ -11,10 +11,9 @@ export default function(hljs) {
 
   const COMMENT = { variants: [
     hljs.COMMENT('^[ \\t]*(?=#)', '$', {
-      relevance: 0,
       excludeBegin: true
     }),
-    hljs.COMMENT('[;@]', '$', { relevance: 0 }),
+    hljs.COMMENT('[;@]', '$'),
     hljs.C_LINE_COMMENT_MODE,
     hljs.C_BLOCK_COMMENT_MODE
   ] };
@@ -82,14 +81,12 @@ export default function(hljs) {
         className: 'string',
         begin: '\'',
         end: '[^\\\\]\'',
-        relevance: 0
       },
       {
         className: 'title',
         begin: '\\|',
         end: '\\|',
         illegal: '\\n',
-        relevance: 0
       },
       {
         className: 'number',
@@ -103,7 +100,6 @@ export default function(hljs) {
           { // bare number
             begin: '\\b\\d+' }
         ],
-        relevance: 0
       },
       {
         className: 'symbol',
@@ -115,7 +111,6 @@ export default function(hljs) {
           { // label reference
             begin: '[=#]\\w+' }
         ],
-        relevance: 0
       }
     ]
   };

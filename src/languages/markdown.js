@@ -11,7 +11,6 @@ export default function(hljs) {
     begin: /<\/?[A-Za-z_]/,
     end: '>',
     subLanguage: 'xml',
-    relevance: 0
   };
   // https://spec.commonmark.org/0.31.2/#thematic-breaks
   // three or more `-`, `*` or `_`, all the same character, optionally
@@ -55,7 +54,6 @@ export default function(hljs) {
             end: '(\\n)$'
           }
         ],
-        relevance: 0
       }
     ]
   };
@@ -144,7 +142,6 @@ export default function(hljs) {
   // Keep the resumed matcher at this position when all variants decline.
   const PLAIN_BRACKET = {
     match: /\[/,
-    relevance: 0
   };
   const LINK = {
     variants: [
@@ -159,7 +156,6 @@ export default function(hljs) {
       { match: /\[(?=\])/ },
       {
         className: 'string',
-        relevance: 0,
         begin: '\\[',
         end: '\\]',
         excludeBegin: true,
@@ -167,7 +163,6 @@ export default function(hljs) {
       },
       {
         className: 'link',
-        relevance: 0,
         begin: '\\]\\(',
         end: '\\)',
         excludeBegin: true,
@@ -175,7 +170,6 @@ export default function(hljs) {
       },
       {
         className: 'symbol',
-        relevance: 0,
         begin: '\\]\\[',
         end: '\\]',
         excludeBegin: true,
@@ -208,7 +202,6 @@ export default function(hljs) {
       {
         begin: /_(?![_\s])/,
         end: /_/,
-        relevance: 0
       }
     ]
   };

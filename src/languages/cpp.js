@@ -95,7 +95,6 @@ export default function(hljs) {
         // literal highlight actually makes it stand out more.
       }
     ],
-    relevance: 0
   };
 
   // `#include` is the only preprocessor directive that takes an angle-bracket
@@ -138,7 +137,6 @@ export default function(hljs) {
   const PREPROCESSOR_CONTAINS = [
     {
       begin: /\\\n/,
-      relevance: 0
     },
     hljs.inherit(STRINGS, { className: 'string' }),
     C_LINE_COMMENT_MODE,
@@ -194,7 +192,6 @@ export default function(hljs) {
   const TITLE_MODE = {
     className: 'title',
     begin: regex.optional(NAMESPACE_RE) + hljs.IDENT_RE,
-    relevance: 0
   };
 
   // Bounded on purpose: an unbounded quantifier here consumes an arbitrarily
@@ -601,10 +598,8 @@ export default function(hljs) {
         end: /\)/,
         keywords: CPP_KEYWORDS,
         contains: EXPRESSION_CONTAINS.concat([ 'self' ]),
-        relevance: 0
       }
     ]),
-    relevance: 0
   };
 
   const FUNCTION_DECLARATION = {
@@ -619,19 +614,16 @@ export default function(hljs) {
       { // to prevent it from being confused as the function title
         begin: DECLTYPE_AUTO_RE,
         keywords: CPP_KEYWORDS,
-        relevance: 0
       },
       {
         begin: FUNCTION_TITLE,
         returnBegin: true,
         contains: [ TITLE_MODE ],
-        relevance: 0
       },
       // needed because we do not have look-behind on the below rule
       // to prevent it from grabbing the final : in a :: pair
       {
         begin: /::/,
-        relevance: 0
       },
       // initializers
       {
@@ -645,7 +637,6 @@ export default function(hljs) {
       // allow for multiple declarations, e.g.:
       // extern void f(int), g(char);
       {
-        relevance: 0,
         match: /,/
       },
       {
@@ -653,7 +644,6 @@ export default function(hljs) {
         begin: /\(/,
         end: /\)/,
         keywords: CPP_KEYWORDS,
-        relevance: 0,
         contains: [
           C_LINE_COMMENT_MODE,
           hljs.C_BLOCK_COMMENT_MODE,
@@ -665,7 +655,6 @@ export default function(hljs) {
             begin: /\(/,
             end: /\)/,
             keywords: CPP_KEYWORDS,
-            relevance: 0,
             contains: [
               'self',
               C_LINE_COMMENT_MODE,

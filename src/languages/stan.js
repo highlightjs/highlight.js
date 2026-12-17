@@ -392,7 +392,6 @@ export default function(hljs) {
     /\/\*/,
     /\*\//,
     {
-      relevance: 0,
       contains: [
         {
           scope: 'doctag',
@@ -440,7 +439,6 @@ export default function(hljs) {
       {
         scope: 'built_in',
         match: /\s(pi|e|sqrt2|log2|log10)(?=\()/,
-        relevance: 0
       },
       {
         match: regex.concat(/[<,]\s*/, regex.either(...RANGE_CONSTRAINTS), /\s*=/),
@@ -506,7 +504,6 @@ export default function(hljs) {
           // grabs complex numbers with i
           /(?:[eE][+-]?\d+(?:_\d+)*)?i?(?!\w)/
         ),
-        relevance: 0
       },
       {
         scope: 'string',

@@ -70,13 +70,11 @@ export default function(hljs) {
       {
         scope: 'meta.processing',
         begin: '^!!!( (5|1\\.1|Strict|Frameset|Basic|Mobile|RDFa|XML\\b.*))?$',
-        relevance: 10
       },
       // FIXME these comments should be allowed to span indented lines
       hljs.COMMENT(
         '^\\s*(!=#|=#|-#|/).*$',
-        null,
-        { relevance: 0 }
+        null
       ),
       {
         begin: '^\\s*(-|=|!=)(?!#)',

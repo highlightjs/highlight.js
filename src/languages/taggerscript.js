@@ -21,7 +21,6 @@ export default function(hljs) {
         ]
       }
     ],
-    relevance: 10
   };
 
   const FUNCTION = {

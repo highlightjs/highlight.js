@@ -193,13 +193,11 @@ export default function(hljs) {
   };
   const CURLY_COMMENT = hljs.COMMENT(
     /\{/,
-    /\}/,
-    { relevance: 0 }
+    /\}/
   );
   const PAREN_COMMENT = hljs.COMMENT(
     '\\(\\*',
-    '\\*\\)',
-    { relevance: 10 }
+    '\\*\\)'
   );
   const RAW_STRING = {
     scope: 'string',
@@ -263,7 +261,6 @@ export default function(hljs) {
   const SEMICOLON = {
     scope: "punctuation",
     match: /;/,
-    relevance: 0
   };
 
   return {

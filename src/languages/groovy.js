@@ -23,12 +23,10 @@ export default function(hljs) {
       '/\\*\\*',
       '\\*/',
       {
-        relevance: 0,
         contains: [
           {
             // eat up @'s in emails to prevent them to be recognized as doctags
             begin: /\w+@/,
-            relevance: 0
           },
           {
             className: 'doctag',
@@ -58,7 +56,6 @@ export default function(hljs) {
     {
       begin: "\\$/",
       end: "/\\$",
-      relevance: 10
     },
     hljs.APOS_STRING_MODE,
     hljs.QUOTE_STRING_MODE
@@ -143,7 +140,6 @@ export default function(hljs) {
     contains: [
       hljs.SHEBANG({
         binary: "groovy",
-        relevance: 10
       }),
       COMMENT,
       STRING,
@@ -153,20 +149,17 @@ export default function(hljs) {
       {
         scope: 'meta.annotation',
         begin: '@[A-Za-z]+',
-        relevance: 0
       },
       {
         // highlight map keys and named parameters as attrs
         className: 'attr',
         begin: IDENT_RE + '[ \t]*:',
-        relevance: 0
       },
       {
         // catch middle element of the ternary operator
         // to avoid highlight it as a label, named parameter, or map key
         begin: /\?/,
         end: /:/,
-        relevance: 0,
         contains: [
           COMMENT,
           STRING,
@@ -181,7 +174,6 @@ export default function(hljs) {
         begin: '^[ \t]*' + regex.lookahead(IDENT_RE + ':'),
         excludeBegin: true,
         end: IDENT_RE + ':',
-        relevance: 0
       }
     ],
     illegal: /#|<\//

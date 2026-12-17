@@ -40,16 +40,13 @@ export default function(hljs) {
   const TAG_INTERNALS = {
     endsWithParent: true,
     illegal: /</,
-    relevance: 0,
     contains: [
       {
         className: 'attr',
         begin: XML_IDENT_RE,
-        relevance: 0
       },
       {
         begin: /=\s*/,
-        relevance: 0,
         contains: [
           {
             className: 'string',
@@ -93,7 +90,6 @@ export default function(hljs) {
         scope: 'meta.processing',
         begin: /<![a-z]/,
         end: />/,
-        relevance: 10,
         contains: [
           XML_META_KEYWORDS,
           QUOTE_META_STRING_MODE,
@@ -127,7 +123,6 @@ export default function(hljs) {
       {
         begin: /<!\[CDATA\[/,
         end: /\]\]>/,
-        relevance: 10
       },
       XML_ENTITIES,
       // xml processing instructions
@@ -137,7 +132,6 @@ export default function(hljs) {
         variants: [
           {
             begin: /<\?xml/,
-            relevance: 10,
             contains: [
               QUOTE_META_STRING_MODE
             ]
@@ -201,7 +195,6 @@ export default function(hljs) {
           {
             className: 'name',
             begin: TAG_NAME_RE,
-            relevance: 0,
             starts: TAG_INTERNALS
           }
         ]
@@ -219,11 +212,9 @@ export default function(hljs) {
           {
             className: 'name',
             begin: TAG_NAME_RE,
-            relevance: 0
           },
           {
             begin: />/,
-            relevance: 0,
             endsParent: true
           }
         ]

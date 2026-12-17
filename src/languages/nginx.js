@@ -49,7 +49,6 @@ export default function(hljs) {
       $pattern: /[a-z_]{2,}|\/dev\/poll/,
       literal: LITERALS
     },
-    relevance: 0,
     illegal: '=>',
     contains: [
       hljs.HASH_COMMENT_MODE,
@@ -111,7 +110,6 @@ export default function(hljs) {
       {
         className: 'number',
         begin: '\\b\\d+[kKmMgGdshdwy]?\\b',
-        relevance: 0
       },
       VAR
     ]
@@ -131,7 +129,6 @@ export default function(hljs) {
       {
         className: 'section',
         begin: regex.concat(hljs.UNDERSCORE_IDENT_RE + regex.lookahead(/\s+\{/)),
-        relevance: 0
       },
       {
         begin: regex.lookahead(hljs.UNDERSCORE_IDENT_RE + '\\s'),
@@ -143,7 +140,6 @@ export default function(hljs) {
             starts: DEFAULT
           }
         ],
-        relevance: 0
       }
     ],
     illegal: '[^\\s\\}\\{]'
