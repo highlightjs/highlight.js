@@ -178,8 +178,9 @@ async function buildNode(options) {
       installCleanCSS(`./src/styles/${file}`, `styles/${file.replace(".css", ".min.css")}`, { minify: true });
       installCleanCSS(`./src/styles/${file}`, `scss/${file.replace(".css", ".scss")}`, { minify: false });
     } else {
-      // images, etc.
+      // Both stylesheet formats retain their relative image URLs.
       install(`./src/styles/${file}`, `styles/${file}`);
+      install(`./src/styles/${file}`, `scss/${file}`);
     }
   });
 
