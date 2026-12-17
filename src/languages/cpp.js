@@ -453,14 +453,10 @@ export default function(hljs) {
         returnBegin: true,
         contains: [ TITLE_MODE ],
       },
-      // needed because we do not have look-behind on the below rule
-      // to prevent it from grabbing the final : in a :: pair
-      {
-        begin: /::/,
-      },
       // initializers
       {
-        begin: /:/,
+        // Exclude both colons of a scope operator from being read as an initializer.
+        begin: /(?<!:):(?!:)/,
         endsWithParent: true,
         contains: [
           STRINGS,
