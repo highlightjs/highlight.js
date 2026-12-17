@@ -1,0 +1,28 @@
+use strict;
+use warnings;
+
+# A "/" inside the pattern is fine with any delimiter but "/"
+
+# Those are the most popular
+say ("fee" =~ s!e/o!o!gr  . "bar");
+say ("fee" =~ s|e/o|o|gr  . "bar");
+say ("fee" =~ s{e/o}{o}gr . "bar");
+say ("fee" =~ s(e/o)(o)gr . "bar");
+say ("fee" =~ s[e/o][o]gr . "bar");
+
+return m!e/o!gr;
+return m|e/o|gr;
+return m{e/o}gr;
+return m(e/o)gr;
+return m[e/o]gr;
+
+# Those are valid, but infrequent (and weird)
+say ("fee" =~ s?e/o?o?gr  . "bar");
+say ("fee" =~ s'e/o'o'gr  . "bar");  # ' # quote to fix
+say ("fee" =~ s"e/o"o"gr  . "bar");  # " # quote to fix
+say ("fee" =~ s#e/o#o#gr  . "bar");
+
+# A "/" that only follows the pattern is a division again
+my @parts = split( m{/}, $path );
+my $avg = $total / $count;
+my $re = qr{/usr/bin/};
