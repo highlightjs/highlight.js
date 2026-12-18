@@ -1,0 +1,5 @@
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">row</span> { <span class="hljs-attr">value</span>: <span class="hljs-built_in">number</span> }
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">box</span> <span class="hljs-keyword">extends</span> row { <span class="hljs-attr">child</span>: row }
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">snake_case_name</span> { }
