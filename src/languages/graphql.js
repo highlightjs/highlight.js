@@ -69,9 +69,7 @@ export default function(hljs) {
       },
       {
         scope: "variable",
-        begin: /\$/,
-        end: /\W/,
-        excludeEnd: true,
+        match: regex.concat(/\$/, GQL_NAME),
         relevance: 0
       },
       {
