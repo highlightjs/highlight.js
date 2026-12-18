@@ -287,6 +287,8 @@ export default function(hljs) {
     "_Alignas",
     "_Alignof",
     "_Atomic",
+    "_Countof",
+    "_Defer",
     "_Generic",
     "_Noreturn",
     "_Static_assert",
@@ -294,6 +296,8 @@ export default function(hljs) {
     // aliases
     "alignas",
     "alignof",
+    "countof",
+    "defer",
     "noreturn",
     "static_assert",
     "thread_local",
@@ -502,7 +506,7 @@ export default function(hljs) {
         end: /\)/
       },
       {
-        beginKeywords: 'new throw return else',
+        beginKeywords: 'new throw return else _Defer defer',
         end: /;/
       }
     ],

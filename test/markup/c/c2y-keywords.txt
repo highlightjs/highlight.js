@@ -1,0 +1,14 @@
+#include <stdcountof.h>
+#include <stddefer.h>
+
+int sum(void) {
+  int values[] = { 1, 2, 3 };
+  size_t n = _Countof(values);
+  size_t m = countof values;
+  void *p = malloc(n);
+  _Defer free(p);
+  defer {
+    puts("done");
+  }
+  return (int)(n + m);
+}
