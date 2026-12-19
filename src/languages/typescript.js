@@ -40,9 +40,19 @@ export default function(hljs) {
     }
   };
   const INTERFACE = {
-    beginKeywords: 'interface',
+    // `interface Foo` — the declared name is highlighted whatever its casing, the same way `class Foo` does
+    begin: [
+      /interface\b/,
+      /\s+/,
+      IDENT_RE
+    ],
+    beginScope: {
+      1: "keyword",
+      3: "title.class"
+    },
     end: /\{/,
     excludeEnd: true,
+    relevance: 1,
     keywords: {
       keyword: 'interface extends',
       built_in: TYPES

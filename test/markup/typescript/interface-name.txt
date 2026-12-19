@@ -1,0 +1,5 @@
+interface row { value: number }
+
+interface box extends row { child: row }
+
+interface snake_case_name { }
