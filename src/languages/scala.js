@@ -199,8 +199,9 @@ export default function(hljs) {
       { begin: `-?(\\b${DECIMAL_DIGITS})?\\.${DECIMAL_DIGITS}(${EXPONENT})?[fFdD]?\\b` },
       { begin: `-?\\b${DECIMAL_DIGITS}(${EXPONENT}[fFdD]?|[fFdD])\\b` },
       // integerLiteral: hexNumeral, binaryNumeral, decimalNumeral
-      { begin: `-?\\b0[xX]${HEX_DIGITS}[lL]?\\b` },
-      { begin: '-?\\b0[bB][01](_*[01])*[lL]?\\b' },
+      // (the compiler also accepts `_` right after the 0x or 0b prefix)
+      { begin: `-?\\b0[xX]_*${HEX_DIGITS}[lL]?\\b` },
+      { begin: '-?\\b0[bB]_*[01](_*[01])*[lL]?\\b' },
       { begin: `-?\\b${DECIMAL_DIGITS}[lL]?\\b` }
     ],
     relevance: 0
