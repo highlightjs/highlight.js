@@ -15,9 +15,11 @@ highlight
 Core highlighting function.  Accepts the code to highlight (string) and a list of options (object).
 The ``language`` parameter must be present and specify the language name or alias
 of the grammar to be used for highlighting.
-The ``ignoreIllegals`` is an optional parameter that when ``true`` forces highlighting
-to finish even in case of detecting illegal syntax for the
-language instead of throwing an exception.
+The optional ``ignoreIllegals`` parameter defaults to ``true``. When it is
+``true``, highlighting continues past matches that the grammar marks as illegal.
+When it is ``false``, an illegal match stops highlighting: ``highlight()``
+returns the HTML-escaped source without highlighting and sets ``illegal`` to
+``true`` rather than throwing for that match.
 
 Returns an object with the following properties:
 
@@ -25,7 +27,7 @@ Returns an object with the following properties:
 * ``relevance``: integer value representing the relevance score
 * ``value``: HTML string with highlighting markup
 * ``top``: top of the current mode stack
-* ``illegal``: boolean representing whether any illegal matches were found
+* ``illegal``: whether an illegal match stopped highlighting (ignored matches do not set this flag)
 * ``code``: the original raw code
 
 
