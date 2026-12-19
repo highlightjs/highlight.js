@@ -1,0 +1,18 @@
+query Hero($episode: Episode = JEDI, $withFriends: Boolean!, $ids: [ID!]!) {
+  hero(episode: $episode) {
+    name
+    friends @include(if: $withFriends) {
+      name
+    }
+  }
+  characters(ids: $ids, filter: {episode: $episode}) {
+    id
+  }
+  node(id:$id)
+  review(id: $id# a comment right after a variable
+  )
+}
+
+mutation Create($input: CreateReviewInput!) {
+  createReview(input: $input) { stars }
+}
