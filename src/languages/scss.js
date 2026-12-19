@@ -117,6 +117,7 @@ export default function(hljs) {
         contains: [
           hljs.C_LINE_COMMENT_MODE,
           hljs.C_BLOCK_COMMENT_MODE,
+          css.IMPORT_URL_FUNCTION(hljs, modes),
           {
             begin: AT_IDENTIFIER,
             className: "keyword"

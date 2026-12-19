@@ -1,0 +1,4 @@
+@import url("print.css") print
+@import url(https://assets.example.invalid/base.css) screen // import note
+.card
+  color red

@@ -1,0 +1,2 @@
+<span class="hljs-keyword">@import</span> <span class="hljs-built_in">url</span>(<span class="hljs-string">&quot;print.css&quot;</span>) print;
+<span class="hljs-keyword">@import</span> <span class="hljs-built_in">url</span>(<span class="hljs-string">https://assets.example.invalid/base.css</span>) screen; <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
