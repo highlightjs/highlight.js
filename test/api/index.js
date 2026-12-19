@@ -16,4 +16,5 @@ describe('hljs', function() {
   require('./underscoreIdent');
   require('./multiClassMatch');
   require('./newInstance');
+  require('./typescriptExports');
 });
