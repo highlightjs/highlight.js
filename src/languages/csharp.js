@@ -45,7 +45,9 @@ export default function(hljs) {
     'virtual',
     'new',
     'sealed',
-    'partial'
+    'partial',
+    'ref',
+    'readonly'
   ];
   const LITERAL_KEYWORDS = [
     'default',
@@ -290,11 +292,20 @@ export default function(hljs) {
   // The parentheses of a tuple in the return type, so that they are not taken
   // for the parameter list. A tuple type is followed by `>`, `,`, `)` or `[`
   // (nested in a type) or by the method name, which the parameter list never is.
-  const TUPLE_TYPE = {
-    begin: '(?=' + tupleRe(TYPE_DEPTH) + '\\s*(?:[>,)\\[]|' + hljs.IDENT_RE + '\\s*[<(.]))\\(',
+  // Once the lookahead has confirmed the outer tuple, the tuples nested in it
+  // only need balanced parentheses. A nested tuple with a field name is not
+  // followed by `,`, `)` or a method name: `((int, string) First, (int, int) Second)`.
+  const TUPLE_PARENS = {
+    begin: /\(/,
     end: /\)/,
     keywords: KEYWORDS,
     contains: [ 'self' ]
+  };
+  const TUPLE_TYPE = {
+    begin: '(?=' + tupleRe(TYPE_DEPTH) + '\\s*(?:[>,)\\[]|' + hljs.IDENT_RE + '\\s*[<(]))\\(',
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: [ TUPLE_PARENS ]
   };
   const AT_IDENTIFIER = {
     // prevents expressions like `@class` from incorrect flagging
@@ -399,7 +410,7 @@ export default function(hljs) {
       {
         // Expression keywords prevent 'keyword Name(...)' from being
         // recognized as a function definition
-        beginKeywords: 'new return throw await else',
+        beginKeywords: 'new return throw await else var case',
         relevance: 0
       },
       {
