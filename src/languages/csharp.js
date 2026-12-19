@@ -45,7 +45,9 @@ export default function(hljs) {
     'virtual',
     'new',
     'sealed',
-    'partial'
+    'partial',
+    'ref',
+    'readonly'
   ];
   const LITERAL_KEYWORDS = [
     'default',
@@ -261,7 +263,50 @@ export default function(hljs) {
       TITLE_MODE
     ]
   };
-  const TYPE_IDENT_RE = hljs.IDENT_RE + '(<' + hljs.IDENT_RE + '(\\s*,\\s*' + hljs.IDENT_RE + ')*>)?(\\[\\])?';
+  // A type as it can appear before a method name: `T`, `T[]`, `List<T>`,
+  // `Task<IEnumerable<T>>`, `(int, string)`, `ValueTask<(int Id, string Name)>`.
+  // Type arguments and tuples nest at most `depth` levels. The bound is a
+  // fixed number of levels written out in the pattern, not a loop, so every
+  // `<` or `(` is followed by a pattern of known size and an unclosed or deeply
+  // nested run (`a<a<a<a<a<`) fails after a constant number of steps.
+  // The alternatives never overlap (a name starts with a letter or `_`, a
+  // tuple with `(`) and a `,` and the closing `>` or `)` are required around
+  // each item, so there is no nested quantifier over text that can be split
+  // two ways. The pattern grows about 4x per level, so keep `depth` small.
+  function typeRe(depth) {
+    const ARRAY = '(?:\\[\\])?';
+    if (depth === 0) return hljs.IDENT_RE + ARRAY;
+    const item = typeRe(depth - 1);
+    const typeArgs = '<\\s*' + item + '(?:\\s*,\\s*' + item + ')*\\s*>';
+    return '(?:' + hljs.IDENT_RE + '(?:' + typeArgs + ')?|' + tupleRe(depth) + ')' + ARRAY;
+  }
+  // `(int, string)` or `(int Id, string Name)`: two or more items, each with
+  // an optional name
+  function tupleRe(depth) {
+    const item = typeRe(depth - 1) + '(?:\\s+' + hljs.IDENT_RE + ')?';
+    return '\\(\\s*' + item + '(?:\\s*,\\s*' + item + ')+\\s*\\)';
+  }
+  // `Task<ActionResult<IEnumerable<Product>>>` is three levels
+  const TYPE_DEPTH = 3;
+  const TYPE_RE = typeRe(TYPE_DEPTH);
+  // The parentheses of a tuple in the return type, so that they are not taken
+  // for the parameter list. A tuple type is followed by `>`, `,`, `)` or `[`
+  // (nested in a type) or by the method name, which the parameter list never is.
+  // Once the lookahead has confirmed the outer tuple, the tuples nested in it
+  // only need balanced parentheses. A nested tuple with a field name is not
+  // followed by `,`, `)` or a method name: `((int, string) First, (int, int) Second)`.
+  const TUPLE_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: [ 'self' ]
+  };
+  const TUPLE_TYPE = {
+    begin: '(?=' + tupleRe(TYPE_DEPTH) + '\\s*(?:[>,)\\[]|' + hljs.IDENT_RE + '\\s*[<(]))\\(',
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: [ TUPLE_PARENS ]
+  };
   const AT_IDENTIFIER = {
     // prevents expressions like `@class` from incorrect flagging
     // `class` as a keyword
@@ -365,14 +410,17 @@ export default function(hljs) {
       {
         // Expression keywords prevent 'keyword Name(...)' from being
         // recognized as a function definition
-        beginKeywords: 'new return throw await else',
+        beginKeywords: 'new return throw await else var case',
         relevance: 0
       },
       {
         scope: 'function',
         // a method's own type parameters never nest, so `<[^<>=]+>` stops at the
-        // first '>': in `Task<int> Run<T>(` the name is `Run`, not `Task`
-        begin: '\\b(' + TYPE_IDENT_RE + '\\s+){1,10}' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
+        // first '>': in `Task<int> Run<T>(` the name is `Run`, not `Task`.
+        // Up to 10 words (modifiers and the return type) in front of the name,
+        // so a long run of words is not rescanned from every position of it.
+        // The match starts at a word or at the `(` of a tuple return type.
+        begin: '(?:\\b|(?=\\())(' + TYPE_RE + '\\s+){1,10}' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
         returnBegin: true,
         end: /\s*[{;=]/,
         excludeEnd: true,
@@ -393,6 +441,7 @@ export default function(hljs) {
             relevance: 0
           },
           { match: /\(\)/ },
+          TUPLE_TYPE,
           {
             className: 'params',
             begin: /\(/,
