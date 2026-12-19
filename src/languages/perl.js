@@ -399,6 +399,11 @@ export default function(hljs) {
           end: 'q',
         },
         {
+          begin: '\\bq[qwx]?\\s*\\/',
+          end: '\\/',
+          relevance: 5
+        },
+        {
           begin: '\'',
           end: '\'',
           contains: [ hljs.BACKSLASH_ESCAPE ]
