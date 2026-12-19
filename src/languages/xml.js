@@ -160,7 +160,7 @@ export default function(hljs) {
         keywords: { name: 'style' },
         contains: [ TAG_INTERNALS ],
         starts: {
-          end: /<\/style>/,
+          end: /<\/style\s*>/,
           returnEnd: true,
           subLanguage: 'css'
         }
@@ -173,7 +173,7 @@ export default function(hljs) {
         keywords: { name: 'script' },
         contains: [ TAG_INTERNALS ],
         starts: {
-          end: /<\/script>/,
+          end: /<\/script\s*>/,
           returnEnd: true,
           subLanguage: 'javascript'
         }
@@ -212,19 +212,16 @@ export default function(hljs) {
         begin: regex.concat(
           /<\//,
           regex.lookahead(regex.concat(
-            TAG_NAME_RE, />/
+            // whitespace is allowed before the `>`: `</a >`, `</a\n>`
+            TAG_NAME_RE, /\s*>/
           ))
         ),
+        end: />/,
         contains: [
           {
             className: 'name',
             begin: TAG_NAME_RE,
             relevance: 0
-          },
-          {
-            begin: />/,
-            relevance: 0,
-            endsParent: true
           }
         ]
       }
