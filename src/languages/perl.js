@@ -305,6 +305,13 @@ export default function(hljs) {
     SUBST,
     VAR
   ];
+  // Quote-like operators with a paired delimiter count nested pairs, so
+  // q{hello {nested} world} only ends at the final closing brace.
+  const NESTED_PAIR = (open, close) => ({
+    begin: open,
+    end: close,
+    contains: [ "self", ...STRING_CONTAINS ]
+  });
   const REGEX_DELIMS = [
     /!/,
     /\//,
@@ -363,17 +370,17 @@ export default function(hljs) {
         {
           begin: 'q[qwxr]?\\s*\\(',
           end: '\\)',
-          relevance: 5
+          contains: [ NESTED_PAIR(/\(/, /\)/), ...STRING_CONTAINS ]
         },
         {
           begin: 'q[qwxr]?\\s*\\[',
           end: '\\]',
-          relevance: 5
+          contains: [ NESTED_PAIR(/\[/, /\]/), ...STRING_CONTAINS ]
         },
         {
           begin: 'q[qwxr]?\\s*\\{',
           end: '\\}',
-          relevance: 5
+          contains: [ NESTED_PAIR(/\{/, /\}/), ...STRING_CONTAINS ]
         },
         {
           begin: 'q[qwxr]?\\s*\\|',
@@ -383,7 +390,7 @@ export default function(hljs) {
         {
           begin: 'q[qwxr]?\\s*<',
           end: '>',
-          relevance: 5
+          contains: [ NESTED_PAIR(/</, />/), ...STRING_CONTAINS ]
         },
         {
           begin: 'qw\\s+q',

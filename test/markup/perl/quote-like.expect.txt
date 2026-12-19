@@ -1,0 +1,9 @@
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$a</span> = <span class="hljs-string">q{hello {nested} world}</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$b</span> = <span class="hljs-string">q(hello (nested) world)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$c</span> = <span class="hljs-string">q[hello [nested] world]</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$d</span> = <span class="hljs-string">q&lt;hello &lt;nested&gt; world&gt;</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$e</span> = <span class="hljs-string">qq{hello {nested} <span class="hljs-variable">$name</span>}</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@f</span> = <span class="hljs-string">qw(a (b) c)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$g</span> = <span class="hljs-string">q{a {b {c} d} e}</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$h</span> = <span class="hljs-string">q{a \{ b}</span> c};
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$i</span> = <span class="hljs-string">q{a \} b {c} d}</span>;
