@@ -1,0 +1,17 @@
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> <span class="hljs-function">(<span class="hljs-params">a, b</span>) <span class="hljs-keyword">in</span> <span class="hljs-title">GetItems</span>())</span> { }
+
+<span class="hljs-keyword">switch</span> (pair)
+{
+    <span class="hljs-keyword">case</span> <span class="hljs-function">(<span class="hljs-params"><span class="hljs-built_in">int</span> a, <span class="hljs-built_in">int</span> b</span>) <span class="hljs-keyword">when</span> <span class="hljs-title">IsValid</span>(<span class="hljs-params">a</span>):
+        <span class="hljs-keyword">break</span></span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> ((<span class="hljs-built_in">int</span>, <span class="hljs-built_in">string</span>) First, (<span class="hljs-built_in">int</span>, <span class="hljs-built_in">string</span>) Second) <span class="hljs-title">Foo</span>()</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> Task&lt;((<span class="hljs-built_in">int</span>, <span class="hljs-built_in">string</span>) First, (<span class="hljs-built_in">int</span>, <span class="hljs-built_in">string</span>) Second)&gt; <span class="hljs-title">Foo</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> x</span>)</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> (<span class="hljs-built_in">int</span>, (<span class="hljs-built_in">int</span>, <span class="hljs-built_in">string</span>) Inner, (<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>) Third) <span class="hljs-title">Foo</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> x</span>)</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">ref</span> (<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>) <span class="hljs-title">GetRef</span>()</span> { }
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">readonly</span> (<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>) <span class="hljs-title">GetReadonly</span>()</span> { }
