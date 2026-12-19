@@ -1,0 +1,3 @@
+<p>&frac12; &sup2; &there4; &blk14; &emsp13;</p>
+<p>&amp; &lt; &Auml; &#169; &#x2014;</p>
+<p title="&frac34; cup">AT&amp;T &not an entity; &1x;</p>

@@ -19,7 +19,7 @@ export default function(hljs) {
   const XML_IDENT_RE = /[\p{L}0-9._:-]+/u;
   const XML_ENTITIES = {
     className: 'symbol',
-    begin: /&[a-z]+;|&#[0-9]+;|&#x[a-f0-9]+;/
+    begin: /&[a-z][a-z0-9]*;|&#[0-9]+;|&#x[a-f0-9]+;/
   };
   const XML_META_KEYWORDS = {
     begin: /\s/,
@@ -139,7 +139,8 @@ export default function(hljs) {
             begin: /<\?xml/,
             relevance: 10,
             contains: [
-              QUOTE_META_STRING_MODE
+              QUOTE_META_STRING_MODE,
+              APOS_META_STRING_MODE
             ]
           },
           {
