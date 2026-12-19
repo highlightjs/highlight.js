@@ -1,0 +1,16 @@
+use strict;
+use warnings;
+
+# q, qq, qw and qx also take "/" as delimiter
+my $q = q/a b/;
+my $s = qq/c $d/;
+my @w = qw/e f/;
+my $x = qx/g h/;
+my $r = qr/i j/;
+
+my @p = split qw/ /, $line;
+say qq/'$class' does not inherit from Catalyst/;
+
+# A "/" that only follows a variable or a number is a division
+my $avg = $total / $count;
+my $y = $seq / 2;

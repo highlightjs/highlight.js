@@ -1,0 +1,16 @@
+<span class="hljs-keyword">use</span> strict;
+<span class="hljs-keyword">use</span> warnings;
+
+<span class="hljs-comment"># q, qq, qw and qx also take &quot;/&quot; as delimiter</span>
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$q</span> = <span class="hljs-string">q/a b/</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$s</span> = <span class="hljs-string">qq/c <span class="hljs-variable">$d</span>/</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@w</span> = <span class="hljs-string">qw/e f/</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$x</span> = <span class="hljs-string">qx/g h/</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$r</span> = <span class="hljs-regexp">qr/i j/</span>;
+
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@p</span> = <span class="hljs-keyword">split</span> <span class="hljs-string">qw/ /</span>, <span class="hljs-variable">$line</span>;
+<span class="hljs-keyword">say</span> <span class="hljs-string">qq/&#x27;<span class="hljs-variable">$class</span>&#x27; does not inherit from Catalyst/</span>;
+
+<span class="hljs-comment"># A &quot;/&quot; that only follows a variable or a number is a division</span>
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$avg</span> = <span class="hljs-variable">$total</span> / <span class="hljs-variable">$count</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$y</span> = <span class="hljs-variable">$seq</span> / <span class="hljs-number">2</span>;
