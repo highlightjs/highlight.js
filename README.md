@@ -515,7 +515,7 @@ for details.
 The official website for the library is <https://highlightjs.org/>.
 
 Further in-depth documentation for the API and other topics is at
-<http://highlightjs.readthedocs.io/>.
+<https://highlightjs.readthedocs.io/>.
 
 A list of the Core Team and contributors can be found in the [CONTRIBUTORS.md][8] file.
 
