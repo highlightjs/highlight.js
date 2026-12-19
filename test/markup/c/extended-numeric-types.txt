@@ -1,0 +1,13 @@
+_Bool flag;
+_Float16 half_value;
+_Float32 single_value;
+_Float64 double_value;
+_Float128 quad_value;
+__bf16 bfloat_value;
+__float128 gnu_quad_value;
+__ibm128 ibm_quad_value;
+unsigned __int128 wide_value;
+
+__float128 scale_half(_Float16 value);
+int bfloat_value_bits;
+int float128_helper(int value) { return value; }
