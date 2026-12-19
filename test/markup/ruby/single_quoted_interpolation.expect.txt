@@ -1,0 +1,4 @@
+single = <span class="hljs-string">&#x27;no #{interpolation} here&#x27;</span>
+double = <span class="hljs-string">&quot;yes <span class="hljs-subst">#{interpolation}</span> here&quot;</span>
+escaped = <span class="hljs-string">&#x27;it\&#x27;s a \n literal&#x27;</span>
+
