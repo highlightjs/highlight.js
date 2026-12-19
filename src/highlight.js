@@ -801,6 +801,8 @@ const HLJS = function(hljs) {
         language: result.secondBest.language,
         relevance: result.secondBest.relevance
       };
+    } else {
+      delete element.secondBest;
     }
 
     fire("after:highlightElement", { el: element, result, text });
