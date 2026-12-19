@@ -360,28 +360,29 @@ export default function(hljs) {
       className: 'string',
       contains: STRING_CONTAINS,
       variants: [
+        // the operators are whole words: uniq(...) is a function call
         {
-          begin: 'q[qwxr]?\\s*\\(',
+          begin: '\\bq[qwxr]?\\s*\\(',
           end: '\\)',
           relevance: 5
         },
         {
-          begin: 'q[qwxr]?\\s*\\[',
+          begin: '\\bq[qwxr]?\\s*\\[',
           end: '\\]',
           relevance: 5
         },
         {
-          begin: 'q[qwxr]?\\s*\\{',
+          begin: '\\bq[qwxr]?\\s*\\{',
           end: '\\}',
           relevance: 5
         },
         {
-          begin: 'q[qwxr]?\\s*\\|',
+          begin: '\\bq[qwxr]?\\s*\\|',
           end: '\\|',
           relevance: 5
         },
         {
-          begin: 'q[qwxr]?\\s*<',
+          begin: '\\bq[qwxr]?\\s*<',
           end: '>',
           relevance: 5
         },
