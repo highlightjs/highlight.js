@@ -1,0 +1,28 @@
+<span class="hljs-keyword">use</span> strict;
+<span class="hljs-keyword">use</span> warnings;
+
+<span class="hljs-comment"># A &quot;/&quot; inside the pattern is fine with any delimiter but &quot;/&quot;</span>
+
+<span class="hljs-comment"># Those are the most popular</span>
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s!e/o!o!gr</span>  . <span class="hljs-string">&quot;bar&quot;</span>);
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s|e/o|o|gr</span>  . <span class="hljs-string">&quot;bar&quot;</span>);
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s{e/o}{o}gr</span> . <span class="hljs-string">&quot;bar&quot;</span>);
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s(e/o)(o)gr</span> . <span class="hljs-string">&quot;bar&quot;</span>);
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s[e/o][o]gr</span> . <span class="hljs-string">&quot;bar&quot;</span>);
+
+<span class="hljs-keyword">return</span> <span class="hljs-regexp">m!e/o!gr</span>;
+<span class="hljs-keyword">return</span> <span class="hljs-regexp">m|e/o|gr</span>;
+<span class="hljs-keyword">return</span> <span class="hljs-regexp">m{e/o}gr</span>;
+<span class="hljs-keyword">return</span> <span class="hljs-regexp">m(e/o)gr</span>;
+<span class="hljs-keyword">return</span> <span class="hljs-regexp">m[e/o]gr</span>;
+
+<span class="hljs-comment"># Those are valid, but infrequent (and weird)</span>
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s?e/o?o?gr</span>  . <span class="hljs-string">&quot;bar&quot;</span>);
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s&#x27;e/o&#x27;o&#x27;gr</span>  . <span class="hljs-string">&quot;bar&quot;</span>);  <span class="hljs-comment"># &#x27; # quote to fix</span>
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s&quot;e/o&quot;o&quot;gr</span>  . <span class="hljs-string">&quot;bar&quot;</span>);  <span class="hljs-comment"># &quot; # quote to fix</span>
+<span class="hljs-keyword">say</span> (<span class="hljs-string">&quot;fee&quot;</span> =~ <span class="hljs-regexp">s#e/o#o#gr</span>  . <span class="hljs-string">&quot;bar&quot;</span>);
+
+<span class="hljs-comment"># A &quot;/&quot; that only follows the pattern is a division again</span>
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@parts</span> = <span class="hljs-keyword">split</span>( <span class="hljs-regexp">m{/}</span>, <span class="hljs-variable">$path</span> );
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$avg</span> = <span class="hljs-variable">$total</span> / <span class="hljs-variable">$count</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$re</span> = <span class="hljs-regexp">qr{/usr/bin/}</span>;
