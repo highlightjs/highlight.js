@@ -187,6 +187,26 @@ export default function(hljs) {
     ]
   }
 
+  // integerLiteral and floatingPointLiteral in
+  // https://docs.scala-lang.org/scala3/reference/syntax.html
+  const DECIMAL_DIGITS = '[0-9](_*[0-9])*';
+  const HEX_DIGITS = '[0-9a-fA-F](_*[0-9a-fA-F])*';
+  const EXPONENT = `[eE][+-]?${DECIMAL_DIGITS}`;
+  const NUMBER = {
+    scope: 'number',
+    variants: [
+      // floatingPointLiteral
+      { begin: `-?(\\b${DECIMAL_DIGITS})?\\.${DECIMAL_DIGITS}(${EXPONENT})?[fFdD]?\\b` },
+      { begin: `-?\\b${DECIMAL_DIGITS}(${EXPONENT}[fFdD]?|[fFdD])\\b` },
+      // integerLiteral: hexNumeral, binaryNumeral, decimalNumeral
+      // (the compiler also accepts `_` right after the 0x or 0b prefix)
+      { begin: `-?\\b0[xX]_*${HEX_DIGITS}[lL]?\\b` },
+      { begin: '-?\\b0[bB]_*[01](_*[01])*[lL]?\\b' },
+      { begin: `-?\\b${DECIMAL_DIGITS}[lL]?\\b` }
+    ],
+    relevance: 0
+  };
+
   return {
     name: 'Scala',
     keywords: {
@@ -201,7 +221,7 @@ export default function(hljs) {
       TYPE,
       METHOD,
       CLASS,
-      hljs.C_NUMBER_MODE,
+      NUMBER,
       EXTENSION,
       END,
       ...INLINE_MODES,

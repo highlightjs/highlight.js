@@ -1,0 +1,8 @@
+val decimal = List(0, 42, 1_000_000)
+val long = List(42L, 42l, 1_000L)
+val hex = List(0xFF, 0XAB, 0xFF_FF, 0x7FFFL, 0x_FF)
+val binary = List(0b1010, 0B11, 0b1010_1010, 0b11L, 0b__1, 0B_1L)
+val double = List(1.5, .5, 1e30, 1.5e-3, 1E+3, 1_000.000_1, 1e1_0)
+val typed = List(1.5f, 1.5F, 1.5d, 1.5D, 1f, 1d, 1e30f, .5e3f, 1.0E-100d)
+val negative = List(-1, -1.5, -0xFF, -1L)
+val calls = List(1.toString, 5.seconds, 1.max(2), 1.5.toInt, 1.to(10))
