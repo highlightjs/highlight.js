@@ -38,7 +38,6 @@ detection.
 - [Supported Languages](#supported-languages)
 - [Custom Usage](#custom-usage)
   - [Using custom HTML](#using-custom-html)
-  - [Using with Vue.js](#using-with-vuejs)
   - [Using Web Workers](#using-web-workers)
 - [Importing the Library](#importing-the-library)
   - [Node.js CommonJS Modules / `require`](#nodejs-commonjs-modules--require)
@@ -194,21 +193,6 @@ div.code {
 }
 ```
 
-
-### Using with Vue.js
-
-See [highlightjs/vue-plugin](https://github.com/highlightjs/vue-plugin) for a simple Vue plugin that works great with Highlight.js.
-
-An example of `vue-plugin` in action:
-
-```html
-  <div id="app">
-    <!-- bind to a data property named `code` -->
-    <highlightjs autodetect :code="code" />
-    <!-- or literal code works as well -->
-    <highlightjs language='javascript' code="var x = 5;" />
-  </div>
-```
 
 ### Using Web Workers
 
