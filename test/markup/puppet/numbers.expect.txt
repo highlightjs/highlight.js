@@ -1,0 +1,7 @@
+<span class="hljs-keyword">file</span> { <span class="hljs-string">&#x27;/etc/app.conf&#x27;</span>:
+  <span class="hljs-attr">owner</span>   =&gt; app10,
+  <span class="hljs-attr">group</span>   =&gt; web_,
+  <span class="hljs-attr">backlog</span> =&gt; <span class="hljs-number">0</span>,
+  <span class="hljs-attr">workers</span> =&gt; <span class="hljs-number">10</span>,
+  <span class="hljs-attr">mode</span>    =&gt; <span class="hljs-number">0644</span>,
+}

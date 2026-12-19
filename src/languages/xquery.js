@@ -255,7 +255,7 @@ export default function(hljs) {
 
   const NUMBER = {
     className: 'number',
-    begin: /(\b0[0-7_]+)|(\b0x[0-9a-fA-F_]+)|(\b[1-9][0-9_]*(\.[0-9_]+)?)|[0_]\b/,
+    begin: /(\b0[0-7_]+)|(\b0x[0-9a-fA-F_]+)|(\b[1-9][0-9_]*(\.[0-9_]+)?)|\b0\b/,
     relevance: 0
   };
 

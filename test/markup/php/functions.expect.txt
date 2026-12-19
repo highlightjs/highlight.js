@@ -84,3 +84,13 @@ DB::<span class="hljs-title function_ invoke__">transaction</span>(<span class="
 <span class="hljs-title function_ invoke__">run</span>(<span class="hljs-title class_">FooBar</span>::fn(), <span class="hljs-variable">$tail</span>);
 <span class="hljs-title function_ invoke__">run</span>(<span class="hljs-variable">$o</span>?-&gt;fn(), <span class="hljs-string">&#x27;keep; this&#x27;</span>, <span class="hljs-variable">$tail</span>);
 <span class="hljs-title function_ invoke__">run</span>(<span class="hljs-variable">$o</span> -&gt; function(), <span class="hljs-variable">$tail</span>);
+
+<span class="hljs-comment">/**
+ * Function names that start with a keyword
+ */</span>
+<span class="hljs-variable">$rate</span> = <span class="hljs-title function_ invoke__">yieldCurve</span>(<span class="hljs-variable">$bonds</span>);
+<span class="hljs-title function_ invoke__">yielding</span>();
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">gen</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">yield</span>(<span class="hljs-variable">$value</span>);
+    <span class="hljs-keyword">yield</span> <span class="hljs-keyword">from</span> <span class="hljs-title function_ invoke__">inner</span>();
+}

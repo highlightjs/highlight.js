@@ -84,3 +84,13 @@ run($o->function(), $tail);
 run(FooBar::fn(), $tail);
 run($o?->fn(), 'keep; this', $tail);
 run($o -> function(), $tail);
+
+/**
+ * Function names that start with a keyword
+ */
+$rate = yieldCurve($bonds);
+yielding();
+function gen() {
+    yield($value);
+    yield from inner();
+}
