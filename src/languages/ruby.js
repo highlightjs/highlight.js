@@ -397,7 +397,16 @@ export default function(hljs) {
       contains: [
         {
           scope: 'regexp',
-          contains: REGEXP_CONTAINS,
+          // Unlike %r{...}, a slash-delimited regexp need not balance braces.
+          contains: [
+            hljs.BACKSLASH_ESCAPE,
+            SUBST,
+            {
+              begin: /\[/,
+              end: /\]/,
+              contains: [ hljs.BACKSLASH_ESCAPE, SUBST ]
+            }
+          ],
           illegal: /\n/,
           variants: [
             {
