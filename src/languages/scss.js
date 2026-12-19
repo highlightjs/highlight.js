@@ -45,8 +45,9 @@ export default function(hljs) {
       },
       modes.ATTRIBUTE_SELECTOR_MODE,
       {
-        className: 'selector-tag',
-        begin: '\\b(' + css.TAGS.join('|') + ')\\b',
+        scope: 'selector-tag',
+        // A tag can also start a property name: line-height, text-align, etc.
+        begin: hljs.regex.concat(/\b/, hljs.regex.either(...css.TAGS), /(?![\w-])/),
         // was there, before, but why?
         relevance: 0
       },
