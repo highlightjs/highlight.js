@@ -253,6 +253,12 @@ export default function(hljs) {
     hljs.QUOTE_STRING_MODE
   ] };
 
+  const PARAMETER_CONTENTS = [
+    STRING,
+    NUMBERS,
+    hljs.C_LINE_COMMENT_MODE,
+    hljs.C_BLOCK_COMMENT_MODE
+  ];
   const GENERIC_MODIFIER = {
     begin: "<",
     end: ">",
@@ -394,7 +400,7 @@ export default function(hljs) {
           },
           { match: /\(\)/ },
           {
-            className: 'params',
+            scope: 'params',
             begin: /\(/,
             end: /\)/,
             excludeBegin: true,
@@ -402,9 +408,13 @@ export default function(hljs) {
             keywords: KEYWORDS,
             relevance: 0,
             contains: [
-              STRING,
-              NUMBERS,
-              hljs.C_BLOCK_COMMENT_MODE
+              {
+                begin: /\(/,
+                end: /\)/,
+                keywords: KEYWORDS,
+                contains: [ 'self', ...PARAMETER_CONTENTS ]
+              },
+              ...PARAMETER_CONTENTS
             ]
           },
           hljs.C_LINE_COMMENT_MODE,
