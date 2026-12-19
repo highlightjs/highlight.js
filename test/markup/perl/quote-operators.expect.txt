@@ -1,0 +1,19 @@
+<span class="hljs-keyword">use</span> strict;
+<span class="hljs-keyword">use</span> warnings;
+
+<span class="hljs-comment"># q, qq and qw are quote-like operators only as whole words</span>
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@u</span> = uniq(<span class="hljs-variable">@list</span>);
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$r</span> = freq(<span class="hljs-number">440</span>);
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$d</span> = req(<span class="hljs-variable">$x</span>);
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$res</span> = <span class="hljs-variable">$obj</span>-&gt;uniq(<span class="hljs-variable">@list</span>);
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$ok</span> = uniq { <span class="hljs-variable">$_</span> } <span class="hljs-variable">@list</span>;
+
+<span class="hljs-comment"># The operators themselves</span>
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$q</span> = <span class="hljs-string">q(a b)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$s</span> = <span class="hljs-string">qq(c <span class="hljs-variable">$d</span>)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@w</span> = <span class="hljs-string">qw(e f)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">@x</span> = <span class="hljs-string">qw(g h)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$sq</span> = <span class="hljs-string">q{i j}</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$sq2</span> = <span class="hljs-string">q[k l]</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$sr</span> = <span class="hljs-regexp">qr(k l)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$t</span> = <span class="hljs-keyword">exec</span> <span class="hljs-string">qq(a b)</span>;
