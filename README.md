@@ -503,12 +503,12 @@ Further in-depth documentation for the API and other topics is at
 
 A list of the Core Team and contributors can be found in the [CONTRIBUTORS.md][8] file.
 
-[1]: http://highlightjs.readthedocs.io/en/latest/api.html#highlightall
-[2]: http://highlightjs.readthedocs.io/en/latest/css-classes-reference.html
-[3]: http://highlightjs.readthedocs.io/en/latest/api.html#highlightelement
-[4]: http://highlightjs.readthedocs.io/en/latest/api.html#configure
+[1]: https://highlightjs.readthedocs.io/en/latest/api.html#highlightall
+[2]: https://highlightjs.readthedocs.io/en/latest/css-classes-reference.html
+[3]: https://highlightjs.readthedocs.io/en/latest/api.html#highlightelement
+[4]: https://highlightjs.readthedocs.io/en/latest/api.html#configure
 [5]: https://highlightjs.org/download/
-[6]: http://highlightjs.readthedocs.io/en/latest/building-testing.html
+[6]: https://highlightjs.readthedocs.io/en/latest/building-testing.html
 [7]: https://github.com/highlightjs/highlight.js/blob/main/LICENSE
 [8]: https://github.com/highlightjs/highlight.js/blob/main/CONTRIBUTORS.md
 [9]: https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md
