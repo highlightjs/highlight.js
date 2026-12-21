@@ -3,6 +3,9 @@ name: Create Build Size Report
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   run:
     runs-on: ubuntu-latest
