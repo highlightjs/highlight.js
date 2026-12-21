@@ -19,6 +19,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Alan                    | ln                     | [highlightjs-alan](https://github.com/alantech/highlightjs-alan) |
 | Alan IF                 | alan, i                | [highlightjs-alan](https://github.com/highlightjs/highlightjs-alan) |
 | AngelScript             | angelscript, asc       |         |
+| AnTT                    | antt                   | [highlightjs-rattle](https://github.com/rattle-school/highlightjs-rattle) |
 | Apache                  | apache, apacheconf     |         |
 | Apex                    | apex                   | [highlightjs-apex](https://github.com/highlightjs/highlightjs-apex/)   |
 | AppleScript             | applescript, osascript |         |
@@ -240,6 +241,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | RakuQuoting             | rakuquoting            | [highlightjs-raku](https://github.com/highlightjs/highlightjs-raku) |
 | RakuRegexe              | rakuregexe                           | [highlightjs-raku](https://github.com/highlightjs/highlightjs-raku) |
 | RAScript                | rascript               | [highlightjs-rascript](https://github.com/joshraphael/highlightjs-rascript) |
+| Rattle                  | rattle, rt             | [highlightjs-rattle](https://github.com/rattle-school/highlightjs-rattle) |
 | Razor CSHTML            | cshtml, razor, razor-cshtml | [highlightjs-cshtml-razor](https://github.com/highlightjs/highlightjs-cshtml-razor) |
 | ReasonML                | reasonml, re           |         |
 | Rebol & Red             | redbol, rebol, red, red-system | [highlightjs-redbol](https://github.com/oldes/highlightjs-redbol) |
