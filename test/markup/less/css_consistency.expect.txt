@@ -84,6 +84,12 @@
   <span class="hljs-attribute">width</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">100%</span> - <span class="hljs-number">80px</span>);
 }
 
+<span class="hljs-selector-tag">div</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">.375rem</span> <span class="hljs-number">.75rem</span>;
+  <span class="hljs-attribute">opacity</span>: <span class="hljs-number">.5</span>;
+  <span class="hljs-attribute">margin</span>: -<span class="hljs-number">.5em</span> <span class="hljs-number">1.5em</span>;
+}
+
 <span class="hljs-comment">/* escaped special characters are part of the class or id name */</span>
 <span class="hljs-selector-class">.dark\:hover\:bg-sky-500</span><span class="hljs-selector-pseudo">:hover</span> {}
 <span class="hljs-selector-class">.w-1\/2</span> {}
