@@ -22,6 +22,9 @@ require('./markup');
 // check regex for fatal issues like exponential backtracking, etc
 require('./regex');
 
+// Check the default theme's literal color stays at WCAG AA contrast (#3392).
+require('./styles');
+
 // Tests meant for the browser only. Using the `test/fixtures/index.html` file
 // along with `jsdom` these tests check for things like: custom markup already
 // existing in the code being highlighted, blocks that disable highlighting,
