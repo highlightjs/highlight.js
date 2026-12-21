@@ -246,8 +246,18 @@ const HLJS = function(hljs) {
           emitter.addText(modeBuffer);
           return;
         }
-        result = _highlight(top.subLanguage, modeBuffer, true, continuations[top.subLanguage]);
-        continuations[top.subLanguage] = /** @type {CompiledMode[]} */ (result._top);
+        // Nested blocks of the same sub-language must not reuse the outer
+        // block's continuation (e.g. a nested HTML tagged template inside
+        // an outer one). Top-level/sibling blocks keep sharing by name.
+        const idx = modeStack.length - 1;
+        let cmap = continuationMaps[idx];
+        if (!cmap) {
+          const nested = modeStack.slice(0, idx).some((m) => m && m.subLanguage === top.subLanguage);
+          cmap = nested ? {} : continuations;
+          continuationMaps[idx] = cmap;
+        }
+        result = _highlight(top.subLanguage, modeBuffer, true, cmap[top.subLanguage]);
+        cmap[top.subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       } else {
         result = highlightAuto(modeBuffer, top.subLanguage.length ? top.subLanguage : null);
       }
@@ -326,6 +336,7 @@ const HLJS = function(hljs) {
       }
 
       modeStack.push(mode);
+      continuationMaps.push(null);
       top = mode;
       return top;
     }
@@ -455,6 +466,7 @@ const HLJS = function(hljs) {
           relevance += top.relevance;
         }
         modeStack.pop();
+        continuationMaps.pop();
         top = modeStack[modeStack.length - 1];
       }
       if (endMode.starts) {
@@ -576,6 +588,9 @@ const HLJS = function(hljs) {
     let top = modeStack[modeStack.length - 1];
     /** @type Record<string,CompiledMode[]> */
     const continuations = {}; // keep continuations for sub-languages
+    // parallel to modeStack: per-mode continuation map (top-level shares
+    // `continuations`; nested blocks of the same sub-language get their own)
+    const continuationMaps = modeStack.map((_, i) => (i === 0 ? continuations : null));
     const emitter = new options.__emitter(options);
     processContinuations();
     let modeBuffer = '';
