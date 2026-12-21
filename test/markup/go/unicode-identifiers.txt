@@ -1,0 +1,12 @@
+func größe(nilé int, éfor string) int {
+  überlauf := 3
+  return nilé + überlauf
+}
+
+func (z *Zähler) Erhöhen(шаг int) {
+  z.значение += шаг
+}
+
+func 計算(値 int) int {
+  return 値 * 2
+}
