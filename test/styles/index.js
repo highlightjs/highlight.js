@@ -22,7 +22,7 @@ const declarationsOf = (rules, selector) =>
 const valueOf = (declarations, property) =>
   (declarations.find(declaration => declaration.property === property) || {}).value;
 
-describe('default theme contrast', function() {
+describe('default theme literal contrast', function() {
   let rules;
 
   before(async function() {
