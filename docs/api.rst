@@ -21,13 +21,18 @@ When it is ``false``, an illegal match stops highlighting: ``highlight()``
 returns the HTML-escaped source without highlighting and sets ``illegal`` to
 ``true`` rather than throwing for that match.
 
+*This option is semi-private.* It exists to support ``highlightAuto``
+internally and will be removed in v12. For normal use, leave it at its
+default of ``true``.
+
 Returns an object with the following properties:
 
 * ``language``: language name, same as the name passed in ``languageName``, returned for consistency with ``highlightAuto``
 * ``relevance``: integer value representing the relevance score
 * ``value``: HTML string with highlighting markup
 * ``top``: top of the current mode stack
-* ``illegal``: whether an illegal match stopped highlighting (ignored matches do not set this flag)
+* ``illegal``: whether an illegal match stopped highlighting. Illegal matches
+  skipped because ``ignoreIllegals`` is ``true`` do not set this flag.
 * ``code``: the original raw code
 
 
