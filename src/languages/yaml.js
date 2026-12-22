@@ -10,6 +10,9 @@ Category: common, config
 export default function(hljs) {
   const LITERALS = 'true false yes no null';
 
+  // Anchor and alias names, per the YAML spec's ns-anchor-char set
+  const NODE_NAME = '[\\w][\\w-]*';
+
   // YAML spec allows non-reserved URI characters in tags.
   const URI_CHARACTERS = '[\\w#;/?:@&=+$,.~*\'()[\\]]+';
 
@@ -155,13 +158,14 @@ export default function(hljs) {
       className: 'type',
       begin: '!!' + URI_CHARACTERS
     },
-    { // fragment id &ref
+    { // fragment id &ref and reference *ref, only where a node can start
       className: 'meta',
-      begin: '&' + hljs.UNDERSCORE_IDENT_RE + '$'
-    },
-    { // fragment reference *ref
-      className: 'meta',
-      begin: '\\*' + hljs.UNDERSCORE_IDENT_RE + '$'
+      variants: [
+        { begin: new RegExp('(?<=^)[&*]' + NODE_NAME, 'm') },
+        { begin: new RegExp('(?<=: )[&*]' + NODE_NAME) },
+        { begin: new RegExp('(?<=- )[&*]' + NODE_NAME) },
+        { begin: new RegExp('(?<=[,{\\[]) ?[&*]' + NODE_NAME) }
+      ]
     },
     { // array listing
       className: 'bullet',

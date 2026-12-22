@@ -1,0 +1,11 @@
+<span class="hljs-attr">base:</span> <span class="hljs-meta">&amp;anchor</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">value</span>
+<span class="hljs-attr">ref:</span> <span class="hljs-meta">*anchor</span>
+<span class="hljs-attr">list:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-meta">&amp;item</span> <span class="hljs-string">one</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-meta">*item</span>
+<span class="hljs-attr">flow:</span> {<span class="hljs-attr">a:</span> <span class="hljs-meta">&amp;x</span> <span class="hljs-number">1</span>, <span class="hljs-attr">b:</span> <span class="hljs-meta">*x</span>}
+<span class="hljs-attr">scalars:</span>
+  <span class="hljs-attr">see:</span> <span class="hljs-string">see</span> <span class="hljs-string">*important*</span> <span class="hljs-string">text</span>
+  <span class="hljs-attr">copy:</span> <span class="hljs-string">cp</span> <span class="hljs-string">*_test.go</span> <span class="hljs-string">/tmp</span>
+  <span class="hljs-attr">entity:</span> <span class="hljs-string">a</span> <span class="hljs-string">&amp;nbsp;</span> <span class="hljs-string">b</span>

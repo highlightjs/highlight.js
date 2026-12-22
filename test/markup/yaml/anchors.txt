@@ -1,0 +1,11 @@
+base: &anchor
+  name: value
+ref: *anchor
+list:
+  - &item one
+  - *item
+flow: {a: &x 1, b: *x}
+scalars:
+  see: see *important* text
+  copy: cp *_test.go /tmp
+  entity: a &nbsp; b
