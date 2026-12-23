@@ -30,4 +30,10 @@ langs.forEach(n => {
   })
 })
 
+// The two grammars tie on plain HTML; dependencies register first.
+const htmlGrammars = hljs.listLanguages().filter(name => name === "xml" || name === "php-template");
+const html = hljs.highlightAuto('<iframe x="y"></iframe>', htmlGrammars);
+assert(() => html.language === "xml" && html.secondBest.language === "php-template"
+  && html.relevance === html.secondBest.relevance, "XML should win the tie with PHP templates");
+
 console.log("Pass: browser build works with Node.js just fine.")
