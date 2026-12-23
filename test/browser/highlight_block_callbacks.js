@@ -110,6 +110,28 @@ describe('after:highlightElement', function() {
 
     this.hljs.highlightElement(this.block);
   });
+  it('clears the previous detection runner-up when re-highlighting', async function() {
+    await buildFakeDOM.bind(this)(defaultCase);
+    const { block, hljs } = this;
+    const source = "function greet(name) { return 'hello ' + name; }";
+
+    hljs.configure({ languages: ["javascript", "python"] });
+    hljs.highlightElement(block);
+    Object.hasOwn(block, "secondBest").should.equal(false);
+
+    block.textContent = source;
+    block.className = "";
+    delete block.dataset.highlighted;
+    hljs.highlightElement(block);
+    block.secondBest.language.should.equal("python");
+
+    block.textContent = "print('hello')";
+    block.className = "language-python";
+    delete block.dataset.highlighted;
+    hljs.highlightElement(block);
+    block.result.language.should.equal("python");
+    Object.hasOwn(block, "secondBest").should.equal(false);
+  });
   it('can override language if not originally provided (in class)', async function() {
     var test = newTestCase({
       code: "anothingstring",
