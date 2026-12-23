@@ -6,3 +6,6 @@
     &:hover {}
     height: ~"@{height}px";
 }
+
+.2x() { width: 2px; }
+.a { .2x(); }

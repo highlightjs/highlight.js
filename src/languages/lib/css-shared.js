@@ -120,9 +120,17 @@ export const MODES = (hljs) => {
     CSS_NUMBER_MODE: {
       scope: 'number',
       begin: regex.concat(
-        hljs.NUMBER_RE,
+        // Numbers may drop the leading zero (`.5em`). `\B` keeps a dot right
+        // after a word character (`a.5`) from starting one.
+        regex.either(hljs.NUMBER_RE, /\B\.\d+/),
         regex.optional(regex.either(...CSS_LENGTH_UNITS))
-      )
+      ),
+      // The last dot of a Stylus range (`1..5`, `1...5`) does not start a number.
+      'on:begin': (match, response) => {
+        if (match[0][0] === '.' && match.input[match.index - 1] === '.') {
+          response.ignoreMatch();
+        }
+      }
     },
     // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
     // preserve-3d / --gray-500 start at a letter; --3d starts at '--', before
