@@ -36,10 +36,12 @@ export default function(hljs) {
   };
 
   // A block scalar header `|` or `>` starts a block node: at the start of a
-  // line, after `---`, `- ` or `? ` indicators there, after `: `, or after a
-  // tag or anchor that follows whitespace. Flow collections can't hold one.
-  // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`.
-  const BLOCK_HEADER_BEFORE_RE = /(?:^[ \t]*(?:(?:---|[-?])[ \t]+)*|:[ \t]+|(?:^|[ \t])[!&]\S*[ \t]+)$/;
+  // line, after `---`, `- ` or `? ` indicators there, or after `: ` (itself
+  // optionally followed by `- ` or `? `), each optionally followed by tags and
+  // anchors. Flow collections can't hold one.
+  // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`,
+  // `rating !flag >2`.
+  const BLOCK_HEADER_BEFORE_RE = /(?:^[ \t]*(?:(?:---|[-?])[ \t]+)*|:[ \t]+(?:[-?][ \t]+)*)(?:[!&]\S*[ \t]+)*$/;
   const onlyAtBlockNodeStart = (match, response) => {
     if (!BLOCK_HEADER_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
   };
