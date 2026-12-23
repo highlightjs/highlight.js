@@ -19,16 +19,27 @@ export const ESCAPE_RE = '\\\\(?:'
   + '|[^\\da-fA-F\\r\\n]'
   + ')';
 
+// CSS Syntax 3's non-ASCII identifier code points. Match supplementary-plane
+// characters as UTF-16 pairs so this also works in modes built without /u/.
+// https://www.w3.org/TR/css-syntax-3/#non-ascii-ident-code-point
+export const NON_ASCII_IDENT_RE =
+  '[\\u00b7\\u00c0-\\u00d6\\u00d8-\\u00f6\\u00f8-\\u037d\\u037f-\\u1fff'
+  + '\\u200c\\u200d\\u203f\\u2040\\u2070-\\u218f\\u2c00-\\u2fef'
+  + '\\u3001-\\ud7ff\\uf900-\\ufdcf\\ufdf0-\\ufffd]'
+  + '|[\\ud800-\\udbff][\\udc00-\\udfff]';
+
+const ESCAPABLE_IDENT_RE = (first, rest) =>
+  '(?:' + first + '|' + ESCAPE_RE + ')(?:' + rest + '|' + ESCAPE_RE + ')*';
+
 /**
- * Builds a selector name pattern that also accepts CSS escape sequences, so
- * that names such as `.dark\\:hover\\:bg-sky-500` are matched in one piece
- * instead of breaking apart at the backslash.
+ * Builds a selector name pattern that accepts non-ASCII code points and CSS
+ * escapes, without changing the caller's ASCII selector rules.
  *
- * @param {string} first character class the name may begin with
- * @param {string} rest character class the remaining characters may use
+ * @param {string} first ASCII character class the name may begin with
+ * @param {string} rest ASCII character class the remaining characters may use
  */
 export const SELECTOR_IDENT_RE = (first, rest) =>
-  '(?:' + first + '|' + ESCAPE_RE + ')(?:' + rest + '|' + ESCAPE_RE + ')*';
+  ESCAPABLE_IDENT_RE(first + '|' + NON_ASCII_IDENT_RE, rest + '|' + NON_ASCII_IDENT_RE);
 
 // CSS preprocessors share these directives. End before the block (or a Stylus
 // indentation line) so a dashed name in the header is not parsed as a selector.
@@ -1033,7 +1044,7 @@ export const COUNTER_STYLE_AT_RULE = (hljs, modes, { lineComments = false } = {}
     ? [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
     : [ hljs.C_BLOCK_COMMENT_MODE ];
   const trivia = /(?:[\t\n\f\r ]|\/\*(?:[^*]|\*(?!\/))*\*\/)/;
-  const ident = SELECTOR_IDENT_RE('[a-zA-Z_\\u0080-\\uffff-]', '[a-zA-Z0-9_\\u0080-\\uffff-]');
+  const ident = ESCAPABLE_IDENT_RE('[a-zA-Z_\\u0080-\\uffff-]', '[a-zA-Z0-9_\\u0080-\\uffff-]');
   const values = [
     ...comments,
     hljs.QUOTE_STRING_MODE,
