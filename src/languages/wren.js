@@ -231,7 +231,7 @@ export default function(hljs) {
     relevance: 0,
     match: regex.concat(
       "\\b(?!",
-      ALL_KWS.join("|"),
+      regex.either(...ALL_KWS),
       "\\b)",
       /[a-zA-Z_]\w*(?:[?!]|\b)/
     ),

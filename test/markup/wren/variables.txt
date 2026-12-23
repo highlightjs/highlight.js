@@ -1,0 +1,6 @@
+var index = 0
+var format = isEmpty || nullable
+for (item in items) {
+  if (item is Num) index = index + item
+}
+var instance = this
