@@ -9,6 +9,9 @@ Category: common, system
 
 export default function(hljs) {
   const regex = hljs.regex;
+  // https://go.dev/ref/spec#Identifiers - a letter or `_`, then letters,
+  // `_` and decimal digits, where letters and digits may be any Unicode ones
+  const IDENT_RE = /[\p{L}_][\p{L}\p{Nd}_]*/u;
   const LITERALS = [
     "true",
     "false",
@@ -87,6 +90,7 @@ export default function(hljs) {
     "var",
   ];
   const KEYWORDS = {
+    $pattern: IDENT_RE,
     keyword: KWS,
     type: TYPES,
     literal: LITERALS,
@@ -105,12 +109,13 @@ export default function(hljs) {
   // it is never seen; only a parenthesized group directly followed by
   // `name(` qualifies, so a plain function's argument list is unaffected
   const RECEIVER = hljs.inherit(PARAMS, {
-    begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/)),
+    begin: regex.concat(/\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func\b)/, IDENT_RE, /\s*\(/))),
     endsParent: false
   });
   return {
     name: 'Go',
     aliases: [ 'golang' ],
+    unicodeRegex: true,
     keywords: KEYWORDS,
     illegal: '</',
     contains: [
@@ -165,7 +170,7 @@ export default function(hljs) {
         excludeEnd: true,
         contains: [
           RECEIVER,
-          hljs.TITLE_MODE,
+          hljs.inherit(hljs.TITLE_MODE, { begin: IDENT_RE }),
           PARAMS
         ]
       }

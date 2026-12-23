@@ -1,0 +1,12 @@
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">größe</span><span class="hljs-params">(nilé <span class="hljs-type">int</span>, éfor <span class="hljs-type">string</span>)</span></span> <span class="hljs-type">int</span> {
+  überlauf := <span class="hljs-number">3</span>
+  <span class="hljs-keyword">return</span> nilé + überlauf
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(z *Zähler)</span> <span class="hljs-title">Erhöhen</span><span class="hljs-params">(шаг <span class="hljs-type">int</span>)</span></span> {
+  z.значение += шаг
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">計算</span><span class="hljs-params">(値 <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> {
+  <span class="hljs-keyword">return</span> 値 * <span class="hljs-number">2</span>
+}
