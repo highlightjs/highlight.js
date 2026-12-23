@@ -1,0 +1,19 @@
+use strict;
+use warnings;
+
+# q, qq and qw are quote-like operators only as whole words
+my @u = uniq(@list);
+my $r = freq(440);
+my $d = req($x);
+my $res = $obj->uniq(@list);
+my $ok = uniq { $_ } @list;
+
+# The operators themselves
+my $q = q(a b);
+my $s = qq(c $d);
+my @w = qw(e f);
+my @x = qw(g h);
+my $sq = q{i j};
+my $sq2 = q[k l];
+my $sr = qr(k l);
+my $t = exec qq(a b);
