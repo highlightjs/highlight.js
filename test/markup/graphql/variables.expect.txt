@@ -1,0 +1,18 @@
+<span class="hljs-keyword">query</span> Hero<span class="hljs-punctuation">(</span><span class="hljs-variable">$episode</span><span class="hljs-punctuation">:</span> Episode <span class="hljs-punctuation">=</span> JEDI, <span class="hljs-variable">$withFriends</span><span class="hljs-punctuation">:</span> Boolean<span class="hljs-punctuation">!</span>, <span class="hljs-variable">$ids</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>ID<span class="hljs-punctuation">!</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">!</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+  hero<span class="hljs-punctuation">(</span><span class="hljs-symbol">episode</span><span class="hljs-punctuation">:</span> <span class="hljs-variable">$episode</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    name
+    friends <span class="hljs-meta annotation_">@include</span><span class="hljs-punctuation">(</span><span class="hljs-symbol">if</span><span class="hljs-punctuation">:</span> <span class="hljs-variable">$withFriends</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+      name
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+  characters<span class="hljs-punctuation">(</span><span class="hljs-symbol">ids</span><span class="hljs-punctuation">:</span> <span class="hljs-variable">$ids</span>, <span class="hljs-symbol">filter</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-symbol">episode</span><span class="hljs-punctuation">:</span> <span class="hljs-variable">$episode</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    id
+  <span class="hljs-punctuation">}</span>
+  node<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span><span class="hljs-variable">$id</span><span class="hljs-punctuation">)</span>
+  review<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-variable">$id</span><span class="hljs-comment"># a comment right after a variable</span>
+  <span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">}</span>
+
+<span class="hljs-keyword">mutation</span> Create<span class="hljs-punctuation">(</span><span class="hljs-variable">$input</span><span class="hljs-punctuation">:</span> CreateReviewInput<span class="hljs-punctuation">!</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+  createReview<span class="hljs-punctuation">(</span><span class="hljs-symbol">input</span><span class="hljs-punctuation">:</span> <span class="hljs-variable">$input</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span> stars <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
