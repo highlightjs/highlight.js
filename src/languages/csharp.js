@@ -165,8 +165,10 @@ export default function(hljs) {
   // https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types
   // `_` separators sit between digits, and may also follow the `0x`/`0b` prefix
   const DIGITS = '\\d(_*\\d)*';
-  const INTEGER_SUFFIX = '([uU][lL]?|[lL][uU]?)?';
-  const REAL_SUFFIX = '([fFdDmM]|[uU][lL]?|[lL][uU]?)?';
+  // `n`/`N` is the suffix of native-sized integer literals (nint/nuint):
+  // https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nint-nuint
+  const INTEGER_SUFFIX = '([uU][lL]?|[lL][uU]?|[nN])?';
+  const REAL_SUFFIX = '([fFdDmM]|[uU][lL]?|[lL][uU]?|[nN])?';
   const NUMBERS = {
     className: 'number',
     variants: [
