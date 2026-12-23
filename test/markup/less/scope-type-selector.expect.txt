@@ -1,0 +1,13 @@
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-tag">article</span>, <span class="hljs-selector-tag">main</span> &gt; <span class="hljs-selector-tag">section</span>) <span class="hljs-keyword">to</span> (<span class="hljs-selector-tag">aside</span>, <span class="hljs-selector-tag">footer</span> &gt; <span class="hljs-selector-tag">svg</span>) {
+  <span class="hljs-selector-class">.body</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-tag">DIV</span><span class="hljs-selector-class">.article</span><span class="hljs-selector-id">#main</span><span class="hljs-selector-attr">[data-label=<span class="hljs-string">&quot;aside&quot;</span>]</span>, <span class="hljs-selector-pseudo">:lang</span>(tr), x-div, div-widget)
+  <span class="hljs-comment">/* section */</span> <span class="hljs-keyword">to</span> (<span class="hljs-selector-tag">menu</span>, <span class="hljs-selector-tag">nav</span>) {
+  <span class="hljs-selector-class">.body</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
+}
+
+<span class="hljs-variable">@tag:</span> article;
+<span class="hljs-keyword">@scope</span> (<span class="hljs-variable">@{tag}</span><span class="hljs-selector-attr">[data-kind=<span class="hljs-string">&quot;section&quot;</span>]</span>) <span class="hljs-keyword">to</span> (<span class="hljs-selector-pseudo">:is</span>(section, <span class="hljs-variable">@{tag}</span>), <span class="hljs-selector-tag">footer</span>) {
+  <span class="hljs-selector-class">.body</span> { <span class="hljs-attribute">color</span>: red; }
+}
