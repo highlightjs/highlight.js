@@ -1,0 +1,10 @@
+<span class="hljs-keyword">final</span> _default = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">final</span> _set = &lt;<span class="hljs-built_in">int</span>&gt;{};
+<span class="hljs-keyword">var</span> _in = _set.length;
+<span class="hljs-keyword">var</span> price$new = _default;
+<span class="hljs-built_in">int?</span> _int;
+
+<span class="hljs-keyword">void</span> <span class="hljs-title function_">reset</span>() {
+  <span class="hljs-keyword">if</span> (_in &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
+  <span class="hljs-title function_">print</span>(_default);
+}

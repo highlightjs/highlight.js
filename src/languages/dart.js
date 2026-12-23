@@ -223,7 +223,7 @@ export default function(hljs) {
           'querySelectorAll',
           'window'
         ]),
-    $pattern: /[A-Za-z][A-Za-z0-9_]*\??/
+    $pattern: regex.concat(IDENT_RE, /\??/)
   };
 
   const CLASS_NAME_RE = regex.concat(
