@@ -1,0 +1,12 @@
+x = <span class="hljs-regexp">/^ext\s*{\s*/</span>
+y = <span class="hljs-number">1</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">foo</span>
+  <span class="hljs-symbol">:bar</span>
+<span class="hljs-keyword">end</span>
+
+x = <span class="hljs-regexp">/a{2/</span>
+y = <span class="hljs-number">2</span>
+x = <span class="hljs-regexp">/[<span class="hljs-subst">#{prefix}</span>]+/</span>
+x = <span class="hljs-regexp">/[\]<span class="hljs-subst">#{prefix}</span>]+/</span>
+x = <span class="hljs-regexp">/[\/<span class="hljs-subst">#{prefix}</span>]+/</span>
+x = <span class="hljs-regexp">/a{2,3}\//i</span>
