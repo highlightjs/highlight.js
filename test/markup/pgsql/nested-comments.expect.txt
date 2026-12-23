@@ -1,0 +1,2 @@
+<span class="hljs-comment">/* outer <span class="hljs-comment">/* inner */</span> still a comment: SELECT 1; */</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-number">2</span>;

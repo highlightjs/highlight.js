@@ -1,0 +1,2 @@
+#| outer #| inner |# still a comment: (defun a ()) |#
+(defun b () #| inline |# 2)

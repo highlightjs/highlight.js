@@ -32,6 +32,7 @@ export default function(hljs) {
   const COMMENT = hljs.COMMENT(
     ';', '$'
   );
+  const BLOCK_COMMENT = hljs.COMMENT(/#\|/, /\|#/, { contains: [ 'self' ] });
   const VARIABLE = {
     scope: 'variable',
     match: /\*[^\s()*]+\*/
@@ -108,6 +109,7 @@ export default function(hljs) {
     NUMBER,
     STRING,
     COMMENT,
+    BLOCK_COMMENT,
     VARIABLE,
     KEYWORD,
     MEC,
@@ -123,6 +125,7 @@ export default function(hljs) {
       LITERAL,
       STRING,
       COMMENT,
+      BLOCK_COMMENT,
       QUOTED,
       QUOTED_ATOM,
       LIST,
