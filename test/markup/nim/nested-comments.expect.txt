@@ -1,0 +1,9 @@
+<span class="hljs-comment">#[ outer <span class="hljs-comment">#[ inner ]#</span> still
+a comment: let a = 1 ]#</span>
+<span class="hljs-keyword">let</span> b = <span class="hljs-number">2</span>
+<span class="hljs-comment">##[ docs with a #[ nested ]# comment ]##</span>
+<span class="hljs-keyword">let</span> c = <span class="hljs-number">3</span> <span class="hljs-comment"># line comment</span>
+<span class="hljs-comment">##[ use #[ to open and ]# to close ]##</span>
+<span class="hljs-keyword">let</span> d = <span class="hljs-number">4</span>
+<span class="hljs-comment">##[ or only #[ to open ]##</span>
+<span class="hljs-keyword">let</span> e = <span class="hljs-number">5</span>

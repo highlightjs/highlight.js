@@ -179,6 +179,8 @@ export default function(hljs) {
           { begin: /\b(\d[_\d]*)('?[iIuUfF](8|16|32|64))?/ }
         ]
       },
+      hljs.COMMENT(/##\[/, /\]##/, { contains: [ 'self' ] }),
+      hljs.COMMENT(/#\[/, /\]#/, { contains: [ 'self' ] }),
       hljs.HASH_COMMENT_MODE
     ]
   };

@@ -495,7 +495,7 @@ export default function(hljs) {
       // numbers
       hljs.C_NUMBER_MODE,
       // comments
-      hljs.C_BLOCK_COMMENT_MODE,
+      hljs.COMMENT('/\\*', '\\*/', { contains: [ 'self' ] }),
       COMMENT_MODE,
       // PL/pgSQL staff
       // %ROWTYPE, %TYPE, $n
