@@ -1,0 +1,14 @@
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdcountof.h&gt;</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stddefer.h&gt;</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">sum</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> {
+  <span class="hljs-type">int</span> values[] = { <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span> };
+  <span class="hljs-type">size_t</span> n = <span class="hljs-keyword">_Countof</span>(values);
+  <span class="hljs-type">size_t</span> m = <span class="hljs-keyword">countof</span> values;
+  <span class="hljs-type">void</span> *p = <span class="hljs-built_in">malloc</span>(n);
+  <span class="hljs-keyword">_Defer</span> <span class="hljs-built_in">free</span>(p);
+  <span class="hljs-keyword">defer</span> {
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;done&quot;</span>);
+  }
+  <span class="hljs-keyword">return</span> (<span class="hljs-type">int</span>)(n + m);
+}
