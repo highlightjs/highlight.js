@@ -69,7 +69,7 @@ even make practical sense.
 After you satisfied with the result you need to make sure that language
 detection still works with your language definition included in the whole suite.
 
-Testing is done using `Mocha <http://mochajs.org/>`_ and the
+Testing is done using `Mocha <https://mochajs.org/>`_ and the
 files are found in the ``test/`` directory. You can use the node build to
 run the tests from the command line with ``npm test`` after building_. (Using
 ``npm run build_and_test`` you can build and then test with one command.)
