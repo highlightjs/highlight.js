@@ -50,17 +50,20 @@ const isGroup = (id) => id[0] === ":";
  * @returns {array<Language>} filtered list if languages
  */
 const filter = (allLanguages, includes) => {
-  if (!includes || includes.length === 0) { return reorderDependencies(allLanguages); }
-
-  allLanguages.reverse();
-  let languages = [];
+  const byName = new Map(allLanguages.map(language => [language.name, language]));
+  if (!includes || includes.length === 0) { return reorderDependencies([...byName.values()]); }
+  const selected = new Map();
+  const groupOrder = [...allLanguages].reverse();
   for (const item of includes) {
     if (isGroup(item)) {
-      languages = languages.concat(languagesByGroup(allLanguages, item));
+      // Select category members by name, then use the overriding grammar.
+      for (const language of languagesByGroup(groupOrder, item)) {
+        selected.set(language.name, byName.get(language.name));
+      }
     } else {
       const languageName = item;
-      const found = allLanguages.find((el) => el.name === languageName);
-      if (found) { languages.push(found); } else {
+      const found = byName.get(languageName);
+      if (found) { selected.set(languageName, found); } else {
         console.error(`[ERROR] Language '${languageName}' could not be found.`);
         process.exit(1);
       }
@@ -68,17 +71,17 @@ const filter = (allLanguages, includes) => {
   }
 
   // resolve requires
-  for (const lang of languages) {
+  for (const lang of selected.values()) {
     lang.requires.forEach(needed => {
-      if (!languages.find((el) => el.name === needed)) {
+      if (!selected.has(needed)) {
         console.info(`[INFO] Adding ${needed}... ${lang.name} requires ${needed}.`);
-        languages.push(allLanguages.find((el) => el.name === needed));
+        selected.set(needed, byName.get(needed));
       }
     });
   }
 
   // make sure our dependencies are in the correct order
-  return reorderDependencies(languages);
+  return reorderDependencies([...selected.values()]);
 };
 
 module.exports = { reorderDependencies, filter };
