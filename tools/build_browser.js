@@ -14,6 +14,8 @@ const log = (...args) => console.log(...args);
 const { rollupCode } = require("./lib/bundling.js");
 const bundling = require('./lib/bundling.js');
 const Table = require('cli-table');
+const { parse } = require('css');
+const { badges } = require('./lib/theme_analysis.js');
 
 const getDefaultHeader = () => ({
   ...require('../package.json'),
@@ -141,10 +143,12 @@ async function renderIndex(languages, minify) {
   }
 
   const css = await glob.glob("styles/**/*.css", { cwd: "./src" });
-  let styles = css
-    .map((el) => ({ name: nameForStyle(el), path: el }))
-    .filter((style) => style.name !== "Default");
-  styles = sortByKey(styles, "name");
+  const themes = await Promise.all(css.map(async file => {
+    const source = await fs.readFile(`./src/${file}`, 'utf8');
+    return { name: nameForStyle(file), path: file, badges: badges(parse(source).stylesheet.rules) };
+  }));
+  const styles = sortByKey(themes, 'name');
+  styles.unshift(...styles.splice(styles.findIndex(style => style.name === 'Default'), 1));
 
   renderTemplate("./demo/index.html", "./demo/index.html", {
     categories,
