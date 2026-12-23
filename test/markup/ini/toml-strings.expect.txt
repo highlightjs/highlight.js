@@ -1,0 +1,8 @@
+<span class="hljs-attr">path</span> = <span class="hljs-string">&#x27;C:\Users\&#x27;</span>
+<span class="hljs-attr">raw</span> = <span class="hljs-string">&#x27;&#x27;&#x27;no \escapes \&#x27;&#x27;&#x27;</span>
+<span class="hljs-attr">next</span> = <span class="hljs-number">1</span>
+
+<span class="hljs-attr">str5</span> = <span class="hljs-string">&quot;&quot;&quot;Here are three quotation marks: &quot;&quot;\&quot;.&quot;&quot;&quot;</span>
+<span class="hljs-attr">str7</span> = <span class="hljs-string">&quot;&quot;&quot;&quot;This,&quot; she said, &quot;is just a pointless statement.&quot;&quot;&quot;&quot;</span>
+<span class="hljs-attr">lit</span> = <span class="hljs-string">&#x27;&#x27;&#x27;&#x27;That,&#x27; she said, &#x27;is still pointless.&#x27;&#x27;&#x27;&#x27;</span>
+<span class="hljs-attr">after</span> = <span class="hljs-literal">true</span>
