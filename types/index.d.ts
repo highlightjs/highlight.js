@@ -268,6 +268,7 @@ declare module 'highlight.js' {
     }
 
     const hljs : HLJSApi;
+    export { hljs as HighlightJS };
     export default hljs;
 
 }
