@@ -131,7 +131,8 @@ export default function(hljs) {
     variants: [
       {
         begin: /'/,
-        end: /'/
+        end: /'/,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
       },
       {
         begin: /"/,
@@ -142,35 +143,75 @@ export default function(hljs) {
         end: /`/
       },
       {
-        begin: /%[qQwWx]?\(/,
+        begin: /%[qw]\(/,
+        end: /\)/,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
+      },
+      {
+        begin: /%[QWx]?\(/,
         end: /\)/
       },
       {
-        begin: /%[qQwWx]?\[/,
+        begin: /%[qw]\[/,
+        end: /\]/,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
+      },
+      {
+        begin: /%[QWx]?\[/,
         end: /\]/
       },
       {
-        begin: /%[qQwWx]?\{/,
+        begin: /%[qw]\{/,
+        end: /\}/,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
+      },
+      {
+        begin: /%[QWx]?\{/,
         end: /\}/
       },
       {
-        begin: /%[qQwWx]?</,
+        begin: /%[qw]</,
+        end: />/,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
+      },
+      {
+        begin: /%[QWx]?</,
         end: />/
       },
       {
-        begin: /%[qQwWx]?\//,
+        begin: /%[qw]\//,
+        end: /\//,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
+      },
+      {
+        begin: /%[QWx]?\//,
         end: /\//
       },
       {
-        begin: /%[qQwWx]?%/,
+        begin: /%[qw]%/,
+        end: /%/,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
+      },
+      {
+        begin: /%[QWx]?%/,
         end: /%/
       },
       {
-        begin: /%[qQwWx]?-/,
+        begin: /%[qw]-/,
+        end: /-/,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
+      },
+      {
+        begin: /%[QWx]?-/,
         end: /-/
       },
       {
-        begin: /%[qQwWx]?\|/,
+        begin: /%[qw]\|/,
+        end: /\|/,
+        contains: [ hljs.BACKSLASH_ESCAPE ],
+      },
+      {
+        begin: /%[QWx]?\|/,
         end: /\|/
       },
       // in the following expressions, \B in the beginning suppresses recognition of ?-sequences
