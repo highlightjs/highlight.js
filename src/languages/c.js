@@ -328,6 +328,11 @@ export default function(hljs) {
     "_Float32x",
     "_Float64x",
     "_Float128x",
+    // Target-dependent compiler extensions.
+    "__bf16",
+    "__float128",
+    "__ibm128",
+    "__int128",
     // modifiers
     "const",
     "static",

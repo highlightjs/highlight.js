@@ -322,7 +322,16 @@ export default function(hljs) {
     'unsigned',
     'signed',
     'const',
-    'static'
+    'static',
+    // Target-dependent numeric types exposed by compilers.
+    '_Float16',
+    '_Float32',
+    '_Float64',
+    '_Float128',
+    '__bf16',
+    '__float128',
+    '__ibm128',
+    '__int128'
   ];
 
   const TYPE_HINTS = [
