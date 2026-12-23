@@ -62,3 +62,22 @@
 <span class="hljs-string">:</span> <span class="hljs-bullet">-</span> <span class="hljs-type">!!str</span> <span class="hljs-string">|
     # content, not a comment
 </span><span class="hljs-attr">next:</span> <span class="hljs-string">value</span>
+
+<span class="hljs-attr">dashes-in-item:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">---</span> <span class="hljs-string">|</span>
+    <span class="hljs-comment"># comment</span>
+<span class="hljs-attr">dashes-in-key:</span>
+  <span class="hljs-string">?</span> <span class="hljs-string">---</span> <span class="hljs-string">&gt;</span>
+    <span class="hljs-comment"># comment</span>
+  <span class="hljs-string">:</span> <span class="hljs-string">value</span>
+<span class="hljs-attr">dashes-indented:</span>
+  <span class="hljs-string">---</span> <span class="hljs-string">|</span>
+    <span class="hljs-comment"># comment</span>
+<span class="hljs-attr">indented-item:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">|
+    # content, not a comment
+</span><span class="hljs-string">---</span> <span class="hljs-string">|
+  # content, not a comment
+</span><span class="hljs-string">---</span> <span class="hljs-type">!!str</span> <span class="hljs-string">|
+  # content, not a comment
+</span>
