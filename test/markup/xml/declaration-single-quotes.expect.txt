@@ -1,0 +1,4 @@
+<span class="hljs-meta processing_">&lt;?xml version=<span class="hljs-string">&#x27;1.0&#x27;</span> encoding=<span class="hljs-string">&#x27;utf-8&#x27;</span>?&gt;</span>
+<span class="hljs-meta processing_">&lt;?xml-stylesheet type=<span class="hljs-string">&#x27;text/xsl&#x27;</span> href=<span class="hljs-string">&#x27;style.xsl&#x27;</span>?&gt;</span>
+<span class="hljs-meta processing_">&lt;?xml version=<span class="hljs-string">&quot;1.0&quot;</span> encoding=<span class="hljs-string">&#x27;UTF-8&#x27;</span> standalone=<span class="hljs-string">&#x27;yes&#x27;</span>?&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">root</span>/&gt;</span>
