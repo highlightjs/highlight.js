@@ -1,0 +1,4 @@
+(* outer (* inner *) still a comment: Definition a := 1. *)
+Definition b := 2.
+(* the token "(*" opens a comment *)
+Definition c := 3.

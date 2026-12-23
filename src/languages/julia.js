@@ -409,6 +409,7 @@ export default function(hljs) {
       {
         begin: '#=',
         end: '=#',
+        contains: [ 'self' ],
         relevance: 10
       },
       {

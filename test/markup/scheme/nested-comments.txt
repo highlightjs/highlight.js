@@ -1,0 +1,2 @@
+#| outer #| inner |# still a comment: (define a 1) |#
+(define b 2)
