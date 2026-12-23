@@ -130,10 +130,6 @@ export default function(hljs) {
     ],
     variants: [
       {
-        begin: /'/,
-        end: /'/
-      },
-      {
         begin: /"/,
         end: /"/
       },
@@ -200,6 +196,17 @@ export default function(hljs) {
           })
         ]
       }
+    ]
+  };
+
+  // Single-quoted strings do not interpolate `#{}` and only recognize
+  // \\ and \' as escapes, unlike double-quoted strings.
+  const SINGLE_QUOTED_STRING = {
+    className: 'string',
+    begin: /'/,
+    end: /'/,
+    contains: [
+      { begin: /\\['\\]/ }
     ]
   };
 
@@ -356,6 +363,7 @@ export default function(hljs) {
   };
 
   const RUBY_DEFAULT_CONTAINS = [
+    SINGLE_QUOTED_STRING,
     STRING,
     CLASS_DEFINITION,
     INCLUDE_EXTEND,
@@ -378,6 +386,7 @@ export default function(hljs) {
       className: 'symbol',
       begin: ':(?!\\s)',
       contains: [
+        SINGLE_QUOTED_STRING,
         STRING,
         { begin: RUBY_METHOD_RE }
       ],
