@@ -198,16 +198,36 @@ export default function(hljs) {
       modes.ATTRIBUTE_SELECTOR_MODE,
 
       {
-        className: "keyword",
-        begin: /@media/,
+        // The first query may start on the next line; only scope the keyword.
+        begin: [
+          /@media\b/,
+          /(?:[ \t]*\r?\n)?/
+        ],
+        beginScope: { 1: 'keyword' },
         starts: {
-          end: /[{;}]/,
+          // An indented body need not have an opening brace.
+          end: /[{;}\r\n]/,
           keywords: {
             $pattern: /[a-z-]+/,
             keyword: AT_MODIFIERS,
-            attribute: css.MEDIA_FEATURES.join(" ")
+            attribute: css.MEDIA_FEATURES
           },
-          contains: [ modes.CSS_NUMBER_MODE ]
+          contains: [
+            // Stylus joins a query across these line breaks before parsing.
+            {
+              match: /[,(:\\][ \t]*\r?\n|\r?\n(?=[ \t]*[,)])/,
+              skip: true
+            },
+            {
+              // Comments may follow a continuation marker before the newline.
+              begin: /[,(:](?=[ \t]*\/[*/])/,
+              end: /\r?\n|(?=[^ \t])/,
+              contains: [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+            },
+            hljs.C_BLOCK_COMMENT_MODE,
+            hljs.C_LINE_COMMENT_MODE,
+            modes.CSS_NUMBER_MODE
+          ]
         }
       },
 
