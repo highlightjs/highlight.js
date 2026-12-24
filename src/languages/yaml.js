@@ -25,10 +25,11 @@ export default function(hljs) {
   // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
   // (A callback because grammars may not use look-behind; Safari.)
   const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
+  const NODE_LOOKBACK = 128;
   // The text before a match on its own line.
   const lineBefore = (match) => {
     // Slice first so finding the line break itself is also bounded.
-    const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
+    const lookback = match.input.slice(Math.max(0, match.index - NODE_LOOKBACK), match.index);
     return lookback.slice(lookback.lastIndexOf('\n') + 1);
   };
   const onlyAtNodeStart = (match, response) => {
@@ -41,7 +42,31 @@ export default function(hljs) {
   // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`.
   const BLOCK_HEADER_BEFORE_RE = /(?:^[ \t]*(?:(?:---|[-?])[ \t]+)*|:[ \t]+|(?:^|[ \t])[!&]\S*[ \t]+)$/;
   const onlyAtBlockNodeStart = (match, response) => {
-    if (!BLOCK_HEADER_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
+    const before = lineBefore(match);
+    if (!BLOCK_HEADER_BEFORE_RE.test(before)) {
+      response.ignoreMatch();
+      return;
+    }
+
+    // The key or list marker may be above a header on its own line.
+    // Skip blank, comment and property-only lines, never guessing the
+    // indentation of a line clipped by the bounded lookback.
+    const start = Math.max(0, match.index - NODE_LOOKBACK);
+    const lines = match.input.slice(start, match.index).split('\n');
+    if (start > 0 && match.input[start - 1] !== '\n') lines.shift();
+
+    while (lines.length) {
+      // Append a space so a final list marker is treated like "- |".
+      const line = lines.pop().replace(/(?:^|[ \t])#.*/, '') + ' ';
+      const prefix = /^[ \t]*(?:[-?:][ \t]+)*/.exec(line)[0];
+      // The last marker owns a direct scalar. A compact mapping instead
+      // starts at its key, after any preceding list or mapping markers.
+      const direct = /^(?:[!&]\S*[ \t]+)*$/.test(line.slice(prefix.length));
+      const indent = direct ? prefix.search(/[-?:][ \t]+$/) : prefix.length;
+      if (indent < 0) continue;
+      if (match[2].length <= indent) response.ignoreMatch();
+      return;
+    }
   };
 
   // The bounded KEY run below can also start in the middle of a long plain
@@ -207,7 +232,7 @@ export default function(hljs) {
         /(?:[ \t]+#[^\n]*|[ \t]*)\n/, // end of the header line, optionally a comment
         /(?:[ ]*\n)*/, // leading blank lines
         /( +)/, // indent of the first content line (\2)
-        /[^ ][^\n]*\n/, // first non-blank content line
+        /[^ \n][^\n]*\n/, // first non-blank content line
         regex.anyNumberOfTimes(regex.concat(
           regex.anyNumberOfTimes(/[ ]*\n/), // blank lines between content
           /\2[^\n]+\n?/ // same indent; final newline optional
