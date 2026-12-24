@@ -609,7 +609,11 @@ export default function(hljs) {
 
   const FUNCTION_DECLARATION = {
     className: 'function',
-    begin: '(' + FUNCTION_TYPE_RE + '[\\*&\\s]+){1,' + MAX_FUNCTION_TYPE_TOKENS + '}' + FUNCTION_TITLE,
+    // The leading `\b` anchors this begin at a word boundary. Without it the
+    // engine retries the type/title match at every character of a long bare
+    // identifier run (which has no function title after it), re-scanning the
+    // remainder each time - quadratic in the size of the document. See #4362.
+    begin: '\\b(' + FUNCTION_TYPE_RE + '[\\*&\\s]+){1,' + MAX_FUNCTION_TYPE_TOKENS + '}' + FUNCTION_TITLE,
     returnBegin: true,
     end: /[{;=]/,
     excludeEnd: true,
@@ -721,7 +725,7 @@ export default function(hljs) {
           scope: { 1: 'built_in' }
         },
         {
-          begin: hljs.IDENT_RE + '::',
+          begin: '\\b' + hljs.IDENT_RE + '::',
           keywords: CPP_KEYWORDS
         },
         {
