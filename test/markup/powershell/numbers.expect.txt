@@ -1,0 +1,8 @@
+<span class="hljs-variable">$a</span> = <span class="hljs-number">100</span>, <span class="hljs-number">1.5</span>, <span class="hljs-number">1e3</span>, <span class="hljs-number">1.5e-3</span>
+<span class="hljs-variable">$b</span> = <span class="hljs-number">0xFF</span>, <span class="hljs-number">0x80070005</span>, <span class="hljs-number">0b1010</span>
+<span class="hljs-variable">$c</span> = <span class="hljs-number">1kb</span>, <span class="hljs-number">100MB</span>, <span class="hljs-number">1.5GB</span>, <span class="hljs-number">2tb</span>, <span class="hljs-number">1pb</span>
+<span class="hljs-variable">$d</span> = <span class="hljs-number">100L</span>, <span class="hljs-number">100uL</span>, <span class="hljs-number">100us</span>, <span class="hljs-number">100uy</span>, <span class="hljs-number">100y</span>, <span class="hljs-number">100s</span>, <span class="hljs-number">100u</span>, <span class="hljs-number">100n</span>, <span class="hljs-number">1.5d</span>
+<span class="hljs-variable">$e</span> = <span class="hljs-number">100Lgb</span>, <span class="hljs-number">1.30Dmb</span>, <span class="hljs-number">0x12Lpb</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$file</span>.Length <span class="hljs-operator">-gt</span> <span class="hljs-number">10MB</span>) { <span class="hljs-number">1</span>..<span class="hljs-number">10</span> }
+<span class="hljs-variable">$list</span>[<span class="hljs-number">0</span>].Count + <span class="hljs-variable">$x1</span>
+7zip 2nd
