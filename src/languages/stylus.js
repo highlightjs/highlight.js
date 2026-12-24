@@ -259,6 +259,8 @@ export default function(hljs) {
         }
       },
 
+      css.IMPORT_URL_FUNCTION(hljs, modes),
+
       {
         match: /@starting-style(?=[\s{]|\/[*/]|$)/,
         scope: 'keyword'
