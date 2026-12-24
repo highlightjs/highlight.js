@@ -78,18 +78,35 @@ export default function(hljs) {
     begin: regex.concat(sigil, regex.either(...names))
   });
 
-  // A line-start class or ID whose line has a compact combinator and a `{`.
-  // Native `>` / `+` stay outside this mode (`if a>1`, `opts.width+1px`).
   const COMPACT_SELECTOR = {
-    begin: regex.concat(
-      /^[ \t]*[.#]/,
-      // No star before the lookahead: a starred ident here overlaps the scan
-      // and the ReDoS check flags it. The name is matched again in contains.
-      /(?=[A-Za-z_\\-][^>\n+~{]*[>+~][^{\n]*{)/
-    ),
+    variants: [
+      {
+        // Keep the existing braced path for class- and ID-led chains.
+        begin: regex.concat(
+          /^[ \t]*[.#]/,
+          /(?=[A-Za-z_\\-][^>\n+~{]*[>+~][^{\n]*{)/
+        )
+      },
+      {
+        // Without a brace, require a leading class next to the combinator
+        // and a body on the next, more deeply indented line.
+        begin: concat(
+          /^([ \t]*)\./,
+          lookahead(concat(
+            SELECTOR_IDENT_RE,
+            // \1 names the indent capture in the complete begin expression.
+            '[>+~][ \\t]*(?=[.#*:_A-Za-z\\\\]|\\[)[^{};\\n]*\\n\\1[ \\t]+\\S'
+          ))
+        )
+      }
+    ],
     returnBegin: true,
-    end: /(?={)/,
+    // Quoted attribute values and comments may themselves contain a brace.
+    // End on the header line even when such a brace wasn't a block opener.
+    end: /(?={)|$/,
     contains: [
+      hljs.C_LINE_COMMENT_MODE,
+      hljs.C_BLOCK_COMMENT_MODE,
       SELECTOR(/\./, 'selector-class'),
       SELECTOR(/#/, 'selector-id'),
       {
