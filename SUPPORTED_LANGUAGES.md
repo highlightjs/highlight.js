@@ -15,7 +15,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Access logs             | accesslog              |         |
 | ActionScript            | actionscript, as       |         |
 | Ada                     | ada                    |         |
-| Agent Script            | agentscript, agent     | [highlightjs-agentscript](https://github.com/dschach/highlightjs-agentscript) |
+| Agent Script            | agentscript, agent-script, aiforce | [highlightjs-agentscript](https://github.com/dschach/highlightjs-agentscript) |
 | Aiken                   | aiken, ak              | [highlightjs-aiken](https://github.com/yHSJ/highlightjs-aiken) |
 | Alan                    | ln                     | [highlightjs-alan](https://github.com/alantech/highlightjs-alan) |
 | Alan IF                 | alan, i                | [highlightjs-alan](https://github.com/highlightjs/highlightjs-alan) |
