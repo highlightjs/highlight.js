@@ -1,0 +1,19 @@
+<span class="hljs-comment">//! doc comment</span>
+<span class="hljs-comment">// line comment</span>
+<span class="hljs-comment">/* block
+   comment */</span>
+
+<span class="hljs-meta">@constant_time</span>
+<span class="hljs-meta">@secret</span>
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">handle</span><span class="hljs-punctuation">(</span>req<span class="hljs-punctuation">:</span> <span class="hljs-title class_">Request</span><span class="hljs-punctuation">)</span> <span class="hljs-operator">-&gt;</span> <span class="hljs-title class_">Response</span> <span class="hljs-operator">!</span><span class="hljs-punctuation">{</span><span class="hljs-title class_">IO</span><span class="hljs-punctuation">,</span> <span class="hljs-title class_">Net</span><span class="hljs-punctuation">}</span> <span class="hljs-punctuation">{</span>
+	<span class="hljs-keyword">val</span> text <span class="hljs-operator">=</span> <span class="hljs-string">f&quot;got <span class="hljs-subst">{req.path}</span> in <span class="hljs-subst">{elapsed_ms}</span>ms&quot;</span>
+	<span class="hljs-keyword">val</span> raw <span class="hljs-operator">=</span> <span class="hljs-string">r#&quot;C:<span class="hljs-subst">\t</span>emp<span class="hljs-subst">\f</span>id<span class="hljs-subst">\#</span>&quot;#</span>
+	<span class="hljs-keyword">val</span> plain <span class="hljs-operator">=</span> <span class="hljs-string">&quot;escapes: \n \x41&quot;</span>
+	<span class="hljs-keyword">val</span> ch <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;x&#x27;</span>
+	<span class="hljs-keyword">val</span> n <span class="hljs-operator">=</span> <span class="hljs-number">0xFF</span> <span class="hljs-operator">+</span> <span class="hljs-number">0b1010</span> <span class="hljs-operator">+</span> <span class="hljs-number">1_000</span> <span class="hljs-operator">+</span> <span class="hljs-number">3.14e2</span>
+
+	<span class="hljs-keyword">if</span> req<span class="hljs-punctuation">.</span>method <span class="hljs-operator">==</span> <span class="hljs-string">&quot;GET&quot;</span> <span class="hljs-operator">&amp;&amp;</span> req<span class="hljs-punctuation">.</span>path <span class="hljs-operator">!=</span> <span class="hljs-string">&quot;&quot;</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-keyword">return</span> <span class="hljs-title class_">Response</span> <span class="hljs-punctuation">{</span> status<span class="hljs-punctuation">:</span> <span class="hljs-title class_">Ok</span><span class="hljs-punctuation">,</span> body<span class="hljs-punctuation">:</span> text <span class="hljs-punctuation">}</span>
+	<span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>

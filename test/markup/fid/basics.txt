@@ -1,0 +1,19 @@
+//! doc comment
+// line comment
+/* block
+   comment */
+
+@constant_time
+@secret
+
+pub fn handle(req: Request) -> Response !{IO, Net} {
+	val text = f"got {req.path} in {elapsed_ms}ms"
+	val raw = r#"C:\temp\fid\#"#
+	val plain = "escapes: \n \x41"
+	val ch = 'x'
+	val n = 0xFF + 0b1010 + 1_000 + 3.14e2
+
+	if req.method == "GET" && req.path != "" {
+		return Response { status: Ok, body: text }
+	}
+}
