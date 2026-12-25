@@ -96,6 +96,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Excel                   | excel, xls, xlsx       |         |
 | Extempore               | extempore, xtlang, xtm | [highlightjs-xtlang](https://github.com/highlightjs/highlightjs-xtlang) |
 | F#                      | fsharp, fs, f#                   |         |
+| Fid                     | fid, fides, fid-lang    | [highlightjs-fid](https://github.com/pledgeandgrow/highlightjs-fid) |
 | FIX                     | fix                    |         |
 | Flix                    | flix                   | [highlightjs-flix](https://github.com/flix/highlightjs-flix) |
 | Fortran                 | fortran, f90, f95      |         |
