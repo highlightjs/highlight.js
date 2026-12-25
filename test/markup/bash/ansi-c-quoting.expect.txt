@@ -1,0 +1,19 @@
+<span class="hljs-built_in">echo</span> <span class="hljs-string">$&#x27;It\&#x27;s ready!&#x27;</span>
+<span class="hljs-keyword">if</span> [ <span class="hljs-attr">-f</span> config.txt ]; <span class="hljs-keyword">then</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Starting server&quot;</span>
+<span class="hljs-keyword">fi</span>
+delim=<span class="hljs-string">$&#x27;\&#x27;&#x27;</span>
+<span class="hljs-comment"># Next line comment</span>
+path=<span class="hljs-string">$&#x27;C:\\&#x27;</span>
+empty=<span class="hljs-string">$&#x27;&#x27;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;foo\&#x27;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;inside double: $&#x27;It\&#x27;s&#x27;&quot;</span>
+x=$(<span class="hljs-built_in">printf</span> <span class="hljs-string">$&#x27;don\&#x27;t\n&#x27;</span>)
+n=<span class="hljs-string">&quot;<span class="hljs-subst">$(grep -c &#x27;foo$&#x27; list.txt)</span>&quot;</span>
+<span class="hljs-keyword">if</span> [ <span class="hljs-variable">$n</span> <span class="hljs-attr">-gt</span> 0 ]; <span class="hljs-keyword">then</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;found&quot;</span>
+<span class="hljs-keyword">fi</span>
+<span class="hljs-built_in">echo</span> \$<span class="hljs-string">&#x27;foo\&#x27;</span>
+<span class="hljs-built_in">echo</span> \\<span class="hljs-string">$&#x27;It\&#x27;s&#x27;</span>
+<span class="hljs-built_in">echo</span> $$<span class="hljs-string">&#x27;foo\&#x27;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;after all&quot;</span>
