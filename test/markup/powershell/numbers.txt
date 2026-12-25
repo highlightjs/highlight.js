@@ -1,0 +1,8 @@
+$a = 100, 1.5, 1e3, 1.5e-3
+$b = 0xFF, 0x80070005, 0b1010
+$c = 1kb, 100MB, 1.5GB, 2tb, 1pb
+$d = 100L, 100uL, 100us, 100uy, 100y, 100s, 100u, 100n, 1.5d
+$e = 100Lgb, 1.30Dmb, 0x12Lpb
+if ($file.Length -gt 10MB) { 1..10 }
+$list[0].Count + $x1
+7zip 2nd
