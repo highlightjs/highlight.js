@@ -475,6 +475,17 @@ export default function(hljs) {
     COMMENT
   ];
 
+  // PEP 695 type parameter lists, e.g. the `[T]` in `def f[T](...)`,
+  // `class C[T](Base)` and `type A[T] = ...`. One level of nested brackets
+  // is handled; anything deeper degrades to the previous behavior instead
+  // of mis-matching.
+  const TYPE_PARAM_LIST = regex.concat(
+    /[ \t]*/,
+    /\[/,
+    /(?:[^\[\]]|\[[^\[\]]*\])*/,
+    /\]/
+  );
+
   return {
     name: 'Python',
     aliases: [
@@ -500,6 +511,19 @@ export default function(hljs) {
         relevance: 0
       },
       { match: /\bor\b/, scope: "keyword" },
+      {
+        // PEP 695 type alias statement: `type Name[T] = ...` — `type` is a
+        // keyword here, while `type(x)` calls stay built_in.
+        match: [
+          /\btype/, /\s+/,
+          IDENT_RE,
+          regex.optional(TYPE_PARAM_LIST),
+          regex.lookahead(/[ \t]*=/)
+        ],
+        scope: {
+          1: "keyword"
+        }
+      },
       {
         // Only enter import mode for `from` followed by a module and `import`.
         // Leave `yield from` and `raise ... from` in expression mode.
@@ -538,6 +562,7 @@ export default function(hljs) {
         match: [
           /\bdef/, /\s+/,
           IDENT_RE,
+          regex.optional(TYPE_PARAM_LIST)
         ],
         scope: {
           1: "keyword",
@@ -550,21 +575,23 @@ export default function(hljs) {
           {
             match: [
               /\bclass/, /\s+/,
-              IDENT_RE, /\s*/,
+              IDENT_RE,
+              regex.optional(TYPE_PARAM_LIST), /\s*/,
               /\(\s*/, IDENT_RE,/\s*\)/
             ],
           },
           {
             match: [
               /\bclass/, /\s+/,
-              IDENT_RE
+              IDENT_RE,
+              regex.optional(TYPE_PARAM_LIST)
             ],
           }
         ],
         scope: {
           1: "keyword",
           3: "title.class",
-          6: "title.class.inherited",
+          7: "title.class.inherited",
         }
       },
       {
