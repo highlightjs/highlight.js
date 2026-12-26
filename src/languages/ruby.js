@@ -244,6 +244,23 @@ export default function(hljs) {
     }
   ];
 
+  // After these keywords a `/` can only start a regexp literal, never a
+  // division, e.g. `when /^#/`, `if /x/ =~ s`, `return /y/`.
+  const REGEXP_KEYWORDS = [
+    "and",
+    "elsif",
+    "if",
+    "in",
+    "not",
+    "or",
+    "return",
+    "then",
+    "unless",
+    "until",
+    "when",
+    "while"
+  ];
+
   const REGEXP = {
     scope: 'regexp',
     contains: REGEXP_CONTAINS,
@@ -392,8 +409,11 @@ export default function(hljs) {
     },
     BLOCK_PARAMS,
     { // regexp container
-      begin: '(' + hljs.RE_STARTERS_RE + '|unless)\\s*',
-      keywords: 'unless',
+      begin: regex.concat(
+        regex.either(hljs.RE_STARTERS_RE, regex.concat(/\b/, regex.either(...REGEXP_KEYWORDS), /\b/)),
+        /\s*/
+      ),
+      keywords: { keyword: REGEXP_KEYWORDS },
       contains: [
         {
           scope: 'regexp',

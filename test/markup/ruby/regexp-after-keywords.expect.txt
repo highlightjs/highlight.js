@@ -1,0 +1,22 @@
+<span class="hljs-keyword">case</span> line
+<span class="hljs-keyword">when</span> <span class="hljs-regexp">/^#/</span> <span class="hljs-keyword">then</span> <span class="hljs-symbol">:comment</span>
+<span class="hljs-keyword">when</span> <span class="hljs-regexp">/&#x27;/</span>, <span class="hljs-regexp">/&quot;/</span> <span class="hljs-keyword">then</span> <span class="hljs-symbol">:quote</span>
+<span class="hljs-keyword">when</span> <span class="hljs-regexp">/\d+%/</span> <span class="hljs-keyword">then</span> <span class="hljs-symbol">:percent</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">iis_version</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-regexp">/IIS\/(\d+)/</span> =~ <span class="hljs-variable constant_">ENV</span>[<span class="hljs-string">&quot;SERVER_SOFTWARE&quot;</span>] ? <span class="hljs-variable">$1</span>.to_i : <span class="hljs-literal">nil</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-regexp">/\A\s*\z/</span> =~ text
+  <span class="hljs-symbol">:blank</span>
+<span class="hljs-keyword">elsif</span> <span class="hljs-regexp">/&#x27;/</span> =~ text <span class="hljs-keyword">and</span> <span class="hljs-regexp">/&quot;/</span> =~ text
+  <span class="hljs-symbol">:mixed</span>
+<span class="hljs-keyword">end</span>
+
+warn <span class="hljs-string">&quot;no digits&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-regexp">/\d/</span> =~ input
+line = gets <span class="hljs-keyword">until</span> <span class="hljs-regexp">/^\S/</span> =~ line
+
+<span class="hljs-comment"># a slash after a value is still division</span>
+half = total / <span class="hljs-number">2</span> <span class="hljs-keyword">if</span> total / <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>
+

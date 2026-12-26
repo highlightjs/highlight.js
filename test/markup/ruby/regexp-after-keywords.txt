@@ -1,0 +1,21 @@
+case line
+when /^#/ then :comment
+when /'/, /"/ then :quote
+when /\d+%/ then :percent
+end
+
+def iis_version
+  return /IIS\/(\d+)/ =~ ENV["SERVER_SOFTWARE"] ? $1.to_i : nil
+end
+
+if /\A\s*\z/ =~ text
+  :blank
+elsif /'/ =~ text and /"/ =~ text
+  :mixed
+end
+
+warn "no digits" unless /\d/ =~ input
+line = gets until /^\S/ =~ line
+
+# a slash after a value is still division
+half = total / 2 if total / 2 > 1
