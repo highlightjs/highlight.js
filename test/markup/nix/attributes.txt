@@ -1,0 +1,6 @@
+programs.example.enable = true;
+
+let
+x = 1;
+in
+x == 1
