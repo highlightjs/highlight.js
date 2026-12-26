@@ -19,6 +19,11 @@ export default function(hljs) {
     literal:
       'true false null'
   };
+  // `any text` can be used as a name, and is not searched for keywords
+  const QUOTED_IDENT_RE = /`[^`\r\n]+`/;
+  const QUOTED_IDENT = {
+    begin: QUOTED_IDENT_RE
+  };
   const KEYWORDS_WITH_LABEL = {
     className: 'keyword',
     begin: /\b(break|continue|return|this)\b/,
@@ -166,6 +171,7 @@ export default function(hljs) {
       ),
       hljs.C_LINE_COMMENT_MODE,
       KOTLIN_NESTED_COMMENT,
+      QUOTED_IDENT,
       KEYWORDS_WITH_LABEL,
       LABEL,
       ANNOTATION_USE_SITE,
@@ -181,6 +187,10 @@ export default function(hljs) {
             begin: hljs.UNDERSCORE_IDENT_RE + '\\s*\\(',
             returnBegin: true,
             contains: [ hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.function" }) ]
+          },
+          {
+            scope: 'title.function',
+            begin: QUOTED_IDENT_RE
           },
           {
             className: 'type',

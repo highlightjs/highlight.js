@@ -1,0 +1,4 @@
+<span class="hljs-meta annotation_">@Test</span>
+<span class="hljs-keyword">fun</span> <span class="hljs-title function_">`returns 404 when the user (id = 1) is missing`</span><span class="hljs-params">()</span> {
+    `when`(service.find(<span class="hljs-number">1</span>)).thenReturn(<span class="hljs-literal">null</span>)
+}
