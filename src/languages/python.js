@@ -531,6 +531,20 @@ export default function(hljs) {
           2: "property"
         }
       },
+      {
+        // PEP 695 `type` statement (soft keyword): `type Point[T] = tuple[T, T]`
+        // `type(obj)` and other uses keep the built-in scope.
+        match: regex.concat(
+          /\btype/,
+          regex.lookahead(regex.concat(
+            /[ \t]+/,
+            `(?!(?:${RESERVED_WORDS.join('|')})\\b)`,
+            IDENT_RE,
+            /[ \t]*(?:\[|=(?!=))/
+          ))
+        ),
+        scope: "keyword"
+      },
       STRING,
       COMMENT_TYPE,
       hljs.HASH_COMMENT_MODE,
@@ -543,7 +557,33 @@ export default function(hljs) {
           1: "keyword",
           3: "title.function"
         },
-        contains: [ PARAMS ]
+        // `BRACKETS` consumes a PEP 695 type parameter list (`def f[T](x)`)
+        // so the parameter list after it is still highlighted.
+        contains: [
+          BRACKETS,
+          PARAMS
+        ]
+      },
+      {
+        // PEP 695 generic class: `class Box[T](Base):`
+        match: [
+          /\bclass/, /\s+/,
+          IDENT_RE,
+          /(?=\[)/
+        ],
+        scope: {
+          1: "keyword",
+          3: "title.class"
+        },
+        contains: [
+          BRACKETS,
+          {
+            match: [
+              /\(\s*/, IDENT_RE, /\s*\)/
+            ],
+            scope: { 2: "title.class.inherited" }
+          }
+        ]
       },
       {
         variants: [
