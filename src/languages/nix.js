@@ -259,17 +259,16 @@ export default function(hljs) {
   };
 
   const ATTRS = {
-    beforeMatch: /(^|\{|;)\s*/,
-    begin: new RegExp(`${IDENTIFIER_REGEX}(\\.${IDENTIFIER_REGEX})*\\s*=(?!=)`),
-    returnBegin: true,
-    relevance: 0,
-    contains: [
-      {
-        scope: 'attr',
-        match: new RegExp(`${IDENTIFIER_REGEX}(\\.${IDENTIFIER_REGEX})*(?=\\s*=)`),
-        relevance: 0.2,
-      }
+    match: [
+      /(?:^|[;{])\s*/,
+      regex.concat(
+        IDENTIFIER_REGEX,
+        regex.anyNumberOfTimes(regex.concat(/\./, IDENTIFIER_REGEX)),
+        regex.lookahead(/\s*=(?!=)/)
+      )
     ],
+    scope: { 2: 'attr' },
+    relevance: 0.2,
   };
 
   const NORMAL_ESCAPED_DOLLAR = {

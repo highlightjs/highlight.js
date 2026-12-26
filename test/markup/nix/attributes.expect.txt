@@ -1,0 +1,6 @@
+<span class="hljs-attr">programs.example.enable</span> <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>;
+
+<span class="hljs-keyword">let</span>
+<span class="hljs-attr">x</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+<span class="hljs-keyword">in</span>
+x <span class="hljs-operator">==</span> <span class="hljs-number">1</span>
