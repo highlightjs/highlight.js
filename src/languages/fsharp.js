@@ -397,8 +397,7 @@ export default function(hljs) {
     contains: [
       {
         match: /""/ // escaped "
-      },
-      hljs.BACKSLASH_ESCAPE
+      }
     ]
   };
   // """..."""
@@ -444,7 +443,6 @@ export default function(hljs) {
       {
         match: /""/
       },
-      hljs.BACKSLASH_ESCAPE,
       SUBST
     ]
   };
