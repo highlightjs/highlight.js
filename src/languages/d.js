@@ -72,9 +72,9 @@ export default function(hljs) {
                  + ')[pP][+-]?' + decimal_integer_nosus_re + ')';
 
   const integer_re = '('
-      + decimal_integer_re + '|'
+      + hexadecimal_integer_re + '|'
       + binary_integer_re + '|'
-       + hexadecimal_integer_re
+      + decimal_integer_re
     + ')';
 
   const float_re = '('
@@ -103,7 +103,7 @@ export default function(hljs) {
    */
   const D_INTEGER_MODE = {
     className: 'number',
-    begin: '\\b' + integer_re + '(L|u|U|Lu|LU|uL|UL)?',
+    begin: '\\b' + integer_re + '(Lu|LU|uL|UL|L|u|U)?',
     relevance: 0
   };
 
@@ -114,8 +114,8 @@ export default function(hljs) {
   const D_FLOAT_MODE = {
     className: 'number',
     begin: '\\b('
-        + float_re + '([fF]|L|i|[fF]i|Li)?|'
-        + integer_re + '(i|[fF]i|Li)'
+        + float_re + '([fF]i|Li|[fF]|L|i)?|'
+        + integer_re + '([fF]i|Li|i)'
       + ')',
     relevance: 0
   };
