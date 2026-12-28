@@ -62,7 +62,7 @@ const HighlightJS = function() {
   let SAFE_MODE = true;
   const LANGUAGE_NOT_FOUND = "Could not find the language '{}', did you forget to load/include a language module?";
   /** @type {Language} */
-  const PLAINTEXT_LANGUAGE = { disableAutodetect: true, name: 'Plain text', contains: [] };
+  const PLAINTEXT_LANGUAGE = { name: 'Plain text', contains: [] };
 
   // Global options used when within external APIs. This is modified when
   // calling the `hljs.configure` function.
@@ -241,7 +241,10 @@ const HighlightJS = function() {
         result = _highlight(top.subLanguage, modeBuffer, true, continuations[top.subLanguage]);
         continuations[top.subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       } else {
-        result = highlightAuto(modeBuffer, top.subLanguage.length ? top.subLanguage : null);
+        // TODO: hook for language detector
+        let lang = top.subLanguage.length ? top.subLanguage[0] : null;
+        result = highlight(modeBuffer, {language: lang} )
+        // result = highlightAuto(modeBuffer, top.subLanguage.length ? top.subLanguage : null);
       }
 
       // Counting embedded language score towards the host language may be disabled
@@ -668,61 +671,6 @@ const HighlightJS = function() {
   }
 
   /**
-  Highlighting with language detection. Accepts a string with the code to
-  highlight. Returns an object with the following properties:
-
-  - language (detected language)
-  - relevance (int)
-  - value (an HTML string with highlighting markup)
-  - secondBest (object with the same structure for second-best heuristically
-    detected language, may be absent)
-
-    @param {string} code
-    @param {Array<string>} [languageSubset]
-    @returns {AutoHighlightResult}
-  */
-  function highlightAuto(code, languageSubset) {
-    languageSubset = languageSubset || options.languages || Object.keys(languages);
-    code = code.replace(/\r\n/g,"\n");
-
-    const plaintext = justTextHighlightResult(code);
-
-    const results = languageSubset.filter(getLanguage).filter(autoDetection).map(name =>
-      _highlight(name, code, false)
-    );
-    results.unshift(plaintext); // plaintext is always an option
-
-    const sorted = results.sort((a, b) => {
-      // sort base on relevance
-      if (a.relevance !== b.relevance) return b.relevance - a.relevance;
-
-      // always award the tie to the base language
-      // ie if C++ and Arduino are tied, it's more likely to be C++
-      if (a.language && b.language) {
-        if (getLanguage(a.language).supersetOf === b.language) {
-          return 1;
-        } else if (getLanguage(b.language).supersetOf === a.language) {
-          return -1;
-        }
-      }
-
-      // otherwise say they are equal, which has the effect of sorting on
-      // relevance while preserving the original ordering - which is how ties
-      // have historically been settled, ie the language that comes first always
-      // wins in the case of a tie
-      return 0;
-    });
-
-    const [best, secondBest] = sorted;
-
-    /** @type {AutoHighlightResult} */
-    const result = best;
-    result.secondBest = secondBest;
-
-    return result;
-  }
-
-  /**
    * Builds new class name for block given the language name
    *
    * @param {HTMLElement} element
@@ -746,7 +694,7 @@ const HighlightJS = function() {
     let node = null;
     const language = blockLanguage(element);
 
-    if (shouldNotHighlight(language)) return;
+    if (!language || shouldNotHighlight(language)) return;
 
     fire("before:highlightElement",
       { el: element, language });
@@ -779,7 +727,7 @@ const HighlightJS = function() {
 
     node = element;
     const text = node.textContent;
-    const result = language ? highlight(text, { language, ignoreIllegals: true }) : highlightAuto(text);
+    const result = highlight(text, { language, ignoreIllegals: true });
 
     element.innerHTML = result.value;
     element.dataset.highlighted = "yes";
@@ -790,12 +738,6 @@ const HighlightJS = function() {
       re: result.relevance,
       relevance: result.relevance
     };
-    if (result.secondBest) {
-      element.secondBest = {
-        language: result.secondBest.language,
-        relevance: result.secondBest.relevance
-      };
-    }
 
     fire("after:highlightElement", { el: element, result, text });
   }
@@ -807,18 +749,6 @@ const HighlightJS = function() {
    */
   function configure(userOptions) {
     options = inherit(options, userOptions);
-  }
-
-  // TODO: remove v12, deprecated
-  const initHighlighting = () => {
-    highlightAll();
-    logger.deprecated("10.6.0", "initHighlighting() deprecated.  Use highlightAll() now.");
-  };
-
-  // TODO: remove v12, deprecated
-  function initHighlightingOnLoad() {
-    highlightAll();
-    logger.deprecated("10.6.0", "initHighlightingOnLoad() deprecated.  Use highlightAll() now.");
   }
 
   let wantsHighlight = false;
@@ -923,42 +853,9 @@ const HighlightJS = function() {
   }
 
   /**
-   * Determines if a given language has auto-detection enabled
-   * @param {string} name - name of the language
-   */
-  function autoDetection(name) {
-    const lang = getLanguage(name);
-    return lang && !lang.disableAutodetect;
-  }
-
-  /**
-   * Upgrades the old highlightBlock plugins to the new
-   * highlightElement API
-   * @param {HLJSPlugin} plugin
-   */
-  function upgradePluginAPI(plugin) {
-    // TODO: remove with v12
-    if (plugin["before:highlightBlock"] && !plugin["before:highlightElement"]) {
-      plugin["before:highlightElement"] = (data) => {
-        plugin["before:highlightBlock"](
-          Object.assign({ block: data.el }, data)
-        );
-      };
-    }
-    if (plugin["after:highlightBlock"] && !plugin["after:highlightElement"]) {
-      plugin["after:highlightElement"] = (data) => {
-        plugin["after:highlightBlock"](
-          Object.assign({ block: data.el }, data)
-        );
-      };
-    }
-  }
-
-  /**
    * @param {HLJSPlugin} plugin
    */
   function addPlugin(plugin) {
-    upgradePluginAPI(plugin);
     plugins.push(plugin);
   }
 
@@ -970,6 +867,11 @@ const HighlightJS = function() {
     if (index !== -1) {
       plugins.splice(index, 1);
     }
+  }
+
+  function errorHighlightAuto() {
+    logger.error("highlightAuto has been removed in v12.0.");
+    logger.error("Please use highlight(code) to manually highlight.");
   }
 
   /**
@@ -986,34 +888,18 @@ const HighlightJS = function() {
     });
   }
 
-  /**
-   * DEPRECATED
-   * @param {HighlightedHTMLElement} el
-   */
-  function deprecateHighlightBlock(el) {
-    logger.deprecated("10.7.0", "highlightBlock will be removed entirely in v12.0");
-    logger.deprecated("10.7.0", "Please use highlightElement now.");
-
-    return highlightElement(el);
-  }
-
   /* Interface definition */
   Object.assign(hljs, {
     highlight,
-    highlightAuto,
+    highlightAuto: errorHighlightAuto,
     highlightAll,
     highlightElement,
-    // TODO: Remove with v12 API
-    highlightBlock: deprecateHighlightBlock,
     configure,
-    initHighlighting,
-    initHighlightingOnLoad,
     registerLanguage,
     unregisterLanguage,
     listLanguages,
     getLanguage,
     registerAliases,
-    autoDetection,
     inherit,
     addPlugin,
     removePlugin

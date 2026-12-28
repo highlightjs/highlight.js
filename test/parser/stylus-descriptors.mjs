@@ -10,7 +10,6 @@ export default function() {
   ]) {
     it('keeps Stylus eligible after ' + block, () => {
       strict(block + tail).illegal.should.equal(false);
-      hljs.highlightAuto(block + tail, [ 'css', 'scss', 'less', 'stylus' ]).language.should.equal('stylus');
     });
   }
 
