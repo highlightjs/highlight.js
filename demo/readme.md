@@ -20,9 +20,9 @@ of dying silently.
 
 - Samples: `test/markup/<lang>/default.txt` preferred, else the first
   plain `.txt` in that folder (never `*.expect.txt`), else a "No sample
-  yet." card. The rocq card reads its fixture from `test/markup/coq` —
-  the folder predates the canonical rename; see `SAMPLE_DIR_FALLBACK`
-  in demo.js.
+  yet." card. Fixture folders match canonical grammar names (the former
+  `test/markup/coq` became `test/markup/rocq` with the #4639 migration);
+  aliases never key a path or URL.
 - Themes come from `build/esm/themes/` (compiled CSS shipped inside the
   ESM package tree), discovered via the server's directory listings,
   including nested folders such as `base16/`. Servers without listings

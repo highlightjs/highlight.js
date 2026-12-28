@@ -14,12 +14,6 @@ import { HighlightJS } from "../build/esm/highlight.js";
 
 const hljs = new HighlightJS();
 
-// Fixture-folder divergences from canonical grammar names (sample fetch
-// only; runtime resolution itself goes through the loader catalog, which
-// knows the aliases). The rocq markup fixtures predate the Coq->Rocq
-// rename and still live under the old folder name.
-const SAMPLE_DIR_FALLBACK = { rocq: "coq" };
-
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -75,23 +69,22 @@ async function discoverThemes() {
 }
 
 // Sample lookup order: default.txt -> first plain .txt in the folder
-// (never *.expect.txt) -> "No sample yet." card.
+// (never *.expect.txt) -> "No sample yet." card. Fixture folders match
+// canonical grammar names (#4639 migration); aliases are a runtime-only
+// concern and never key a path or URL.
 async function findSample(name) {
-  const dirs = SAMPLE_DIR_FALLBACK[name] ? [name, SAMPLE_DIR_FALLBACK[name]] : [name];
-  for (const dir of dirs) {
-    const direct = await probeText(`../test/markup/${dir}/default.txt`);
-    if (direct !== null) return direct;
-    // Directory probe: first plain .txt (never *.expect.txt) in the folder.
-    const listing = await probeText(`../test/markup/${dir}/`);
-    if (listing === null) continue;
-    const candidates = listedEntries(listing)
-      .filter((f) => f.endsWith(".txt") && !f.endsWith(".expect.txt")
-        && !f.includes("/") && !f.includes(".."))
-      .sort();
-    if (candidates.length) {
-      const body = await probeText(`../test/markup/${dir}/${candidates[0]}`);
-      if (body !== null) return body;
-    }
+  const direct = await probeText(`../test/markup/${name}/default.txt`);
+  if (direct !== null) return direct;
+  // Directory probe: first plain .txt (never *.expect.txt) in the folder.
+  const listing = await probeText(`../test/markup/${name}/`);
+  if (listing === null) return null;
+  const candidates = listedEntries(listing)
+    .filter((f) => f.endsWith(".txt") && !f.endsWith(".expect.txt")
+      && !f.includes("/") && !f.includes(".."))
+    .sort();
+  if (candidates.length) {
+    const body = await probeText(`../test/markup/${name}/${candidates[0]}`);
+    if (body !== null) return body;
   }
   return null;
 }
