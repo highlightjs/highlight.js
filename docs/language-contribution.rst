@@ -202,6 +202,13 @@ your built ESM dist — that is your regression net. Detection fixtures are a
 thing of the past: v12 deprecated relevance-based auto-detection, so there is
 no ``test/detect`` convention to follow anymore.
 
+The scaffold devDepends on the highlight.js major your tests run against and
+imports the bare core from it (``highlight.js/lib/core`` on v11) to register
+the grammar. Nothing in the shipped artifacts imports the core — the
+devDependency is test-only. Entry-point paths are not guaranteed stable
+across majors: when you move to a new core major, bump the devDep and
+re-verify that import in the same change.
+
 Regex security: core no longer scans third-party grammars automatically —
 run the shared scanner yourself, from a highlight.js checkout::
 
