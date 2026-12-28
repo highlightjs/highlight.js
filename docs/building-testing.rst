@@ -7,21 +7,23 @@ where you plan to execute it: the browser, the Node.js server, etc.
 TLDR
 ----
 
-Often when contributing a pull-request it's sufficient to build and test only
-the Node.js build. Our CI process will guarantee the browser build tests are all
-still green if you don't run them during development.
+Often when contributing a pull-request it's sufficient to build the ESM
+package tree and run the main suite — the DOM-facing suites are part of
+``npm test`` now. Our CI process covers everything else, so nothing needs
+to be run separately during development.
 
 ::
 
-    npm run build
-    npm run test
+    npm run build-esm
+    npm test
 
-The browser library must be built and tested separately:
+The DOM-facing suites (jsdom-based) are part of the main ``npm test`` graph
+and need only the ESM package tree (``npm run build-esm``). For a standalone
+run of just those suites:
 
 ::
 
-    npm run build-browser
-    npm run test-browser
+    npx mocha test/browser
 
 Building
 --------
@@ -32,9 +34,9 @@ dependencies.
 
 The tool is located in ``tools/build.js``. A few useful examples:
 
-* Build for a browser using only common languages::
+* Build for Node.js using only common languages::
 
-    node tools/build.js :common
+    node tools/build.js -t node :common
 
 * Build for node.js including all available languages::
 
@@ -179,7 +181,7 @@ and execute a command to the container to trigger a rebuild:
 
 ::
 
-  docker exec highlight-js node tools/build.js :common
+  docker exec highlight-js node tools/build_esm.js
 
 
 And then reload the page to see changes. When you finish, don't forget to remove the container.

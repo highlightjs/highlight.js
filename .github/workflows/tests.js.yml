@@ -22,11 +22,7 @@ jobs:
         # All 'LTS' and 'Current' versions (https://nodejs.org/en/about/previous-releases)
         # Node 20 EOL 2026-04; jsdom 30+ requires ^22.22.2 || ^24.15.0 || >=26
         node-version: [22.x, 24.x, 26.x]
-        build-how: ["node", "browser", "cdn :common"]
-        include:
-          # unminified browser build once on Current is enough
-          - node-version: 26.x
-            build-how: "browser -n"
+        build-how: ["node", "cdn :common"]
 
     steps:
     - uses: actions/checkout@v7
@@ -40,12 +36,6 @@ jobs:
     - if: contains(matrix.build-how, 'node')
       name: Build ESM package tree
       run: npm run build-esm
-    # normal browser build
-    - if: contains(matrix.build-how, 'browser') || contains(matrix.build-how, 'cdn')
-      name: Test browser/CDN build
-      run: |
-        npm run test-browser
-        node test/builds/browser_build_as_commonjs.js
     # CDN build should be easily importable
     - if: contains(matrix.build-how, 'cdn')
       name: Test that we can import CDN esm build

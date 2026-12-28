@@ -117,14 +117,14 @@ npm run build
 npm run test
 ```
 
-The browser library is built and tested separately:
+The ESM package tree powers the test suites (DOM-facing included) and the developer tool alike:
 
 ```console
-npm run build-browser
-npm run test-browser
+npm run build-esm
+npm test
 ```
 
-There's a developer tool ([tools/developer.html](https://github.com/highlightjs/highlight.js/blob/master/tools/developer.html)) for visually testing and debugging language definitions. It requires a browser build to be present. (ie `npm run build-browser` first)
+There's a developer tool ([tools/developer.html](https://github.com/highlightjs/highlight.js/blob/master/tools/developer.html)) for visually testing and debugging language definitions. It needs the ESM tree served over http: run `npm run build-esm && npm run devtool`, then open http://localhost:8080/tools/developer.html.
 
 For more details, see [Building and Testing](https://highlightjs.readthedocs.io/en/latest/building-testing.html) in our docs.
 

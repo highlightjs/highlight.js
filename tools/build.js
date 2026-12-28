@@ -53,8 +53,8 @@
 //
 //   Builds every target and places the results into a sub-directory based
 //   off of the target name relative to the `build` directory; for example,
-//   "node" with go into `build/node`, "cdn" will go into `build/cdn`,
-//   "browser" will go into `build/browser` and so forth.
+//   "node" with go into `build/node`, "cdn" will go into `build/cdn`
+//   and so forth.
 //
 // All build targets will end up in the `build` directory.
 
@@ -65,7 +65,7 @@ const path = require('path');
 const { clean } = require("./lib/makestuff.js");
 const log = (...args) => console.log(...args);
 
-const TARGETS = ["cdn", "browser", "node"];
+const TARGETS = ["cdn", "node"];
 const dir = {};
 
 commander
@@ -75,8 +75,8 @@ commander
   .option('--no-esm', 'Disable building ESM')
   .option('-t, --target <name>',
     'Build for target '
-    + '[all, browser, cdn, node]',
-    'browser')
+    + '[all, cdn, node]',
+    'node')
   .allowExcessArguments(false)
   .parse(process.argv);
 

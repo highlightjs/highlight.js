@@ -28,8 +28,8 @@ import './regex/index.mjs';
 import './special/index.mjs';
 
 // v12 step 2B: DOM-facing suites joined the main graph — they need only the
-// ESM tree + jsdom, both guaranteed by the CI wiring. The legacy
-// `npm run test-browser` entry still works for standalone runs.
+// ESM tree + jsdom, both guaranteed by the CI wiring. Standalone DOM-only
+// runs: `npx mocha test/browser`.
 import './browser/index.mjs';
 
 hljs.debugMode(); // tests run in debug mode so errors are raised
