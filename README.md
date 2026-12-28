@@ -76,7 +76,7 @@ The bare minimum for using highlight.js on a web page is linking to the
 library along with one of the themes and calling [`highlightAll`][1]:
 
 ```html
-<link rel="stylesheet" href="/path/to/styles/default.min.css">
+<link rel="stylesheet" href="/path/to/themes/default.min.css">
 <script src="/path/to/highlight.min.js"></script>
 <script>hljs.highlightAll();</script>
 ```
@@ -265,7 +265,7 @@ If your build tool processes CSS imports, you can also import the theme directly
 
 ```js
 import hljs from 'highlight.js';
-import 'highlight.js/styles/github.css';
+import 'highlight.js/themes/github.css';
 ```
 
 ### Browser ES6 Modules
