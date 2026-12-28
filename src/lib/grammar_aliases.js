@@ -151,6 +151,7 @@ export default {
   "icl": "clean",
   "inform7": "inform7",
   "ini": "ini",
+  "ino": "arduino",
   "instances": "roboconf",
   "ipython": "python",
   "irb": "ruby",
