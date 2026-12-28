@@ -479,7 +479,7 @@ See our [building documentation][6] for more information.
 Highlight.js works on all modern browsers and currently supported Node.js versions.  You'll need the following software to contribute to the core library:
 
 - Node.js >= 22.x
-- npm >= 6.x
+- npm >= 10.x
 
 ## License
 

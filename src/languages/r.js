@@ -168,7 +168,6 @@ export default function(hljs) {
         match: regex.concat(/(?<![a-zA-Z0-9._])/, NUMBER_TYPES_RE)
       },
 
-      // Operators/punctuation when they're not directly followed by numbers
       {
         // Scope the most common assignment form.
         scope: { 3: 'operator' },
