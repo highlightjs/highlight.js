@@ -142,7 +142,7 @@ export default function(hljs) {
 
   // https://docs.python.org/3/library/typing.html
   // TODO: Could these be supplemented by a CamelCase matcher in certain
-  // contexts, leaving these remaining only for relevance hinting?
+  // contexts?
   const TYPES = [
     "Any",
     "Callable",
@@ -221,7 +221,6 @@ export default function(hljs) {
 
   const LITERAL_BRACKET = {
     begin: /\{\{/,
-    relevance: 0
   };
 
   // a backslash never escapes `{` in f-strings and t-strings: in `rf"\{x}"`
@@ -247,7 +246,6 @@ export default function(hljs) {
           hljs.BACKSLASH_ESCAPE,
           PROMPT
         ],
-        relevance: 10
       },
       {
         begin: /([uU]|[bB]|[rR]|[bB][rR]|[rR][bB])?"""/,
@@ -256,7 +254,6 @@ export default function(hljs) {
           hljs.BACKSLASH_ESCAPE,
           PROMPT
         ],
-        relevance: 10
       },
       {
         begin: /[fFtT]'''/,
@@ -303,12 +300,10 @@ export default function(hljs) {
       {
         begin: /([uU]|[rR])'/,
         end: /'/,
-        relevance: 10
       },
       {
         begin: /([uU]|[rR])"/,
         end: /"/,
-        relevance: 10
       },
       {
         begin: /([bB]|[bB][rR]|[rR][bB])'/,
@@ -372,7 +367,6 @@ export default function(hljs) {
   const lookahead = `\\b|${RESERVED_WORDS.join('|')}`;
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       // exponentfloat, pointfloat
       // https://docs.python.org/3.9/reference/lexical_analysis.html#floating-point-literals
@@ -496,8 +490,7 @@ export default function(hljs) {
       {
         // eat "if" prior to string so that it won't accidentally be
         // labeled as an f-string
-        beginKeywords: "if",
-        relevance: 0
+        beginKeywords: "if"
       },
       { match: /\bor\b/, scope: "keyword" },
       {

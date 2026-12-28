@@ -24,7 +24,6 @@ export default function(hljs) {
 
   const WHITESPACE = {
     match: /\s+/,
-    relevance: 0
   };
   // https://docs.swift.org/swift-book/ReferenceManual/LexicalStructure.html#ID411
   const BLOCK_COMMENT = hljs.COMMENT(
@@ -56,7 +55,7 @@ export default function(hljs) {
   };
   const PLAIN_KEYWORDS = Swift.keywords
     .filter(kw => typeof kw === 'string')
-    .concat([ "_|0" ]); // seems common, so 0 relevance
+    .concat([ "_" ]);
   const REGEX_KEYWORDS = Swift.keywords
     .filter(kw => typeof kw !== 'string') // find regex
     .concat(Swift.keywordTypes)
@@ -92,11 +91,9 @@ export default function(hljs) {
   const OPERATOR_GUARD = {
     // Prevent -> from being highlighting as an operator.
     match: /->/,
-    relevance: 0
   };
   const OPERATOR = {
     className: 'operator',
-    relevance: 0,
     variants: [
       { match: Swift.operator },
       {
@@ -117,7 +114,6 @@ export default function(hljs) {
   const hexDigits = '([0-9a-fA-F]_*)+';
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       // decimal floating-point-literal (subsumes decimal-literal)
       { match: `\\b(${decimalDigits})(\\.(${decimalDigits}))?` + `([eE][+-]?(${decimalDigits}))?\\b` },
@@ -184,7 +180,6 @@ export default function(hljs) {
     {
       begin: /\[/,
       end: /\]/,
-      relevance: 0,
       contains: [ hljs.BACKSLASH_ESCAPE ]
     }
   ];
@@ -276,28 +271,23 @@ export default function(hljs) {
   // https://docs.swift.org/swift-book/ReferenceManual/Types.html
   const TYPE = {
     match: lookahead(/\b[A-Z]/),
-    relevance: 0,
     contains: [
-      { // Common Apple frameworks, for relevance boost
+      { // Common Apple frameworks
         className: 'type',
         match: concat(/(AV|CA|CF|CG|CI|CL|CM|CN|CT|MK|MP|MTK|MTL|NS|SCN|SK|UI|WK|XC)/, Swift.identifierCharacter, '+')
       },
       { // Type identifier
         className: 'type',
         match: Swift.typeIdentifier,
-        relevance: 0
       },
       { // Optional type
         match: /[?!]+/,
-        relevance: 0
       },
       { // Variadic parameter
         match: /\.\.\./,
-        relevance: 0
       },
       { // Protocol composition
         match: concat(/\s+&\s+/, lookahead(Swift.typeIdentifier)),
-        relevance: 0
       }
     ]
   };
@@ -320,13 +310,11 @@ export default function(hljs) {
   const TUPLE_ELEMENT_NAME = {
     match: concat(Swift.identifier, /\s*:/),
     keywords: "_|0",
-    relevance: 0
   };
   // Matches tuples as well as the parameter list of a function type.
   const TUPLE = {
     begin: /\(/,
     end: /\)/,
-    relevance: 0,
     keywords: KEYWORDS,
     contains: [
       'self',
@@ -359,7 +347,6 @@ export default function(hljs) {
       lookahead(concat(Swift.identifier, /\s+/, Swift.identifier, /\s*:/))
     ),
     end: /:/,
-    relevance: 0,
     contains: [
       {
         className: 'keyword',
@@ -515,7 +502,6 @@ export default function(hljs) {
           },
           ...KEYWORD_MODES,
         ],
-        relevance: 0,
       },
     ]
   };
@@ -604,7 +590,6 @@ export default function(hljs) {
         beginKeywords: 'import',
         end: /$/,
         contains: [ ...COMMENTS ],
-        relevance: 0
       },
       REGEXP,
       ...KEYWORD_MODES,

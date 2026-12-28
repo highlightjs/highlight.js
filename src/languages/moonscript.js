@@ -32,7 +32,6 @@ export default function(hljs) {
     hljs.inherit(hljs.C_NUMBER_MODE,
       { starts: {
         end: '(\\s*/)?',
-        relevance: 0
       } }), // a number tries to eat the following slash to prevent treating it as a regexp
     {
       className: 'string',
@@ -58,7 +57,7 @@ export default function(hljs) {
     },
     { 
       scope: "variable",
-      begin: '@' + hljs.IDENT_RE // relevance booster on par with CoffeeScript
+      begin: '@' + hljs.IDENT_RE
     },
     { begin: hljs.IDENT_RE + '\\\\' + hljs.IDENT_RE // inst\method
     }
@@ -102,7 +101,6 @@ export default function(hljs) {
       },
       {
         begin: /[\(,:=]\s*/, // anonymous function start
-        relevance: 0,
         contains: [
           {
             begin: POSSIBLE_PARAMS_RE,

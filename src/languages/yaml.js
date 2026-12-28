@@ -109,21 +109,18 @@ export default function(hljs) {
 
   const SINGLE_QUOTE_STRING = {
     className: 'string',
-    relevance: 0,
     begin: /'/,
     end: /'/,
     contains: [
       {
         match: /''/,
         scope: 'char.escape',
-        relevance: 0
       }
     ]
   };
 
   const STRING = {
     className: 'string',
-    relevance: 0,
     variants: [
       {
         begin: /"/,
@@ -146,7 +143,6 @@ export default function(hljs) {
       contains: [
         {
           begin: /''/,
-          relevance: 0
         }
       ]
     },
@@ -171,21 +167,18 @@ export default function(hljs) {
     endsWithParent: true,
     excludeEnd: true,
     keywords: LITERALS,
-    relevance: 0
   };
   const OBJECT = {
     begin: /\{/,
     end: /\}/,
     contains: [ VALUE_CONTAINER ],
     illegal: '\\n',
-    relevance: 0
   };
   const ARRAY = {
     begin: '\\[',
     end: '\\]',
     contains: [ VALUE_CONTAINER ],
     illegal: '\\n',
-    relevance: 0
   };
 
   const MODES = [
@@ -193,7 +186,6 @@ export default function(hljs) {
     {
       className: 'meta',
       begin: '^---\\s*$',
-      relevance: 10
     },
     { // multi line string
       // WHY: blank-line pieces stay non-capturing so \2 is the indent
@@ -220,7 +212,6 @@ export default function(hljs) {
       subLanguage: 'ruby',
       excludeBegin: true,
       excludeEnd: true,
-      relevance: 0
     },
     { // named tags
       className: 'type',
@@ -252,7 +243,6 @@ export default function(hljs) {
     { // array listing
       className: 'bullet',
       begin: '-(?=[ ]|$)',
-      relevance: 0
     },
     hljs.HASH_COMMENT_MODE,
     {
@@ -265,7 +255,6 @@ export default function(hljs) {
     {
       className: 'number',
       begin: hljs.C_NUMBER_RE + '\\b',
-      relevance: 0
     },
     OBJECT,
     ARRAY,

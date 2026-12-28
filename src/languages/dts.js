@@ -31,7 +31,6 @@ export default function(hljs) {
       { begin: '\\b(\\d+(\\.\\d*)?|\\.\\d+)(u|U|l|L|ul|UL|f|F)' },
       { begin: hljs.C_NUMBER_RE }
     ],
-    relevance: 0
   };
 
   const PREPROCESSOR = {
@@ -42,7 +41,6 @@ export default function(hljs) {
     contains: [
       {
         begin: /\\\n/,
-        relevance: 0
       },
       {
         beginKeywords: 'include',
@@ -81,7 +79,6 @@ export default function(hljs) {
 
   const CELL_PROPERTY = {
     className: 'params',
-    relevance: 0,
     begin: '<',
     end: '>',
     contains: [
@@ -93,24 +90,20 @@ export default function(hljs) {
   const NODE = {
     className: 'title.class',
     begin: /[a-zA-Z_][a-zA-Z\d_@-]*(?=\s\{)/,
-    relevance: 0.2
   };
 
   const ROOT_NODE = {
     className: 'title.class',
     begin: /^\/(?=\s*\{)/,
-    relevance: 10
   };
 
   // TODO: `attribute` might be the right scope here, unsure
   // I'm not sure if all these key names have semantic meaning or not
   const ATTR_NO_VALUE = {
     match: /[a-z][a-z-,]+(?=;)/,
-    relevance: 0,
     scope: "attr"
   };
   const ATTR = {
-    relevance: 0,
     match: [
       /[a-z][a-z-,]+/,
       /\s*/,
@@ -124,7 +117,6 @@ export default function(hljs) {
 
   const PUNC = {
     scope: "punctuation",
-    relevance: 0,
     // `};` combined is just to avoid tons of useless punctuation nodes
     match: /\};|[;{}]/
   };

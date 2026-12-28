@@ -1,5 +1,5 @@
 /*
-Syntax highlighting with language autodetection.
+Syntax highlighting.
 https://highlightjs.org/
 */
 
@@ -30,7 +30,6 @@ import HTMLInjectionError from "./lib/html_injection_error.js";
 @typedef {import('highlight.js/private').KeywordData} KeywordData
 @typedef {import('highlight.js/private').EnhancedMatch} EnhancedMatch
 @typedef {import('highlight.js/private').AnnotatedError} AnnotatedError
-@typedef {import('highlight.js').AutoHighlightResult} AutoHighlightResult
 @typedef {import('highlight.js').HighlightAllOptions} HighlightAllOptions
 @typedef {import('highlight.js').HighlightOptions} HighlightOptions
 @typedef {import('highlight.js').HighlightResult} HighlightResult
@@ -40,7 +39,6 @@ import HTMLInjectionError from "./lib/html_injection_error.js";
 const escape = utils.escapeHTML;
 const inherit = utils.inherit;
 const NO_MATCH = Symbol("nomatch");
-const MAX_KEYWORD_HITS = 7;
 
 /**
  * @param {any} hljs - object that is extended (legacy)
@@ -74,7 +72,6 @@ const HighlightJS = function() {
     languageDetectRe: /\blang(?:uage)?-([\w-]+)\b/i,
     classPrefix: 'hljs-',
     cssSelector: 'pre code',
-    languages: null,
     // beta configuration options, subject to change, welcome to discuss
     // https://github.com/highlightjs/highlight.js/issues/1086
     __emitter: TokenTreeEmitter
@@ -128,7 +125,6 @@ const HighlightJS = function() {
    *
    * @returns {HighlightResult} Result - an object that represents the result
    * @property {string} language - the language name
-   * @property {number} relevance - the relevance score
    * @property {string} value - the highlighted HTML code
    * @property {string} code - the original raw code
    * @property {CompiledMode[]} top - mode stack (continuation)
@@ -176,18 +172,6 @@ const HighlightJS = function() {
     * @returns {HighlightResult} - result of the highlight operation
    */
   function _highlight(languageName, codeToHighlight, ignoreIllegals, continuation) {
-    const keywordHits = Object.create(null);
-
-    /**
-     * Return keyword data if a match is a keyword
-     * @param {CompiledMode} mode - current mode
-     * @param {string} matchText - the textual match
-     * @returns {KeywordData | false}
-     */
-    function keywordData(mode, matchText) {
-      return mode.keywords[matchText];
-    }
-
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
@@ -202,22 +186,13 @@ const HighlightJS = function() {
       while (match) {
         buf += modeBuffer.substring(lastIndex, match.index);
         const word = language.case_insensitive ? match[0].toLowerCase() : match[0];
-        const data = keywordData(top, word);
-        if (data) {
-          const [kind, keywordRelevance] = data;
+        const scope = top.keywords[word];
+        if (scope) {
           emitter.addText(buf);
           buf = "";
 
-          keywordHits[word] = (keywordHits[word] || 0) + 1;
-          if (keywordHits[word] <= MAX_KEYWORD_HITS) relevance += keywordRelevance;
-          if (kind.startsWith("_")) {
-            // _ implied for relevance only, do not highlight
-            // by applying a class name
-            buf += match[0];
-          } else {
-            const cssClass = language.scopeAliases[kind] || kind;
-            emitKeyword(match[0], cssClass);
-          }
+          const finalScope = language.scopeAliases[scope] || scope;
+          emitKeyword(match[0], finalScope);
         } else {
           buf += match[0];
         }
@@ -243,17 +218,10 @@ const HighlightJS = function() {
       } else {
         // TODO: hook for language detector
         let lang = top.subLanguage.length ? top.subLanguage[0] : null;
-        result = highlight(modeBuffer, {language: lang} )
+        result = highlight(modeBuffer, {language: lang} );
         // result = highlightAuto(modeBuffer, top.subLanguage.length ? top.subLanguage : null);
       }
 
-      // Counting embedded language score towards the host language may be disabled
-      // with zeroing the containing mode relevance. Use case in point is Markdown that
-      // allows XML everywhere and makes every XML snippet to have a much larger Markdown
-      // score.
-      if (top.relevance > 0) {
-        relevance += result.relevance;
-      }
       emitter.__addSublanguage(result._emitter, result.language);
     }
 
@@ -446,9 +414,6 @@ const HighlightJS = function() {
         if (top.scope) {
           emitter.closeNode();
         }
-        if (!top.skip && !top.subLanguage) {
-          relevance += top.relevance;
-        }
         modeStack.pop();
         top = modeStack[modeStack.length - 1];
       }
@@ -574,7 +539,6 @@ const HighlightJS = function() {
     const emitter = new options.__emitter(options);
     processContinuations();
     let modeBuffer = '';
-    let relevance = 0;
     let index = 0;
     let iterations = 0;
     let resumeScanAtSamePosition = false;
@@ -614,7 +578,6 @@ const HighlightJS = function() {
       return {
         language: languageName,
         value: result,
-        relevance,
         illegal: false,
         _emitter: emitter,
         _top: modeStack
@@ -625,7 +588,6 @@ const HighlightJS = function() {
           language: languageName,
           value: escape(codeToHighlight),
           illegal: true,
-          relevance: 0,
           _illegalBy: {
             message: err.message,
             index,
@@ -640,7 +602,6 @@ const HighlightJS = function() {
           language: languageName,
           value: escape(codeToHighlight),
           illegal: false,
-          relevance: 0,
           errorRaised: err,
           _emitter: emitter,
           _top: modeStack
@@ -649,25 +610,6 @@ const HighlightJS = function() {
         throw err;
       }
     }
-  }
-
-  /**
-   * returns a valid highlight result, without actually doing any actual work,
-   * auto highlight starts with this and it's possible for small snippets that
-   * auto-detection may not find a better match
-   * @param {string} code
-   * @returns {HighlightResult}
-   */
-  function justTextHighlightResult(code) {
-    const result = {
-      value: escape(code),
-      illegal: false,
-      relevance: 0,
-      _top: [PLAINTEXT_LANGUAGE],
-      _emitter: new options.__emitter(options)
-    };
-    result._emitter.addText(code);
-    return result;
   }
 
   /**
@@ -733,10 +675,7 @@ const HighlightJS = function() {
     element.dataset.highlighted = "yes";
     updateClassName(element, language, result.language);
     element.result = {
-      language: result.language,
-      // TODO: remove with version 11.0
-      re: result.relevance,
-      relevance: result.relevance
+      language: result.language
     };
 
     fire("after:highlightElement", { el: element, result, text });
@@ -869,11 +808,6 @@ const HighlightJS = function() {
     }
   }
 
-  function errorHighlightAuto() {
-    logger.error("highlightAuto has been removed in v12.0.");
-    logger.error("Please use highlight(code) to manually highlight.");
-  }
-
   /**
    *
    * @param {PluginEvent} event
@@ -891,7 +825,6 @@ const HighlightJS = function() {
   /* Interface definition */
   Object.assign(hljs, {
     highlight,
-    highlightAuto: errorHighlightAuto,
     highlightAll,
     highlightElement,
     configure,

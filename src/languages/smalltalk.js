@@ -33,11 +33,9 @@ export default function(hljs) {
       {
         className: 'type',
         begin: '\\b[A-Z][A-Za-z0-9_]*',
-        relevance: 0
       },
       {
         begin: VAR_IDENT_RE + ':',
-        relevance: 0
       },
       hljs.C_NUMBER_MODE,
       SYMBOL,

@@ -247,7 +247,6 @@ export default function(hljs) {
           // the name alone is not a useful signal -- keep the prelude at
           // relevance 0 so the at-rule scores once (the keyword), matching the
           // other at-rules and not skewing auto-detection
-          relevance: 0,
           contains: [
             hljs.C_LINE_COMMENT_MODE,
             hljs.C_BLOCK_COMMENT_MODE,

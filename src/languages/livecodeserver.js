@@ -14,7 +14,6 @@ export default function(hljs) {
       { begin: '\\b([gtps][A-Z]{1}[a-zA-Z0-9]*)(\\[.+\\])?(?:\\s*?)' },
       { begin: '\\$_[A-Z]+' }
     ],
-    relevance: 0
   };
   const COMMENT_MODES = [
     hljs.C_BLOCK_COMMENT_MODE,
@@ -138,7 +137,6 @@ export default function(hljs) {
           TITLE2,
           TITLE1
         ],
-        relevance: 0
       },
       {
         beginKeywords: 'command on',
@@ -158,7 +156,6 @@ export default function(hljs) {
         variants: [
           {
             begin: '<\\?(rev|lc|livecode)',
-            relevance: 10
           },
           { begin: '<\\?' },
           { begin: '\\?>' }

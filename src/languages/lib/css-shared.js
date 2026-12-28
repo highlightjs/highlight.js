@@ -130,7 +130,6 @@ export const MODES = (hljs) => {
     // (v11) and no callback. relevance 0 so idents do not affect autodetection.
     CSS_IDENTIFIER: {
       match: /[a-zA-Z_][a-zA-Z0-9_-]*|--[0-9][a-zA-Z0-9_-]*/,
-      relevance: 0
     },
     CSS_VARIABLE: {
       // A dashed identifier can start with another hyphen or a digit after '--'.

@@ -31,7 +31,6 @@ export default function(hljs) {
 
   const NUMBERS = {
     scope: 'number',
-    relevance: 0,
     variants: [
       { begin: /([+-]+)?[\d]+_[\d_]+/, 'on:begin': VALUE_BOUNDARY_CALLBACK },
       { begin: hljs.NUMBER_RE, 'on:begin': VALUE_BOUNDARY_CALLBACK }
@@ -66,12 +65,10 @@ export default function(hljs) {
       {
         begin: "'''",
         end: "'''",
-        relevance: 10
       },
       {
         begin: '"""',
         end: '"""',
-        relevance: 10
       },
       {
         begin: '"',
@@ -94,7 +91,6 @@ export default function(hljs) {
       NUMBERS,
       'self'
     ],
-    relevance: 0
   };
 
   const BARE_KEY = /[A-Za-z0-9_-]+/;

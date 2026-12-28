@@ -306,7 +306,6 @@ export default function(hljs) {
       { begin: '\\b(0[oO][0-7]+)' },
       { begin: hljs.C_NUMBER_RE }
     ],
-    relevance: 0
   };
   const SUBST = {
     className: 'subst',
@@ -350,7 +349,6 @@ export default function(hljs) {
       NUMBER,
       { // object attr container
         begin: /[{,]\s*/,
-        relevance: 0,
         contains: [
           {
             scope: "attr",

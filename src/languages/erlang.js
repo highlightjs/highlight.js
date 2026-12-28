@@ -22,25 +22,21 @@ export default function(hljs) {
   const NUMBER = {
     className: 'number',
     begin: '\\b(\\d+(_\\d+)*#[a-fA-F0-9]+(_[a-fA-F0-9]+)*|\\d+(_\\d+)*(\\.\\d+(_\\d+)*)?([eE][-+]?\\d+)?)',
-    relevance: 0
   };
   const NAMED_FUN = { begin: 'fun\\s+' + BASIC_ATOM_RE + '/\\d+' };
   const FUNCTION_CALL = {
     begin: FUNCTION_NAME_RE + '\\(',
     end: '\\)',
     returnBegin: true,
-    relevance: 0,
     contains: [
       {
         begin: FUNCTION_NAME_RE,
-        relevance: 0
       },
       {
         begin: '\\(',
         end: '\\)',
         endsWithParent: true,
         returnEnd: true,
-        relevance: 0
         // "contains" defined later
       }
     ]
@@ -48,30 +44,24 @@ export default function(hljs) {
   const TUPLE = {
     begin: /\{/,
     end: /\}/,
-    relevance: 0
     // "contains" defined later
   };
   const VAR1 = {
     begin: '\\b_([A-Z][A-Za-z0-9_]*)?',
-    relevance: 0
   };
   const VAR2 = {
     begin: '[A-Z][a-zA-Z0-9_]*',
-    relevance: 0
   };
   const RECORD_ACCESS = {
     begin: '#' + hljs.UNDERSCORE_IDENT_RE,
-    relevance: 0,
     returnBegin: true,
     contains: [
       {
         begin: '#' + hljs.UNDERSCORE_IDENT_RE,
-        relevance: 0
       },
       {
         begin: /\{/,
         end: /\}/,
-        relevance: 0
         // "contains" defined later
       }
     ]
@@ -203,7 +193,6 @@ export default function(hljs) {
       {
         begin: '^-',
         end: '\\.',
-        relevance: 0,
         excludeEnd: true,
         returnBegin: true,
         keywords: {
@@ -225,8 +214,7 @@ export default function(hljs) {
       VAR1,
       VAR2,
       TUPLE,
-      CHAR_LITERAL,
-      { begin: /\.$/ } // relevance booster
+      CHAR_LITERAL
     ]
   };
 }

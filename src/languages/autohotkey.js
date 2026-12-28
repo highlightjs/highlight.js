@@ -21,7 +21,7 @@ export default function(hljs) {
     contains: [
       BACKTICK_ESCAPE,
       hljs.inherit(hljs.QUOTE_STRING_MODE, { contains: [ BACKTICK_ESCAPE ] }),
-      hljs.COMMENT(';', '$', { relevance: 0 }),
+      hljs.COMMENT(';', '$'),
       hljs.C_BLOCK_COMMENT_MODE,
       hljs.NUMBER_MODE,
       {
@@ -47,7 +47,6 @@ export default function(hljs) {
             begin: '^[^\\n";]+:(?!=)',
             // zero relevance as it catches a lot of things
             // followed by a single ':' in many languages
-            relevance: 0
           }
         ]
       },
@@ -55,15 +54,11 @@ export default function(hljs) {
         scope: 'meta.preprocessor',
         begin: '^\\s*#\\w+',
         end: '$',
-        relevance: 0
       },
       {
         className: 'built_in',
         begin: 'A_[a-zA-Z0-9]+'
-      },
-      {
-        // consecutive commas, not for highlighting but just for relevance
-        begin: ',\\s*,' }
+      }
     ]
   };
 }

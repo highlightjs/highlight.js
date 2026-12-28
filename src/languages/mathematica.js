@@ -55,7 +55,6 @@ export default function(hljs) {
 
   const NUMBERS = {
     className: 'number',
-    relevance: 0,
     begin: MATHEMATICA_NUMBER_RE
   };
 
@@ -73,7 +72,6 @@ export default function(hljs) {
     },
     {
       className: 'symbol',
-      relevance: 0,
       begin: SYMBOL_RE
     }
   ] };
@@ -85,30 +83,25 @@ export default function(hljs) {
 
   const OPERATORS = {
     className: 'operator',
-    relevance: 0,
     begin: /[+\-*/,;.:@~=><&|_`'^?!%]+/
   };
   const PATTERNS = {
     className: 'pattern',
-    relevance: 0,
     begin: /([a-zA-Z$][a-zA-Z0-9$]*)?_+([a-zA-Z$][a-zA-Z0-9$]*)?/
   };
 
   const SLOTS = {
     className: 'slot',
-    relevance: 0,
     begin: /#[a-zA-Z$][a-zA-Z0-9$]*|#+[0-9]?/
   };
 
   const BRACES = {
     className: 'brace',
-    relevance: 0,
     begin: /[[\](){}]/
   };
 
   const MESSAGES = {
     className: 'message-name',
-    relevance: 0,
     begin: regex.concat("::", SYMBOL_RE)
   };
 

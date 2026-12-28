@@ -221,7 +221,6 @@ export default function(hljs) {
         contains: [
           {
             begin: /\\\n/,
-            relevance: 0
           },
           hljs.inherit(hljs.QUOTE_STRING_MODE, { className: 'string' }),
           {
@@ -244,7 +243,6 @@ export default function(hljs) {
       {
         // guard
         begin: '\\.' + hljs.UNDERSCORE_IDENT_RE,
-        relevance: 0
       }
     ]
   };

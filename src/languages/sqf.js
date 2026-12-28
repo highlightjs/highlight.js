@@ -63,7 +63,6 @@ export default function(hljs) {
         contains: [
           {
             begin: '""',
-            relevance: 0
           }
         ]
       },
@@ -73,7 +72,6 @@ export default function(hljs) {
         contains: [
           {
             begin: '\'\'',
-            relevance: 0
           }
         ]
       }
@@ -2779,7 +2777,6 @@ export default function(hljs) {
     contains: [
       {
         begin: /\\\n/,
-        relevance: 0
       },
       hljs.inherit(STRINGS, { className: 'string' }),
       {

@@ -37,7 +37,6 @@ export default function(hljs) {
       CLOSING_LONG_BRACKET,
       {
         contains: [ LONG_BRACKETS ],
-        relevance: 10
       }
     )
   ];
@@ -99,7 +98,6 @@ export default function(hljs) {
         begin: OPENING_LONG_BRACKET,
         end: CLOSING_LONG_BRACKET,
         contains: [ LONG_BRACKETS ],
-        relevance: 5
       }
     ])
   };

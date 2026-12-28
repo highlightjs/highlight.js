@@ -41,10 +41,10 @@ export default function(hljs) {
   const PREPROCESSOR = {
     scope: "meta.processing",
     variants: [
-      { begin: /<\?php/, relevance: 10 }, // boost for obvious PHP
+      { begin: /<\?php/ },
       { begin: /<\?=/ },
       // less relevant per PSR-1 which says not to use short-tags
-      { begin: /<\?/, relevance: 0.1 },
+      { begin: /<\?/ },
       { begin: /\?>/ } // end php tag
     ]
   };
@@ -96,7 +96,6 @@ export default function(hljs) {
       // Decimals w/ underscore support, with optional fragments and scientific exponent (e) suffix.
       { begin: `(?:\\b\\d+(?:_\\d+)*(\\.(?:\\d+(?:_\\d+)*))?|\\B\\.\\d+)(?:[eE][+-]?\\d+)?` }
     ],
-    relevance: 0
   };
   const LITERALS = [
     "false",
@@ -414,7 +413,6 @@ export default function(hljs) {
     match: regex.concat(IDENT_RE, regex.lookahead(':'), regex.lookahead(/(?!::)/)),
   };
   const PARAMS_MODE = {
-    relevance: 0,
     begin: /\(/,
     end: /\)/,
     keywords: KEYWORDS,
@@ -431,7 +429,6 @@ export default function(hljs) {
     ],
   };
   const FUNCTION_INVOKE = {
-    relevance: 0,
     match: [
       /\b/,
       // to prevent keywords from being confused as the function title
@@ -528,7 +525,7 @@ export default function(hljs) {
     contains: [
       { match: /\buse\b/, scope: "keyword" },
       {
-        begin: '=>', // No markup, just a relevance booster
+        begin: '=>', // No markup, (prior) just a relevance booster
         endsParent: true
       },
       {
@@ -630,7 +627,6 @@ export default function(hljs) {
             illegal: /[:($"]/
           }
         ],
-        relevance: 0,
         end: /\{/,
         excludeEnd: true,
         contains: [
@@ -643,14 +639,12 @@ export default function(hljs) {
       // element to be treated as its own *individual* title
       {
         beginKeywords: 'namespace',
-        relevance: 0,
         end: ';',
         illegal: /[.']/,
         contains: [ hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" }) ]
       },
       {
         beginKeywords: 'use',
-        relevance: 0,
         end: ';',
         contains: [
           {
