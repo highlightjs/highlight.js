@@ -25,7 +25,7 @@ export default function(hljs) {
   // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
   // A node property can start after indentation, a block indicator, a flow
   // indicator, or a tag. Lookbehind keeps the guard in the regex engine.
-  const NODE_START_LOOKBEHIND = /(?<=^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|[ \t])!!?\S*[ \t]+|!!\S*[ \t]+)/;
+  const NODE_START_LOOKBEHIND = /(?<=^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|[ \t])!\S*[ \t]+)/;
   // The text before a match on its own line, retained for block scalar guards.
   const lineBefore = (match) => {
     const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
@@ -50,7 +50,6 @@ export default function(hljs) {
   // Bounded window probe: T key characters immediately before the match.
   // The window is raw text, so leading indentation counts toward the budget
   // too - a conservative bias of at most an indent's width near the limit.
-  // (A callback because grammars may not use look-behind; Safari.)
   const KEY_RUN_CHAR_CLASS = '[\\w*@ :()\\./-]';
   const runProbes = new Map(); // T -> RegExp; <= 1024 immutable entries, safe to share
   const withinImplicitKeyLimit = (match, response) => {
@@ -229,11 +228,11 @@ export default function(hljs) {
     },
     { // anchor &ref
       scope: 'meta',
-       match: regex.concat(NODE_START_LOOKBEHIND, '&', ANCHOR_NAME_RE)
+      match: regex.concat(NODE_START_LOOKBEHIND, '&', ANCHOR_NAME_RE)
     },
     { // alias *ref
       scope: 'meta',
-       match: regex.concat(NODE_START_LOOKBEHIND, /\*/, ANCHOR_NAME_RE)
+      match: regex.concat(NODE_START_LOOKBEHIND, /\*/, ANCHOR_NAME_RE)
     },
     { // array listing
       className: 'bullet',
