@@ -31,14 +31,42 @@ export default function () {
       }
     });
 
-    it('every grammar-declared alias appears in the generated map pointing at its grammar', function () {
+    // Reverse sweep as a MEMBERSHIP rule: an alias may legitimately be
+    // claimed by several grammars (upstream ambiguities — TWO are known as
+    // of 2026-12-28: 'ls' claimed by lasso+livescript (map: livescript),
+    // 'ml' claimed by ocaml+sml (map: sml); the flat map can only point at
+    // one, and both coincide with last-registration-wins runtime order).
+    // What must never pass silently: a declared alias the map doesn't point
+    // to ANY claimant of (the arduino/'ino' bug class), or a growing
+    // collision count. The cap freezes today's disclosed state; resolving
+    // the underlying ambiguities is a grammar-content decision for main
+    // (follow-up PR candidates), not something this guard blesses quietly.
+    it('every grammar-declared alias maps to one of its claiming grammars', function () {
+      const claims = new Map();
       for (const name of hljs.listLanguages()) {
         const lang = hljs.getLanguage(name);
-        const declared = (lang && lang.aliases) || [];
-        for (const alias of declared) {
-          should.equal(aliasMap[alias], name,
-            `declared alias '${alias}' on '${name}' missing or misdirected in generated map`);
+        for (const alias of (lang && lang.aliases) || []) {
+          if (!claims.has(alias)) claims.set(alias, new Set());
+          claims.get(alias).add(name);
         }
+      }
+      const collisions = [];
+      for (const [alias, claimants] of claims) {
+        const mapped = aliasMap[alias];
+        if (mapped === undefined || !claimants.has(mapped)) {
+          throw new Error(`declared alias '${alias}' (claimed by ${[...claimants].join(', ')}) `
+            + `is missing or misdirected in generated map (maps to '${mapped}')`);
+        }
+        if (claimants.size > 1) {
+          collisions.push(`${alias} -> claimed by ${[...claimants].sort().join(', ')}; map picks '${mapped}'`);
+        }
+      }
+      if (collisions.length > 2) {
+        throw new Error(`alias collisions grew beyond the disclosed known state `
+          + `(${collisions.length}): ${collisions.join(' | ')}`);
+      }
+      if (collisions.length) {
+        console.log('aliasMapGuard: disclosed collision(s): ' + collisions.join(' | '));
       }
     });
 
