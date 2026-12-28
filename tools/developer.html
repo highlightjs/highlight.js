@@ -352,7 +352,9 @@
     // requires. Drives the language dropdown and dependency-aware loading.
     let manifest;
     try {
-      manifest = await (await fetch("../build/esm/languages.json")).json();
+      const catalogRes = await fetch("../build/esm/languages.json");
+      if (!catalogRes.ok) throw new Error(`languages.json -> HTTP ${catalogRes.status}`);
+      manifest = await catalogRes.json();
     } catch (err) {
       document.querySelectorAll(".hljs").forEach((el) => {
         el.textContent = "Language catalog unavailable — run `npm run build-esm`, then serve the repo root with `npm run devtool` and reload. (" + err.message + ")";
@@ -391,7 +393,6 @@
         var editor = $(this).parents('.editor');
         var language = editor.find('.languages').val();
         var source = editor.find('textarea').val();
-        var start_time = +new Date();
         if (!language) {
           editor.find('.hljs').text('Select a language to highlight.');
           editor.find('.rendering_stats').text('');
@@ -400,10 +401,25 @@
           return;
         }
         try {
-          // Dynamic loading: fetch the grammar (plus anything it requires)
-          // from the sibling languages/ directory on first use.
-          var entry = langsByName.get(language);
-          var needed = entry && entry.requires ? entry.requires.concat(language) : [language];
+          // Dynamic loading: fetch the grammar plus its full `requires`
+          // closure from the sibling languages/ directory on first use.
+          // The catalog's requires edges are not transitive (a dependency
+          // may itself require another: dart -> markdown -> xml), and
+          // loadLanguages() does not consult them at highlight time, so
+          // walk the closure here.
+          var needed = [];
+          var seen = new Set();
+          var stack = [language];
+          while (stack.length) {
+            var name = stack.pop();
+            if (seen.has(name)) continue;
+            seen.add(name);
+            needed.push(name);
+            var dep = langsByName.get(name);
+            if (dep && dep.requires) {
+              for (var i = 0; i < dep.requires.length; i++) stack.push(dep.requires[i]);
+            }
+          }
           await hljs.loadLanguages(needed);
         } catch (err) {
           editor.find('.hljs').text('Could not load "' + language + '": ' + err.message);
@@ -412,6 +428,10 @@
           editor.find('output').text('');
           return;
         }
+        // Time the highlight itself, not the grammar fetch above: the
+        // first render after a language switch would otherwise report
+        // network/import latency as rendering time.
+        var start_time = +new Date();
         var result = hljs.highlight(source, { language });
         var rendering_time = +new Date() - start_time;
         editor.find('.hljs').html(result.value);
