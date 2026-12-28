@@ -7,11 +7,11 @@
 .hljs {
   background: #222;
   color: #fff;
-}
-
-.hljs-comment,
-.hljs-quote {
+}.hljs-quote {
   color: #777;
+}
+.hljs-comment {
+  color: #b6b6b6;
 }
 
 .hljs-variable,

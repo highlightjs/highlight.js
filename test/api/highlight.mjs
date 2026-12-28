@@ -4,19 +4,9 @@ import { hljs } from "../../build/lib/all.js";
 
 export default function() {
   describe('.highlight()', () => {
-    it('should support ignoreIllegals', () => {
+    it('should always ignore grammar-level illegal matches', () => {
       let code = "float # float";
-      let result = hljs.highlight(code, { language: "java", ignoreIllegals: true });
-      result.value.should.equal(`<span class="hljs-type">float</span> # <span class="hljs-type">float</span>`);
-
-      code = "float # float";
-      result = hljs.highlight(code, { language: "java", ignoreIllegals: false });
-      result.value.should.equal("float # float");
-      result.illegal.should.equal(true);
-
-      // defaults to true
-      code = "float # float";
-      result = hljs.highlight(code, { language: "java" });
+      let result = hljs.highlight(code, { language: "java" });
       result.value.should.equal(`<span class="hljs-type">float</span> # <span class="hljs-type">float</span>`);
       result.illegal.should.equal(false);
     });

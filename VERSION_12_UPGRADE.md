@@ -27,6 +27,26 @@ Themes may include changes to improve accessibility (increase contrast).  If you
 TODO: complete
 
 
+### DOM highlighting is async; grammars can load on demand
+
+`highlightElement` and `highlightAll` now return promises and may dynamically
+import grammar modules when a requested language has not been registered.
+
+```js
+// default: loads ./languages/*.js next to the core module (import.meta.url)
+await hljs.highlightAll();
+
+// or set an explicit prefix
+hljs.configure({ grammarPath: '/assets/languages/' });
+await hljs.highlightAll();
+await hljs.highlightElement(document.querySelector('pre code'));
+```
+
+`highlight(code, { language })` remains synchronous. Built-in aliases are baked
+into core for loading, while third-party grammars can register aliases and an
+optional module URL with `registerAliases`.
+
+
 ### Language auto-detection (`highlightAuto`) has been removed
 
 `hljs.highlightAuto()` is no longer available. Highlight.js no longer performs
@@ -58,20 +78,20 @@ Related removals in the same area:
 highlight(language, code, ignore_illegals) {
 
 // The new API takes an options object literal to pass options
-highlight(code, { language, ignoreIllegals}) {
+highlight(code, { language }) {
 ```
 
 Your code before might have looked like:
 
 ```js
-result = highlight("vbscript","your code goes here", true)
+result = highlight("vbscript", "your code goes here")
 ```
 
 Where as the new API would require:
 
 ```js
 result = highlight("your code goes here", 
-  {language: "vbscript", ignoreIllegals: true })
+  {language: "vbscript" })
 ```
 
 ### Grammar: `classNameAliases` => `scopeAliases`

@@ -68,7 +68,6 @@ export default function() {
       const start = process.hrtime.bigint();
       hljs.highlight(attack, {
         language,
-        ignoreIllegals: true
       });
       const elapsed = Number(process.hrtime.bigint() - start) / 1e6;
 

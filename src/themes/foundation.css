@@ -30,11 +30,12 @@ Date: 2013-04-02
 
 .hljs-strong {
   font-weight: bold;
-}
-
-.hljs-quote,
-.hljs-comment {
+}.hljs-quote {
   color: #998;
+  font-style: italic;
+}
+.hljs-comment {
+  color: #7a7a69;
   font-style: italic;
 }
 

@@ -15,6 +15,7 @@ import underscoreIdent from './underscoreIdent.mjs'
 import multiClassMatch from './multiClassMatch.mjs'
 import normalizeLineEncoding from './normalizeLineEncoding.mjs'
 import newInstance from './newInstance.mjs'
+import loadLanguage from './loadLanguage.mjs'
 
 describe('api', function() {
   beginKeywords.apply(this);
@@ -32,4 +33,5 @@ describe('api', function() {
   multiClassMatch.apply(this);
   normalizeLineEncoding.apply(this);
   newInstance.apply(this);
+  loadLanguage.apply(this);
 });

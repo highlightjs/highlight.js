@@ -1,6 +1,7 @@
 'use strict';
 
 import fs from "fs";
+import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { findLibrary } from './test_case.mjs';
 
@@ -23,7 +24,7 @@ describe('highlightAll', function() {
       `<div id="b"><pre><code class="language-javascript">${CODE}</code></pre></div>`
     );
 
-    hljs.highlightAll();
+    await hljs.highlightAll();
 
     document.querySelector('#a code').innerHTML.should.equal(EXPECTED);
     document.querySelector('#b code').innerHTML.should.equal(EXPECTED);
@@ -35,7 +36,7 @@ describe('highlightAll', function() {
       `<div id="outside"><pre><code class="language-javascript">${CODE}</code></pre></div>`
     );
 
-    hljs.highlightAll({ root: document.getElementById('inside') });
+    await hljs.highlightAll({ root: document.getElementById('inside') });
 
     document.querySelector('#inside code').innerHTML.should.equal(EXPECTED);
     document.querySelector('#outside code').innerHTML.should.equal(CODE);
@@ -50,7 +51,7 @@ describe('highlightAll', function() {
     const shadow = document.getElementById('host').attachShadow({ mode: 'open' });
     shadow.innerHTML = `<pre><code class="language-javascript">${CODE}</code></pre>`;
 
-    hljs.highlightAll({ root: shadow });
+    await hljs.highlightAll({ root: shadow });
 
     shadow.querySelector('code').innerHTML.should.equal(EXPECTED);
     document.querySelector('#light code').innerHTML.should.equal(CODE);
@@ -66,7 +67,7 @@ describe('highlightAll', function() {
     );
 
     hljs.configure({ cssSelector: '.custom-code' });
-    hljs.highlightAll({ root: document.getElementById('scope') });
+    await hljs.highlightAll({ root: document.getElementById('scope') });
 
     document.querySelector('#scope .custom-code').innerHTML.should.equal(EXPECTED);
     document.querySelector('#scope pre code').innerHTML.should.equal(CODE);
@@ -85,12 +86,12 @@ describe('highlightAll', function() {
     });
 
     // Custom root highlights immediately
-    hljs.highlightAll({ root: document.getElementById('widget') });
+    await hljs.highlightAll({ root: document.getElementById('widget') });
     document.querySelector('#widget code').innerHTML.should.equal(EXPECTED);
     document.querySelector('#page code').innerHTML.should.equal(CODE);
 
     // Default document call still defers until DOMContentLoaded
-    hljs.highlightAll();
+    const pending = hljs.highlightAll();
     document.querySelector('#page code').innerHTML.should.equal(CODE);
 
     Object.defineProperty(document, 'readyState', {
@@ -98,6 +99,43 @@ describe('highlightAll', function() {
       get: () => 'interactive'
     });
     window.dispatchEvent(new window.Event('DOMContentLoaded'));
+    await pending;
     document.querySelector('#page code').innerHTML.should.equal(EXPECTED);
+  });
+
+  it('leaves an element without a language unchanged', async function() {
+    const { document, hljs } = await createDOM(`<pre><code>${CODE}</code></pre>`);
+    const block = document.querySelector('code');
+
+    await hljs.highlightElement(block);
+
+    block.innerHTML.should.equal(CODE);
+    block.hasAttribute('data-highlighted').should.equal(false);
+  });
+
+  it('rejects when a requested grammar cannot be loaded', async function() {
+    const { document, hljs } = await createDOM(
+      `<pre><code class="language-not-a-real-grammar">${CODE}</code></pre>`
+    );
+
+    await assert.rejects(hljs.highlightAll(), /Could not find/);
+    document.querySelector('code').innerHTML.should.equal(CODE);
+  });
+
+  it('allows plain mark annotations', async function() {
+    const { document, hljs } = await createDOM(
+      `<pre><code class="language-javascript">var <mark>answer</mark> = 42;</code></pre>`
+    );
+
+    await hljs.highlightAll();
+    document.querySelector('code').textContent.should.equal('var answer = 42;');
+  });
+
+  it('rejects other pre-existing markup', async function() {
+    const { document, hljs } = await createDOM(
+      `<pre><code class="language-javascript">var <span>answer</span> = 42;</code></pre>`
+    );
+
+    await assert.rejects(hljs.highlightAll(), /unescaped HTML/);
   });
 });

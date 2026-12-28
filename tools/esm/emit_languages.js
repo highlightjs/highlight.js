@@ -12,7 +12,7 @@ const packageJSON = require('../../package.json');
 
 /**
  * Emit one self-contained ESM module per grammar under languages/,
- * plus languages.json and languages/index.js manifests.
+ * plus the languages.json manifest.
  *
  * Grammar-local imports (./lib/*, sibling ./foo.js) are rolled into each
  * file so a single deep import does not need extra chunks.
@@ -73,35 +73,7 @@ async function emitLanguages(options = {}) {
     `${JSON.stringify({ languages: meta }, null, 2)}\n`
   );
 
-  // Registry helper next to grammar files (dynamic import per name).
-  const indexSrc = `${headerIndex(packageJSON.version)}
-const languages = ${JSON.stringify(names, null, 2)};
-
-/** @returns {readonly string[]} */
-export function listLanguages() {
-  return languages;
-}
-
-/**
- * @param {string} name
- * @returns {Promise<(hljs: object) => object>}
- */
-export function loadLanguage(name) {
-  if (!languages.includes(name)) {
-    return Promise.reject(new Error(\`Unknown language: \${name}\`));
-  }
-  return import(\`./\${name}.js\`).then((m) => m.default);
-}
-
-export default languages;
-`;
-  fs.writeFileSync(path.join(process.env.BUILD_DIR, 'languages', 'index.js'), indexSrc);
-
   return { count: names.length, names };
-}
-
-function headerIndex(version) {
-  return `/*! Highlight.js v${version} language registry */\n`;
 }
 
 async function bundleLanguageESM(language) {

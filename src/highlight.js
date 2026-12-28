@@ -12,6 +12,7 @@ import { compileLanguage } from './lib/mode_compiler.js';
 import * as packageJSON from '../package.json';
 import * as logger from "./lib/logger.js";
 import HTMLInjectionError from "./lib/html_injection_error.js";
+import GRAMMAR_ALIASES from './lib/grammar_aliases.js';
 
 
 /**
@@ -51,6 +52,8 @@ const HighlightJS = function() {
   const languages = Object.create(null);
   /** @type {Record<string, string>} */
   const aliases = Object.create(null);
+  /** @type {Record<string, { id: string, url?: string }>} */
+  const grammarModules = Object.create(null);
   /** @type {HLJSPlugin[]} */
   const plugins = [];
 
@@ -65,16 +68,20 @@ const HighlightJS = function() {
   // calling the `hljs.configure` function.
   /** @type HLJSOptions */
   let options = {
-    ignoreUnescapedHTML: false,
-    throwUnescapedHTML: false,
     noHighlightRe: /^(no-?highlight)$/i,
     languageDetectRe: /\blang(?:uage)?-([\w-]+)\b/i,
     classPrefix: 'hljs-',
     cssSelector: 'pre code',
+    // prefix for dynamic grammar imports; null = derive from import.meta.url
+    // final URL = grammarPath + canonicalId + ".js"
+    grammarPath: null,
     // beta configuration options, subject to change, welcome to discuss
     // https://github.com/highlightjs/highlight.js/issues/1086
     __emitter: TokenTreeEmitter
   };
+
+  /** @type {Map<string, Promise<Language|undefined>>} */
+  const languageLoads = new Map();
 
   /* Utility functions */
 
@@ -86,8 +93,18 @@ const HighlightJS = function() {
     return options.noHighlightRe.test(languageName);
   }
 
+  function hasOnlyPlainMarkElements(element) {
+    return Array.from(element.children).every((child) => {
+      if (child.tagName !== 'MARK' || child.attributes.length !== 0) return false;
+      return Array.from(child.childNodes).every((node) => node.nodeType === 3);
+    });
+  }
+
   /**
-   * @param {HighlightedHTMLElement} block - the HTML element to determine language for
+   * Detect a requested language from element classes without requiring its
+   * grammar to be registered yet.
+   * @param {HighlightedHTMLElement} block
+   * @returns {string|undefined}
    */
   function blockLanguage(block) {
     let classes = block.className + ' ';
@@ -97,27 +114,142 @@ const HighlightJS = function() {
     // language-* takes precedence over non-prefixed class names.
     const match = options.languageDetectRe.exec(classes);
     if (match) {
-      const language = getLanguage(match[1]);
-      if (!language) {
-        logger.warn(LANGUAGE_NOT_FOUND.replace("{}", match[1]));
-        logger.warn("Falling back to no-highlight mode for this block.", block);
-      }
-      return language ? match[1] : 'no-highlight';
+      return match[1];
     }
 
     return classes
       .split(/\s+/)
-      .find((_class) => shouldNotHighlight(_class) || getLanguage(_class));
+      .find((_class) => shouldNotHighlight(_class) || getLanguage(_class) || resolveGrammarId(_class));
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @returns {string|undefined}
+   */
+  function resolveGrammarId(nameOrAlias) {
+    if (!nameOrAlias) return;
+    const key = String(nameOrAlias).toLowerCase();
+    if (grammarModules[key]) return grammarModules[key].id;
+    if (GRAMMAR_ALIASES[key]) return GRAMMAR_ALIASES[key];
+    if (aliases[key]) return aliases[key];
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @param {string} canonicalId
+   * @returns {string|undefined}
+   */
+  function resolveGrammarUrl(nameOrAlias, canonicalId) {
+    const keys = [
+      String(nameOrAlias || '').toLowerCase(),
+      String(canonicalId || '').toLowerCase()
+    ];
+    for (const key of keys) {
+      if (key && grammarModules[key] && grammarModules[key].url) {
+        return grammarModules[key].url;
+      }
+    }
+  }
+
+  /** @param {string} [path] */
+  /**
+   * Default grammar directory: sibling `languages/` next to this module.
+   * @returns {string}
+   */
+  function defaultGrammarPath() {
+    return new URL('./languages/', import.meta.url).href;
+  }
+
+  /**
+   * @param {string|null|undefined} [path]
+   * @returns {string}
+   */
+  function normalizeGrammarPath(path) {
+    // eslint-disable-next-line no-undefined
+    if (path === undefined || path === null || path === '') {
+      path = defaultGrammarPath();
+    }
+    return path.endsWith('/') ? path : `${path}/`;
+  }
+
+  /**
+   * @param {string} lookupName
+   * @param {string} languageName
+   * @param {string} [url]
+   */
+  function rememberGrammarModule(lookupName, languageName, url) {
+    const key = String(lookupName).toLowerCase();
+    const previous = grammarModules[key];
+    const entry = { id: languageName };
+    const resolvedUrl = url || (previous && previous.url);
+    // eslint-disable-next-line no-undefined
+    if (resolvedUrl !== undefined && resolvedUrl !== null && resolvedUrl !== '') {
+      entry.url = resolvedUrl;
+    }
+    grammarModules[key] = entry;
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @param {{ grammarPath?: string }} [opts]
+   * @returns {Promise<Language|undefined>}
+   */
+  function loadLanguage(nameOrAlias, opts = {}) {
+    const canonical = resolveGrammarId(nameOrAlias);
+    if (!canonical) {
+      return Promise.reject(new Error(LANGUAGE_NOT_FOUND.replace("{}", nameOrAlias)));
+    }
+
+    const registered = getLanguage(canonical) || getLanguage(nameOrAlias);
+    if (registered) return Promise.resolve(registered);
+
+    const existing = languageLoads.get(canonical);
+    if (existing) return existing;
+
+    let url = resolveGrammarUrl(nameOrAlias, canonical);
+    if (!url) {
+      try {
+        // eslint-disable-next-line no-undefined
+        const pathOpt = opts.grammarPath !== undefined ? opts.grammarPath : options.grammarPath;
+        url = `${normalizeGrammarPath(pathOpt)}${canonical}.js`;
+      } catch (err) {
+        return Promise.reject(err);
+      }
+    }
+
+    const pending = import(url)
+      .then((mod) => {
+        const fn = mod && mod.default;
+        if (typeof fn !== 'function') {
+          throw new Error(`Grammar module for '${canonical}' does not export a default language function (${url})`);
+        }
+        registerLanguage(canonical, fn);
+        return getLanguage(canonical);
+      })
+      .finally(() => {
+        languageLoads.delete(canonical);
+      });
+
+    languageLoads.set(canonical, pending);
+    return pending;
+  }
+
+  /**
+   * @param {string[]} namesOrAliases
+   * @param {{ grammarPath?: string }} [opts]
+   * @returns {Promise<Array<Language|undefined>>}
+   */
+  function loadLanguages(namesOrAliases, opts = {}) {
+    return Promise.all((namesOrAliases || []).map((name) => loadLanguage(name, opts)));
   }
 
   /**
    * Core highlighting function.
    *
    * OLD API
-   * highlight(lang, code, ignoreIllegals, continuation)
+   * highlight(code, { language })
    *
    * NEW API
-   * highlight(code, {lang, ignoreIllegals})
    *
    * @param {string} code - the language to use for highlighting
    * @param {HighlightOptions} options - the code to highlight
@@ -130,12 +262,7 @@ const HighlightJS = function() {
    * @property {boolean} illegal - indicates whether any illegal matches were found
   */
   function highlight(code, options) {
-    let ignoreIllegals = options.ignoreIllegals;
     const languageName = options.language;
-
-    // https://github.com/highlightjs/highlight.js/issues/3149
-    // eslint-disable-next-line no-undefined
-    if (ignoreIllegals === undefined) { ignoreIllegals = true; }
 
     /** @type {BeforeHighlightContext} */
     const context = {
@@ -146,13 +273,16 @@ const HighlightJS = function() {
     // just be changing the object it was passed
     fire("before:highlight", context);
 
-    // normalize newlines so grammars only see LF (#3298)
-    context.code = context.code.replace(/\r\n?/g, "\n");
+    // normalize whitespace so grammars only see LF and horizontal spaces
+    // (#3298, #4686)
+    context.code = context.code
+      .replace(/\r\n?/g, "\n")
+      .replace(/[\f\v]/g, " ");
     // a before plugin can usurp the result completely by providing it's own
     // in which case we don't even need to call highlight
     const result = context.result
       ? context.result
-      : _highlight(context.language, context.code, ignoreIllegals);
+      : _highlight(context.language, context.code);
 
     result.code = context.code;
     // the plugin can change anything in result to suite it
@@ -166,11 +296,10 @@ const HighlightJS = function() {
    *
    * @param {string} languageName - the language to use for highlighting
    * @param {string} codeToHighlight - the code to highlight
-   * @param {boolean?} [ignoreIllegals] - whether to ignore illegal matches, default is to bail
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
     * @returns {HighlightResult} - result of the highlight operation
    */
-  function _highlight(languageName, codeToHighlight, ignoreIllegals, continuation) {
+  function _highlight(languageName, codeToHighlight, continuation) {
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
@@ -212,7 +341,7 @@ const HighlightJS = function() {
           emitter.addText(modeBuffer);
           return;
         }
-        result = _highlight(top.subLanguage, modeBuffer, true, continuations[top.subLanguage]);
+        result = _highlight(top.subLanguage, modeBuffer, continuations[top.subLanguage]);
         continuations[top.subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       } else {
         // TODO: hook for language detector
@@ -472,12 +601,6 @@ const HighlightJS = function() {
 
       if (match.type === "begin") {
         return doBeginMatch(match);
-      } else if (match.type === "illegal" && !ignoreIllegals) {
-        // illegal match, we do not continue processing
-        /** @type {AnnotatedError} */
-        const err = new Error('Illegal lexeme "' + lexeme + '" for mode "' + (top.scope || '<unnamed>') + '"');
-        err.mode = top;
-        throw err;
       } else if (match.type === "end") {
         const processed = doEndMatch(match);
         if (processed !== NO_MATCH) {
@@ -487,7 +610,7 @@ const HighlightJS = function() {
 
       // edge case for when illegal matches $ (end of line/text) which is technically
       // a 0 width match but not a begin/end match so it's not caught by the
-      // first handler (when `ignoreIllegals` is true)
+      // ignored illegal matches remain ordinary text in the current mode
       if (match.type === "illegal" && lexeme === "") {
         if (match.index === codeToHighlight.length) {
           // we have matched the end of the text, so we can stop without
@@ -629,8 +752,9 @@ const HighlightJS = function() {
    * Applies highlighting to a DOM node containing code.
    *
    * @param {HighlightedHTMLElement} element - the HTML element to highlight
+   * @returns {Promise<void>}
   */
-  function highlightElement(element) {
+  async function highlightElement(element) {
     /** @type HTMLElement */
     let node = null;
     const language = blockLanguage(element);
@@ -645,30 +769,27 @@ const HighlightJS = function() {
       return;
     }
 
-    // we should be all text, no child nodes (unescaped HTML) - this is possibly
-    // an HTML injection attack - it's likely too late if this is already in
-    // production (the code has likely already done its damage by the time
-    // we're seeing it)... but we yell loudly about this so that hopefully it's
-    // more likely to be caught in development before making it to production
-    if (element.children.length > 0) {
-      if (!options.ignoreUnescapedHTML) {
-        console.warn("One of your code blocks includes unescaped HTML. This is a potentially serious security risk.");
-        console.warn("https://github.com/highlightjs/highlight.js/wiki/security");
-        console.warn("The element with unescaped HTML:");
-        console.warn(element);
-      }
-      if (options.throwUnescapedHTML) {
-        const err = new HTMLInjectionError(
-          "One of your code blocks includes unescaped HTML.",
-          element.innerHTML
-        );
-        throw err;
-      }
+    // Existing markup is potentially an HTML injection attack. Plain mark
+    // elements are allowed as semantic annotations; everything else throws.
+    if (element.children.length > 0 && !hasOnlyPlainMarkElements(element)) {
+      console.warn("One of your code blocks includes unescaped HTML. This is a potentially serious security risk.");
+      console.warn("https://github.com/highlightjs/highlight.js/wiki/security");
+      console.warn("The element with unescaped HTML:");
+      console.warn(element);
+      const err = new HTMLInjectionError(
+        "One of your code blocks includes unescaped HTML.",
+        element.innerHTML
+      );
+      throw err;
+    }
+
+    if (!getLanguage(language)) {
+      await loadLanguage(language);
     }
 
     node = element;
     const text = node.textContent;
-    const result = highlight(text, { language, ignoreIllegals: true });
+    const result = highlight(text, { language });
 
     element.innerHTML = result.value;
     element.dataset.highlighted = "yes";
@@ -689,33 +810,26 @@ const HighlightJS = function() {
     options = inherit(options, userOptions);
   }
 
-  let wantsHighlight = false;
-
   /**
    * auto-highlights all pre>code elements on the page (or within a given root)
    *
    * @param {HighlightAllOptions} [userOptions]
+   * @returns {Promise<void>}
    */
   function highlightAll(userOptions) {
     const root = (userOptions && userOptions.root) || document;
 
-    function boot() {
-      // if a highlight was requested before DOM was loaded, do now
-      highlightAll(userOptions);
-    }
-
     // if we are called too early in the loading process
     if (root === document && document.readyState === "loading") {
-      // make sure the event listener is only added once
-      if (!wantsHighlight) {
-        window.addEventListener('DOMContentLoaded', boot, false);
-      }
-      wantsHighlight = true;
-      return;
+      return new Promise((resolve, reject) => {
+        window.addEventListener('DOMContentLoaded', () => {
+          highlightAll(userOptions).then(resolve, reject);
+        }, { once: true });
+      });
     }
 
-    const blocks = root.querySelectorAll(options.cssSelector);
-    blocks.forEach(highlightElement);
+    const blocks = Array.from(root.querySelectorAll(options.cssSelector));
+    return Promise.all(blocks.map((element) => highlightElement(element))).then(() => {});
   }
 
   /**
@@ -760,6 +874,11 @@ const HighlightJS = function() {
         delete aliases[alias];
       }
     }
+    for (const key of Object.keys(grammarModules)) {
+      if (grammarModules[key].id === languageName) {
+        delete grammarModules[key];
+      }
+    }
   }
 
   /**
@@ -781,13 +900,22 @@ const HighlightJS = function() {
   /**
    *
    * @param {string|string[]} aliasList - single alias or list of aliases
-   * @param {{languageName: string}} opts
+   * @param {{languageName: string, url?: string}} opts
    */
-  function registerAliases(aliasList, { languageName }) {
+  function registerAliases(aliasList, { languageName, url } = {}) {
+    if (!languageName) {
+      throw new Error('registerAliases requires { languageName }');
+    }
     if (typeof aliasList === 'string') {
       aliasList = [aliasList];
     }
-    aliasList.forEach(alias => { aliases[alias.toLowerCase()] = languageName; });
+    if (!aliasList) aliasList = [];
+
+    rememberGrammarModule(languageName, languageName, url);
+    aliasList.forEach((alias) => {
+      aliases[alias.toLowerCase()] = languageName;
+      rememberGrammarModule(alias, languageName, url);
+    });
   }
 
   /**
@@ -832,6 +960,8 @@ const HighlightJS = function() {
     listLanguages,
     getLanguage,
     registerAliases,
+    loadLanguage,
+    loadLanguages,
     inherit,
     addPlugin,
     removePlugin

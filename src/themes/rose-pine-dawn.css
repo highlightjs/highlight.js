@@ -1,12 +1,8 @@
-/*!
-  Theme: Rose Pine
-  Origin: https://rosepinetheme.com/
-*/
-
-/*  Comment */
-.hljs-meta,
-.hljs-comment {
+.hljs-meta {
   color: #9893a5;
+}
+.hljs-comment {
+  color: #847e94;
 }
 
 /* Red */

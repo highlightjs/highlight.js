@@ -84,12 +84,12 @@
 .hljs-literal,
 .hljs-selector-tag {
   color: #fcc28c;
-}
-
-.hljs-code,
-.hljs-comment,
+}.hljs-code,
 .hljs-formula {
   color: #888;
+}
+.hljs-comment {
+  color: #bcbcbc;
 }
 
 .hljs-link,

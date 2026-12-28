@@ -10,20 +10,12 @@ highlight
 
 ::
 
-  highlight(code, {language, ignoreIllegals})
+  highlight(code, {language})
 
 Core highlighting function.  Accepts the code to highlight (string) and a list of options (object).
 The ``language`` parameter must be present and specify the language name or alias
 of the grammar to be used for highlighting.
-The optional ``ignoreIllegals`` parameter defaults to ``true``. When it is
-``true``, highlighting continues past matches that the grammar marks as illegal.
-When it is ``false``, an illegal match stops highlighting: ``highlight()``
-returns the HTML-escaped source without highlighting and sets ``illegal`` to
-``true`` rather than throwing for that match.
-
-*This option is semi-private.* It exists to support ``highlightAuto``
-internally and will be removed in v12. For normal use, leave it at its
-default of ``true``.
+Grammar-level illegal matches are always ignored and highlighting continues.
 
 Returns an object with the following properties:
 
@@ -40,9 +32,10 @@ highlightElement
 
 ::
 
-  highlightElement(element)
+  await highlightElement(element)
 
-Applies highlighting to a DOM node containing code.
+Applies highlighting to a DOM node containing code. Returns a ``Promise`` that
+resolves when highlighting is finished.
 
 This function is the one to use to apply highlighting dynamically after page load
 or within initialization code of third-party JavaScript frameworks.
@@ -50,6 +43,10 @@ or within initialization code of third-party JavaScript frameworks.
 The language must be specified via the ``class`` attribute of the DOM node
 (for example ``language-python`` or ``lang-python``). See the :doc:`scopes reference
 </scope-reference>` for all available language names and scopes.
+
+If the grammar is not yet registered, Highlight.js tries to load it dynamically.
+Configure ``grammarPath`` or register a module URL via ``registerAliases``. The
+promise rejects if the language cannot be resolved or loaded.
 
 
 
@@ -59,11 +56,13 @@ highlightAll
 
 ::
 
-  highlightAll(options)
+  await highlightAll(options)
 
 Applies highlighting to all elements on a page (or within a specified ``root``) matching the configured ``cssSelector``.
+Returns a ``Promise`` that resolves when every matching element has been processed.
 The default ``cssSelector`` value is ``'pre code'``, which highlights all code blocks.
-This can be called before or after the page's ``onload`` event has fired.
+This can be called before or after the page's ``onload`` event has fired. For the
+main document, the promise waits for ``DOMContentLoaded`` when necessary.
 
 Accepts an optional options object:
 
@@ -72,7 +71,7 @@ Accepts an optional options object:
 ::
 
   const shadowRoot = document.getElementById('widget').shadowRoot;
-  hljs.highlightAll({ root: shadowRoot });
+  await hljs.highlightAll({ root: shadowRoot });
 
 
 newInstance
@@ -94,8 +93,18 @@ Configures global options:
 * ``languageDetectRe``: a regex to configure how CSS class names map to language (allows class names like say `color-as-php` vs the default of `language-php`, etc.)
 * ``noHighlightRe``: a regex to configure which CSS classes are to be skipped completely.
 * ``cssSelector``: a CSS selector to configure which elements are affected by ``hljs.highlightAll``. Defaults to ``'pre code'``.
-* ``ignoreUnescapedHTML``: do not log warnings to console about unescaped HTML in code blocks
-* ``throwUnescapedHTML``: throw a ``HTMLInjectionError`` when ``highlightElement`` is asked to highlight content that includes unescaped HTML
+* ``grammarPath``: URL/path **prefix** for dynamic grammar modules used by
+  ``loadLanguage`` / async DOM highlighting. Final module URL is
+  ``grammarPath + canonicalId + ".js"`` (a trailing ``/`` is added if missing).
+  Example: ``"https://cdn.example/highlight.js/languages/"``.
+  When unset, defaults to a ``languages/`` directory next to the core module
+  (derived from ``import.meta.url``), which matches the normal npm/CDN layout.
+  Override when grammars are hosted elsewhere, or pass a per-call
+  ``grammarPath`` / ``registerAliases({ url })``.
+Pre-existing markup in code blocks is treated as a potential HTML injection and
+throws ``HTMLInjectionError`` after logging the security warning. Plain,
+attribute-free ``<mark>`` elements containing only text are allowed as semantic
+annotations; all other tags, attributes, and nested elements are rejected.
 
 
 Accepts an object representing options with the values to updated. Other options don't change
@@ -104,6 +113,7 @@ Accepts an object representing options with the values to updated. Other options
   hljs.configure({
     noHighlightRe: /^do-not-highlightme$/i,
     languageDetectRe: /\bgrammar-([\w-]+)\b/i, // for `grammar-swift` style CSS naming
+    grammarPath: '/assets/hljs/languages/',
     classPrefix: ''     // don't append class prefix
                         // … other options aren't changed
   });
@@ -136,17 +146,55 @@ Removes a language and its aliases from the library. Used mostly internally.
 * ``languageName``: a string with the name of the language being removed.
 
 
+.. _registerAliases:
+
 registerAliases
 ---------------
 
 ::
 
-  registerAliases(alias|aliases, {languageName})
+  registerAliases(alias|aliases, { languageName, url })
 
-Adds new language alias or aliases to the library for the specified language name defined under ``languageName`` key.
+Adds aliases for a language and teaches the dynamic loader how to resolve them.
 
 * ``alias|aliases``: a string or array with the name of alias being registered
-* ``languageName``: the language name as specified by ``registerLanguage``.
+* ``languageName``: the canonical name used by ``registerLanguage`` and as the
+  default filename under ``grammarPath``.
+* ``url``: an optional full module URL. This takes precedence over ``grammarPath``.
+
+::
+
+  hljs.registerAliases('uc', {
+    languageName: 'unicorn',
+    url: 'https://cdn.example/vendor/unicorn.js'
+  });
+  await hljs.loadLanguage('uc');
+
+
+.. _loadLanguage:
+
+loadLanguage
+------------
+
+::
+
+  await loadLanguage(nameOrAlias, { grammarPath } = {})
+
+Dynamically imports and registers a grammar module, returning its language object.
+The per-call ``grammarPath`` overrides the configured path. Built-in aliases are
+available before their grammars are loaded, concurrent loads of the same canonical
+grammar are deduplicated, and already registered grammars resolve immediately.
+The promise rejects for unknown names, missing paths, invalid modules, or import errors.
+
+
+loadLanguages
+-------------
+
+::
+
+  await loadLanguages(namesOrAliases, { grammarPath } = {})
+
+Loads multiple languages in parallel and returns their language objects.
 
 
 listLanguages
@@ -236,6 +284,6 @@ The following APIs were removed in Highlight.js 12.0:
 * ``highlightAuto`` (language auto-detection)
 * ``highlightBlock`` (use ``highlightElement``)
 * ``initHighlighting`` / ``initHighlightingOnLoad`` (use ``highlightAll``)
-* the older ``highlight(language, code, ignoreIllegals)`` signature
+* the older ``highlight(language, code)`` signature
 * ``autoDetection``
 * ``configure({ languages })`` auto-detection subsetting

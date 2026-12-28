@@ -16,6 +16,13 @@ export default function() {
       result.value.should.equal("this is\na test");
     });
 
+    it('highlight: should normalize form feed and vertical tab to spaces', () => {
+      const text = "a\fb\vc";
+      let result = hljs.highlight(text, {language: "plaintext"});
+      result.value.should.equal("a b c");
+      result.code.should.equal("a b c");
+    });
+
     // https://github.com/highlightjs/highlight.js/issues/3298
     it('should correct highlight dos', () => {
       const s = "rem line1\r\nrem line2"

@@ -40,7 +40,6 @@
     "mocha": "mocha",
     "lint": "eslint \"src/*.js\" \"src/lib/*.js\" \"demo/*.js\" \"tools/**/*.js\" --ignore-pattern \"tools/vendor/*\" --no-warn-ignored",
     "lint-languages": "eslint \"src/languages/**/*.js\" --no-warn-ignored",
-
     "build_and_test": "npm run build && npm run test",
     "build_and_test_browser": "npm run build-browser && npm run test-browser",
     "build": "node ./tools/build.js -t node",
@@ -52,7 +51,8 @@
     "test-markup": "mocha test/markup",
     "test-detect": "mocha test/detect",
     "test-browser": "mocha test/browser",
-    "test-parser": "mocha test/parser"
+    "test-parser": "mocha test/parser",
+    "typecheck": "tsc -p types/tsconfig.json"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -74,6 +74,7 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "ansis": "^4.3.1",
+    "apca-w3": "^0.1.9",
     "clean-css": "^5.3.2",
     "cli-table": "^0.3.1",
     "commander": "^15.1.0",

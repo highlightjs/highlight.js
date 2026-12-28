@@ -380,7 +380,7 @@
           editor.find('output').text('');
           return;
         }
-        var result = hljs.highlight(source, { language, ignoreIllegals: true});
+        var result = hljs.highlight(source, { language });
         var rendering_time = +new Date() - start_time;
         editor.find('.hljs').html(result.value);
         $(".hljs span").each((_,el) => {
