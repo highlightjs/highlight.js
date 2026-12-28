@@ -80,6 +80,11 @@ export default function(hljs) {
           }
         ].concat(COMMENTS)
       },
+      {
+        // hexadecimal floats: fraction and/or binary exponent (manual §3.1)
+        scope: 'number',
+        match: /\b0[xX](?:[0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?|\.[0-9a-fA-F]+)(?:[pP][-+]?\d+)?/
+      },
       hljs.C_NUMBER_MODE,
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,

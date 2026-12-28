@@ -1,0 +1,7 @@
+local a = 0x1p4
+local b = 0xA.8
+local c = 0x.1p-2
+local d = 0xFFp+1
+local e = 0xff
+local f = 0x0.1E
+local g = 3.5e2

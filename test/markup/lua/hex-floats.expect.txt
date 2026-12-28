@@ -1,0 +1,7 @@
+<span class="hljs-keyword">local</span> a = <span class="hljs-number">0x1p4</span>
+<span class="hljs-keyword">local</span> b = <span class="hljs-number">0xA.8</span>
+<span class="hljs-keyword">local</span> c = <span class="hljs-number">0x.1p-2</span>
+<span class="hljs-keyword">local</span> d = <span class="hljs-number">0xFFp+1</span>
+<span class="hljs-keyword">local</span> e = <span class="hljs-number">0xff</span>
+<span class="hljs-keyword">local</span> f = <span class="hljs-number">0x0.1E</span>
+<span class="hljs-keyword">local</span> g = <span class="hljs-number">3.5e2</span>
