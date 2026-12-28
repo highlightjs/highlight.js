@@ -5,12 +5,12 @@ import path from 'path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'url';
 import should from 'should';
-import { hljs } from '../../build/lib/all.js';
+import { hljs } from '../../build/esm/all.js';
 
 export default function() {
   describe('loadLanguage / registerAliases loader', () => {
     // Legacy node build emits grammars beside core.js.
-    const langDir = path.resolve('build/lib/languages');
+    const langDir = path.resolve('build/esm/languages');
     const hasLangs = fs.existsSync(path.join(langDir, 'javascript.js'));
 
     it('loads an absent grammar through the baked alias map and grammarPath', async function() {
@@ -65,7 +65,7 @@ export default function() {
 
     it('loads a grammar from the default sibling languages directory', async function() {
       if (!hasLangs) this.skip();
-      const { HighlightJS } = await import('../../build/lib/core.js');
+      const { HighlightJS } = await import('../../build/esm/highlight.js');
       const core = HighlightJS();
       await core.loadLanguage('xml');
       should.exist(core.getLanguage('xml'));

@@ -1,5 +1,5 @@
 
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 hljs.debugMode(); // raise errors instead of silently swallowing them
 
 export default function() {

@@ -100,6 +100,7 @@ jobs:
         run: |
           npm ci
           node ./tools/build.js -t node
+          npm run build-esm
           npm test
 
       - name: Publish highlight.js to NPM

@@ -1,5 +1,5 @@
 
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 hljs.debugMode(); // tests run in debug mode so errors are raised
 
 // The type parameters after a C# method name were matched with `<[^=]+>`, which

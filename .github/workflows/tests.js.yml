@@ -36,6 +36,10 @@ jobs:
         node-version: ${{ matrix.node-version }}
     - run: npm install
     - run: node ./tools/build.js -t ${{ matrix.build-how }}
+    # node-leg suites consume the ESM package tree (build migration step 2A)
+    - if: contains(matrix.build-how, 'node')
+      name: Build ESM package tree
+      run: npm run build-esm
     # normal browser build
     - if: contains(matrix.build-how, 'browser') || contains(matrix.build-how, 'cdn')
       name: Test browser/CDN build

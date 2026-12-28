@@ -1,6 +1,6 @@
 'use strict';
 
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 
 export default function() {
   // relevance-score testing removed with the v12 relevance calculation

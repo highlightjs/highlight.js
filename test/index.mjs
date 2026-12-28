@@ -1,7 +1,7 @@
 'use strict';
 
 
-import { hljs } from "../build/lib/all.js";
+import { hljs } from "../build/esm/all.js";
 
 // Tests specific to the API exposed inside the hljs object.
 // Right now, that only includes tests for several common regular expressions.
