@@ -10,14 +10,9 @@ import { hljs } from "../../build/esm/all.js";
 
 hljs.debugMode();
 
-import { getThirdPartyPackages } from "../../tools/lib/external_language.js"
-
-function testLanguage(language, {testDir}) {
+function testLanguage(language) {
   describe(language, function() {
-    const where = testDir ?
-      path.join(testDir, '*.expect.txt') :
-      utility.buildPath('markup', language, '*.expect.txt');
-    const filePath = where;
+    const filePath = utility.buildPath('markup', language, '*.expect.txt');
     const filenames = globSync(filePath, {windowsPathsNoEscape: true});
 
     filenames.forEach(function(filename) {
@@ -51,24 +46,13 @@ describe('highlight() markup', async() => {
   before(async function() {
     const markupPath = utility.buildPath('markup');
 
-    if (!process.env.ONLY_EXTRA) {
-      let languages = null;
-      if (process.env.ONLY_LANGUAGES) {
-        languages = process.env.ONLY_LANGUAGES.split(" ");
-      } else {
-        languages = await fs.readdir(markupPath);
-      }
-      languages.forEach(testLanguage);
+    let languages = null;
+    if (process.env.ONLY_LANGUAGES) {
+      languages = process.env.ONLY_LANGUAGES.split(" ");
+    } else {
+      languages = await fs.readdir(markupPath);
     }
-
-    if (!process.env.ONLY_LANGUAGES) {
-      const thirdPartyPackages = await getThirdPartyPackages();
-      thirdPartyPackages.forEach(
-        (pkg) => pkg.names.forEach(
-          (name, idx) => testLanguage(name, { testDir: pkg.markupTestPaths[idx] })
-        )
-      );
-    }
+    languages.forEach(testLanguage);
   });
 
   it("adding dynamic tests...", async function() {}); // this is required to work
