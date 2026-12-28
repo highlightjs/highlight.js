@@ -17,6 +17,7 @@ const fs = require('fs');
 const { clean } = require('./lib/makestuff.js');
 const { emitThemes } = require('./esm/emit_themes.js');
 const { emitLanguages } = require('./esm/emit_languages.js');
+const { emitAll } = require('./esm/emit_all.js');
 const { bundleCore } = require('./esm/bundle_core.js');
 const { emitPackage } = require('./esm/package_json.js');
 const { writeAliasMap } = require('./esm/build_alias_map.js');
@@ -91,6 +92,10 @@ async function buildMode(m) {
   });
   console.log(`build_esm: languages count=${langStats.count}`);
 
+  console.log('build_esm: writing eager-all entry.');
+  const allStats = await emitAll({ names: langStats.names, minify: doMinify });
+  console.log(`build_esm: all.js ${allStats.count} languages${allStats.minFile ? ` + ${allStats.minFile}` : ''}`);
+
   console.log('build_esm: bundling core.');
   const coreStats = await bundleCore({ minify: doMinify });
   console.log(`build_esm: core ${coreStats.file}${coreStats.minFile ? ` + ${coreStats.minFile}` : ''}`);
@@ -107,6 +112,7 @@ async function buildMode(m) {
     languages: languageFilter.length ? languageFilter : null,
     themes: themeStats,
     languageCount: langStats.count,
+    all: allStats,
     core: coreStats,
     packageName: pkg.name,
     createdAt: new Date().toISOString()

@@ -4,6 +4,7 @@ import hljs, { HighlightJS, hljs as named } from "highlight.js";
 import type { HLJSApi, LanguageFn, HighlightResult } from "highlight.js";
 import javascript from "highlight.js/languages/javascript.js";
 import python from "highlight.js/languages/python";
+import allHljs, { hljs as allNamed } from "highlight.js/all";
 
 const _a: HLJSApi = hljs;
 const _b: HLJSApi = named;
@@ -34,3 +35,8 @@ void other;
 
 // @ts-expect-error vuePlugin removed in v12
 void hljs.vuePlugin;
+
+const _e: HLJSApi = allHljs;
+const _f: HLJSApi = allNamed;
+void _e;
+void _f;

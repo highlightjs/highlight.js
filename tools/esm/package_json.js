@@ -32,6 +32,11 @@ function generateExports() {
       import: './highlight.js',
       default: './highlight.js'
     },
+    './all': {
+      types: './types/index.d.ts',
+      import: './all.js',
+      default: './all.js'
+    },
     './languages/*': './languages/*.js',
     './languages/*.js': './languages/*.js',
     './languages.json': './languages.json',
