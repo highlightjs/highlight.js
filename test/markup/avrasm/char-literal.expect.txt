@@ -1,0 +1,4 @@
+<span class="hljs-comment">;* escaped char literals must close, next instruction highlights</span>
+<span class="hljs-keyword">ldi</span> <span class="hljs-built_in">r16</span>, <span class="hljs-string">&#x27;\n&#x27;</span>
+<span class="hljs-keyword">ldi</span> <span class="hljs-built_in">r17</span>, <span class="hljs-string">&#x27;\t&#x27;</span>
+<span class="hljs-keyword">clr</span> <span class="hljs-built_in">r18</span>
