@@ -575,9 +575,7 @@ export default function(hljs) {
     "localtimestamp"
   ];
 
-  // (prior) these exist to boost relevance making these very
-  // "SQL like" keyword combos worth +1 extra relevance
-  // TODO: revisit in future
+  // Common multi-word SQL constructs.
   const COMBOS = [
     "create table",
     "insert into",
@@ -640,23 +638,6 @@ export default function(hljs) {
     match: kws_to_regex(COMBOS),
   };
 
-  // keywords with less than 3 letters are reduced in relevancy
-  function reduceRelevancy(list, {
-    exceptions, when
-  } = {}) {
-    const qualifyFn = when;
-    exceptions = exceptions || [];
-    return list.map((item) => {
-      if (item.match(/\|\d+$/) || exceptions.includes(item)) {
-        return item;
-      } else if (qualifyFn(item)) {
-        return `${item}|0`;
-      } else {
-        return item;
-      }
-    });
-  }
-
   return {
     name: 'SQL',
     case_insensitive: true,
@@ -665,7 +646,7 @@ export default function(hljs) {
     keywords: {
       $pattern: /\b[\w\.]+/,
       keyword:
-        reduceRelevancy(KEYWORDS, { when: (x) => x.length < 3 }),
+        KEYWORDS,
       literal: LITERALS,
       type: TYPES,
       built_in: POSSIBLE_WITHOUT_PARENS

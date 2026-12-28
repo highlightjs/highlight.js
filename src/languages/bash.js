@@ -40,24 +40,11 @@ export default function(hljs) {
   };
   // a comment begins at the start of a line or after whitespace,
   // `foo#bar` (as in `nix run nixpkgs#btop`) is not a comment
-  function COMMENT_BOUNDARY_CALLBACK(match, response) {
-    if (match.index === 0) {
-      return;
-    }
-
-    const charBeforeMatch = match.input[match.index - 1];
-    if (/\s/.test(charBeforeMatch)) {
-      return;
-    }
-
-    response.ignoreMatch();
-  }
-
   // note: we can not use an array `match` + `scope: {}` here as that
   // would silently drop the `contains` of COMMENT() (ie. doctags)
   const COMMENT = hljs.inherit(
     hljs.COMMENT(/#/, /$/),
-    { 'on:begin': COMMENT_BOUNDARY_CALLBACK }
+    { begin: /(?<!\S)#/ }
   );
   const HERE_DOC = {
     begin: /<<-?\s*(?=\w+)/,
@@ -420,7 +407,7 @@ export default function(hljs) {
       ]
     },
     contains: [
-      KNOWN_SHEBANG, // to catch known shells and boost relevancy
+      KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang
       FUNCTION,
       ARITHMETIC,

@@ -103,8 +103,6 @@ __emitTokens
 
   **This is currently still private/beta API**, though it's expected to be fairly stable.
 
-  It should land in version 12.0.
-
 Allows grammars to bundle custom parsers - bypassing the default parser and grammar mode definitions.  This should be a function that accepts the raw source code as the first argument and an "Emitter" object as the second.
 
 A custom parser may parse the source as it sees fit - making calls to the Emitter along the way - allowing Highlight.js to generate and theme the final HTML.

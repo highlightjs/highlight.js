@@ -62,26 +62,7 @@ export default function(hljs) {
   };
 
 
-  // TODO: post v12 lets use look-behind, until then \b and a callback filter will be used
-  // const LETTER_BOUNDARY_RE = /(?<![A-Z])/;
-  const LETTER_BOUNDARY_RE = /\b/;
-
-  function LETTER_BOUNDARY_CALLBACK(matchdata, response) {
-    if (matchdata.index === 0) {
-      return;
-    }
-
-    const charBeforeMatch = matchdata.input[matchdata.index - 1];
-    if (charBeforeMatch >= '0' && charBeforeMatch <= '9') {
-      return;
-    }
-
-    if (charBeforeMatch === '_') {
-      return;
-    }
-
-    response.ignoreMatch();
-  }
+  const LETTER_BOUNDARY_RE = /(?<![A-Z])/;
 
   const NUMBER_RE = /[+-]?((\.\d+)|(\d+)(\.\d*)?)/;
 
@@ -107,16 +88,8 @@ export default function(hljs) {
         // G General functions: G0, G5.1, G5.2, …
         // M Misc functions: M0, M55.6, M199, …
         { match: regex.concat(LETTER_BOUNDARY_RE, GENERAL_MISC_FUNCTION_RE) },
-        {
-          begin: GENERAL_MISC_FUNCTION_RE,
-          'on:begin': LETTER_BOUNDARY_CALLBACK
-        },
         // T Tools
-        { match: regex.concat(LETTER_BOUNDARY_RE, TOOLS_RE), },
-        {
-          begin: TOOLS_RE,
-          'on:begin': LETTER_BOUNDARY_CALLBACK
-        }
+        { match: regex.concat(LETTER_BOUNDARY_RE, TOOLS_RE), }
       ]
     },
 
@@ -125,16 +98,8 @@ export default function(hljs) {
       variants: [
         // O Subroutine ID: O100, O110, …
         { match: regex.concat(LETTER_BOUNDARY_RE, SUBROUTINE_RE) },
-        {
-          begin: SUBROUTINE_RE,
-          'on:begin': LETTER_BOUNDARY_CALLBACK
-        },
         // O Subroutine name: O<some>, …
         { match: regex.concat(LETTER_BOUNDARY_RE, SUBROUTINE_NAMED_RE) },
-        {
-          begin: SUBROUTINE_NAMED_RE,
-          'on:begin': LETTER_BOUNDARY_CALLBACK
-        },
         // Checksum at end of line: *71, *199, …
         { match: /\*\s*\d+\s*$/ }
       ]
@@ -154,10 +119,6 @@ export default function(hljs) {
       scope: 'property', // Physical axes,
       variants: [
         { match: regex.concat(LETTER_BOUNDARY_RE, AXES_RE, NUMBER_RE) },
-        {
-          begin: regex.concat(AXES_RE, NUMBER_RE),
-          'on:begin': LETTER_BOUNDARY_CALLBACK
-        },
       ]
     },
 
@@ -165,10 +126,6 @@ export default function(hljs) {
       scope: 'params', // Different types of parameters
       variants: [
         { match: regex.concat(LETTER_BOUNDARY_RE, PARAMETERS_RE, NUMBER_RE) },
-        {
-          begin: regex.concat(PARAMETERS_RE, NUMBER_RE),
-          'on:begin': LETTER_BOUNDARY_CALLBACK
-        },
       ]
     },
   ];

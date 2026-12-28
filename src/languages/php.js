@@ -525,7 +525,7 @@ export default function(hljs) {
     contains: [
       { match: /\buse\b/, scope: "keyword" },
       {
-        begin: '=>', // No markup, (prior) just a relevance booster
+        begin: '=>', // No markup; this ends the parent mode
         endsParent: true
       },
       {
@@ -550,17 +550,18 @@ export default function(hljs) {
     ]
   };
   // In an argument list, `function`/`fn` after `->`, `?->` or `::` is a member
-  // call — PHP allows reserved keywords as method names (`$o->function()`,
-  // `FooBar::fn()`) — not a declaration. Bounded manual lookback in a callback
-  // because grammars may not use look-behind (Safari); same pattern as yaml.js.
-  // Only the PARAMS_MODE copy is guarded; the top-level mode keeps main's
-  // (pre-existing) behavior.
-  const notAfterMemberAccess = (match, response) => {
-    let i = match.index;
-    while (i > 0 && /[ \t\r\n]/.test(match.input[i - 1])) i--;
-    if (i >= 2 && /(?:->|::)$/.test(match.input.slice(i - 2, i))) response.ignoreMatch();
-  };
-  PARAMS_MODE.contains.push(hljs.inherit(FUNCTION_DECLARATION, { 'on:begin': notAfterMemberAccess }));
+  // call — PHP allows reserved keywords as method names — not a declaration.
+  // Only the PARAMS_MODE copy is guarded; the top-level mode keeps its behavior.
+  const MEMBER_ACCESS_GUARD = /(?<!->[ \t\n]*|::[ \t\n]*)/;
+  const PARAMS_FUNCTION_DECLARATION = hljs.inherit(FUNCTION_DECLARATION, {
+    variants: FUNCTION_DECLARATION.variants.map(variant => {
+      const begin = Array.isArray(variant.begin)
+        ? [ regex.concat(MEMBER_ACCESS_GUARD, variant.begin[0]), ...variant.begin.slice(1) ]
+        : regex.concat(MEMBER_ACCESS_GUARD, variant.begin);
+      return hljs.inherit(variant, { begin });
+    })
+  });
+  PARAMS_MODE.contains.push(PARAMS_FUNCTION_DECLARATION);
 
   return {
     case_insensitive: false,

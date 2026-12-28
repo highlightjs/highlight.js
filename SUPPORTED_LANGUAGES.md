@@ -7,7 +7,6 @@ The table below shows the full list of languages (and corresponding classes/alia
 <!-- LANGLIST -->
 | Language                | Aliases                | Package |
 | :-----------------------| :--------------------- | :------ |
-| 1C                      | 1c                     |         |
 | 4D                      | 4d                     |[highlightjs-4d](https://github.com/highlightjs/highlightjs-4d) |
 | ABAP                    | sap-abap, abap         |[highlight-sap-abap](https://github.com/highlightjs/highlightjs-sap-abap) |
 | Abc Notation            | abc                    |[highlightjs-abc](https://github.com/nocpiun/highlightjs-abc)|
@@ -97,7 +96,6 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Extempore               | extempore, xtlang, xtm | [highlightjs-xtlang](https://github.com/highlightjs/highlightjs-xtlang) |
 | F#                      | fsharp, fs, f#                   |         |
 | FIX                     | fix                    |         |
-| Flix                    | flix                   | [highlightjs-flix](https://github.com/flix/highlightjs-flix) |
 | Fortran                 | fortran, f90, f95      |         |
 | FreeDesktop config      | freedesktop, desktop, systemd |         |
 | FunC                    | func                   | [highlightjs-func](https://github.com/highlightjs/highlightjs-func) |

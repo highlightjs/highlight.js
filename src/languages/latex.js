@@ -91,7 +91,6 @@ export default function(hljs) {
     begin: /#+\d?/
   };
   const DOUBLE_CARET_CHAR = {
-    // relevance: 1
     variants: DOUBLE_CARET_VARIANTS };
   const SPECIAL_CATCODE = {
     className: 'built_in',

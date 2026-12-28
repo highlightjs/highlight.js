@@ -43,19 +43,6 @@ export default function(hljs) {
         end: '$'
       },
       {
-        // Rule definition
-        // This is here for relevance.
-        begin: /^(Check|Carry out|Report|Instead of|To|Rule|When|Before|After)\b/,
-        end: ':',
-        contains: [
-          {
-            // Rule name
-            begin: '\\(This',
-            end: '\\)'
-          }
-        ]
-      },
-      {
         className: 'comment',
         begin: START_BRACKET,
         end: END_BRACKET,

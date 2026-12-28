@@ -12,4 +12,5 @@ def expressions =
   x.inline
   x.inline(y)
   x.inline[T]
+  x.inline call
   `inline` + 1

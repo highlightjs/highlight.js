@@ -45,7 +45,7 @@ export default function(hljs) {
           { begin: '^[^\\n";]+::(?!=)' },
           {
             begin: '^[^\\n";]+:(?!=)',
-            // zero relevance as it catches a lot of things
+            // This catches a broad range of command forms.
             // followed by a single ':' in many languages
           }
         ]
