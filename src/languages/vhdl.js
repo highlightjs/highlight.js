@@ -194,7 +194,10 @@ export default function(hljs) {
       hljs.C_BLOCK_COMMENT_MODE, // VHDL-2008 block commenting.
       hljs.COMMENT('--', '$'),
       hljs.QUOTE_STRING_MODE,
-      hljs.NUMBER_MODE,
+      {
+        scope: 'number',
+        begin: NUMBER_RE
+      },
       {
         className: 'string',
         begin: '\'(U|X|0|1|Z|W|L|H|-)\'',
