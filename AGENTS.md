@@ -40,11 +40,9 @@ Do not claim assistance on commits that were fully human.
 { match: /\bfoo\b/, className: "keyword" }
 ```
 
-### `relevance` is deprecated — but don’t drop it where it carries detection
+### `relevance` is removed — do not add it back
 
-`relevance` on modes is **deprecated** (v12 will replace relevance-based auto-detection with a proper engine). Do not add new `relevance` fields.
-
-The former “drop `relevance` when you touch a mode” rule is **suspended for now**. `relevance` is frequently load-bearing for auto-detection, and dropping it regresses detection silently — e.g. a shared shebang mode at `relevance: 0` made `#!/usr/bin/env lasso9` files detect as Apache and shebang-led D files detect as C++ (#4675). When you touch a mode that sets `relevance`, leave it in place unless you have verified the removal does not change detection. We’ll revisit this once the v12 detection engine lands.
+v12 removed relevance-based auto-detection entirely: `highlightAuto` is gone and modes/grammars carry no `relevance` fields. Do not add new `relevance` fields. Legacy `keyword|N` weights inside keyword strings are still tolerated (`compile_keywords` splits them off) but nothing consumes the number — strip them when you touch them.
 
 ### Drop `.join(" ")` on keyword arrays
 

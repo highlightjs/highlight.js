@@ -15,14 +15,14 @@ highlight
 Core highlighting function.  Accepts the code to highlight (string) and a list of options (object).
 The ``language`` parameter must be present and specify the language name or alias
 of the grammar to be used for highlighting.
-Grammar-level illegal matches are always ignored and highlighting continues.
+An illegal match does not abort highlighting (see ``illegal`` in the mode reference).
 
 Returns an object with the following properties:
 
-* ``language``: language name, same as the name passed in ``languageName``
+* ``language``: language name, same as the ``language`` option passed in
 * ``value``: HTML string with highlighting markup
 * ``top``: top of the current mode stack
-* ``illegal``: whether an illegal match stopped highlighting.
+* ``illegal``: always ``false`` in v12 — illegal matches no longer stop highlighting.
 * ``code``: the original raw code
 
 

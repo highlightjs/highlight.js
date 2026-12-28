@@ -12,7 +12,7 @@ assignees: ''
 
 **Which language seems to have the issue?**
 <!--
-Please specify exactly *which* language grammar you are using to highlight (`python`, `javascript`, etc.) or specify if you are using auto-detection.  If you are using auto-detection please first check to make sure the language you are expecting was properly detected.  If Highlight.js misidentifies the type of code - then the highlighting may be entirely incorrect - and there often isn't much we can do about that - auto-detection is only best-effort and can't guess right 100% of the time.
+Please specify exactly *which* language grammar you are using to highlight (`python`, `javascript`, etc.).
 -->
 
 **Sample Code to Reproduce**
