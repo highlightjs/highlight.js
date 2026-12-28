@@ -7,235 +7,235 @@ The table below shows the full list of languages (and corresponding classes/alia
 <!-- LANGLIST -->
 | Language                | Aliases                | Package |
 | :-----------------------| :--------------------- | :------ |
-| 1C                      | 1c                     |         |
+| 1C                      | 1c                     | common  |
 | 4D                      | 4d                     |[highlightjs-4d](https://github.com/highlightjs/highlightjs-4d) |
 | ABAP                    | sap-abap, abap         |[highlight-sap-abap](https://github.com/highlightjs/highlightjs-sap-abap) |
 | Abc Notation            | abc                    |[highlightjs-abc](https://github.com/nocpiun/highlightjs-abc)|
-| ABNF                    | abnf                   |         |
-| Access logs             | accesslog              |         |
-| ActionScript            | actionscript, as       |         |
-| Ada                     | ada                    |         |
+| ABNF                    | abnf                   | common  |
+| Access logs             | accesslog              | common  |
+| ActionScript            | actionscript, as       | common  |
+| Ada                     | ada                    | common  |
 | Aiken                   | aiken, ak              | [highlightjs-aiken](https://github.com/yHSJ/highlightjs-aiken) |
 | Alan                    | ln                     | [highlightjs-alan](https://github.com/alantech/highlightjs-alan) |
 | Alan IF                 | alan, i                | [highlightjs-alan](https://github.com/highlightjs/highlightjs-alan) |
-| AngelScript             | angelscript, asc       |         |
+| AngelScript             | angelscript, asc       | common  |
 | AnTT                    | antt                   | [highlightjs-rattle](https://github.com/rattle-school/highlightjs-rattle) |
-| Apache                  | apache, apacheconf     |         |
+| Apache                  | apache, apacheconf     | common  |
 | Apex                    | apex                   | [highlightjs-apex](https://github.com/highlightjs/highlightjs-apex/)   |
-| AppleScript             | applescript, osascript |         |
-| Arcade                  | arcade                 |         |
-| Arduino (C++ w/Arduino libs) | arduino, ino           |         |
-| ARM assembler           | armasm, arm            |         |
-| AsciiDoc                | asciidoc, adoc         |         |
-| AspectJ                 | aspectj                |         |
+| AppleScript             | applescript, osascript | common  |
+| Arcade                  | arcade                 | common  |
+| Arduino (C++ w/Arduino libs) | arduino, ino           | common  |
+| ARM assembler           | armasm, arm            | common  |
+| AsciiDoc                | asciidoc, adoc         | common  |
+| AspectJ                 | aspectj                | common  |
 | Astro                   | astro, astrojs         | [highlightjs-astro](https://github.com/chrisknepper/highlightjs-astro) |
-| AutoHotkey              | autohotkey, ahk        |         |
-| AutoIt                  | autoit                 |         |
-| AVR assembler           | avrasm                 |         |
-| Awk                     | awk                    |         |
+| AutoHotkey              | autohotkey, ahk        | common  |
+| AutoIt                  | autoit                 | common  |
+| AVR assembler           | avrasm                 | common  |
+| Awk                     | awk                    | common  |
 | Ballerina               | ballerina, bal         | [highlightjs-ballerina](https://github.com/highlightjs/highlightjs-ballerina) |
-| Bash                    | bash, sh, zsh          |         |
-| BASIC                   | basic                  |         |
+| Bash                    | bash, sh, zsh          | common  |
+| BASIC                   | basic                  | common  |
 | BBCode                  | bbcode                 | [highlightjs-bbcode](https://github.com/RedGuy12/highlightjs-bbcode) |
 | Bicep                   | bicep                  | [highlightjs-bicep](https://github.com/Azure/bicep/blob/main/docs/highlighting.md#highlightjs) |
 | Blade (Laravel)         | blade                  | [highlightjs-blade](https://github.com/miken32/highlightjs-blade) |
 | Blyx                    | blyx                   | [highlightjs-blyx](https://github.com/Rahulchaube1/highlightjs-blyx) |
-| BNF                     | bnf                    |         |
+| BNF                     | bnf                    | common  |
 | BQN                     | bqn                    | [highlightjs-bqn](https://github.com/razetime/highlightjs-bqn) |
-| Brainfuck               | brainfuck, bf          |         |
-| C                       | c, h                   |         |
-| C#                      | csharp, cs, c#         |         |
-| C++                     | cpp, hpp, cc, hh, c++, h++, cxx, hxx |   |
-| C/AL                    | cal                    |         |
+| Brainfuck               | brainfuck, bf          | common  |
+| C                       | c, h                   | common  |
+| C#                      | csharp, cs, c#         | common  |
+| C++                     | cpp, hpp, cc, hh, c++, h++, cxx, hxx | common  |
+| C/AL                    | cal                    | common  |
 | C3                      | c3                     | [highlightjs-c3](https://github.com/highlightjs/highlightjs-c3) |
-| Cache Object Script     | cos, cls               |         |
+| Cache Object Script     | cos, cls               | common  |
 | Candid                  | candid, did            | [highlightjs-motoko](https://github.com/rvanasa/highlightjs-motoko) |
-| Cap’n Proto             | capnproto, capnp       |         |
+| Cap’n Proto             | capnproto, capnp       | common  |
 | Cedar                   | cedar, cedarschema     | [highlightjs-cedar](https://github.com/cedar-policy/highlightjs-cedar) |
-| Ceylon                  | ceylon                 |         |
+| Ceylon                  | ceylon                 | common  |
 | Chaos                   | chaos, kaos            | [highlightjs-chaos](https://github.com/chaos-lang/highlightjs-chaos) |
 | Chapel                  | chapel, chpl           | [highlightjs-chapel](https://github.com/chapel-lang/highlightjs-chapel) |
 | Cisco CLI               | cisco                  | [highlightjs-cisco-cli](https://github.com/BMatheas/highlightjs-cisco-cli) |
-| Clean                   | clean, icl, dcl        |         |
-| Clojure                 | clojure, clj, edn      |         |
-| Clojure REPL            | clojure-repl           |         |
-| CMake                   | cmake, cmake.in        |         |
+| Clean                   | clean, icl, dcl        | common  |
+| Clojure                 | clojure, clj, edn      | common  |
+| Clojure REPL            | clojure-repl           | common  |
+| CMake                   | cmake, cmake.in        | common  |
 | COBOL                   | cobol, standard-cobol  | [highlightjs-cobol](https://github.com/otterkit/highlightjs-cobol) |
 | CODEOWNERS              | codeowners             | [highlightjs-codeowners](https://github.com/highlightjs/highlightjs-codeowners) |
-| CoffeeScript            | coffeescript, coffee, cson, iced | |
-| Rocq                    | coq, rocq              |         |
+| CoffeeScript            | coffeescript, coffee, cson, iced | common  |
+| Rocq                    | coq, rocq              | common  |
 | CpcdosC+                | cpc                    | [highlightjs-cpcdos](https://github.com/SPinti-Software/highlightjs-cpcdos) |
-| Crmsh                   | crmsh, crm, pcmk       |         |
-| Crystal                 | crystal, cr            |         |
-| CSP                     | csp                    |         |
-| CSS                     | css                    |         |
+| Crmsh                   | crmsh, crm, pcmk       | common  |
+| Crystal                 | crystal, cr            | common  |
+| CSP                     | csp                    | common  |
+| CSS                     | css                    | common  |
 | cURL                    | curl                   | [highlightjs-curl](https://github.com/highlightjs/highlightjs-curl) |
 | Cypher (Neo4j)          | cypher                 | [highlightjs-cypher](https://github.com/highlightjs/highlightjs-cypher) |
-| D                       | d                      |         |
+| D                       | d                      | common  |
 | Dafny                   | dafny                  | [highlightjs-dafny](https://github.com/ConsenSys/highlightjs-dafny)|
-| Dart                    | dart                   |         |
+| Dart                    | dart                   | common  |
 | DAX (Data Analysis Expressions) | dax            |[highlightjs-dax](https://github.com/jiaopengzi/highlightjs-dax)         |
-| Delphi                  | delphi, dpr, dfm, pas, pascal |         |
-| Diff                    | diff, patch            |         |
-| Django                  | django, jinja          |         |
-| DNS Zone file           | dns, zone, bind        |         |
-| Dockerfile              | dockerfile, docker     |         |
+| Delphi                  | delphi, dpr, dfm, pas, pascal | common  |
+| Diff                    | diff, patch            | common  |
+| Django                  | django, jinja          | common  |
+| DNS Zone file           | dns, zone, bind        | common  |
+| Dockerfile              | dockerfile, docker     | common  |
 | Djot                    | djot, dj               |[highlightjs-djot](https://github.com/php-collective/highlightjs-djot) |
-| DOS                     | dos, bat, batch, cmd   |         |
-| dsconfig                | dsconfig               |         |
-| DTS (Device Tree)       | dts                    |         |
-| Dust                    | dust, dst              |         |
+| DOS                     | dos, bat, batch, cmd   | common  |
+| dsconfig                | dsconfig               | common  |
+| DTS (Device Tree)       | dts                    | common  |
+| Dust                    | dust, dst              | common  |
 | Dylan                   | dylan                  | [highlightjs-dylan](https://github.com/highlightjs/highlightjs-dylan) |
-| EBNF                    | ebnf                   |         |
-| Elixir                  | elixir, ex, exs        |         |
-| Elm                     | elm                    |         |
-| ERB                     | erb                    |         |
-| Erlang                  | erlang, erl            |         |
-| Erlang REPL             | erlang-repl            |         |
+| EBNF                    | ebnf                   | common  |
+| Elixir                  | elixir, ex, exs        | common  |
+| Elm                     | elm                    | common  |
+| ERB                     | erb                    | common  |
+| Erlang                  | erlang, erl            | common  |
+| Erlang REPL             | erlang-repl            | common  |
 | ES&#124;QL              | esql                   | [highlightjs-esql](https://github.com/elastic/highlightjs-esql) |
-| Excel                   | excel, xls, xlsx       |         |
+| Excel                   | excel, xls, xlsx       | common  |
 | Extempore               | extempore, xtlang, xtm | [highlightjs-xtlang](https://github.com/highlightjs/highlightjs-xtlang) |
-| F#                      | fsharp, fs, f#                   |         |
-| FIX                     | fix                    |         |
+| F#                      | fsharp, fs, f#                   | common  |
+| FIX                     | fix                    | common  |
 | Flix                    | flix                   | [highlightjs-flix](https://github.com/flix/highlightjs-flix) |
-| Fortran                 | fortran, f90, f95      |         |
-| FreeDesktop config      | freedesktop, desktop, systemd |         |
+| Fortran                 | fortran, f90, f95      | common  |
+| FreeDesktop config      | freedesktop, desktop, systemd | common  |
 | FunC                    | func                   | [highlightjs-func](https://github.com/highlightjs/highlightjs-func) |
-| G-Code                  | gcode, nc              |         |
-| GameMaker Language      | gml                    |         |
-| Gams                    | gams, gms              |         |
-| GAUSS                   | gauss, gss             |         |
+| G-Code                  | gcode, nc              | common  |
+| GameMaker Language      | gml                    | common  |
+| Gams                    | gams, gms              | common  |
+| GAUSS                   | gauss, gss             | common  |
 | GDScript                | godot, gdscript        | [highlightjs-gdscript](https://github.com/highlightjs/highlightjs-gdscript) |
-| Gherkin                 | gherkin, feature       |         |
+| Gherkin                 | gherkin, feature       | common  |
 | Gleam                   | gleam                  | [gleam-highlight.js](https://github.com/gleam-lang/gleam-highlight.js) |
 | Glimmer and EmberJS     | hbs, glimmer, html.hbs, html.handlebars, htmlbars | [highlightjs-glimmer](https://github.com/NullVoxPopuli/highlightjs-glimmer) |
 | GN for Ninja            | gn, gni                | [highlightjs-GN](https://github.com/highlightjs/highlightjs-GN) |
-| Go                      | go, golang             |         |
-| Golo                    | golo                   |         |
-| Gradle                  | gradle                 |         |
+| Go                      | go, golang             | common  |
+| Golo                    | golo                   | common  |
+| Gradle                  | gradle                 | common  |
 | Grammatical Framework   | gf                     | [highlightjs-gf](https://github.com/johnjcamilleri/highlightjs-gf) |
-| GraphQL                 | graphql, gql           |         |
-| Groovy                  | groovy                 |         |
+| GraphQL                 | graphql, gql           | common  |
+| Groovy                  | groovy                 | common  |
 | GSQL                    | gsql                   | [highlightjs-gsql](https://github.com/DanBarkus/highlightjs-gsql) |
-| Haml                    | haml                   |         |
-| Handlebars              | handlebars, hbs, html.hbs, html.handlebars, htmlbars | |
-| Haskell                 | haskell, hs            |         |
-| Haxe                    | haxe, hx               |         |
+| Haml                    | haml                   | common  |
+| Handlebars              | handlebars, hbs, html.hbs, html.handlebars, htmlbars | common  |
+| Haskell                 | haskell, hs            | common  |
+| Haxe                    | haxe, hx               | common  |
 | High-level shader language| hlsl                | [highlightjs-hlsl](https://github.com/highlightjs/highlightjs-hlsl) |
-| HSP                     | hsp                    |         |
-| HTML, XML               | xml, html, xhtml, rss, atom, xjb, xsd, xsl, plist, wsf, svg | |
-| HTTP                    | http, https            |         |
-| Hy                      | hy, hylang             |         |
-| Inform7                 | inform7, i7            |         |
+| HSP                     | hsp                    | common  |
+| HTML, XML               | xml, html, xhtml, rss, atom, xjb, xsd, xsl, plist, wsf, svg | common  |
+| HTTP                    | http, https            | common  |
+| Hy                      | hy, hylang             | common  |
+| Inform7                 | inform7, i7            | common  |
 | Igor Pro                | igor, igorpro, ipf     | [highlightjs-igor-pro](https://github.com/HelloWorldDevs/highlightjs-igor-pro) |
-| Ini, TOML               | ini, toml              |         |
+| Ini, TOML               | ini, toml              | common  |
 | Iptables                | iptables               | [highlightjs-iptables](https://github.com/highlightjs/highlightjs-iptables) |
-| IRPF90                  | irpf90                 |         |
-| ISBL                    | isbl                   |         |
+| IRPF90                  | irpf90                 | common  |
+| ISBL                    | isbl                   | common  |
 | Jai                     | jai                    | [highlightjs-jai](https://github.com/highlightjs/highlightjs-jai) |
 | Jaiva                   | jaiva, jiv, jva        | [highlightjs-jaiva](https://github.com/yetnt/highlightjs-jaiva) |
-| Java                    | java, jsp              |         |
-| JavaScript              | javascript, js, jsx, mjs, cjs |         |
-| JBoss CLI               | jboss-cli, wildfly-cli |         |
+| Java                    | java, jsp              | common  |
+| JavaScript              | javascript, js, jsx, mjs, cjs | common  |
+| JBoss CLI               | jboss-cli, wildfly-cli | common  |
 | Jolie                   | jolie, iol, ol         | [highlightjs-jolie](https://github.com/xiroV/highlightjs-jolie) |
-| JSON                    | json, jsonc, json5     |         |
+| JSON                    | json, jsonc, json5     | common  |
 | JSONata                 | jsonata                | [highlightjs-jsonata](https://github.com/DevDimov/highlightjs-jsonata) |
-| Julia                   | julia                   |         |
-| Julia REPL              | julia-repl, jldoctest  |         |
+| Julia                   | julia                   | common  |
+| Julia REPL              | julia-repl, jldoctest  | common  |
 | Just                    | just, justfile         | [highlightjs-just](https://github.com/jvacek/highlightjs-just) |
-| Kotlin                  | kotlin, kt, kts, ktm, ktx |         |
+| Kotlin                  | kotlin, kt, kts, ktm, ktx | common  |
 | Kusto Query Language    | kql, kusto             | [highlightjs-kql](https://github.com/ivanduplenskikh/highlightjs-kql) |
 | L4                      | l4, legal              | [highlightjs-l4](https://github.com/legalese/highlightjs-l4)
 | Lang                    |                        | [highlightjs-lang](https://github.com/highlightjs/highlightjs-lang)
-| Lasso                   | lasso, ls, lassoscript |         |
-| LaTeX                   | latex, tex             |         |
-| LDIF                    | ldif                   |         |
-| Leaf                    | leaf                   |         |
+| Lasso                   | lasso, ls, lassoscript | common  |
+| LaTeX                   | latex, tex             | common  |
+| LDIF                    | ldif                   | common  |
+| Leaf                    | leaf                   | common  |
 | Lean                    | lean                   | [highlightjs-lean](https://github.com/leanprover-community/highlightjs-lean) |
-| Less                    | less                   |         |
+| Less                    | less                   | common  |
 | Liquid                  | liquid                 | [highlightjs-liquid](https://github.com/highlightjs/highlightjs-liquid) |
 | Liquidsoap              | liq                    | [highlightjs-liquidsoap](https://github.com/savonet/highlightjs-liquidsoap) |
-| Lisp                    | lisp                   |         |
+| Lisp                    | lisp                   | common  |
 | Lispex                  | lispex, lspx           | [highlightjs-lispex](https://github.com/studiohaze/highlightjs-lispex) |
-| LiveCode Server         | livecodeserver         |         |
-| LiveScript              | livescript, ls         |         |
-| LLVM IR                 | llvm                   |         |
+| LiveCode Server         | livecodeserver         | common  |
+| LiveScript              | livescript, ls         | common  |
+| LLVM IR                 | llvm                   | common  |
 | LookML                  | lookml                 | [highlightjs-lookml](https://github.com/spectacles-ci/highlightjs-lookml) |
-| LSL (Linden Scripting Language) | lsl                    |         |
-| Lua                     | lua, pluto             |         |
+| LSL (Linden Scripting Language) | lsl                    | common  |
+| Lua                     | lua, pluto             | common  |
 | Luau                    | luau                   | [highlightjs-luau](https://github.com/highlightjs/highlightjs-luau) |
 | M (Power Query)         | m, pq                   |[highlightjs-m](https://github.com/jiaopengzi/highlightjs-m)         |
 | Macaulay2               | macaulay2              | [highlightjs-macaulay2](https://github.com/d-torrance/highlightjs-macaulay2) |
 | Magik                   | magik                  | [highlightjs-magik](https://github.com/sebastiaanspeck/highlightjs-magik) |
-| Makefile                | makefile, mk, mak, make |        |
-| Markdown                | markdown, md, mkdown, mkd |      |
-| Mathematica             | mathematica, mma, wl   |         |
-| Matlab                  | matlab                 |         |
-| Maxima                  | maxima                 |         |
-| Maya Embedded Language  | mel                    |         |
-| Mercury                 | mercury, m, moo        |         |
+| Makefile                | makefile, mk, mak, make | common  |
+| Markdown                | markdown, md, mkdown, mkd | common  |
+| Mathematica             | mathematica, mma, wl   | common  |
+| Matlab                  | matlab                 | common  |
+| Maxima                  | maxima                 | common  |
+| Maya Embedded Language  | mel                    | common  |
+| Mercury                 | mercury, m, moo        | common  |
 | MetaPost                | metapost               | [highlightjs-metapost](https://github.com/chupinmaxime/highlightjs-metapost) |        |
-| MikroTik RouterOS script | routeros, mikrotik     |         |
+| MikroTik RouterOS script | routeros, mikrotik     | common  |
 | Mint                    | mint                   | [highlightjs-mint](https://github.com/mint-lang/highlightjs-mint) |
-| MIPS Assembler          | mips, mipsasm          |         |
+| MIPS Assembler          | mips, mipsasm          | common  |
 | mIRC Scripting Language | mirc, mrc              | [highlightjs-mirc](https://github.com/highlightjs/highlightjs-mirc) |
 | Mirth                   | mirth                  | [highlightjs-mirth](https://github.com/highlightjs/highlightjs-mirth) |
-| Mizar                   | mizar                  |         |
+| Mizar                   | mizar                  | common  |
 | MKB                     | mkb                    | [highlightjs-mkb](https://github.com/Dereavy/highlightjs-mkb) |
 | MLIR                    | mlir                   | [highlightjs-mlir](https://github.com/highlightjs/highlightjs-mlir) |
-| Mojolicious             | mojolicious            |         |
-| Monkey                  | monkey                 |         |
+| Mojolicious             | mojolicious            | common  |
+| Monkey                  | monkey                 | common  |
 | MoonBit                 | moonbit, mbt           | [highlightjs-moonbit](https://github.com/Kaida-Amethyst/highlightjs-moonbit)  |
-| Moonscript              | moonscript, moon       |         |
+| Moonscript              | moonscript, moon       | common  |
 | Motoko                  | motoko, mo             | [highlightjs-motoko](https://github.com/rvanasa/highlightjs-motoko) |
-| N1QL                    | n1ql                   |         |
-| Nested Text             | nestedtext, nt         |         |
+| N1QL                    | n1ql                   | common  |
+| Nested Text             | nestedtext, nt         | common  |
 | Never                   | never                  | [highlightjs-never](https://github.com/never-lang/highlightjs-never) |
-| Nginx                   | nginx, nginxconf       |         |
-| Nim                     | nim                    |         |
-| Nix                     | nix, nixos             |         |
+| Nginx                   | nginx, nginxconf       | common  |
+| Nim                     | nim                    | common  |
+| Nix                     | nix, nixos             | common  |
 | NLP++                   | nlpplus, nlp (and more) | [highlightjs-nlpplus](https://github.com/VisualText/highlightjs-nlpplus) |
-| Node REPL               | node-repl              |         |
-| NSIS                    | nsis                   |         |
+| Node REPL               | node-repl              | common  |
+| NSIS                    | nsis                   | common  |
 | Oak                     | oak                    | [highlightjs-oak](https://github.com/timlabs/highlightjs-oak) |
 | Object Constraint Language | ocl                 | [highlightjs-ocl](https://github.com/nhomble/highlightjs-ocl)        |
-| Objective C             | objectivec, mm, objc, obj-c, obj-c++, objective-c++ |    |
-| OCaml                   | ocaml, ml              |         |
-| Odin                    | odin, odinlang         |         |
-| OpenGL Shading Language | glsl                   |         |
-| OpenSCAD                | openscad, scad         |         |
-| Oracle Rules Language   | ruleslanguage          |         |
-| Oxygene                 | oxygene                |         |
+| Objective C             | objectivec, mm, objc, obj-c, obj-c++, objective-c++ | common  |
+| OCaml                   | ocaml, ml              | common  |
+| Odin                    | odin, odinlang         | common  |
+| OpenGL Shading Language | glsl                   | common  |
+| OpenSCAD                | openscad, scad         | common  |
+| Oracle Rules Language   | ruleslanguage          | common  |
+| Oxygene                 | oxygene                | common  |
 | Papyrus                 | papyrus, psc           |[highlightjs-papyrus](https://github.com/Pickysaurus/highlightjs-papyrus)    |
-| Parser3                 | parser3                |         |
-| Perl                    | perl, pl, pm           |         |
-| PF                      | pf, pf.conf            |         |
+| Parser3                 | parser3                | common  |
+| Perl                    | perl, pl, pm           | common  |
+| PF                      | pf, pf.conf            | common  |
 | Phix                    | phix                   | [highlightjs-phix](https://github.com/highlightjs/highlightjs-phix) |
-| PHP                     | php                    |         |
-| PHP template            | php-template           |         |
+| PHP                     | php                    | common  |
+| PHP template            | php-template           | common  |
 | Pine Script             | pine, pinescript       | [highlightjs-pine](https://github.com/jeyllani/highlightjs-pine) |
 | Pkl                     | pkl                    | [highlightjs-pkl](https://github.com/apple/highlightjs-pkl) |
-| Plaintext               | plaintext, txt, text   |         |
+| Plaintext               | plaintext, txt, text   | common  |
 | Plumlang                | plum                   | [highlightjs-plum](https://github.com/plumlang/highlightjs-plum) |
-| Pony                    | pony                   |         |
-| PostgreSQL & PL/pgSQL   | pgsql, postgres, postgresql |    |
+| Pony                    | pony                   | common  |
+| PostgreSQL & PL/pgSQL   | pgsql, postgres, postgresql | common  |
 | PowerOn                 | poweron, po            | [highlightjs-poweron](https://github.com/libum-llc/highlightjs-poweron) |
-| PowerShell              | powershell, ps, ps1, pwsh |    |
+| PowerShell              | powershell, ps, ps1, pwsh | common  |
 | Prisma                  | prisma                 | [highlightjs-prisma](https://github.com/witch-factory/highlightjs-prisma)        |
-| Processing              | processing, pde        |         |
-| Prolog                  | prolog                 |         |
-| Properties              | properties             |         |
-| Protocol Buffers        | proto, protobuf        |         |
+| Processing              | processing, pde        | common  |
+| Prolog                  | prolog                 | common  |
+| Properties              | properties             | common  |
+| Protocol Buffers        | proto, protobuf        | common  |
 | Pug                     | pug, jade              | [@nera-static/highlightjs-pug](https://github.com/seebaermichi/nera-highlightjs-pug) |
-| Puppet                  | puppet, pp             |         |
-| PureBASIC               | purebasic, pb, pbi     |         |
-| Python                  | python, py, gyp, ipython |         |
-| Python profiler results | profile                |         |
-| Python REPL             | python-repl, pycon     |         |
-| Q                       | q, k, kdb              |         |
+| Puppet                  | puppet, pp             | common  |
+| PureBASIC               | purebasic, pb, pbi     | common  |
+| Python                  | python, py, gyp, ipython | common  |
+| Python profiler results | profile                | common  |
+| Python REPL             | python-repl, pycon     | common  |
+| Q                       | q, k, kdb              | common  |
 | Q#                      | qsharp                 | [highlightjs-qsharp](https://github.com/fedonman/highlightjs-qsharp) |
-| QML                     | qml, qt                |         |
-| R                       | r                      |         |
+| QML                     | qml, qt                | common  |
+| R                       | r                      | common  |
 | Raku                    | raku, perl6, p6, pm6, rakumod | [highlightjs-raku](https://github.com/highlightjs/highlightjs-raku) |
 | RakuDoc                 | pod6, rakudoc          | [highlightjs-raku](https://github.com/highlightjs/highlightjs-raku) |
 | RakuQuoting             | rakuquoting            | [highlightjs-raku](https://github.com/highlightjs/highlightjs-raku) |
@@ -243,87 +243,87 @@ The table below shows the full list of languages (and corresponding classes/alia
 | RAScript                | rascript               | [highlightjs-rascript](https://github.com/joshraphael/highlightjs-rascript) |
 | Rattle                  | rattle, rt             | [highlightjs-rattle](https://github.com/rattle-school/highlightjs-rattle) |
 | Razor CSHTML            | cshtml, razor, razor-cshtml | [highlightjs-cshtml-razor](https://github.com/highlightjs/highlightjs-cshtml-razor) |
-| ReasonML                | reasonml, re           |         |
+| ReasonML                | reasonml, re           | common  |
 | Rebol & Red             | redbol, rebol, red, red-system | [highlightjs-redbol](https://github.com/oldes/highlightjs-redbol) |
-| RenderMan RIB           | rib                    |         |
-| RenderMan RSL           | rsl                    |         |
+| RenderMan RIB           | rib                    | common  |
+| RenderMan RSL           | rsl                    | common  |
 | ReScript                | rescript, res          | [highlightjs-rescript](https://github.com/tsnobip/highlightjs-rescript) |
 | RISC-V Assembly         | riscv, riscvasm        | [highlightjs-riscvasm](https://github.com/highlightjs/highlightjs-riscvasm) |
 | RiScript                | risc, riscript         | [highlightjs-riscript](https://github.com/highlightjs/highlightjs-riscript) |
-| Roboconf                | roboconf, graph, instances |         |
+| Roboconf                | roboconf, graph, instances | common  |
 | Robot Framework         | robot, rf              | [highlightjs-robot](https://github.com/highlightjs/highlightjs-robot) |
 | RPM spec files          | rpm-specfile, rpm, spec, rpm-spec, specfile | [highlightjs-rpm-specfile](https://github.com/highlightjs/highlightjs-rpm-specfile) |
 | RQL (RavenDB Query Language) | rql | [highlightjs-rql](https://github.com/ravendb/highlightjs-rql) |
-| Ruby                    | ruby, rb, gemspec, podspec, thor, irb | |
-| Rust                    | rust, rs               |         |
+| Ruby                    | ruby, rb, gemspec, podspec, thor, irb | common  |
+| Rust                    | rust, rs               | common  |
 | RVT Script              | rvt, rvt-script        | [highlightjs-rvt-script](https://github.com/Sopitive/highlightjs-rvt-script) |
-| SAS                     | sas                    |         |
-| Scala                   | scala                  |         |
-| Scheme                  | scheme, scm            |         |
-| Scilab                  | scilab, sci            |         |
-| SCSS                    | scss                   |         |
+| SAS                     | sas                    | common  |
+| Scala                   | scala                  | common  |
+| Scheme                  | scheme, scm            | common  |
+| Scilab                  | scilab, sci            | common  |
+| SCSS                    | scss                   | common  |
 | SFZ                     | sfz                    | [highlightjs-sfz](https://github.com/sfz/highlight.js) |
 | Shape Expressions       | shexc                  | [highlightjs-shexc](https://github.com/highlightjs/highlightjs-shexc) |
-| Shell                   | shell, console, shellsession |         |
-| Smali                   | smali                  |         |
-| Smalltalk               | smalltalk, st          |         |
-| SML                     | sml, ml                |         |
+| Shell                   | shell, console, shellsession | common  |
+| Smali                   | smali                  | common  |
+| Smalltalk               | smalltalk, st          | common  |
+| SML                     | sml, ml                | common  |
 | Solidity                | solidity, sol          | [highlightjs-solidity](https://github.com/highlightjs/highlightjs-solidity) |
 | SOML                    | soml                   | [highlightjs-soml](https://github.com/soml-lang/highlightjs-soml) |
 | Splunk SPL              | spl                    | [highlightjs-spl](https://github.com/swsoyee/highlightjs-spl) |
-| SQF                     | sqf                    |         |
-| SQL                     | sql                    |         |
-| Stan                    | stan, stanfuncs        |         |
-| Stata                   | stata, do, ado         |         |
-| STEP Part 21            | step21, p21, step, stp |         |
+| SQF                     | sqf                    | common  |
+| SQL                     | sql                    | common  |
+| Stan                    | stan, stanfuncs        | common  |
+| Stata                   | stata, do, ado         | common  |
+| STEP Part 21            | step21, p21, step, stp | common  |
 | Structured Text         | iecst, scl, stl, structured-text | [highlightjs-structured-text](https://github.com/highlightjs/highlightjs-structured-text) |
-| Stylus                  | stylus, styl           |         |
-| SubUnit                 | subunit                |         |
+| Stylus                  | stylus, styl           | common  |
+| SubUnit                 | subunit                | common  |
 | Supercollider           | supercollider, sc      | [highlightjs-supercollider](https://github.com/highlightjs/highlightjs-supercollider) |
 | Svelte                  | svelte                 | [highlight.svelte](https://github.com/moonlitgrace/highlight.svelte) |
-| Swift                   | swift                  |         |
-| Tagger Script           | taggerscript           |         |
-| Tcl                     | tcl, tk                |         |
+| Swift                   | swift                  | common  |
+| Tagger Script           | taggerscript           | common  |
+| Tcl                     | tcl, tk                | common  |
 | Terraform (HCL)         | terraform, tf, hcl     | [highlightjs-terraform](https://github.com/highlightjs/highlightjs-terraform) |
-| Test Anything Protocol  | tap                    |         |
-| Thrift                  | thrift                 |         |
+| Test Anything Protocol  | tap                    | common  |
+| Thrift                  | thrift                 | common  |
 | Toit                    | toit                   | [toit-highlight](https://github.com/snxx-lppxx/toit-highlight) |
 | Topaz                   | topaz, tpz             | [highlightjs-topaz](https://github.com/studiohaze/highlightjs-topaz) |
-| TP                      | tp                     |         |
+| TP                      | tp                     | common  |
 | Transact-SQL            | tsql                   | [highlightjs-tsql](https://github.com/highlightjs/highlightjs-tsql) |
 | TTCN-3                  | ttcn, ttcnpp, ttcn3    | [highlightjs-ttcn3](https://gitea.osmocom.org/ttcn3/highlightjs-ttcn3) |
-| Twig                    | twig, craftcms         |         |
-| TypeScript              | typescript, ts, tsx, mts, cts |         |
+| Twig                    | twig, craftcms         | common  |
+| TypeScript              | typescript, ts, tsx, mts, cts | common  |
 | Typst                   | typst                  | [highlightjs-typst](https://github.com/fabeat/highlight-typst) |
 | Unicorn Rails log       | unicorn-rails-log      | [highlightjs-unicorn-rails-log](https://github.com/sweetppro/highlightjs-unicorn-rails-log) |
 | Unison                  | unison, u              | [highlightjs-unison](https://github.com/highlightjs/highlightjs-unison) |
-| Vala                    | vala                   |         |
-| VB.Net                  | vbnet, vb              |         |
+| Vala                    | vala                   | common  |
+| VB.Net                  | vbnet, vb              | common  |
 | VBA                     | vba                    | [highlightjs-vba](https://github.com/dullin/highlightjs-vba) |
-| VBScript                | vbscript, vbs          |         |
-| VBScript in HTML        | vbscript-html          |         |
-| Verilog                 | verilog, v, sv, svh    |         |
+| VBScript                | vbscript, vbs          | common  |
+| VBScript in HTML        | vbscript-html          | common  |
+| Verilog                 | verilog, v, sv, svh    | common  |
 | Verse                   | verse                  | [highlightjs-verse](https://github.com/vukefn/highlightjs-verse) |
 | Veryl                   | veryl                  | [highlightjs-veryl](https://github.com/veryl-lang/veryl/tree/master/support/highlightjs) |
-| VHDL                    | vhdl                   |         |
-| Vim Script              | vim                    |         |
+| VHDL                    | vhdl                   | common  |
+| Vim Script              | vim                    | common  |
 | Visualforce             | visualforce, vf        | [highlightjs-visualforce](https://github.com/dschach/highlightjs-visualforce) |
 | VoltScript              | voltscript, vss, lotusscript, lss | [highlightjs-voltscript](https://github.com/HCL-TECH-SOFTWARE/highlightjs-voltscript) |
 | Wang                    | wang                   | [wang-highlighters](https://github.com/neko233-com/wang-highlighters#highlightjs) |
-| WebAssembly             | wasm                   |         |
+| WebAssembly             | wasm                   | common  |
 | WGSL                    | wgsl                   | [highlightjs-wgsl](https://github.com/highlightjs/highlightjs-wgsl) |
 | Why3                    | whyml, mlw             | [highlightjs-why3](https://github.com/JGalego/highlightjs-why3) |
-| Wren                    | wren                   |         |
+| Wren                    | wren                   | common  |
 | X#                      | xsharp, xs, prg        | [highlightjs-xsharp](https://github.com/InfomindsAg/highlightjs-xsharp) |
-| X++                     | axapta, x++            |         |
-| x86 Assembly            | x86asm                 |         |
+| X++                     | axapta, x++            | common  |
+| x86 Assembly            | x86asm                 | common  |
 | x86 Assembly (AT&T)     | x86asmatt              | [highlightjs-x86asmatt](https://github.com/gondow/highlightjs-x86asmatt)  |
-| XL                      | xl, tao                |         |
+| XL                      | xl, tao                | common  |
 | Xojo                    | xojo                   | [highlightjs-xojo](https://github.com/patricksalo/highlightjs-xojo) |
-| XQuery                  | xquery, xpath, xq, xqm |         |
-| YAML                    | yml, yaml              |         |
+| XQuery                  | xquery, xpath, xq, xqm | common  |
+| YAML                    | yml, yaml              | common  |
 | ZenScript               | zenscript, zs          |[highlightjs-zenscript](https://github.com/highlightjs/highlightjs-zenscript) |
-| Zephir                  | zephir, zep            |         |
+| Zephir                  | zephir, zep            | common  |
 | Zig                     | zig                    |[highlightjs-zig](https://github.com/fwx5618177/highlightjs-zig) |
 <!-- LANGLIST_END -->
 
