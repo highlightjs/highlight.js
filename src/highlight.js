@@ -28,7 +28,6 @@ import GRAMMAR_ALIASES from './lib/grammar_aliases.js';
 @typedef {import('highlight.js').HighlightedHTMLElement} HighlightedHTMLElement
 @typedef {import('highlight.js').BeforeHighlightContext} BeforeHighlightContext
 @typedef {import('highlight.js/private').MatchType} MatchType
-@typedef {import('highlight.js/private').KeywordData} KeywordData
 @typedef {import('highlight.js/private').EnhancedMatch} EnhancedMatch
 @typedef {import('highlight.js/private').AnnotatedError} AnnotatedError
 @typedef {import('highlight.js').HighlightAllOptions} HighlightAllOptions
