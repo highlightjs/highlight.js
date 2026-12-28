@@ -22,9 +22,10 @@ const getDefaultHeader = () => ({
     .toString().trim()
 });
 function buildHeader(args = getDefaultHeader()) {
+  let author = args.author.split("<")[0].trim();
   return "/*!\n"
   + `  Highlight.js v${args.version} (git: ${args.git_sha})\n`
-  + `  (c) ${config.copyrightYears} ${args.author} and other contributors\n`
+  + `  (c) ${config.copyrightYears} ${author} and other contributors\n`
   + `  License: ${args.license}\n`
   + ` */`;
 }
@@ -73,7 +74,7 @@ async function buildBrowser(options) {
 
   detailedGrammarSizes(languages);
 
-  const size = await buildCore("highlight", languages, { minify: options.minify, format: "cjs" });
+  const size = await buildCore("highlight", languages, { minify: options.minify, format: "esm" });
 
   log("-----");
   log("Languages (raw)     :",
@@ -91,7 +92,7 @@ async function buildBrowser(options) {
 async function installDemo(languages, { minify }) {
   log("Writing demo files.");
   mkdir("demo");
-  installDemoStyles();
+  installDemoThemes();
 
   const assets = await glob.glob("./demo/*.{js,css}");
   assets.forEach((file) => install(file));
@@ -140,17 +141,17 @@ async function renderIndex(languages, minify) {
     return name;
   }
 
-  const css = await glob.glob("styles/**/*.css", { cwd: "./src" });
-  let styles = css
+  const css = await glob.glob("themes/**/*.css", { cwd: "./src" });
+  let themes = css
     .map((el) => ({ name: nameForStyle(el), path: el }))
-    .filter((style) => style.name !== "Default");
-  styles = sortByKey(styles, "name");
+    .filter((theme) => theme.name !== "Default");
+  themes = sortByKey(themes, "name");
 
   renderTemplate("./demo/index.html", "./demo/index.html", {
     categories,
     languages,
     minify,
-    styles
+    themes
   });
 }
 
@@ -162,20 +163,20 @@ async function installDocs() {
   docs.forEach((file) => install(file));
 }
 
-function installDemoStyles() {
-  log("Writing style files.");
-  mkdir("demo/styles");
-  mkdir("demo/styles/base16");
+function installDemoThemes() {
+  log("Writing theme files.");
+  mkdir("demo/themes");
+  mkdir("demo/themes/base16");
 
-  glob.sync("**", { cwd: "./src/styles" }).forEach((file) => {
-    const stat = fss.statSync(`./src/styles/${file}`);
+  glob.sync("**", { cwd: "./src/themes" }).forEach((file) => {
+    const stat = fss.statSync(`./src/themes/${file}`);
     if (stat.isDirectory()) return;
 
     if (file.endsWith(".css")) {
-      installCleanCSS(`./src/styles/${file}`, `demo/styles/${file}`);
+      installCleanCSS(`./src/themes/${file}`, `demo/themes/${file}`);
     } else {
       // images, backgrounds, etc
-      install(`./src/styles/${file}`, `demo/styles/${file}`);
+      install(`./src/themes/${file}`, `demo/themes/${file}`);
     }
   });
 }
@@ -210,21 +211,16 @@ async function buildCore(name, languages, options) {
     ...input.plugins,
     builtInLanguagesPlugin(languages)
   ];
-  const output = {
-    ...(options.format === "es" ? config.rollup.node.output : config.rollup.browser_iife.output),
-    file: `${process.env.BUILD_DIR}/${name}.js`
-  };
+  const output = config.rollup.node.output;
 
   // optimize for no languages by not including the language loading stub
   if (languages.length === 0) {
     input.input = "src/highlight.js";
   }
 
-  if (options.format === "es") {
-    output.format = "es";
-    output.file = `${process.env.BUILD_DIR}/es/${name}.js`;
-    relativePath = "es/";
-  }
+  output.format = "es";
+  output.file = `${process.env.BUILD_DIR}/${name}.js`;
+  relativePath = "";
 
   log(`Building ${relativePath}${name}.js.`);
 

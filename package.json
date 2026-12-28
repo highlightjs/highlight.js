@@ -29,14 +29,12 @@
     "type": "git",
     "url": "git://github.com/highlightjs/highlight.js.git"
   },
-  "type": "commonjs",
+  "type": "module",
   "main": "./lib/index.js",
   "types": "./types/index.d.ts",
   "sideEffects": [
-    "./es/common.js",
     "./lib/common.js",
-    "*.css",
-    "*.scss"
+    "*.css"
   ],
   "scripts": {
     "mocha": "mocha",
@@ -47,6 +45,7 @@
     "build": "node ./tools/build.js -t node",
     "build-cdn": "node ./tools/build.js -t cdn",
     "build-browser": "node ./tools/build.js -t browser :common",
+    "build-esm": "node ./tools/build_esm.js",
     "devtool": "npx http-server",
     "test": "mocha test",
     "test-markup": "mocha test/markup",
