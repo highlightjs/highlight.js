@@ -1,6 +1,6 @@
 {
   "name": "highlight.js",
-  "description": "Syntax highlighting with language autodetection.",
+  "description": "JavaScript syntax highlighter with zero dependencies.",
   "keywords": [
     "highlight",
     "syntax"

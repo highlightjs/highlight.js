@@ -12,7 +12,7 @@ Highlight.js
 
 .. rst-class:: lead
 
-   JavaScript syntax highlighter with language auto-detection and zero dependencies.
+   JavaScript syntax highlighter with zero dependencies.
 
 .. container:: buttons
 
