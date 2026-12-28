@@ -56,8 +56,9 @@ published artifact consumers download.
 The file defines a function accepting a reference to the library and returning a language object.
 The library parameter (``hljs``) is useful to access common modes and regexps. You should not
 immediately call this function (you only need to export it). Whether, when, and how it gets
-called is the consumer's business: your bundler config, the v12 loader, or — for the browser
-asset — the ``registerLanguage`` snippet the build appends (step 5).
+called is the consumer's business: your bundler config, the v12 loader, or — for the CJS
+asset — the ``registerLanguage`` snippet the build appends (step 5), which registers against
+the host's existing ``hljs`` global.
 
 ::
 
@@ -127,13 +128,16 @@ and the config reads::
         banner
       },
       {
-        // CommonJS — THE self-registering asset: the footer runs on require,
-        // so `require('example-grammar')` yields a registered grammar.
+        // CommonJS — THE self-registering asset: the footer runs on require
+        // and registers against the host's EXISTING hljs global (window.hljs
+        // in a browser, a global assignment in Node). It never loads or
+        // instantiates highlight.js itself — a second core instance would
+        // leave the grammar invisible to the app's own.
         file: `dist/example${ext}.cjs`,
         format: 'cjs',
         exports: 'default',
         banner,
-        footer: 'require("highlight.js").registerLanguage("example", module.exports);'
+        footer: 'hljs.registerLanguage("example", module.exports);'
       }
     ],
     plugins: MINIFY ? [terser()] : []
@@ -153,7 +157,9 @@ The four committed artifacts, from one grammar source:
 * ``dist/example.min.js`` — minified ESM; same contract.
 * ``dist/example.cjs`` — THE self-registering asset. CommonJS ending with
   the ``registerLanguage`` snippet: ``require('example-grammar')`` yields a
-  registered grammar (``highlight.js`` installed alongside).
+  registered grammar, assuming the host provides the ``hljs`` global — the
+  same assumption the classic script-tag assets made. The snippet never
+  loads highlight.js itself.
 * ``dist/example.min.cjs`` — minified CJS; same contract.
 
 There is no separate IIFE/global-script asset. Browser consumers load the
