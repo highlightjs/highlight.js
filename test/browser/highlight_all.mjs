@@ -1,17 +1,11 @@
 'use strict';
 
-import fs from "fs";
 import assert from 'node:assert/strict';
-import { JSDOM } from 'jsdom';
-import { findLibrary } from './test_case.mjs';
+import { createDom } from './test_case.mjs';
 
 async function createDOM(html) {
-  const filePath = await findLibrary();
-  const hljsSource = fs.readFileSync(filePath, 'utf8');
-  const { window } = new JSDOM(`<script>${hljsSource}</script>${html}`, {
-    runScripts: 'dangerously'
-  });
-  return { window, document: window.document, hljs: window.hljs };
+  // Step 2B: ESM import + realm-wired jsdom replaces bundle-text injection.
+  return createDom(html);
 }
 
 describe('highlightAll', function() {

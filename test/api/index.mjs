@@ -16,6 +16,7 @@ import multiClassMatch from './multiClassMatch.mjs'
 import normalizeLineEncoding from './normalizeLineEncoding.mjs'
 import newInstance from './newInstance.mjs'
 import loadLanguage from './loadLanguage.mjs'
+import aliasMapGuard from './aliasMapGuard.mjs'
 
 describe('api', function() {
   beginKeywords.apply(this);
@@ -34,4 +35,5 @@ describe('api', function() {
   normalizeLineEncoding.apply(this);
   newInstance.apply(this);
   loadLanguage.apply(this);
+  aliasMapGuard.apply(this);
 });

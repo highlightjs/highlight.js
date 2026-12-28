@@ -27,4 +27,9 @@ import './regex/index.mjs';
 // browser inside of node.js and runs together with all the other tests.
 import './special/index.mjs';
 
+// v12 step 2B: DOM-facing suites joined the main graph — they need only the
+// ESM tree + jsdom, both guaranteed by the CI wiring. The legacy
+// `npm run test-browser` entry still works for standalone runs.
+import './browser/index.mjs';
+
 hljs.debugMode(); // tests run in debug mode so errors are raised
