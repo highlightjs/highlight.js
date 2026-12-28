@@ -107,12 +107,9 @@ build. One config, two passes — the build script chains them::
 
 and the config reads::
 
-  import { createRequire } from 'module';
   import terser from '@rollup/plugin-terser';
 
-  const require = createRequire(import.meta.url);
-  const hljsVersion = require('highlight.js/package.json').version;
-  const banner = `/*! \`example\` grammar built and tested with Highlight.js ${hljsVersion} */\n`;
+  const banner = '/*! `example` grammar for Highlight.js */\n';
 
   // One config, two passes: plain `rollup -c` writes the readable assets,
   // `rollup -c --environment MINIFY:1` writes the .min pair.
@@ -143,6 +140,11 @@ and the config reads::
   };
 
 (add ``@rollup/plugin-terser`` as a devDependency.)
+
+The banner is version-free on purpose. The grammar builds with its own
+rollup setup, not against a particular highlight.js release, so there is no
+version worth stamping — and a stamped one would go stale while making
+identical sources build to different bytes depending on install date.
 
 The four committed artifacts, from one grammar source:
 
