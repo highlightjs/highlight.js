@@ -100,69 +100,90 @@ calling ``loadLanguage()`` for each dependency first.
 5. Build the dist assets — reference rollup config
 --------------------------------------------------
 
-The scaffold's ``rollup.config.mjs`` is the complete, working reference build.
-Every distribution shape comes from the single grammar source::
+The scaffold's ``rollup.config.mjs`` is the complete, working reference
+build. One config, two passes — the build script chains them::
+
+  "build": "rollup -c && rollup -c --environment MINIFY:1"
+
+and the config reads::
 
   import { createRequire } from 'module';
+  import terser from '@rollup/plugin-terser';
 
   const require = createRequire(import.meta.url);
   const hljsVersion = require('highlight.js/package.json').version;
   const banner = `/*! \`example\` grammar built and tested with Highlight.js ${hljsVersion} */\n`;
 
+  // One config, two passes: plain `rollup -c` writes the readable assets,
+  // `rollup -c --environment MINIFY:1` writes the .min pair.
+  const MINIFY = !!process.env.MINIFY;
+  const ext = MINIFY ? '.min' : '';
+
   export default {
     input: 'src/languages/example.js',
     output: [
       {
-        file: 'dist/example.es.js',
+        // Pure ES module — the v12/npm asset. No side effects; consumers
+        // register explicitly (or via <script type="module"> + register).
+        file: `dist/example${ext}.js`,
         format: 'es',
         banner
       },
       {
-        file: 'dist/example.cjs',
+        // CommonJS — THE self-registering asset: the footer runs on require,
+        // so `require('example-grammar')` yields a registered grammar.
+        file: `dist/example${ext}.cjs`,
         format: 'cjs',
         exports: 'default',
         banner,
         footer: 'require("highlight.js").registerLanguage("example", module.exports);'
-      },
-      {
-        file: 'dist/example.js',
-        format: 'iife',
-        name: 'hljsExample',
-        banner,
-        footer: 'hljs.registerLanguage("example", hljsExample);'
       }
-    ]
+    ],
+    plugins: MINIFY ? [terser()] : []
   };
 
-What each output is for:
+(add ``@rollup/plugin-terser`` as a devDependency.)
 
-* ``dist/example.es.js`` — pure ES module, ``export default`` grammar function.
-  The v12/npm asset: import it and register explicitly, or feed it to your own
-  loading flow. No side effects.
-* ``dist/example.cjs`` — CommonJS module for v11-era and bundler consumers.
-  Ends with a ``registerLanguage`` snippet, so ``require('example-grammar')``
-  yields a registered grammar (``highlight.js`` must be installed alongside).
-* ``dist/example.js`` — the classic browser asset (IIFE). Include it AFTER
-  highlight.js on a page and it registers itself on the global ``hljs`` — the
-  same self-registering pattern as published CDN assets such as robots-txt.
+The four committed artifacts, from one grammar source:
 
-The matching ``package.json`` contract (scaffold default)::
+* ``dist/example.js`` — pure ES module, ``export default`` grammar function.
+  The v12/npm asset: import it and register explicitly. No side effects.
+* ``dist/example.min.js`` — minified ESM; same contract.
+* ``dist/example.cjs`` — THE self-registering asset. CommonJS ending with
+  the ``registerLanguage`` snippet: ``require('example-grammar')`` yields a
+  registered grammar (``highlight.js`` installed alongside).
+* ``dist/example.min.cjs`` — minified CJS; same contract.
+
+There is no separate IIFE/global-script asset. Browser consumers load the
+ESM file as a module and register explicitly::
+
+  <script type="module">
+    import hljs from "https://cdn.example.com/highlight.min.js";
+    import example from "https://unpkg.com/example-grammar/dist/example.min.js";
+    hljs.registerLanguage("example", example);
+    hljs.highlightAll();
+  </script>
+
+The matching ``package.json`` contract::
 
   {
+    "type": "module",
     "main": "dist/example.cjs",
-    "module": "dist/example.es.js",
+    "module": "dist/example.js",
     "exports": {
       ".": {
-        "import": "./dist/example.es.js",
+        "import": "./dist/example.js",
         "require": "./dist/example.cjs"
       }
     },
     "files": [ "src", "dist" ]
   }
 
-Minified variants (``.min.js`` / ``.es.min.js``) are an optional extension —
-add terser to the pipeline as your package matures; the shape of existing
-published packages is the guide.
+``"type": "module"`` is what makes ``example.js`` resolve as ESM; the
+``.cjs`` extension keeps the CommonJS pair unambiguous regardless. The
+``.min`` files are CDN/manual-download artifacts — the exports map
+intentionally points at the readable builds (bundlers minify at consumer
+build time).
 
 6. Test your grammar
 --------------------
@@ -176,7 +197,7 @@ no ``test/detect`` convention to follow anymore.
 Regex security: core no longer scans third-party grammars automatically —
 run the shared scanner yourself, from a highlight.js checkout::
 
-  node tools/scan_regex.mjs dist/example.es.js dist/example.cjs dist/example.js
+  node tools/scan_regex.mjs dist/example.js dist/example.min.js dist/example.cjs dist/example.min.cjs
 
 It loads each asset through the real registration funnel, compiles it, and
 checks every regex for octal escapes, exponential backtracking, and
