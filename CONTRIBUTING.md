@@ -110,11 +110,11 @@ Please open a new issue before your PR (or join the discussion on the existing i
 
 When contributing a PR (that doesn't make any specific changes to browser features) it's usually sufficient to build and test only the Node.js build.  Our CI process will guarantee that the browser build is still green.
 
-Testing the Node.js build:
+Testing the package (ESM tree + full suite, DOM-facing included):
 
 ```console
 npm run build
-npm run test
+npm test
 ```
 
 The ESM package tree powers the test suites (DOM-facing included) and the developer tool alike:

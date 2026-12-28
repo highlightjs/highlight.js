@@ -179,28 +179,32 @@ Same idea applies to “after `:` type” rules, `class`/`enum` titles, etc. See
 
 ## Running tests
 
-Markup and most mocha suites load the compiler output from **`build/`**, not
-`src/` directly. After editing a grammar under `src/languages/`, rebuild before
-testing or you get `Cannot find module '../build'` / stale results.
+Markup and most mocha suites load the built ESM package tree from
+**`build/esm/`**, not `src/` directly. After editing a grammar under
+`src/languages/`, rebuild before testing or you get stale results /
+module-not-found errors.
 
 ```bash
-# rebuild one language (fast) then run its markup tests
-node tools/build.js -t node rust
-ONLY_LANGUAGES=rust npm run test-markup
+# canonical build (full tree; everything else assumes it exists)
+npm run build            # == npm run build-esm == node tools/build_esm.js
 
-# full node build (all languages)
-node tools/build.js -t node
-
-# full test suite (also needs a prior build)
+# full suite (includes the jsdom DOM-facing suites)
 npm test
 
-# other targeted scripts (see package.json)
-npm run test-markup
-npm run test-detect
+# fast single-language iteration loop
+node tools/build_esm.js --no-minify rust
+ONLY_LANGUAGES=rust npm run test-markup
+
+# isolated CDN-shaped tree (preview/packaging; never touches build/esm)
+npm run build-cdn        # -> build/cdn-assets + DIGESTS.md
 ```
 
 Notes:
 
+- A filtered build (`node tools/build_esm.js <langs>`) emits a tree containing
+  *only* those languages — fine for `npm run test-markup` loops, but the full
+  suite needs everything (api/guard/eager-all imports register every grammar).
+  Always finish with `npm run build` before `npm test`.
 - `ONLY_LANGUAGES` is a space-separated list of **markup folder names**
   (e.g. `rust`, `bash`), matching `test/markup/<lang>/`.
 - Mocha `--grep` often matches poorly here because language suites are nested
@@ -209,15 +213,13 @@ Notes:
   `<name>.expect.txt`. Expect files compare `hljs.highlight(...).value` (trimmed).
 - Do not commit `build/` artifacts from local rebuilds unless the project
   explicitly expects it (normally CI builds).
-- A **partial** build (`node tools/build.js -t node <langs>`) registers *only* the
-  named languages, so `test/api` (which loads all of them) fails until you run a full
-  `node tools/build.js -t node`. Markup tests only need the languages they cover.
-- `npm run test-detect` is currently a **no-op** — `test/detect` is entirely commented
-  out on main (0 tests), so there is nothing to run there.
+- Legacy builders (`tools/build.js -t node|cdn|browser`, `src/stub.js`, the
+  classic IIFE bundle) were REMOVED in the v12 build migration. Docs or
+  habits referencing them are stale — fix on sight.
 - `tsc --noEmit -p tsconfig.json` reports **~585 pre-existing errors** repo-wide;
   leave them alone and just diff the count before/after to show your change added none.
-- Grammar syntax gate: `npm run lint-languages` (eslint with no rules — it only rejects
-  ES2018+ syntax), so keep grammar code ES2015-compatible.
+- Grammar syntax gate: `npm run lint-languages` (eslint pinned to the ES2018
+  floor per #4736 — newer syntax rejected); keep grammar code conservative.
 
 ## Style / hygiene
 

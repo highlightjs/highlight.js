@@ -467,9 +467,8 @@ Alternatively, you can build the NPM package from source.
 The [current source code][10] is always available on GitHub.
 
 ```bash
-npm run build-esm                  # ESM package tree — the v12 product surface
-node tools/build.js -t node        # legacy node-target build (retiring)
-node tools/build.js -t cdn :common # legacy CDN build (retiring)
+npm run build                      # ESM package tree (build/esm) — the npm artifact
+npm run build-cdn                  # isolated CDN tree (build/cdn-assets) + DIGESTS.md
 ```
 
 See our [building documentation][6] for more information.

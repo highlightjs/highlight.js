@@ -30,10 +30,8 @@
     "url": "git://github.com/highlightjs/highlight.js.git"
   },
   "type": "module",
-  "main": "./lib/index.js",
   "types": "./types/index.d.ts",
   "sideEffects": [
-    "./lib/common.js",
     "*.css"
   ],
   "scripts": {

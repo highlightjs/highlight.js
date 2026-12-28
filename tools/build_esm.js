@@ -2,7 +2,8 @@
 'use strict';
 
 /**
- * ESM packaging build (v12) — parallel to legacy tools/build.js targets.
+ * ESM packaging build (v12) — THE builder: npm tree (build/esm) and, via
+ * --mode cdn [--out dir], the CDN-shaped tree with DIGESTS.md.
  *
  * Layout (npm and cdn share the same tree; mode only changes extras):
  *   build/esm/
@@ -29,7 +30,7 @@ const ESM_BUILD_ROOT = path.join(ROOT, 'build', 'esm');
 
 program
   .name('build_esm')
-  .description('Build ESM package layout (v12). Does not replace legacy -t node|cdn|browser yet.')
+  .description('Build the ESM package layout (v12): npm tree + cdn mode.')
   .option(
     '-m, --mode <mode>',
     `publish mode: ${MODES.join(' | ')}`,

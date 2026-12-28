@@ -32,26 +32,29 @@ The build tool is written in JavaScript using node.js. Before running the
 script, make sure to have node installed and run ``npm install`` to get the
 dependencies.
 
-The tool is located in ``tools/build.js``. A few useful examples:
+The tool is located in ``tools/build_esm.js`` (the npm scripts ``build`` and
+``build-esm`` are the same command). A few useful examples:
 
-* Build for Node.js using only common languages::
+* Build the full ESM package tree (all languages)::
 
-    node tools/build.js -t node :common
+    node tools/build_esm.js
 
-* Build for node.js including all available languages::
+* Build a CDN-shaped tree separately from the npm one (adds DIGESTS.md and
+  a stripped package.json; never touches ``build/esm``)::
 
-    node tools/build.js -t node
+    node tools/build_esm.js --mode cdn --out build/cdn-assets
 
 * Build two specific languages for debugging, skipping compression in this case::
 
-    node tools/build.js -n python ruby
+    node tools/build_esm.js --no-minify python ruby
 
 On some systems the node binary is named ``nodejs``; simply replace ``node``
 with ``nodejs`` in the examples above if that is the case.
 
 The full option reference is available with the usual ``--help`` option.
 
-The build result will be in the ``build/`` directory.
+The build result will be in the ``build/esm/`` directory (CDN variant:
+``build/cdn-assets/``).
 
 .. _basic-testing:
 
@@ -59,17 +62,20 @@ Basic testing
 -------------
 
 The usual approach to debugging and testing a language is first doing it
-visually. You need to build highlight.js with only the language you're working
-on (without compression, to have readable code in browser error messages) and
-then use the Developer tool in ``tools/developer.html`` to see how it highlights
-a test snippet in that language.
+visually. Build only the language you're working on (without compression),
+serve the repo root over http, and open the Developer tool at
+``tools/developer.html``::
+
+    node tools/build_esm.js --no-minify rust
+    npm run devtool      # then browse to http://localhost:8080/tools/developer.html
 
 A test snippet should be short and give the idea of the overall look of the
 language. It shouldn't include every possible syntactic element and shouldn't
 even make practical sense.
 
-After you satisfied with the result you need to make sure that language
-detection still works with your language definition included in the whole suite.
+After you are satisfied with the result, rebuild the full tree (``npm run build``)
+and make sure the whole suite passes with your grammar included (``npm test``).
+Auto-detection is deprecated in v12; markup expectations are the gate.
 
 Testing is done using `Mocha <http://mochajs.org/>`_ and the
 files are found in the ``test/`` directory. You can use the node build to
