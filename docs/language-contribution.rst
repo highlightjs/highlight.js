@@ -36,6 +36,8 @@ https://github.com/highlightjs/highlightjs-grammar-template
 It provides:
 
 * ``src/languages/<grammar>.js`` — the grammar definition (ES module)
+* ``src/cjs-entry.js`` — the CJS build input: registers the grammar against
+  the host's ``hljs`` global and exports nothing (step 5)
 * ``test/markup/<grammar>/`` — markup test pairs (``default.txt`` +
   ``default.expect.txt``)
 * ``rollup.config.mjs`` — the reference build (step 5)
@@ -57,8 +59,8 @@ The file defines a function accepting a reference to the library and returning a
 The library parameter (``hljs``) is useful to access common modes and regexps. You should not
 immediately call this function (you only need to export it). Whether, when, and how it gets
 called is the consumer's business: your bundler config, the v12 loader, or — for the CJS
-asset — the ``registerLanguage`` snippet the build appends (step 5), which registers against
-the host's existing ``hljs`` global.
+asset — the ``registerLanguage`` call in its ``src/cjs-entry.js`` build input (step 5),
+which registers against the host's existing ``hljs`` global and exports nothing.
 
 ::
 
@@ -112,36 +114,38 @@ and the config reads::
 
   const banner = '/*! `example` grammar for Highlight.js */\n';
 
-  // One config, two passes: plain `rollup -c` writes the readable assets,
-  // `rollup -c --environment MINIFY:1` writes the .min pair.
+  // One config file, two passes: plain `rollup -c` writes the readable
+  // assets, `rollup -c --environment MINIFY:1` writes the .min pair.
   const MINIFY = !!process.env.MINIFY;
   const ext = MINIFY ? '.min' : '';
 
-  export default {
-    input: 'src/languages/example.js',
-    output: [
-      {
-        // Pure ES module — the v12/npm asset. No side effects; consumers
-        // register explicitly (or via <script type="module"> + register).
-        file: `dist/example${ext}.js`,
-        format: 'es',
-        banner
-      },
-      {
-        // CommonJS — THE self-registering asset: the footer runs on require
-        // and registers against the host's EXISTING hljs global (window.hljs
-        // in a browser, a global assignment in Node). It never loads or
-        // instantiates highlight.js itself — a second core instance would
-        // leave the grammar invisible to the app's own.
-        file: `dist/example${ext}.cjs`,
-        format: 'cjs',
-        exports: 'default',
-        banner,
-        footer: 'hljs.registerLanguage("example", module.exports);'
-      }
-    ],
-    plugins: MINIFY ? [terser()] : []
-  };
+  export default [
+    {
+      // Pure ES module — the v12/npm asset. No side effects; consumers
+      // register explicitly (or via <script type="module"> + register).
+      input: 'src/languages/example.js',
+      output: { file: `dist/example${ext}.js`, format: 'es', banner },
+      plugins: MINIFY ? [terser()] : []
+    },
+    {
+      // CommonJS — THE self-registering asset: registers against the
+      // host's EXISTING hljs global (window.hljs in a browser, a global
+      // assignment in Node), never loads highlight.js itself, and exports
+      // NOTHING — require() returns {} by design, exactly like evaluating
+      // the classic script-tag asset did.
+      input: 'src/cjs-entry.js',
+      output: { file: `dist/example${ext}.cjs`, format: 'cjs', banner },
+      plugins: MINIFY ? [terser()] : []
+    }
+  ];
+
+The CJS pair builds from a tiny companion entry rather than the grammar
+itself — ``src/cjs-entry.js``::
+
+  // Register against the host's existing hljs global and export nothing:
+  // the CDN asset's contract, carried into a require()-able module.
+  import grammar from './languages/example.js';
+  hljs.registerLanguage("example", grammar);
 
 (add ``@rollup/plugin-terser`` as a devDependency.)
 
@@ -155,11 +159,12 @@ The four committed artifacts, from one grammar source:
 * ``dist/example.js`` — pure ES module, ``export default`` grammar function.
   The v12/npm asset: import it and register explicitly. No side effects.
 * ``dist/example.min.js`` — minified ESM; same contract.
-* ``dist/example.cjs`` — THE self-registering asset. CommonJS ending with
-  the ``registerLanguage`` snippet: ``require('example-grammar')`` yields a
-  registered grammar, assuming the host provides the ``hljs`` global — the
-  same assumption the classic script-tag assets made. The snippet never
-  loads highlight.js itself.
+* ``dist/example.cjs`` — THE self-registering asset, and the classic CDN
+  asset's contract carried into a require()-able module: it registers the
+  grammar against the host's ``hljs`` global and exports NOTHING —
+  ``require('example-grammar')`` returns ``{}`` by design. The same
+  assumption the classic script-tag assets made: the host provides the
+  global, and the asset never loads highlight.js itself.
 * ``dist/example.min.cjs`` — minified CJS; same contract.
 
 There is no separate IIFE/global-script asset. Browser consumers load the
