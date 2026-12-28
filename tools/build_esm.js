@@ -127,10 +127,12 @@ async function buildMode(m) {
     packageName: pkg.name,
     createdAt: new Date().toISOString()
   };
-  fs.writeFileSync(
-    path.join(buildDir, '.build_esm.json'),
-    `${JSON.stringify(marker, null, 2)}\n`
-  );
+  // Diagnostic marker lives OUTSIDE buildDir: buildDir is the publish tree
+  // (npm publish ./build/esm), and the marker must not ship in the tarball.
+  // --out can point elsewhere, leaving build/ absent; create it first.
+  const markerPath = path.join(ROOT, 'build', '.build_esm.json');
+  fs.mkdirSync(path.dirname(markerPath), { recursive: true });
+  fs.writeFileSync(markerPath, `${JSON.stringify(marker, null, 2)}\n`);
 
   console.log(`build_esm: wrote under ${buildDir}`);
 }
