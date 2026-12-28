@@ -16,20 +16,32 @@ export default function(hljs) {
     /^\s*::/, /$/
   );
   const LABEL = {
-    className: 'symbol',
-    begin: /^\s*:[A-Za-z._?][A-Za-z0-9_$#@~.?]*/,
-    relevance: 0
-  };
-  const GOTO = {
-    match: [
-      /\bgoto\b/,
-      /\s*/,
-      /:?[A-Za-z._?][A-Za-z0-9_$#@~.?]*/
-    ],
-    scope: {
-      1: 'keyword',
-      3: 'symbol'
+    scope: 'symbol',
+    match: hljs.regex.concat(/^\s*/, /:[A-Za-z._?][A-Za-z0-9_$#@~.?]*/),
+    relevance: 0,
+    starts: {
+      relevance: 0,
+      contains: [
+        // trailing content on a label line is ignored by cmd — scope it as a comment
+        { scope: 'comment', match: /.+(?=$)/, relevance: 0 }
+      ]
     }
+  };
+  const DISPATCH = {
+    variants: [
+      {
+        // call :label / goto :label — the colon is required: `call` only jumps
+        // to a label with it (without `:`, `call` invokes a command/script)
+        match: [/\b(?:call|goto)\b/, /[ \t]*/, /:[A-Za-z._?][A-Za-z0-9_$#@~.?]*/],
+        scope: { 1: 'keyword', 3: 'symbol' }
+      },
+      {
+        // goto label — bare target; horizontal whitespace required so that
+        // `goto.txt`-style filenames are not mis-scoped, and \s\n never matches
+        match: [/\bgoto\b/, /[ \t]+/, /[A-Za-z._?][A-Za-z0-9_$#@~.?]*/],
+        scope: { 1: 'keyword', 3: 'symbol' }
+      }
+    ]
   };
   const KEYWORDS = [
     "if",
@@ -142,6 +154,28 @@ export default function(hljs) {
     "ren",
     "del"
   ];
+
+  const VARIABLE = {
+    scope: 'variable',
+    // quotes and newlines excluded so a VARIABLE inside a string can't eat
+    // the closing quote (or run past the line) — e.g. echo "100%"+100%
+    begin: /%%[^ "'\n]|%[^ "'\n]+?%|![^ "'\n]+?!/
+  };
+
+  const STRINGS = [
+    {
+      scope: 'string',
+      begin: /"/,
+      end: /"/,
+      contains: [
+        VARIABLE
+      ]
+    }
+    // NOTE: no single-quote mode — batch has no general single-quoted string
+    // literals, and an unbounded '...' lets an ordinary apostrophe (Don't)
+    // swallow the rest of the file (Neon review)
+  ];
+
   return {
     name: 'Batch file (DOS)',
     aliases: [
@@ -156,19 +190,17 @@ export default function(hljs) {
       built_in: BUILT_INS
     },
     contains: [
-      {
-        className: 'variable',
-        begin: /%%[^ ]|%[^ ]+?%|![^ ]+?!/
-      },
       DOUBLE_COLON_COMMENT,
-      GOTO,
+      COMMENT,
+      ...STRINGS,
+      VARIABLE,
       LABEL,
+      DISPATCH,
       {
-        className: 'number',
-        begin: '\\b\\d+',
+        scope: 'number',
+        begin: /\b\d+/,
         relevance: 0
-      },
-      COMMENT
+      }
     ]
   };
 }

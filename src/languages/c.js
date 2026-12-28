@@ -599,12 +599,11 @@ export default function(hljs) {
           keywords: KEYWORDS
         },
         {
-          className: 'class',
           beginKeywords: 'enum class struct union',
           end: /[{;:<>=]/,
           contains: [
             { beginKeywords: "final class struct" },
-            hljs.TITLE_MODE
+            hljs.inherit(hljs.TITLE_MODE, { scope: "title.class" })
           ]
         }
       ]),

@@ -3,7 +3,7 @@
 import _fs from "fs"
 const fs = _fs.promises
 
-import glob from 'glob';
+import { globSync } from 'glob';
 import path from 'path';
 import * as utility from '../utility.js';
 import { hljs } from "../../build/lib/all.js";
@@ -18,7 +18,7 @@ function testLanguage(language, {testDir}) {
       path.join(testDir, '*.expect.txt') :
       utility.buildPath('markup', language, '*.expect.txt');
     const filePath = where;
-    const filenames = glob.sync(filePath, {windowsPathsNoEscape: true});
+    const filenames = globSync(filePath, {windowsPathsNoEscape: true});
 
     filenames.forEach(function(filename) {
       const testName = path.basename(filename, '.expect.txt');

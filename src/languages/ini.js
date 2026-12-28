@@ -118,7 +118,7 @@ export default function(hljs) {
       {
         className: 'section',
         begin: /\[+/,
-        end: /\]+/
+        end: /\]+(?=\s*($|;))/
       },
       {
         begin: DOTTED_KEY,

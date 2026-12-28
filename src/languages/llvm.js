@@ -35,9 +35,7 @@ export default function(hljs) {
   };
   const LABEL = {
     scope: 'symbol',
-    variants: [ { begin: /^[ \t]*[a-z]+:/ }, // labels
-    ],
-    relevance: 0
+    begin: /^[ \t]*[a-z]+:/
   };
   const VARIABLE = {
     className: 'variable',
@@ -48,7 +46,7 @@ export default function(hljs) {
     ]
   };
   const FUNCTION = {
-    className: 'title',
+    className: 'title.function',
     variants: [
       { begin: regex.concat(/@/, IDENT_RE) },
       { begin: /@\d+/ },

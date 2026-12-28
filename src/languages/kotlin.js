@@ -171,7 +171,6 @@ export default function(hljs) {
       ANNOTATION_USE_SITE,
       ANNOTATION,
       {
-        className: 'function',
         beginKeywords: 'fun',
         end: '[(]|$',
         returnBegin: true,
@@ -183,7 +182,7 @@ export default function(hljs) {
             begin: hljs.UNDERSCORE_IDENT_RE + '\\s*\\(',
             returnBegin: true,
             relevance: 0,
-            contains: [ hljs.UNDERSCORE_TITLE_MODE ]
+            contains: [ hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.function" }) ]
           },
           {
             className: 'type',

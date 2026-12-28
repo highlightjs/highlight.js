@@ -11,19 +11,15 @@ export default function(hljs) {
   const VERSION = 'HTTP/([32]|1\\.[01])';
   const HEADER_NAME = /[A-Za-z][A-Za-z0-9-]*/;
   const HEADER = {
-    className: 'attribute',
-    begin: regex.concat('^', HEADER_NAME, '(?=\\:\\s)'),
-    starts: { contains: [
-      {
-        className: "punctuation",
-        begin: /: /,
-        relevance: 0,
-        starts: {
-          end: '$',
-          relevance: 0
-        }
-      }
-    ] }
+    begin: [
+      regex.concat('^', HEADER_NAME),
+      /\:/
+    ],
+    beginScope: {
+      1: "attribute",
+      2: "punctuation"
+    },
+    end: /$/
   };
   const HEADERS_AND_BODY = [
     HEADER,

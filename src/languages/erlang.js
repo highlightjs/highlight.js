@@ -185,14 +185,13 @@ export default function(hljs) {
     illegal: '(</|\\*=|\\+=|-=|/\\*|\\*/|\\(\\*|\\*\\))',
     contains: [
       {
-        className: 'function',
         begin: '^' + BASIC_ATOM_RE + '\\s*\\(',
         end: '->',
         returnBegin: true,
         illegal: '\\(|#|//|/\\*|\\\\|:|;',
         contains: [
           PARAMS,
-          hljs.inherit(hljs.TITLE_MODE, { begin: BASIC_ATOM_RE })
+          hljs.inherit(hljs.TITLE_MODE, { begin: BASIC_ATOM_RE, scope: "title.function" })
         ],
         starts: {
           end: ';|\\.',

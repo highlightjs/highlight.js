@@ -119,11 +119,8 @@ export default function(hljs) {
     relevance: 10
   });
   const FUNCTION = {
-    scope: 'function',
-    begin: /\b\w+\s*\(\s*\)\s*\{/,
-    returnBegin: true,
-    contains: [ hljs.inherit(hljs.TITLE_MODE, { begin: /\w+/ }) ],
-    relevance: 0
+    scope: 'title.function',
+    begin: /\b\w[\w\d_]*(?=\s*\(\s*\)\s*\{)/
   };
 
   const BASH_ARGUMENTS = {
@@ -180,6 +177,15 @@ export default function(hljs) {
     "umask",
     "unset"
   ];
+
+  const COMPARISONS = [
+    "-eq",
+    "-ne",
+    "-lt",
+    "-le",
+    "-gt",
+    "-ge"
+  ]
 
   const BASH_BUILT_INS = [
     "alias",
@@ -383,6 +389,17 @@ export default function(hljs) {
     "yes"
   ];
 
+  const COMPARISON = {
+    // Comparison operators are test operators (inside `[ ]`), never CLI
+    // flags — scope them `operator` everywhere. Consumes leading HORIZONTAL
+    // whitespace ([ \t], NOT \s — a \s+ run across blank lines backtracks
+    // O(n²) and trips the blank-lines-backtracking guard) so it ties with
+    // BASH_ARGUMENTS at the same match position and (being ordered before it
+    // in `contains`) wins the tie; `(?![\w-])` keeps `-equal`/`-eq-foo` out.
+    match: [/[ \t]+/, regex.concat(regex.either(...COMPARISONS), /(?![\w-])/)],
+    scope: { 2: "operator" }
+  }
+
   return {
     name: 'Bash',
     aliases: [
@@ -409,6 +426,7 @@ export default function(hljs) {
       FUNCTION,
       ARITHMETIC,
       COMMENT,
+      COMPARISON,
       BASH_ARGUMENTS,
       HERE_DOC,
       PATH_MODE,
