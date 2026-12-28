@@ -7,6 +7,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 <!-- LANGLIST -->
 | Language                | Aliases                | Package |
 | :-----------------------| :--------------------- | :------ |
+| 1C                      | 1c                     | [highlightjs-1c-enterprise](https://github.com/highlightjs/highlightjs-1c-enterprise) |
 | 4D                      | 4d                     |[highlightjs-4d](https://github.com/highlightjs/highlightjs-4d) |
 | ABAP                    | sap-abap, abap         |[highlight-sap-abap](https://github.com/highlightjs/highlightjs-sap-abap) |
 | Abc Notation            | abc                    |[highlightjs-abc](https://github.com/nocpiun/highlightjs-abc)|
@@ -62,7 +63,6 @@ The table below shows the full list of languages (and corresponding classes/alia
 | COBOL                   | cobol, standard-cobol  | [highlightjs-cobol](https://github.com/otterkit/highlightjs-cobol) |
 | CODEOWNERS              | codeowners             | [highlightjs-codeowners](https://github.com/highlightjs/highlightjs-codeowners) |
 | CoffeeScript            | coffeescript, coffee, cson, iced | |
-| Rocq                    | coq, rocq              |         |
 | CpcdosC+                | cpc                    | [highlightjs-cpcdos](https://github.com/SPinti-Software/highlightjs-cpcdos) |
 | Crmsh                   | crmsh, crm, pcmk       |         |
 | Crystal                 | crystal, cr            |         |
@@ -96,6 +96,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Extempore               | extempore, xtlang, xtm | [highlightjs-xtlang](https://github.com/highlightjs/highlightjs-xtlang) |
 | F#                      | fsharp, fs, f#                   |         |
 | FIX                     | fix                    |         |
+| Flix                    | flix                   | [highlightjs-flix](https://github.com/flix/highlightjs-flix) |
 | Fortran                 | fortran, f90, f95      |         |
 | FreeDesktop config      | freedesktop, desktop, systemd |         |
 | FunC                    | func                   | [highlightjs-func](https://github.com/highlightjs/highlightjs-func) |
@@ -250,6 +251,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | RiScript                | risc, riscript         | [highlightjs-riscript](https://github.com/highlightjs/highlightjs-riscript) |
 | Roboconf                | roboconf, graph, instances |         |
 | Robot Framework         | robot, rf              | [highlightjs-robot](https://github.com/highlightjs/highlightjs-robot) |
+| Rocq                    | rocq, coq              |         |
 | RPM spec files          | rpm-specfile, rpm, spec, rpm-spec, specfile | [highlightjs-rpm-specfile](https://github.com/highlightjs/highlightjs-rpm-specfile) |
 | RQL (RavenDB Query Language) | rql | [highlightjs-rql](https://github.com/ravendb/highlightjs-rql) |
 | Ruby                    | ruby, rb, gemspec, podspec, thor, irb | |
