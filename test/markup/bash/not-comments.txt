@@ -3,4 +3,4 @@ echo asdf#qwert yuiop
 echo asdf #qwert yuiop
 nix run nixpkgs#btop
 echo "str"#x
-# comment at start of input
+# comment at start of a line

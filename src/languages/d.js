@@ -199,7 +199,6 @@ export default function(hljs) {
    *
    * @type {Object}
    */
-  // Keep this shebang form distinct from unrelated shell scripts.
   const D_HASHBANG_MODE = hljs.SHEBANG();
 
   /**
