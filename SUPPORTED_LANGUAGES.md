@@ -307,6 +307,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Veryl                   | veryl                  | [highlightjs-veryl](https://github.com/veryl-lang/veryl/tree/master/support/highlightjs) |
 | VHDL                    | vhdl                   |         |
 | Vim Script              | vim                    |         |
+| Visualforce             | visualforce, vf        | [highlightjs-visualforce](https://github.com/dschach/highlightjs-visualforce) |
 | VoltScript              | voltscript, vss, lotusscript, lss | [highlightjs-voltscript](https://github.com/HCL-TECH-SOFTWARE/highlightjs-voltscript) |
 | Wang                    | wang                   | [wang-highlighters](https://github.com/neko233-com/wang-highlighters#highlightjs) |
 | WebAssembly             | wasm                   |         |
