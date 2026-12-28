@@ -1,0 +1,6 @@
+x <span class="hljs-operator">&lt;-</span> <span class="hljs-number">5</span>
+y <span class="hljs-operator">&lt;-</span> <span class="hljs-number">0x1F</span>
+z <span class="hljs-operator">&lt;-</span> <span class="hljs-number">1e5L</span>
+w <span class="hljs-operator">&lt;-</span> <span class="hljs-number">.5</span>
+v <span class="hljs-operator">&lt;-</span> <span class="hljs-number">1i</span>
+name <span class="hljs-operator">&lt;-</span> <span class="hljs-string">&quot;a&quot;</span>
