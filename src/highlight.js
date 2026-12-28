@@ -246,13 +246,9 @@ const HighlightJS = function() {
   /**
    * Core highlighting function.
    *
-   * OLD API
-   * highlight(code, { language })
-   *
-   * NEW API
-   *
-   * @param {string} code - the language to use for highlighting
-   * @param {HighlightOptions} options - the code to highlight
+   * @param {string} code - the code to highlight
+   * @param {HighlightOptions} options - options, including the language to
+   *   use for highlighting
    *
    * @returns {HighlightResult} Result - an object that represents the result
    * @property {string} language - the language name
