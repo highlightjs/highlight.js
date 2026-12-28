@@ -10,7 +10,12 @@ export default function(hljs) {
   const regex = hljs.regex;
 
   const VALUE_BOUNDARY_RE = /(?<![\w.])/;
-  const VALUE_END_RE = /(?!\.\d)/;
+  // A number followed by a digit/underscore or `.digit` is part of a larger
+  // bare token (192.168.1.1, 12_34.5), not a value of its own. The lookahead
+  // must include the digit/underscore class: without it the regex backtracks
+  // one digit inside `\d+`, the `.digit` lookahead then sees a digit and
+  // succeeds, and the dotted token is split at a truncated prefix.
+  const VALUE_END_RE = /(?![\d_]|\.\d)/;
 
   const NUMBERS = {
     scope: 'number',
