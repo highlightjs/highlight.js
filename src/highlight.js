@@ -46,7 +46,9 @@ const MAX_KEYWORD_HITS = 7;
  * @param {any} hljs - object that is extended (legacy)
  * @returns {HLJSApi}
  */
-const HLJS = function(hljs) {
+const HighlightJS = function() {
+  let hljs = {};
+
   // Global internal variables used within the highlight.js library.
   /** @type {Record<string, Language>} */
   const languages = Object.create(null);
@@ -161,6 +163,8 @@ const HLJS = function(hljs) {
     // just be changing the object it was passed
     fire("before:highlight", context);
 
+    // normalize newlines so grammars only see LF (#3298)
+    context.code = context.code.replace(/\r\n?/g, "\n");
     // a before plugin can usurp the result completely by providing it's own
     // in which case we don't even need to call highlight
     const result = context.result
@@ -223,7 +227,7 @@ const HLJS = function(hljs) {
             // by applying a class name
             buf += match[0];
           } else {
-            const cssClass = language.classNameAliases[kind] || kind;
+            const cssClass = language.scopeAliases[kind] || kind;
             emitKeyword(match[0], cssClass);
           }
         } else {
@@ -292,7 +296,7 @@ const HLJS = function(hljs) {
       const max = match.length - 1;
       while (i <= max) {
         if (!scope._emit[i]) { i++; continue; }
-        const klass = language.classNameAliases[scope[i]] || scope[i];
+        const klass = language.scopeAliases[scope[i]] || scope[i];
         const text = match[i];
         if (klass) {
           emitKeyword(text, klass);
@@ -311,12 +315,12 @@ const HLJS = function(hljs) {
      */
     function startNewMode(mode, match) {
       if (mode.scope && typeof mode.scope === "string") {
-        emitter.openNode(language.classNameAliases[mode.scope] || mode.scope);
+        emitter.openNode(language.scopeAliases[mode.scope] || mode.scope);
       }
       if (mode.beginScope) {
         // beginScope just wraps the begin match itself in a scope
         if (mode.beginScope._wrap) {
-          emitKeyword(modeBuffer, language.classNameAliases[mode.beginScope._wrap] || mode.beginScope._wrap);
+          emitKeyword(modeBuffer, language.scopeAliases[mode.beginScope._wrap] || mode.beginScope._wrap);
           modeBuffer = "";
         } else if (mode.beginScope._multi) {
           // at this point modeBuffer should just be the match
@@ -691,6 +695,8 @@ const HLJS = function(hljs) {
   */
   function highlightAuto(code, languageSubset) {
     languageSubset = languageSubset || options.languages || Object.keys(languages);
+    code = code.replace(/\r\n/g,"\n");
+
     const plaintext = justTextHighlightResult(code);
 
     const results = languageSubset.filter(getLanguage).filter(autoDetection).map(name =>
@@ -1030,7 +1036,7 @@ const HLJS = function(hljs) {
   hljs.versionString = packageJSON.version;
   // returns a new instance of the highlighter to be used for extensions
   // check https://github.com/wooorm/lowlight/issues/47
-  hljs.newInstance = () => HLJS({});
+  hljs.newInstance = () => HighlightJS();
 
   hljs.regex = {
     concat: regex.concat,
@@ -1055,8 +1061,5 @@ const HLJS = function(hljs) {
   return hljs;
 };
 
-// Other names for the variable may break build script
-const highlight = HLJS({});
-
-// export an "instance" of the highlighter
-export default highlight;
+// export the entire highlighter
+export { HighlightJS };
