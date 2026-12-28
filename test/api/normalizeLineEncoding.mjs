@@ -23,6 +23,15 @@ export default function() {
       result.code.should.equal("a b c");
     });
 
+    // Token-boundary regression from #4754 (pv2cpa): replacing \f/\v with a
+    // space must keep C tokens separated exactly as ordinary spaces do.
+    it('highlight: should preserve C token boundaries around horizontal whitespace', () => {
+      const source = "#define N 7\r\nint\fvalue = N;\r\nint get(void) { return\vvalue; }\r\n";
+      const ordinary = "#define N 7\nint value = N;\nint get(void) { return value; }\n";
+      let result = hljs.highlight(source, {language: "c"});
+      result.value.should.equal(hljs.highlight(ordinary, {language: "c"}).value);
+    });
+
     // https://github.com/highlightjs/highlight.js/issues/3298
     it('should correct highlight dos', () => {
       const s = "rem line1\r\nrem line2"
