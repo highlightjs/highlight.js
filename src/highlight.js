@@ -330,23 +330,22 @@ const HighlightJS = function() {
 
     function processSubLanguage() {
       if (modeBuffer === "") return;
-      /** @type HighlightResult */
-      let result = null;
 
-      if (typeof top.subLanguage === 'string') {
-        if (!languages[top.subLanguage]) {
-          emitter.addText(modeBuffer);
-          return;
-        }
-        result = _highlight(top.subLanguage, modeBuffer, continuations[top.subLanguage]);
-        continuations[top.subLanguage] = /** @type {CompiledMode[]} */ (result._top);
-      } else {
-        // TODO: hook for language detector
-        let lang = top.subLanguage.length ? top.subLanguage[0] : null;
-        result = highlight(modeBuffer, {language: lang} );
-        // result = highlightAuto(modeBuffer, top.subLanguage.length ? top.subLanguage : null);
+      // v12 has no language detection: an array subLanguage is accepted for
+      // compatibility and its first entry is used, exactly like a string.
+      const subLanguage = Array.isArray(top.subLanguage)
+        ? top.subLanguage[0]
+        : top.subLanguage;
+
+      if (!subLanguage || !languages[subLanguage]) {
+        // Unknown or missing language — plain text, the same fallback the
+        // string path has always had.
+        emitter.addText(modeBuffer);
+        return;
       }
 
+      const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage]);
+      continuations[subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       emitter.__addSublanguage(result._emitter, result.language);
     }
 
