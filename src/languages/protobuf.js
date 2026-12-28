@@ -79,7 +79,7 @@ export default function(hljs) {
           /^\s*/,
           /[A-Z_]+/,
           /\s*=/,
-          /(?=[^\n]+)/
+          /(?=[^\n])/
         ],
         scope: {
           2: "variable.constant"

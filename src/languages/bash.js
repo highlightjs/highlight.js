@@ -106,7 +106,7 @@ export default function(hljs) {
   });
   const FUNCTION = {
     scope: 'title.function',
-    begin: /\b\w[\w\d_]*(?=\s*\(\s*\)\s*\{)/
+    begin: /\b\w+(?=\s*\(\s*\)\s*\{)/
   };
 
   const BASH_ARGUMENTS = {
@@ -171,7 +171,7 @@ export default function(hljs) {
     "-le",
     "-gt",
     "-ge"
-  ]
+  ];
 
   const BASH_BUILT_INS = [
     "alias",
@@ -384,7 +384,7 @@ export default function(hljs) {
     // in `contains`) wins the tie; `(?![\w-])` keeps `-equal`/`-eq-foo` out.
     match: [/[ \t]+/, regex.concat(regex.either(...COMPARISONS), /(?![\w-])/)],
     scope: { 2: "operator" }
-  }
+  };
 
   return {
     name: 'Bash',
