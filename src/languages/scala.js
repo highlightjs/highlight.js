@@ -58,6 +58,12 @@ export default function(hljs) {
 
   };
 
+  // unlike quoted code (`'{ ... }`, `'x`), a character has a closing quote
+  const CHARACTER = {
+    scope: 'string',
+    match: /'(?:\\u+[0-9a-fA-F]{4}|\\.|[^\\'\n])'/
+  };
+
   const TYPE = {
     className: 'type',
     begin: '\\b[A-Z][A-Za-z0-9_]*',
@@ -197,6 +203,7 @@ export default function(hljs) {
       USING_DIRECTIVE,
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
+      CHARACTER,
       STRING,
       TYPE,
       METHOD,
