@@ -39,7 +39,8 @@ program
   .option('-n, --no-minify', 'Disable minification (cdn mode still may minify later)')
   .option(
     '--out <dir>',
-    'output directory (default: build/esm, or build/esm/<mode> when --mode all)',
+    'output directory (default: build/esm; --mode all writes <out>/npm and ' +
+    '<out>/cdn, or build/esm/<mode> when --out is not given)',
     ''
   )
   .allowUnknownOption(false)
@@ -59,11 +60,13 @@ const languageFilter = program.args;
 const doMinify = opts.minify !== false;
 
 function modeBuildDir(m) {
+  // 'all' always separates modes into subdirs — even with --out, so the
+  // two passes never clean or overwrite each other's output.
+  if (mode === 'all') {
+    return path.join(opts.out ? path.resolve(opts.out) : ESM_BUILD_ROOT, m);
+  }
   if (opts.out) {
     return path.resolve(opts.out);
-  }
-  if (mode === 'all') {
-    return path.join(ESM_BUILD_ROOT, m);
   }
   return ESM_BUILD_ROOT;
 }
@@ -139,7 +142,7 @@ async function buildMode(m) {
 
 async function main() {
   if (mode === 'all') {
-    await clean(ESM_BUILD_ROOT);
+    await clean(opts.out ? path.resolve(opts.out) : ESM_BUILD_ROOT);
     for (const m of ['npm', 'cdn']) {
       await buildMode(m);
     }
