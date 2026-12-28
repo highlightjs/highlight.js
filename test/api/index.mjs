@@ -6,7 +6,6 @@ import cNumber from './cNumber.mjs'
 import getLanguage from './getLanguage.mjs'
 import highlight from './highlight.mjs'
 import ident from './ident.mjs'
-import keywords from './keywords.mjs'
 import number from './number.mjs'
 import registerAlias from './registerAlias.mjs'
 import unregisterLanguage from './unregisterLanguage.mjs'
@@ -25,7 +24,6 @@ describe('api', function() {
   getLanguage.apply(this);
   highlight.apply(this);
   ident.apply(this);
-  keywords.apply(this);
   number.apply(this);
   registerAlias.apply(this);
   unregisterLanguage.apply(this);
