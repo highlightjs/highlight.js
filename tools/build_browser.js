@@ -1,15 +1,12 @@
-const _ = require('lodash');
 const fs = require("fs").promises;
-const fss = require("fs");
 const glob = require("glob");
-const path = require("path");
 const zlib = require('zlib');
 const Terser = require("terser");
 const child_process = require('child_process');
 const { getLanguages } = require("./lib/language.js");
 const { filter } = require("./lib/dependencies.js");
 const config = require("./build_config.js");
-const { install, installCleanCSS, mkdir, renderTemplate } = require("./lib/makestuff.js");
+const { install, mkdir } = require("./lib/makestuff.js");
 const log = (...args) => console.log(...args);
 const { rollupCode } = require("./lib/bundling.js");
 const bundling = require('./lib/bundling.js');
@@ -28,14 +25,6 @@ function buildHeader(args = getDefaultHeader()) {
   + `  (c) ${config.copyrightYears} ${author} and other contributors\n`
   + `  License: ${args.license}\n`
   + ` */`;
-}
-
-function sortByKey(array, key) {
-  return array.sort(function(a, b) {
-    const x = a[key];
-    const y = b[key];
-    return ((x < y) ? -1 : ((x > y) ? 1 : 0));
-  });
 }
 
 function detailedGrammarSizes(languages) {
@@ -61,7 +50,6 @@ async function buildBrowser(options) {
   languages = filter(languages, options.languages);
 
   await installDocs();
-  await installDemo(languages, { minify: options.minify });
 
   log("Preparing languages.");
   await Promise.all(
@@ -90,96 +78,12 @@ async function buildBrowser(options) {
   log("-----");
 }
 
-async function installDemo(languages, { minify }) {
-  log("Writing demo files.");
-  mkdir("demo");
-  installDemoThemes();
-
-  const assets = await glob.glob("./demo/*.{js,css}");
-  assets.forEach((file) => install(file));
-
-  renderIndex(languages, minify);
-}
-
-async function renderIndex(languages, minify) {
-  languages = languages.filter((lang) =>
-    // hide a few languages
-    lang.name !== "plaintext"
-    && lang.name !== "c-like"
-    // no sample means no demo
-    && lang.sample
-  );
-
-  languages.forEach((language) => {
-    if (!language.categories.length) {
-      language.categories.push("misc");
-    }
-    language.categories.push("all");
-  });
-
-  const categoryCounter = languages
-    .flatMap((language) => language.categories)
-    .reduce((map, category) => map.set(category, (map.get(category) || 0) + 1), new Map());
-  const categories = [
-    "common",
-    ...Array.from(categoryCounter.keys())
-      .filter((category) => !["common", "misc", "all"].includes(category))
-      .sort(),
-    "misc",
-    "all"
-  ]
-    .filter((category) => categoryCounter.has(category))
-    .map((category) => ({
-      category,
-      count: categoryCounter.get(category)
-    }));
-
-  function nameForStyle(file) {
-    let name = _.startCase(path.basename(file, ".css"));
-    if (file.includes("base16/")) {
-      name = `Base16 / ${name}`;
-    }
-    return name;
-  }
-
-  const css = await glob.glob("themes/**/*.css", { cwd: "./src" });
-  let themes = css
-    .map((el) => ({ name: nameForStyle(el), path: el }))
-    .filter((theme) => theme.name !== "Default");
-  themes = sortByKey(themes, "name");
-
-  renderTemplate("./demo/index.html", "./demo/index.html", {
-    categories,
-    languages,
-    minify,
-    themes
-  });
-}
-
 async function installDocs() {
   log("Writing docs files.");
   mkdir("docs");
 
   const docs = await glob.glob("./docs/*.rst");
   docs.forEach((file) => install(file));
-}
-
-function installDemoThemes() {
-  log("Writing theme files.");
-  mkdir("demo/themes");
-  mkdir("demo/themes/base16");
-
-  glob.sync("**", { cwd: "./src/themes" }).forEach((file) => {
-    const stat = fss.statSync(`./src/themes/${file}`);
-    if (stat.isDirectory()) return;
-
-    if (file.endsWith(".css")) {
-      installCleanCSS(`./src/themes/${file}`, `demo/themes/${file}`);
-    } else {
-      // images, backgrounds, etc
-      install(`./src/themes/${file}`, `demo/themes/${file}`);
-    }
-  });
 }
 
 const builtInLanguagesPlugin = (languages) => ({
