@@ -54,8 +54,7 @@ export default function(hljs) {
       {
         className: 'string',
         begin: /'/,
-        end: /[^\\]'/,
-        illegal: /[\\][^']/
+        end: /[^\\]'/
       },
       {
         className: 'symbol',
