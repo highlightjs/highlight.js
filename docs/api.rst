@@ -19,7 +19,7 @@ Grammar-level illegal matches are always ignored and highlighting continues.
 
 Returns an object with the following properties:
 
-* ``language``: language name, same as the name passed in ``languageName``
+* ``language``: language name, same as the ``language`` option passed in
 * ``value``: HTML string with highlighting markup
 * ``top``: top of the current mode stack
 * ``illegal``: whether an illegal match stopped highlighting.

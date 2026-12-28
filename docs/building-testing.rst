@@ -103,7 +103,7 @@ A test case consists of two files:
 
 To generate reference rendering use the Developer tool located at
 ``tools/developer.html``. Make sure to explicitly select your language in the
-drop-down menu, as automatic detection is unlikely to work in this case.
+drop-down menu — v12 does not auto-detect languages.
 
 Skipped markup tests (unsupported edge cases)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

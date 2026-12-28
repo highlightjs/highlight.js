@@ -144,7 +144,7 @@ Note: ``self`` may not be used in the root level ``contains`` of a language.  Th
 Comments
 --------
 
-To define custom comments it is recommended to use a built-in helper function ``hljs.COMMENT`` instead of describing the mode directly, as it also defines a few default sub-modes that improve language detection and do other nice things.
+To define custom comments it is recommended to use a built-in helper function ``hljs.COMMENT`` instead of describing the mode directly, as it also defines a few default sub-modes and does other nice things.
 
 Parameters for the function are:
 
@@ -154,7 +154,6 @@ Parameters for the function are:
     begin,      // begin regex
     end,        // end regex
     extra       // optional object with extra attributes to override defaults
-                // (for example `{ begin: /more/ }`)
   )
 
 

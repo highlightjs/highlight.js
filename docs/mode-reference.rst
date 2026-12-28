@@ -532,11 +532,10 @@ illegal
 
 - **type**: regexp or array
 
-A regular expression or array that defines symbols illegal for the mode. When
-the parser finds an illegal match it may immediately stop parsing the whole
-language altogether. Smart use of illegal can greatly
-improve auto-detection by quickly ruling out a language (when an illegal match
-is found).
+A regular expression or array that defines symbols illegal for the mode. An
+illegal match never aborts highlighting — v12 always ignores them — so
+illegal symbols remain a grammar-authoring signal for content that should
+never appear in the language.
 
 ::
 
