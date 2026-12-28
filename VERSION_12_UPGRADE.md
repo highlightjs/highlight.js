@@ -95,7 +95,7 @@ The `.js` suffix is optional (`highlight.js/languages/javascript` maps to the sa
 
 #### The default import registers no languages
 
-In v11 `import hljs from 'highlight.js'` registered every language, and `highlight.js/lib/common` registered the common set. In v12 the package entry point is the core only. There is no `all` or `common` entry in the ESM package.
+In v11 `import hljs from 'highlight.js'` registered every language, and `highlight.js/lib/common` registered the common set. In v12 the package entry point is the core only. There is no `common` entry; the full set is available as an explicit `highlight.js/all` import (which pre-registers every built-in grammar), and individual grammars load on demand.
 
 DOM highlighting loads missing grammars for you (see [Grammars load on demand](#grammars-load-on-demand)). `highlight()` stays synchronous and does **not** load anything. Register or load a grammar before you call it.
 
@@ -376,7 +376,7 @@ await hljs.highlightElement(el);
 hljs.addPlugin({ 'after:highlightElement': ({ el, result }) => {} });
 ```
 
-##### Changes to Result Data
+#### Changes to Result Data
 
 - `result.relevance` and `result.secondBest` removed.
 - Highlighted elements no longer get `el.secondBest`. `el.result` is now just `{ language }` (no `relevance` or `re`).
@@ -443,7 +443,7 @@ hljs.registerLanguage('1c', onec);
 hljs.registerAliases([], { languageName: 'flix', url: '/vendor/flix.js' });
 ```
 
-For Rocq, `language-coq` blocks, `getLanguage('coq')`, and `loadLanguage('coq')` keep working. The loader maps both names to `rocq.js`, and the canonical id (`result.language`) is now `rocq`. Only a direct import of the old file breaks:
+For Rocq, `language-coq` blocks, `getLanguage('coq')`, and `loadLanguage('coq')` keep working. The loader maps both names to `rocq.js`, and the canonical id reported by `listLanguages()` and the grammar manifest is `rocq`. Note that `result.language` echoes the name you passed in (`coq`), not the canonical id. Only a direct import of the old file breaks:
 
 Before (v11):
 
@@ -659,7 +659,7 @@ return { name: 'X', __emitTokens(code, emitter) { /* ... */ } };
 
 - Removed: `highlightAuto`, `highlightBlock`, `initHighlighting`, `initHighlightingOnLoad`, `autoDetection`, `vuePlugin`/`VuePlugin`, `AutoHighlightResult`, the deprecated `highlight(languageName, code, ignoreIllegals)` overload, `HighlightResult.relevance`/`secondBest`, `HighlightOptions.ignoreIllegals`, `HLJSOptions.languages`/`ignoreUnescapedHTML`/`throwUnescapedHTML`, `LanguageDetail.disableAutodetect`/`classNameAliases`, `Mode.relevance`, and the `*:highlightBlock` plugin events.
 - `newInstance` is no longer declared. It still exists at runtime; typed code should use `new HighlightJS()`.
-- Added: `loadLanguage`, `loadLanguages`, `LoadLanguageOptions`, `RegisterAliasesOptions` (`url`), `HLJSOptions.grammarPath`, `HighlightJS`/`HighlightJSConstructor`, a named `hljs` export, and module declarations for `highlight.js/languages/*` and `highlight.js/languages/*.js`.
+- Added: `loadLanguage`, `loadLanguages`, `LoadLanguageOptions`, `RegisterAliasesOptions` (`url`), `HLJSOptions.grammarPath`, `HighlightJS`/`HighlightJSConstructor`, a named `hljs` export, and module declarations for `highlight.js/languages/*`, `highlight.js/languages/*.js`, and `highlight.js/all`.
 - `highlightElement` and `highlightAll` return `Promise<void>`.
 
 Before (v11):
