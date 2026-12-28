@@ -96,10 +96,9 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false  # never use caching in release builds
 
-      - name: Build Node.js package
+      - name: Build ESM package
         run: |
           npm ci
-          node ./tools/build.js -t node
           npm run build-esm
           npm test
 
@@ -108,7 +107,7 @@ jobs:
           if npm view "highlight.js@${TAG_NAME}" version >/dev/null 2>&1; then
             echo "highlight.js@${TAG_NAME} already on npm; skipping publish"
           else
-            npm publish ./build --tag "${NPM_TAG}" ${DRY_RUN_FLAG}
+            npm publish ./build/esm --tag "${NPM_TAG}" ${DRY_RUN_FLAG}
           fi
 
       - name: Checkout cdn-release
@@ -121,19 +120,17 @@ jobs:
           ref: ${{ env.BRANCH_NAME }}
 
       - name: Build CDN package
-        run: node ./tools/build.js -t cdn :common
+        run: node ./tools/build_esm.js --mode cdn --out build/cdn-assets
 
       - name: Commit & Push cdn-release ${{ env.TAG_NAME }}
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
         working-directory: ./cdn-release
         run: |
           rm -r ./build
-          mv ../build/ ./build/
-          mv ./build/DIGESTS.md .
+          mv ../build/cdn-assets ./build
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add ./build/
-          git add ./DIGESTS.md
           git commit -m'Update to version ${{ env.TAG_NAME }}'
           git tag ${TAG_NAME}
           git push -f --atomic origin ${BRANCH_NAME} ${TAG_NAME}

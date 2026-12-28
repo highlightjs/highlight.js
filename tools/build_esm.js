@@ -18,6 +18,7 @@ const { clean } = require('./lib/makestuff.js');
 const { emitThemes } = require('./esm/emit_themes.js');
 const { emitLanguages } = require('./esm/emit_languages.js');
 const { emitAll } = require('./esm/emit_all.js');
+const { emitDigests } = require('./esm/emit_digests.js');
 const { bundleCore } = require('./esm/bundle_core.js');
 const { emitPackage } = require('./esm/package_json.js');
 const { writeAliasMap } = require('./esm/build_alias_map.js');
@@ -104,6 +105,13 @@ async function buildMode(m) {
   const pkg = emitPackage({ mode: m });
   console.log(`build_esm: package ${pkg.name}@${pkg.version}`);
 
+  let digestStats = null;
+  if (m === 'cdn') {
+    console.log('build_esm: generating DIGESTS.md.');
+    digestStats = emitDigests();
+    console.log(`build_esm: digests ${digestStats.count} files.`);
+  }
+
   const marker = {
     pipeline: 'build_esm',
     step: 'A5-package',
@@ -113,6 +121,7 @@ async function buildMode(m) {
     themes: themeStats,
     languageCount: langStats.count,
     all: allStats,
+    digests: digestStats,
     core: coreStats,
     packageName: pkg.name,
     createdAt: new Date().toISOString()

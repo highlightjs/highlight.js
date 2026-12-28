@@ -1,4 +1,4 @@
-import hljs from "../../build/es/highlight.js";
+import hljs from "../../build/cdn-assets/highlight.js";
 
 const API = [
   "getLanguage",
