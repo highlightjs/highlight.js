@@ -10,8 +10,10 @@ declare module 'highlight.js/private' {
     type EnhancedMatch = RegExpMatchArray & {rule: CompiledMode, type: MatchType}
     type AnnotatedError = Error & {mode?: Mode | Language, languageName?: string, badRule?: Mode}
 
-    type KeywordData = [string, number];
-    type KeywordDict = Record<string, KeywordData>
+    // Compiled keywords: each keyword maps to its scope name. The legacy
+    // `keyword|N` relevance weights are split off by compile_keywords; v12
+    // has no relevance, so no numeric component remains.
+    type KeywordDict = Record<string, string>
 }
 declare module 'highlight.js' {
 
