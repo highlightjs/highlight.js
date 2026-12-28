@@ -1,9 +1,9 @@
 <span class="hljs-comment">/*
- Not part of the Arcade GIS expression language (8741af2d):
+ Not part of the Arcade GIS expression language (53404c9e):
  no anonymous functions, no regex literals.
 */</span>
 <span class="hljs-keyword">var</span> twice = (n) =&gt; n * <span class="hljs-number">2</span>;
 <span class="hljs-keyword">var</span> re = /[a-z]+/;
 
-<span class="hljs-comment">// Object keys are attrs (ed4712bb).</span>
+<span class="hljs-comment">// Object keys are attrs (00b308a8).</span>
 <span class="hljs-keyword">var</span> opts = { <span class="hljs-attr">zoom</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">labels</span>: <span class="hljs-literal">true</span> };
