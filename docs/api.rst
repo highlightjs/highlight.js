@@ -100,10 +100,13 @@ Configures global options:
   (derived from ``import.meta.url``), which matches the normal npm/CDN layout.
   Override when grammars are hosted elsewhere, or pass a per-call
   ``grammarPath`` / ``registerAliases({ url })``.
+
 Pre-existing markup in code blocks is treated as a potential HTML injection and
 throws ``HTMLInjectionError`` after logging the security warning. Plain,
-attribute-free ``<mark>`` elements containing only text are allowed as semantic
-annotations; all other tags, attributes, and nested elements are rejected.
+attribute-free ``<mark>`` elements containing only text are tolerated on input
+and do not trigger the error; all other tags, attributes, and nested elements
+are rejected. ``<mark>`` elements do not survive highlighting: the output is
+rebuilt from the block's text content, so any annotation inside one is lost.
 
 
 Accepts an object representing options with the values to updated. Other options don't change
@@ -183,7 +186,8 @@ Dynamically imports and registers a grammar module, returning its language objec
 The per-call ``grammarPath`` overrides the configured path. Built-in aliases are
 available before their grammars are loaded, concurrent loads of the same canonical
 grammar are deduplicated, and already registered grammars resolve immediately.
-The promise rejects for unknown names, missing paths, invalid modules, or import errors.
+The promise rejects for unknown names, invalid modules, or import errors (a
+missing ``grammarPath`` falls back to the module's own directory).
 
 
 loadLanguages
@@ -283,6 +287,6 @@ The following APIs were removed in Highlight.js 12.0:
 * ``highlightAuto`` (language auto-detection)
 * ``highlightBlock`` (use ``highlightElement``)
 * ``initHighlighting`` / ``initHighlightingOnLoad`` (use ``highlightAll``)
-* the older ``highlight(language, code)`` signature
+* the older ``highlight(language, code, ignoreIllegals)`` signature
 * ``autoDetection``
 * ``configure({ languages })`` auto-detection subsetting
