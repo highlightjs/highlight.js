@@ -132,6 +132,8 @@ const HighlightJS = function() {
     if (grammarModules[key]) return grammarModules[key].id;
     if (GRAMMAR_ALIASES[key]) return GRAMMAR_ALIASES[key];
     if (aliases[key]) return aliases[key];
+    // A manually registered grammar need not have a module or aliases.
+    if (languages[key]) return key;
   }
 
   /**
