@@ -41,3 +41,8 @@ line "# raw"##]
 
 #[cfg_attr(any(), foo(Bar<'a>, 'x', b']', ['static, '_]))]
 fn after() {}
+// don't spawn a lifetime from an apostrophe in a line comment 'a
+/* block comments keep their apostrophes too: don't 'a */
+let s = "don't 'a";
+let r = r#"raw don't 'a"#;
+invoke!(flag = 'a');
