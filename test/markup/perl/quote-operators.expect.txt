@@ -7,6 +7,10 @@
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$d</span> = req(<span class="hljs-variable">$x</span>);
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$res</span> = <span class="hljs-variable">$obj</span>-&gt;uniq(<span class="hljs-variable">@list</span>);
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$ok</span> = uniq { <span class="hljs-variable">$_</span> } <span class="hljs-variable">@list</span>;
+<span class="hljs-comment"># After -&gt;, :: or &amp; they name a sub or a method instead</span>
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$c</span> = <span class="hljs-variable">$obj</span>-&gt;<span class="hljs-keyword">q</span>(<span class="hljs-variable">$x</span>);
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$d</span> = Foo::<span class="hljs-keyword">q</span>(<span class="hljs-string">&#x27;a&#x27;</span>);
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$e</span> = &amp;<span class="hljs-keyword">q</span>(<span class="hljs-variable">$x</span>);
 
 <span class="hljs-comment"># The operators themselves</span>
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$q</span> = <span class="hljs-string">q(a b)</span>;
@@ -17,3 +21,4 @@
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$sq2</span> = <span class="hljs-string">q[k l]</span>;
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$sr</span> = <span class="hljs-regexp">qr(k l)</span>;
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$t</span> = <span class="hljs-keyword">exec</span> <span class="hljs-string">qq(a b)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$x</span> = <span class="hljs-variable">$ok</span> &amp;&amp; <span class="hljs-string">q(yes)</span>;

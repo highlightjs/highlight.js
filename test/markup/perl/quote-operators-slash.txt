@@ -11,6 +11,23 @@ my $r = qr/i j/;
 my @p = split qw/ /, $line;
 say qq/'$class' does not inherit from Catalyst/;
 
+# Also right after other punctuation, and with a space before the delimiter
+my @s = split(qw/ a b /, $line);
+my $t = q /spaced delimiter/;
+
+# An escaped "/" or backslash does not end the string
+my $a = q/a\/b/;
+my $b = q/a\\/;
+my $c = q/a/ / 2;
+
 # A "/" that only follows a variable or a number is a division
 my $avg = $total / $count;
 my $y = $seq / 2;
+
+# After ->, :: or &, q is a sub or method name, and the "/" is a division
+my $x = $obj->q / 2;
+my $y = $a / $b;
+my $f = Foo::q / 2;
+my $s = &q / 2;
+my $m = $obj -> q / 2;
+my $z = $obj->q // 'default';

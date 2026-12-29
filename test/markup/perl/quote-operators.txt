@@ -7,6 +7,10 @@ my $r = freq(440);
 my $d = req($x);
 my $res = $obj->uniq(@list);
 my $ok = uniq { $_ } @list;
+# After ->, :: or & they name a sub or a method instead
+my $c = $obj->q($x);
+my $d = Foo::q('a');
+my $e = &q($x);
 
 # The operators themselves
 my $q = q(a b);
@@ -17,3 +21,4 @@ my $sq = q{i j};
 my $sq2 = q[k l];
 my $sr = qr(k l);
 my $t = exec qq(a b);
+my $x = $ok && q(yes);
