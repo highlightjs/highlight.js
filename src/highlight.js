@@ -151,7 +151,6 @@ const HighlightJS = function() {
     }
   }
 
-  /** @param {string} [path] */
   /**
    * Default grammar directory: sibling `languages/` next to this module.
    * @returns {string}
@@ -181,7 +180,11 @@ const HighlightJS = function() {
     const key = String(lookupName).toLowerCase();
     const previous = grammarModules[key];
     const entry = { id: languageName };
-    const resolvedUrl = url || (previous && previous.url);
+    // Only carry the previous URL over when it belongs to the same language;
+    // re-binding an alias to a different language must not inherit the old
+    // module's URL.
+    const previousUrl = previous && previous.id === languageName ? previous.url : undefined;
+    const resolvedUrl = url || previousUrl;
     // eslint-disable-next-line no-undefined
     if (resolvedUrl !== undefined && resolvedUrl !== null && resolvedUrl !== '') {
       entry.url = resolvedUrl;
@@ -195,12 +198,18 @@ const HighlightJS = function() {
    * @returns {Promise<Language|undefined>}
    */
   function loadLanguage(nameOrAlias, opts = {}) {
+    // Already-registered grammars resolve immediately, whether reached by
+    // name or alias; this includes registerLanguage() grammars without
+    // aliases, which have no grammar-module entry for resolveGrammarId.
+    const direct = getLanguage(nameOrAlias);
+    if (direct) return Promise.resolve(direct);
+
     const canonical = resolveGrammarId(nameOrAlias);
     if (!canonical) {
       return Promise.reject(new Error(LANGUAGE_NOT_FOUND.replace("{}", nameOrAlias)));
     }
 
-    const registered = getLanguage(canonical) || getLanguage(nameOrAlias);
+    const registered = getLanguage(canonical);
     if (registered) return Promise.resolve(registered);
 
     const existing = languageLoads.get(canonical);
@@ -604,8 +613,9 @@ const HighlightJS = function() {
       }
 
       // edge case for when illegal matches $ (end of line/text) which is technically
-      // a 0 width match but not a begin/end match so it's not caught by the
-      // ignored illegal matches remain ordinary text in the current mode
+      // a 0 width match but not a begin/end match, so it's not caught by the
+      // begin/end handling; ignored illegal matches remain ordinary text in
+      // the current mode
       if (match.type === "illegal" && lexeme === "") {
         if (match.index === codeToHighlight.length) {
           // we have matched the end of the text, so we can stop without
@@ -700,21 +710,11 @@ const HighlightJS = function() {
         _top: modeStack
       };
     } catch (err) {
-      if (err.message && err.message.includes('Illegal')) {
-        return {
-          language: languageName,
-          value: escape(codeToHighlight),
-          illegal: true,
-          _illegalBy: {
-            message: err.message,
-            index,
-            context: codeToHighlight.slice(index - 100, index + 100),
-            mode: err.mode,
-            resultSoFar: result
-          },
-          _emitter: emitter
-        };
-      } else if (SAFE_MODE) {
+      // No throw site produces an "Illegal ..." message anymore (illegal
+      // matches are always ignored), so there is nothing special to catch
+      // here: any error is a real error, soft-failing in safe mode and
+      // throwing otherwise.
+      if (SAFE_MODE) {
         return {
           language: languageName,
           value: escape(codeToHighlight),
@@ -765,7 +765,8 @@ const HighlightJS = function() {
     }
 
     // Existing markup is potentially an HTML injection attack. Plain mark
-    // elements are allowed as semantic annotations; everything else throws.
+    // elements are tolerated on input (they do not survive highlighting;
+    // the output is rebuilt from textContent); everything else throws.
     if (element.children.length > 0 && !hasOnlyPlainMarkElements(element)) {
       console.warn("One of your code blocks includes unescaped HTML. This is a potentially serious security risk.");
       console.warn("https://github.com/highlightjs/highlight.js/wiki/security");
