@@ -1,0 +1,11 @@
+<span class="hljs-comment">#[=[ A bracket comment with ]] and &quot;quotes&quot;
+that ends here: ]=]</span> <span class="hljs-keyword">message</span>(<span class="hljs-string">&quot;a&quot;</span>)
+<span class="hljs-keyword">message</span>(<span class="hljs-comment">#[==[ ]=] ]==]</span> <span class="hljs-string">&quot;b&quot;</span>) <span class="hljs-comment"># a line comment</span>
+
+<span class="hljs-keyword">set</span>(script <span class="hljs-string">[[
+  if [ &quot;$a&quot; = &quot;it&#x27;s ${b}&quot; ]; then # not a comment
+]]</span>)
+<span class="hljs-keyword">set</span>(text <span class="hljs-string">[=[ &quot;a&quot; ]] ]=]</span> <span class="hljs-string">&quot;c&quot;</span>)
+<span class="hljs-keyword">if</span>(a <span class="hljs-keyword">MATCHES</span> <span class="hljs-string">[=[[[:space:]]&quot;]=]</span>)
+  <span class="hljs-keyword">message</span>(<span class="hljs-string">&quot;[[ d ]]&quot;</span> <span class="hljs-variable">${e}</span>)
+<span class="hljs-keyword">endif</span>()

@@ -1,0 +1,11 @@
+#[=[ A bracket comment with ]] and "quotes"
+that ends here: ]=] message("a")
+message(#[==[ ]=] ]==] "b") # a line comment
+
+set(script [[
+  if [ "$a" = "it's ${b}" ]; then # not a comment
+]])
+set(text [=[ "a" ]] ]=] "c")
+if(a MATCHES [=[[[:space:]]"]=])
+  message("[[ d ]]" ${e})
+endif()

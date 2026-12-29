@@ -8,6 +8,12 @@ Category: build-system
 
 /** @type LanguageFn */
 export default function(hljs) {
+  // `[`, any number of `=` and `[` are closed only by the same number of `=`.
+  // An unclosed bracket runs to the end of the input.
+  const OPENING_BRACKET = '\\[=*\\[';
+  const BRACKET = '\\[(=*)\\[[\\s\\S]*?\\]\\1\\]';
+  const LEVELED_BRACKET = '\\[(=+)\\[[\\s\\S]*?\\]\\1\\]';
+
   return {
     name: 'CMake',
     aliases: [ 'cmake.in' ],
@@ -54,8 +60,26 @@ export default function(hljs) {
         end: /\}/
       },
       hljs.COMMENT(/#\[\[/, /]]/),
+      {
+        scope: 'comment',
+        match: '#' + LEVELED_BRACKET
+      },
+      {
+        scope: 'comment',
+        begin: '#' + OPENING_BRACKET,
+        end: hljs.MATCH_NOTHING_RE
+      },
       hljs.HASH_COMMENT_MODE,
       hljs.QUOTE_STRING_MODE,
+      {
+        scope: 'string',
+        match: BRACKET
+      },
+      {
+        scope: 'string',
+        begin: OPENING_BRACKET,
+        end: hljs.MATCH_NOTHING_RE
+      },
       {
         scope: 'number',
         begin: /\b\d+(\.\d+)?\b/,
