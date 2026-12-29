@@ -179,6 +179,19 @@ Same idea applies to “after `:` type” rules, `class`/`enum` titles, etc. See
 
 We don't care about flagging invalid syntax. If a mode's `illegal` rule is not essential for *valid* syntax to parse correctly, remove it. These rules are easy to get wrong: they can fire on valid input and break parsing. The avrasm char-literal `illegal` once matched on a valid escape sequence and swallowed the rest of the file. Only keep `illegal` when correct parsing of valid code truly depends on it.
 
+## Language registry invariants
+
+### Strictly lowercase names, enforced at registration
+
+`registerLanguage()`, `registerAliases()` (the `languageName` option and every
+alias) and `unregisterLanguage()` throw a `TypeError` when handed a name
+containing uppercase characters (Unicode-aware). The registry stores
+identifiers lowercase-only; lookups (`getLanguage()`, `loadLanguage()`,
+grammar `subLanguage:` references) remain case-insensitive, so only the write
+side is strict. Do not add compatibility normalization for mixed-case
+registrations: canonicalize at the call site. Details and migration notes
+live in VERSION_12_UPGRADE.md under API changes (#4827).
+
 ## Running tests
 
 Markup and most mocha suites load the built ESM package tree from

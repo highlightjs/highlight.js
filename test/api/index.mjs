@@ -8,6 +8,7 @@ import highlight from './highlight.mjs'
 import ident from './ident.mjs'
 import number from './number.mjs'
 import registerAlias from './registerAlias.mjs'
+import registerLanguage from './registerLanguage.mjs'
 import unregisterLanguage from './unregisterLanguage.mjs'
 import starters from './starters.mjs'
 import underscoreIdent from './underscoreIdent.mjs'
@@ -26,6 +27,7 @@ describe('api', function() {
   ident.apply(this);
   number.apply(this);
   registerAlias.apply(this);
+  registerLanguage.apply(this);
   unregisterLanguage.apply(this);
   starters.apply(this);
   underscoreIdent.apply(this);
