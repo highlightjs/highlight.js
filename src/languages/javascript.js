@@ -462,6 +462,8 @@ export default function(hljs) {
         label: "shebang",
         binary: "node",
       }),
+      // other runtimes (`bun`, `deno`, `tsx`...); without this the `#` is illegal
+      hljs.SHEBANG(),
       USE_STRICT,
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,
