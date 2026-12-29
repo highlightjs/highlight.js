@@ -90,13 +90,26 @@ async function findSample(name) {
 }
 
 // Grammar provisioning mirrors the catalog contract: pull dependencies
-// first-class alongside the language itself. loadLanguage dedupes
+// first-class alongside the language itself. The catalog's `requires`
+// edges are NOT transitive (a dependency may require another: dart ->
+// markdown -> xml), and loadLanguages() does not consult them at
+// highlight time, so walk them to the closure. loadLanguage dedupes
 // concurrent requests, so shared deps (xml everywhere) load once.
-function ensureGrammar(entry) {
-  const needed = entry.requires && entry.requires.length
-    ? [...entry.requires, entry.name]
-    : [entry.name];
-  return hljs.loadLanguages(needed);
+function grammarClosure(entry, langsByName) {
+  const needed = [];
+  const seen = new Set();
+  const stack = [entry.name];
+  while (stack.length) {
+    const name = stack.pop();
+    if (seen.has(name)) continue;
+    seen.add(name);
+    needed.push(name);
+    const dep = langsByName.get(name);
+    if (dep && dep.requires) {
+      for (const req of dep.requires) stack.push(req);
+    }
+  }
+  return needed;
 }
 
 // Category nav replicates the historical demo semantics: implicit "all"
@@ -127,12 +140,24 @@ function buildNav(languages) {
     li.appendChild(a);
     ul.appendChild(li);
   });
+  // The first category is the one marked current and shown on load; the
+  // card builder must reveal the same slice (a filtered build may have no
+  // "common" at all, so it cannot be hardcoded there).
+  return ordered[0];
 }
 
 function buildThemes(themes) {
   const ul = $(".themes");
   if (!themes.length) {
-    ul.parentElement.hidden = true;
+    // Hide the Themes heading and list, not their common parent: the
+    // parent is the whole <aside> (header, status, category nav live
+    // there too), and aside { display: flex } overrides the UA [hidden]
+    // rule anyway, so hiding the parent neither removes the sidebar nor
+    // even visually hides it. h2/aside ul carry no author display rule,
+    // so [hidden] works on them.
+    ul.hidden = true;
+    const heading = ul.previousElementSibling;
+    if (heading && heading.tagName === "H2") heading.hidden = true;
     return;
   }
   const all = ["default.css", ...themes];
@@ -154,16 +179,22 @@ function buildThemes(themes) {
   ul.querySelector("a").classList.add("current");
 }
 
-async function buildCards(languages) {
+async function buildCards(languages, initialCategory) {
   const main = $("main");
   let done = 0;
-  await Promise.all(languages.map(async (lang) => {
+  // Build all cards concurrently (sample fetching is the slow part), but
+  // append them to the page only after everything settles, in catalog
+  // order: appending inside the async callback would order cards by HTTP
+  // completion (a sample is one request when default.txt exists, three
+  // when it falls back to a directory listing), scrambling the page
+  // across reloads.
+  const built = await Promise.all(languages.map(async (lang) => {
     try {
       const cats = new Set(lang.categories && lang.categories.length ? lang.categories : ["misc"]);
       cats.add("all");
       const card = document.createElement("div");
       const classes = [...cats];
-      if (!cats.has("common")) classes.push("hidden");
+      if (!cats.has(initialCategory)) classes.push("hidden");
       card.className = classes.join(" ");
 
       const heading = document.createElement("h2");
@@ -186,13 +217,18 @@ async function buildCards(languages) {
         pre.appendChild(code);
       }
       card.appendChild(pre);
-      main.appendChild(card);
+      return card;
     } catch (err) {
       console.warn(`demo: card build failed for ${lang.name}`, err);
+      return null;
+    } finally {
+      done += 1;
+      if (done % 32 === 0) setStatus(`Fetched samples (${done}/${languages.length})…`);
     }
-    done += 1;
-    if (done % 32 === 0) setStatus(`Fetched samples (${done}/${languages.length})…`);
   }));
+  for (const card of built) {
+    if (card) main.appendChild(card);
+  }
 }
 
 function wireFilters() {
@@ -219,19 +255,20 @@ async function main() {
     const res = await fetch("../build/esm/languages.json");
     if (!res.ok) throw new Error(`languages.json -> HTTP ${res.status}`);
     const { languages } = await res.json();
+    const langsByName = new Map(languages.map((lang) => [lang.name, lang]));
 
     const themes = await discoverThemes();
-    buildNav(languages);
+    const initialCategory = buildNav(languages);
     buildThemes(themes);
 
-    await buildCards(languages);
+    await buildCards(languages, initialCategory);
 
     setStatus(`Loading grammars (0/${languages.length})…`);
     const failed = [];
     let cursor = 0;
     await Promise.all(languages.map(async (lang) => {
       try {
-        await ensureGrammar(lang);
+        await hljs.loadLanguages(grammarClosure(lang, langsByName));
       } catch (err) {
         failed.push(`${lang.name}: ${err.message}`);
       }
@@ -240,7 +277,17 @@ async function main() {
     }));
 
     setStatus("Highlighting…");
-    await hljs.highlightAll();
+    // A grammar that failed to load above still has its card in <main>;
+    // highlightAll() is Promise.all over every block and highlightElement
+    // retries loadLanguage for an unloaded grammar, so one failure rejects
+    // the whole call and would skip wireFilters(). Contain it: the failed
+    // card simply stays unhighlighted, the rest still highlight, and the
+    // category nav still gets wired.
+    try {
+      await hljs.highlightAll();
+    } catch (err) {
+      console.warn("demo: highlighting stopped at a grammar that failed to load:", err.message);
+    }
 
     if (failed.length) console.warn("demo: grammar load failures:", failed);
     const note = failed.length ? ` · ${failed.length} failed (see console)` : "";

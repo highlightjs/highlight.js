@@ -1,6 +1,6 @@
 /*
 Language: QML
-Requires: javascript.js, xml.js
+Requires: xml.js
 Author: John Foster <jfoster@esri.com>
 Description: Syntax highlighting for the Qt Quick QML scripting language, based mostly off
              the JavaScript parser.
