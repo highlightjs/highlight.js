@@ -183,7 +183,7 @@ const HighlightJS = function() {
     // Only carry the previous URL over when it belongs to the same language;
     // re-binding an alias to a different language must not inherit the old
     // module's URL.
-    const previousUrl = previous && previous.id === languageName ? previous.url : undefined;
+    const previousUrl = previous && previous.id === languageName ? previous.url : null;
     const resolvedUrl = url || previousUrl;
     // eslint-disable-next-line no-undefined
     if (resolvedUrl !== undefined && resolvedUrl !== null && resolvedUrl !== '') {
