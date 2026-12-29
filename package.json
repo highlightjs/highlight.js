@@ -63,7 +63,7 @@
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-json": "^6.0.1",
-    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "@types/mocha": "^10.0.2",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
