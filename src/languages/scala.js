@@ -200,11 +200,12 @@ export default function(hljs) {
       { begin: `-?\\b${DECIMAL_DIGITS}(${EXPONENT}[fFdD]?|[fFdD])\\b` },
       // integerLiteral: hexNumeral, binaryNumeral, decimalNumeral
       // (the compiler also accepts `_` right after the 0x or 0b prefix)
+      // keep these LAST: the decimal integer form is a prefix of the float
+      // forms above, so reordering would collapse `1.5` to `1`
       { begin: `-?\\b0[xX]_*${HEX_DIGITS}[lL]?\\b` },
       { begin: '-?\\b0[bB]_*[01](_*[01])*[lL]?\\b' },
       { begin: `-?\\b${DECIMAL_DIGITS}[lL]?\\b` }
-    ],
-    relevance: 0
+    ]
   };
 
   return {
