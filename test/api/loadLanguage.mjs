@@ -13,6 +13,33 @@ export default function() {
     const langDir = path.resolve('build/esm/languages');
     const hasLangs = fs.existsSync(path.join(langDir, 'javascript.js'));
 
+    it('finds a mixed-case registration without importing a module', async () => {
+      const instance = hljs.newInstance();
+      instance.registerLanguage('MyLang', () => ({ keywords: 'hello', contains: [] }));
+
+      const language = instance.getLanguage('MyLang');
+      should.exist(language);
+      assert.equal(language.name, 'MyLang');
+      assert.deepEqual(instance.listLanguages(), ['mylang']);
+      assert.equal(instance.getLanguage('mylang'), language);
+      assert.equal(await instance.loadLanguage('MYLANG'), language);
+      instance.highlight('hello', { language: 'MyLang' }).value.should.match(/hljs-keyword/);
+    });
+
+    it('resolves and removes aliases of a mixed-case registration', async () => {
+      const instance = hljs.newInstance();
+      instance.registerLanguage('MyLang', () => ({ aliases: ['MyAlias'], contains: [] }));
+      const language = await instance.loadLanguage('myalias');
+      assert.equal(language, instance.getLanguage('MYLANG'));
+      assert.equal(instance.getLanguage('MyAlias'), language);
+
+      instance.unregisterLanguage('myLang');
+      assert.deepEqual(instance.listLanguages(), []);
+      await assert.rejects(instance.loadLanguage('myalias'), /Could not find the language/);
+      instance.registerLanguage('mylang', () => ({ contains: [] }));
+      should.not.exist(instance.getLanguage('myalias'));
+    });
+
     it('loads an absent grammar through the baked alias map and grammarPath', async function() {
       if (!hasLangs) this.skip();
       const instance = hljs.newInstance();

@@ -345,7 +345,7 @@ const HighlightJS = function() {
         ? top.subLanguage[0]
         : top.subLanguage;
 
-      if (!subLanguage || !languages[subLanguage]) {
+      if (!subLanguage || !languages[subLanguage.toLowerCase()]) {
         // Unknown or missing language — plain text, the same fallback the
         // string path has always had.
         emitter.addText(modeBuffer);
@@ -850,7 +850,7 @@ const HighlightJS = function() {
     }
     // give it a temporary name if it doesn't have one in the meta-data
     if (!lang.name) lang.name = languageName;
-    languages[languageName] = lang;
+    languages[languageName.toLowerCase()] = lang;
     lang.rawDefinition = languageDefinition.bind(null, hljs);
 
     if (lang.aliases) {
@@ -864,6 +864,7 @@ const HighlightJS = function() {
    * @param {string} languageName
    */
   function unregisterLanguage(languageName) {
+    languageName = languageName.toLowerCase();
     delete languages[languageName];
     for (const alias of Object.keys(aliases)) {
       if (aliases[alias] === languageName) {
@@ -871,7 +872,7 @@ const HighlightJS = function() {
       }
     }
     for (const key of Object.keys(grammarModules)) {
-      if (grammarModules[key].id === languageName) {
+      if (grammarModules[key].id.toLowerCase() === languageName) {
         delete grammarModules[key];
       }
     }
@@ -907,9 +908,11 @@ const HighlightJS = function() {
     }
     if (!aliasList) aliasList = [];
 
+    // Module filenames may be case-sensitive, unlike registry keys.
+    const languageKey = languageName.toLowerCase();
     rememberGrammarModule(languageName, languageName, url);
     aliasList.forEach((alias) => {
-      aliases[alias.toLowerCase()] = languageName;
+      aliases[alias.toLowerCase()] = languageKey;
       rememberGrammarModule(alias, languageName, url);
     });
   }

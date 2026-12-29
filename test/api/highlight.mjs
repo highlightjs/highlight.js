@@ -4,6 +4,13 @@ import { hljs } from "../../build/esm/all.js";
 
 export default function() {
   describe('.highlight()', () => {
+    it('should highlight a mixed-case sublanguage', () => {
+      const instance = hljs.newInstance();
+      instance.registerLanguage('MyLang', () => ({ keywords: 'hello', contains: [] }));
+      instance.registerLanguage('wrapper', () => ({ subLanguage: 'MyLang', contains: [] }));
+      instance.highlight('hello', { language: 'wrapper' }).value.should.match(/hljs-keyword/);
+    });
+
     it('should always ignore grammar-level illegal matches', () => {
       let code = "float # float";
       let result = hljs.highlight(code, { language: "java" });
