@@ -926,9 +926,15 @@ const HighlightJS = function() {
     }
     if (!aliasList) aliasList = [];
 
-    rememberGrammarModule(languageName, languageName, url);
+    // Validate every alias before mutating any registry state, so a rejected
+    // (e.g. mixed-case) alias late in the list cannot leave partial state
+    // behind (atomicity).
     aliasList.forEach((alias) => {
       assertCanonicalName(alias, 'alias');
+    });
+
+    rememberGrammarModule(languageName, languageName, url);
+    aliasList.forEach((alias) => {
       aliases[alias.toLowerCase()] = languageName;
       rememberGrammarModule(alias, languageName, url);
     });
