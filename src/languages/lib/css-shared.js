@@ -126,7 +126,7 @@ export const MODES = (hljs) => {
     },
     // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
     // preserve-3d / --gray-500 start at a letter; --3d starts at '--', before
-    // the number rule can match the digit. Forward scan only: no lookbehind
+    // the number rule can match the digit.
     CSS_IDENTIFIER: {
       match: /[a-zA-Z_][a-zA-Z0-9_-]*|--[0-9][a-zA-Z0-9_-]*/,
     },
