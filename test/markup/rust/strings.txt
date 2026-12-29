@@ -12,6 +12,8 @@ println!("after a backslash char literal");
 
 "hello";
 b"hello";
+c"hello";
+c"hello \"world\"";
 
 r"hello";
 r###"world"###;
@@ -22,11 +24,25 @@ r##" "###
 br" ";
 br#"hello"#;
 br##"foo"##;
+cr"hello\";
+cr#"hello "world""#;
+cr##"multi
+line "# raw"##;
 r################"many hashes"################;
 
 #[error("\" appears in a string")]
 #[doc = r#"a "quoted" word"#]
 #[doc = b"bytes"]
+#[doc = c"cstr"]
+#[doc = cr#"a "quoted" cstr"#]
 #[doc = r##"multi
 line "# raw"##]
 #[foo(Bar<'a>)]
+
+#[cfg_attr(any(), foo(Bar<'a>, 'x', b']', ['static, '_]))]
+fn after() {}
+// don't spawn a lifetime from an apostrophe in a line comment 'a
+/* block comments keep their apostrophes too: don't 'a */
+let s = "don't 'a";
+let r = r#"raw don't 'a"#;
+invoke!(flag = 'a');

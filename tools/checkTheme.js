@@ -175,11 +175,11 @@ function check_group(group, rules) {
       console.log(magentaBright`- Theme does not fully support.`);
     }
 
-    has_rules.filter(x => !x[1]).forEach(([scope, _]) => {
+    has_rules.filter(x => !x[1]).forEach(([scope]) => {
       const selector = scopeToSelector(scope);
       console.log(`- scope ${cyan(scope)} is not highlighted\n  (css: ${green(selector)})`);
     });
-    has_rules.filter(x => x[2]).forEach(([scope, _]) => {
+    has_rules.filter(x => x[2]).forEach(([scope]) => {
       console.log(` - scope ${cyan(scope)} [purposely] un-highlighted.`);
     });
     console.log();
@@ -203,6 +203,57 @@ function colorSwatch(value) {
 }
 
 const round2 = (x) => Math.round(x * 100) / 100;
+
+// Parses the color forms themes actually use: #rgb, #rrggbb, #rgba,
+// #rrggbbaa, and rgb()/rgba() with numeric components. Returns
+// {r, g, b, a} (a in [0,1]) or null for anything else: var(), url(),
+// inherit, percentage rgb(), etc. (Named colors are already resolved to
+// hex upstream via css-color-names.)
+function parseColor(value) {
+  if (typeof value !== "string") return null;
+  const v = value.trim().toLowerCase();
+  let m;
+  if ((m = v.match(/^#([0-9a-f]{3,8})$/))) {
+    const h = m[1];
+    const digit = (s) => parseInt(s, 16);
+    if (h.length === 3 || h.length === 4) {
+      return {
+        r: digit(h[0] + h[0]),
+        g: digit(h[1] + h[1]),
+        b: digit(h[2] + h[2]),
+        a: h.length === 4 ? digit(h[3] + h[3]) / 255 : 1
+      };
+    }
+    if (h.length === 6 || h.length === 8) {
+      return {
+        r: digit(h.slice(0, 2)),
+        g: digit(h.slice(2, 4)),
+        b: digit(h.slice(4, 6)),
+        a: h.length === 8 ? digit(h.slice(6, 8)) / 255 : 1
+      };
+    }
+    return null;
+  }
+  if ((m = v.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d*\.?\d+)\s*)?\)$/))) {
+    const r = Number(m[1]), g = Number(m[2]), b = Number(m[3]);
+    const a = m[4] === undefined ? 1 : Number(m[4]);
+    if (r > 255 || g > 255 || b > 255 || !(a >= 0) || a > 1) return null;
+    return { r, g, b, a };
+  }
+  return null;
+}
+
+function packed(color) {
+  return (color.r << 16) | (color.g << 8) | color.b;
+}
+
+function compositeOver(fg, bg) {
+  return packed({
+    r: Math.round(fg.r * fg.a + bg.r * (1 - fg.a)),
+    g: Math.round(fg.g * fg.a + bg.g * (1 - fg.a)),
+    b: Math.round(fg.b * fg.a + bg.b * (1 - fg.a))
+  });
+}
 
 class CSSRule {
   constructor(rule, body) {
@@ -295,19 +346,42 @@ class CSSRule {
 
     return round2(wcagContrast.hex(this.foreground, this.background));
   }
+
+  apcaContrast(calcAPCA) {
+    // apca-w3's own parser (colorParsley) rejects rgba() strings and silently
+    // fabricates a value for anything it cannot parse, so colors are parsed
+    // and alpha-composited here and only packed 0xRRGGBB integers are passed.
+    const apca = (fg, bg) => {
+      const f = parseColor(fg);
+      const b = parseColor(bg);
+      if (!f || !b) return "unknown";
+      const packedFg = f.a < 1 ? compositeOver(f, b) : packed(f);
+      return calcAPCA(packedFg, packed(b));
+    };
+    if (!this.foreground || !this.background) return "unknown";
+    if (this.hasLightDark) {
+      const light = apca(this.foreground, this.background);
+      const dark = this.foregroundDark && this.backgroundDark
+        ? apca(this.foregroundDark, this.backgroundDark)
+        : "unknown";
+      return [typeof light === "number" ? round2(light) : light, typeof dark === "number" ? round2(dark) : dark];
+    }
+    const value = apca(this.foreground, this.background);
+    return typeof value === "number" ? round2(value) : value;
+  }
 }
 
-function contrast_report(rules) {
+function contrast_report(rules, calcAPCA) {
   console.log(yellow`Accessibility Report`);
 
   const hljs = rules.find(x => x.selectors && x.selectors.includes(".hljs"));
   const body = new CSSRule(hljs);
   const head = body.hasLightDark
-    ? ['ratio light', 'ratio dark', 'selector', 'fg light', 'bg light', 'fg dark', 'bg dark']
-    : ['ratio', 'selector', 'fg', 'bg'];
+    ? ['ratio light', 'ratio dark', 'APCA light', 'APCA dark', 'selector', 'fg light', 'bg light', 'fg dark', 'bg dark']
+    : ['ratio', 'APCA', 'selector', 'fg', 'bg'];
   const colWidths = body.hasLightDark
-    ? [13, 12, 40, 12, 12, 12, 12]
-    : [7, 40, 12, 12];
+    ? [13, 12, 13, 12, 40, 12, 12, 12, 12]
+    : [7, 10, 40, 12, 12];
 
   const table = new Table({
     chars: { mid: '', 'left-mid': '', 'mid-mid': '', 'right-mid': '' },
@@ -324,6 +398,7 @@ function contrast_report(rules) {
     if (color.hasLightDark) {
       table.push([
         ...color.contrastRatio(),
+        ...color.apcaContrast(calcAPCA),
         rule.selectors,
         colorSwatch(color.foreground),
         colorSwatch(color.background),
@@ -333,6 +408,7 @@ function contrast_report(rules) {
     } else {
       table.push([
         color.contrastRatio(),
+        color.apcaContrast(calcAPCA),
         rule.selectors,
         colorSwatch(color.foreground),
         colorSwatch(color.background)
@@ -343,7 +419,7 @@ function contrast_report(rules) {
   console.log(table.toString());
 }
 
-function validate(data) {
+function validate(data, calcAPCA) {
   const rules = data.stylesheet.rules;
 
   check_group(DIFF, rules);
@@ -356,14 +432,20 @@ function validate(data) {
   check_group(HIGH_FIDELITY, rules);
 
 
-  contrast_report(rules);
+  contrast_report(rules, calcAPCA);
 }
 
-process.argv.shift();
-process.argv.shift();
+async function main() {
+  const { calcAPCA } = await import('apca-w3');
+  process.argv.shift();
+  process.argv.shift();
+  const file = process.argv[0];
+  const content = fs.readFileSync(file).toString();
+  const parsed = css.parse(content, {});
+  validate(parsed, calcAPCA);
+}
 
-const file = process.argv[0];
-const content = fs.readFileSync(file).toString();
-const parsed = css.parse(content, {});
-
-validate(parsed);
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

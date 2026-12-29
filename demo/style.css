@@ -31,7 +31,7 @@ pre {
 code {
   display: block;
   font-family: Consolas, Monaco, monospace;
-  font-size: 10pt;
+  font-size: 14px;
   overflow-x: auto;
   padding: 0.5em;
   scrollbar-width: thin;
@@ -61,7 +61,7 @@ aside {
   flex: 0 4 25%;
 }
 
-.styles {
+.themes {
   flex: 1 1 50%;
 }
 
@@ -133,4 +133,24 @@ main > div {
 
 .hidden {
   display: none;
+}
+
+/* v12 ESM demo additions */
+.demo-status {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin: 0.5rem 0;
+}
+.demo-error {
+  color: #b00020;
+  background: #ffeef0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+.no-sample {
+  opacity: 0.6;
+  font-style: italic;
+  padding: 0.5rem 0.75rem;
+  margin: 0;
 }

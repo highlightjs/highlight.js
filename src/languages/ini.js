@@ -9,32 +9,19 @@ Website: https://github.com/toml-lang/toml
 export default function(hljs) {
   const regex = hljs.regex;
 
-  // TODO: post v12 lets use look-behind, until then a callback filter is used
-  // const VALUE_BOUNDARY_RE = /(?<![\w.])/;
-  function VALUE_BOUNDARY_CALLBACK(matchdata, response) {
-    if (matchdata.index > 0) {
-      const charBeforeMatch = matchdata.input[matchdata.index - 1];
-      if (/[\w.]/.test(charBeforeMatch)) {
-        // a number inside a larger bare token, like the `2` of `TLSv1.2`,
-        // is not a value of its own
-        response.ignoreMatch();
-        return;
-      }
-    }
-
-    // a number followed by `.digits` is part of a dotted token like `1.2.3`
-    const nextTwo = matchdata.input.slice(matchdata.index + matchdata[0].length, matchdata.index + matchdata[0].length + 2);
-    if (/^\.\d$/.test(nextTwo)) {
-      response.ignoreMatch();
-    }
-  }
+  const VALUE_BOUNDARY_RE = /(?<![\w.])/;
+  // A number followed by a digit/underscore or `.digit` is part of a larger
+  // bare token (192.168.1.1, 12_34.5), not a value of its own. The lookahead
+  // must include the digit/underscore class: without it the regex backtracks
+  // one digit inside `\d+`, the `.digit` lookahead then sees a digit and
+  // succeeds, and the dotted token is split at a truncated prefix.
+  const VALUE_END_RE = /(?![\d_]|\.\d)/;
 
   const NUMBERS = {
     scope: 'number',
-    relevance: 0,
     variants: [
-      { begin: /([+-]+)?[\d]+_[\d_]+/, 'on:begin': VALUE_BOUNDARY_CALLBACK },
-      { begin: hljs.NUMBER_RE, 'on:begin': VALUE_BOUNDARY_CALLBACK }
+      { begin: regex.concat(VALUE_BOUNDARY_RE, /([+-]+)?[\d]+_[\d_]+/, VALUE_END_RE) },
+      { begin: regex.concat(VALUE_BOUNDARY_RE, hljs.NUMBER_RE, VALUE_END_RE) }
     ]
   };
   const COMMENTS = hljs.COMMENT();
@@ -56,25 +43,23 @@ export default function(hljs) {
     ]
   };
   const LITERALS = {
-    className: 'literal',
+    scope: 'literal',
     begin: /\b(?:on|off|true|false|yes|no)\b/
   };
   // TOML literal strings ('...') have no escapes, so `'C:\dir\'` ends at the
   // last quote. Up to two quotes may sit right before a multi-line closing
   // delimiter (`""""` is a quote followed by the delimiter).
   const STRINGS = {
-    className: "string",
+    scope: "string",
     variants: [
       {
         begin: "'''",
-        end: /'{3,5}/,
-        relevance: 10
+        end: /'{3,5}/
       },
       {
         begin: '"""',
         end: /"{3,5}/,
-        contains: [ hljs.BACKSLASH_ESCAPE ],
-        relevance: 10
+        contains: [ hljs.BACKSLASH_ESCAPE ]
       },
       {
         begin: '"',
@@ -98,7 +83,6 @@ export default function(hljs) {
       NUMBERS,
       'self'
     ],
-    relevance: 0
   };
 
   const BARE_KEY = /[A-Za-z0-9_-]+/;
@@ -122,7 +106,7 @@ export default function(hljs) {
       {
         className: 'section',
         begin: /\[+/,
-        end: /\]+/
+        end: /\]+(?=[ \t]*($|[;#]))/
       },
       {
         begin: DOTTED_KEY,

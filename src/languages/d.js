@@ -104,7 +104,6 @@ export default function(hljs) {
   const D_INTEGER_MODE = {
     className: 'number',
     begin: '\\b' + integer_re + '(L|u|U|Lu|LU|uL|UL)?',
-    relevance: 0
   };
 
   /**
@@ -117,7 +116,6 @@ export default function(hljs) {
         + float_re + '([fF]|L|i|[fF]i|Li)?|'
         + integer_re + '(i|[fF]i|Li)'
       + ')',
-    relevance: 0
   };
 
   /**
@@ -139,7 +137,6 @@ export default function(hljs) {
    */
   const D_ESCAPE_SEQUENCE = {
     begin: escape_sequence_re,
-    relevance: 0
   };
 
   /**
@@ -163,7 +160,6 @@ export default function(hljs) {
     className: 'string',
     begin: '[rq]"',
     end: '"[cwd]?',
-    relevance: 5
   };
 
   /**
@@ -185,7 +181,6 @@ export default function(hljs) {
   const D_HEX_STRING_MODE = {
     className: 'string',
     begin: 'x"[\\da-fA-F\\s\\n\\r]*"[cwd]?',
-    relevance: 10
   };
 
   /**
@@ -204,11 +199,7 @@ export default function(hljs) {
    *
    * @type {Object}
    */
-  // relevance: 5 (not the SHEBANG default 0) keeps shebang-led D files
-  // detecting as D — the shared shebang mode alone scores 0 and such files
-  // fell through to C++. Restores the pre-refactor D_HASHBANG_MODE relevance
-  // (the old mode was a generic `^#!` at relevance 5).
-  const D_HASHBANG_MODE = hljs.SHEBANG({ relevance: 5 });
+  const D_HASHBANG_MODE = hljs.SHEBANG();
 
   /**
    * D special token sequence
@@ -241,7 +232,6 @@ export default function(hljs) {
     '\\+\\/',
     {
       contains: [ 'self' ],
-      relevance: 10
     }
   );
 

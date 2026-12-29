@@ -29,7 +29,6 @@ export default function(hljs) {
       {
         className: 'literal',
         begin: /\[(\|\|)?\]|\(\)/,
-        relevance: 0
       },
       hljs.COMMENT(
         '\\(\\*',
@@ -47,15 +46,11 @@ export default function(hljs) {
       },
       { /* module or constructor */
         className: 'type',
-        begin: '\\b[A-Z][\\w\']*',
-        relevance: 0
+        begin: '\\b[A-Z][\\w\']*'
       },
       { /* don't color identifiers, but safely catch all identifiers with ' */
         begin: '[a-z_]\\w*\'[\\w\']*' },
-      hljs.inherit(hljs.APOS_STRING_MODE, {
-        className: 'string',
-        relevance: 0
-      }),
+      hljs.APOS_STRING_MODE,
       hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null }),
       {
         className: 'number',
@@ -63,10 +58,7 @@ export default function(hljs) {
           '\\b(0[xX][a-fA-F0-9_]+[Lln]?|'
           + '0[oO][0-7_]+[Lln]?|'
           + '0[bB][01_]+[Lln]?|'
-          + '[0-9][0-9_]*([Lln]|(\\.[0-9_]*)?([eE][-+]?[0-9_]+)?)?)',
-        relevance: 0
-      },
-      { begin: /[-=]>/ // relevance booster
+          + '[0-9][0-9_]*([Lln]|(\\.[0-9_]*)?([eE][-+]?[0-9_]+)?)?)'
       }
     ]
   };
