@@ -12,7 +12,6 @@ class Language {
     this.prettyName = name;
     this.requires = [];
     this.categories = [];
-    this.loader = undefined;
 
     this.path = path;
     this.data = fs.readFileSync(path, { encoding: "utf8" });

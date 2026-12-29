@@ -4,9 +4,9 @@ export default function (hljs) {
     name: 'Clean ESM',
     contains: [
       hljs.COMMENT('//', '$'),
-      { match: /\b(?:if|else|while|for)\b/, className: 'keyword' },
-      { begin: /"/, end: /"/, className: 'string' },
-      { match: /\d+(?:\.\d+)?/, className: 'number' }
+      { match: /\b(?:if|else|while|for)\b/, scope: 'keyword' },
+      { begin: /"/, end: /"/, scope: 'string' },
+      { match: /\d+(?:\.\d+)?/, scope: 'number' }
     ]
   };
 }
