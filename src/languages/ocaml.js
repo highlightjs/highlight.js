@@ -8,7 +8,29 @@ Category: functional
 */
 
 export default function(hljs) {
-  /* missing support for heredoc-like string (OCaml 4.0.2+) */
+  // {|...|}, {id|...|id} and the extension form {%ext id|...|id}
+  const QUOTED_STRING = {
+    scope: 'string',
+    match: /\{(?:%%?[\w.]+(?:\s+|(?=\|)))?([a-z_]*)\|[\s\S]*?\|\1\}/
+  };
+  // Comment delimiters don't count in the strings and characters of a comment.
+  const COMMENT = hljs.COMMENT(
+    /\(\*/,
+    /\*\)/,
+    {
+      contains: [
+        'self',
+        { match: QUOTED_STRING.match },
+        { match: /'(?:\\.|[^\\'\n])'/ },
+        {
+          begin: /"/,
+          end: /"/,
+          contains: [ { match: /\\[\s\S]/ } ]
+        }
+      ]
+    }
+  );
+
   return {
     name: 'OCaml',
     aliases: [ 'ml' ],
@@ -36,11 +58,8 @@ export default function(hljs) {
         className: 'literal',
         begin: '\\[(\\|\\|)?\\]|\\(\\)',
       },
-      hljs.COMMENT(
-        '\\(\\*',
-        '\\*\\)',
-        { contains: [ 'self' ] }
-      ),
+      COMMENT,
+      QUOTED_STRING,
       { /* type variable */
         className: 'symbol',
         begin: '\'[A-Za-z_](?!\')[\\w\']*'
