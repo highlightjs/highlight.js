@@ -177,6 +177,10 @@ Same idea applies to “after `:` type” rules, `class`/`enum` titles, etc. See
   language file; `hljs.regex.*` instead references the core at runtime (measured
   ~2 KB raw / ~0.7 KB gzip smaller per language that imports 4 of them).
 
+### Remove `illegal` rules that valid syntax does not need
+
+We don't care about flagging invalid syntax. If a mode's `illegal` rule is not essential for *valid* syntax to parse correctly, remove it. These rules are easy to get wrong: they can fire on valid input and break parsing. The avrasm char-literal `illegal` once matched on a valid escape sequence and swallowed the rest of the file. Only keep `illegal` when correct parsing of valid code truly depends on it.
+
 ## Running tests
 
 Markup and most mocha suites load the built ESM package tree from
