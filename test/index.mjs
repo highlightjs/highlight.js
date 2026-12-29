@@ -32,4 +32,9 @@ import './special/index.mjs';
 // runs: `npx mocha test/browser`.
 import './browser/index.mjs';
 
+// Minified-artifact smoke test. The suites above import the unminified tree
+// only, so this guard imports the .min.js builds directly to catch
+// minification regressions (e.g. a terser option that breaks the core at load).
+import './builds/index.mjs';
+
 hljs.debugMode(); // tests run in debug mode so errors are raised

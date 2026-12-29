@@ -97,9 +97,14 @@ async function buildMode(m) {
   });
   console.log(`build_esm: languages count=${langStats.count}`);
 
-  console.log('build_esm: writing eager-all entry.');
-  const allStats = await emitAll({ names: langStats.names, minify: doMinify });
-  console.log(`build_esm: all.js ${allStats.count} languages${allStats.minFile ? ` + ${allStats.minFile}` : ''}`);
+  // The CDN build ships only the core and individual grammar files: no
+  // eager-all entry (all.js / all.min.js are npm-package-only).
+  let allStats = null;
+  if (m !== 'cdn') {
+    console.log('build_esm: writing eager-all entry.');
+    allStats = await emitAll({ names: langStats.names, minify: doMinify });
+    console.log(`build_esm: all.js ${allStats.count} languages${allStats.minFile ? ` + ${allStats.minFile}` : ''}`);
+  }
 
   console.log('build_esm: bundling core.');
   const coreStats = await bundleCore({ minify: doMinify });

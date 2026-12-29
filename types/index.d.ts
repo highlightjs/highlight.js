@@ -304,23 +304,11 @@ declare module 'highlight.js/all' {
     export { hljs };
 }
 
-// Legacy deep paths (v11 / transitional node build)
-declare module 'highlight.js/lib/languages/*' {
-    import { LanguageFn } from "highlight.js";
-    const defineLanguage: LanguageFn;
-    export default defineLanguage;
-}
-
-declare module 'highlight.js/lib/core' {
-    import { HighlightJSConstructor, HLJSApi } from "highlight.js";
-    export const HighlightJS: HighlightJSConstructor;
+// Explicit .js suffix (Node16/NodeNext moduleResolution), mirrors the
+// languages/* pair above and the ./all.js runtime export.
+declare module 'highlight.js/all.js' {
+    import { HLJSApi } from "highlight.js";
     const hljs: HLJSApi;
     export default hljs;
-}
-
-declare module 'highlight.js/lib/core.js' {
-    import { HighlightJSConstructor, HLJSApi } from "highlight.js";
-    export const HighlightJS: HighlightJSConstructor;
-    const hljs: HLJSApi;
-    export default hljs;
+    export { hljs };
 }

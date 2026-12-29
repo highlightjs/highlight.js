@@ -82,7 +82,6 @@
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-promise": "^6.1.1",
     "glob": "^15.0.2",
-    "handlebars": "^4.7.8",
     "http-server": "^14.1.1",
     "jsdom": "^31.0.1",
     "lodash": "^4.17.20",

@@ -34,31 +34,38 @@ async function emitAll(options = {}) {
   // dashes, leading numerals); derive stable, collision-free locals.
   const safeId = (name) => 'lang_' + String(name).replace(/[^A-Za-z0-9_$]/g, '_');
 
-  const imports = names
-    .map((n) => `import ${safeId(n)} from './languages/${n}.js';`)
-    .join('\n');
-  const registrations = names
-    .map((n) => `hljs.registerLanguage(${JSON.stringify(n)}, ${safeId(n)});`)
-    .join('\n');
+  // Build the entry source for a given import suffix: '' for the unminified
+  // tree (./highlight.js, ./languages/x.js) and '.min' for the minified tree
+  // (./highlight.min.js, ./languages/x.min.js). all.min.js must reference the
+  // .min files, or a CDN consumer loading it still pulls the unminified core
+  // plus every unminified grammar.
+  const buildSrc = (suffix) => {
+    const imports = names
+      .map((n) => `import ${safeId(n)} from './languages/${n}${suffix}.js';`)
+      .join('\n');
+    const registrations = names
+      .map((n) => `hljs.registerLanguage(${JSON.stringify(n)}, ${safeId(n)});`)
+      .join('\n');
+    return [
+      '/*! highlight.js eager-all entry: every built-in grammar pre-registered into the shared core instance */',
+      `import hljs from './highlight${suffix}.js';`,
+      '',
+      imports,
+      '',
+      registrations,
+      '',
+      'export default hljs;',
+      'export { hljs };',
+      ''
+    ].join('\n');
+  };
 
-  const src = [
-    '/*! highlight.js eager-all entry: every built-in grammar pre-registered into the shared core instance */',
-    "import hljs from './highlight.js';",
-    '',
-    imports,
-    '',
-    registrations,
-    '',
-    'export default hljs;',
-    'export { hljs };',
-    ''
-  ].join('\n');
-
+  const src = buildSrc('');
   fs.writeFileSync(path.join(process.env.BUILD_DIR, 'all.js'), src);
 
   let minFile = null;
   if (minify) {
-    const mini = await Terser.minify(src, { ...buildConfig.terser, module: true });
+    const mini = await Terser.minify(buildSrc('.min'), { ...buildConfig.terser, module: true });
     fs.writeFileSync(path.join(process.env.BUILD_DIR, 'all.min.js'), mini.code);
     minFile = 'all.min.js';
   }
