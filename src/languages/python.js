@@ -398,7 +398,11 @@ export default function(hljs) {
       // decinteger is optionally imaginary
       // https://docs.python.org/3.9/reference/lexical_analysis.html#imaginary-literals
       {
-        begin: `\\b([1-9](_?[0-9])*|0+(_?0)*)[lLjJ]?(?=${lookahead})`
+        // `0(_?0)*` not `0+(_?0)*`: same language (the first zero pins the
+        // match, remaining zeros are absorbed deterministically by the
+        // `(_?0)` iterations), but without the quantifier-inside-quantifier
+        // shape that backtracked quadratically on long zero runs (#4879).
+        begin: `\\b([1-9](_?[0-9])*|0(_?0)*)[lLjJ]?(?=${lookahead})`
       },
       {
         begin: `\\b0[bB](_?[01])+[lL]?(?=${lookahead})`

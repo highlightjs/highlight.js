@@ -495,7 +495,12 @@ export default function(hljs) {
       {
         // Distinct highlight for proc <proc>, data, run, quit
         className: 'keyword',
-        begin: /^\s*(proc [\w\d_]+|data|run|quit)[\s;]/
+        // `[ \t]` not `\s`: a newline-spanning indent scan here went quadratic
+        // on runs of blank lines (#4879). The delimiter stays a single-char
+        // class so `run\n`-style keywords keep matching, but as a zero-width
+        // lookahead: the delimiter (space, `;`, newline) must not land inside
+        // the keyword span.
+        begin: /^[ \t]*(proc [\w\d_]+|data|run|quit)(?=[\s;])/
       },
       {
         // Macro variables
@@ -504,10 +509,15 @@ export default function(hljs) {
       },
       {
         begin: [
-          /^\s*/,
+          // `[ \t]` not `\s` in pieces 1 and 4: a newline-spanning `\s*` lets
+          // the indent scan swallow (and then backtrack over) whole runs of
+          // blank lines at every trial position, quadratic on unterminated
+          // blocks (#4879). Piece 4's terminator is a `;` line; with the `m`
+          // flag `$` still matches before CR, so CRLF inputs keep working.
+          /^[ \t]*/,
           /datalines;|cards;/,
           /(?:.*\n)+/,
-          /^\s*;\s*$/
+          /^[ \t]*;[ \t]*$/
         ],
         className: {
           2: "keyword",
