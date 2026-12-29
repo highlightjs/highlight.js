@@ -1,9 +1,9 @@
 /*
- Not part of the Arcade GIS expression language (8741af2d):
+ Not part of the Arcade GIS expression language:
  no anonymous functions, no regex literals.
 */
 var twice = (n) => n * 2;
 var re = /[a-z]+/;
 
-// Object keys are attrs (ed4712bb).
+// Object keys are attrs.
 var opts = { zoom: 3, labels: true };
