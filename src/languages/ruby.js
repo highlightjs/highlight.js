@@ -186,7 +186,9 @@ export default function(hljs) {
         // positive (auto-detect, etc.)
         begin: regex.concat(
           /<<[-~]?'?/,
-          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?\s*\1\b/)
+          // `[ \t]*` not `\s*`: \s would span newlines and trade with the lazy
+          // line-star, going quadratic on runs of blank lines (#4879).
+          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?[ \t]*\1\b/)
         ),
         contains: [
           hljs.END_SAME_AS_BEGIN({
