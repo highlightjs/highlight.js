@@ -829,12 +829,29 @@ const HighlightJS = function() {
   }
 
   /**
+   * v12 registry invariant: identifiers are strictly lowercase. A mixed-case
+   * name registers under one spelling while every lookup normalizes to another
+   * (#4827); half-working silently is worse than failing at the door, so the
+   * write side rejects uppercase outright. Reads stay case-insensitive.
+   *
+   * @param {string} name - identifier being written to the registry
+   * @param {string} what - human-readable kind, for the error message
+   */
+  function assertCanonicalName(name, what) {
+    const text = typeof name === 'string' ? name : String(name);
+    if (/\p{Lu}/u.test(text)) {
+      throw new TypeError(`${what} must be lowercase; got ${JSON.stringify(text)} (v12 registry invariant)`);
+    }
+  }
+
+  /**
    * Register a language grammar module
    *
    * @param {string} languageName
    * @param {LanguageFn} languageDefinition
    */
   function registerLanguage(languageName, languageDefinition) {
+    assertCanonicalName(languageName, 'language name');
     let lang = null;
     try {
       lang = languageDefinition(hljs);
@@ -864,6 +881,7 @@ const HighlightJS = function() {
    * @param {string} languageName
    */
   function unregisterLanguage(languageName) {
+    assertCanonicalName(languageName, 'language name');
     delete languages[languageName];
     for (const alias of Object.keys(aliases)) {
       if (aliases[alias] === languageName) {
@@ -902,6 +920,7 @@ const HighlightJS = function() {
     if (!languageName) {
       throw new Error('registerAliases requires { languageName }');
     }
+    assertCanonicalName(languageName, 'languageName option');
     if (typeof aliasList === 'string') {
       aliasList = [aliasList];
     }
@@ -909,6 +928,7 @@ const HighlightJS = function() {
 
     rememberGrammarModule(languageName, languageName, url);
     aliasList.forEach((alias) => {
+      assertCanonicalName(alias, 'alias');
       aliases[alias.toLowerCase()] = languageName;
       rememberGrammarModule(alias, languageName, url);
     });

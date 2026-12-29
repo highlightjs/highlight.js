@@ -415,6 +415,27 @@ const html = hljs.highlight(code, { language: 'ruby' }).value.replace(/\n/g, '\r
 
 Reference: [#3298](https://github.com/highlightjs/highlight.js/issues/3298), [#4686](https://github.com/highlightjs/highlight.js/issues/4686)
 
+#### Mixed-case language names now fail loudly at registration
+
+The registry stores language identifiers lowercase-only, and every lookup already normalizes its query (`getLanguage('PyThon')` resolves today). A mixed-case `registerLanguage()` call used to store the grammar under a spelling no lookup could ever reach: listed by `listLanguages()` yet unhighlightable by any name (#4827). Rather than patching normalization across every path, the write side now enforces the invariant: `registerLanguage()`, `registerAliases()` (the `languageName` option and each alias) and `unregisterLanguage()` throw a `TypeError` on any name containing an uppercase character (Unicode-aware). Lookups stay case-insensitive; only registration is strict.
+
+Before (silently broken):
+
+```js
+hljs.registerLanguage('MyLang', myGrammar);        // stored, never findable
+hljs.highlight(code, { language: 'mylang' });      // no such language
+```
+
+After (v12):
+
+```js
+hljs.registerLanguage('mylang', myGrammar);        // canonical: works everywhere
+```
+
+Migration: lowercase the identifier you register under. Nothing could have depended on the mixed-case spelling — those registrations were unreachable by design of the lookup normalization. Third-party grammars registering their own names and aliases inherit the rule.
+
+Reference: [#4827](https://github.com/highlightjs/highlight.js/issues/4827)
+
 
 ### Language Files
 
