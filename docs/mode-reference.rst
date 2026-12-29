@@ -650,7 +650,8 @@ Further info: https://github.com/highlightjs/highlight.js/issues/826
 subLanguage
 ^^^^^^^^^^^
 
-- **type**: string
+- **type**: string (``string[]`` is also accepted; the first entry is used —
+  v12 has no language detection to try multiple candidates)
 
 Highlights the entire contents of the mode with another language.
 
