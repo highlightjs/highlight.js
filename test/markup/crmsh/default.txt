@@ -46,3 +46,4 @@ rsc_defaults rsc-options: \
 op_defaults op-options: \
 	timeout=600 \
 	record-pending=true
+property disk-fence is-managed=true number

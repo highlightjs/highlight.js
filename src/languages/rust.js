@@ -18,7 +18,6 @@ export default function(hljs) {
   // ============================================
   const FUNCTION_INVOKE = {
     scope: "title.function.invoke",
-    relevance: 0,
     begin: regex.concat(
       /\b/,
       /(?!(?:let|for|while|if|else|match)\b)/,
@@ -162,12 +161,12 @@ export default function(hljs) {
     "debug_assert_ne!"
   ];
   const QUOTE_STRING = hljs.inherit(hljs.QUOTE_STRING_MODE, {
-    begin: /b?"/,
+    begin: /(?:\b[bc])?"/,
     illegal: null
   });
   const RAW_STRING = hljs.END_SAME_AS_BEGIN({
     scope: 'string',
-    begin: /b?r(#{0,255})"/,
+    begin: /\b[bc]?r(#{0,255})"/,
     end: /"(#{0,255})/
   });
   const CHARACTER = {
@@ -238,7 +237,6 @@ export default function(hljs) {
           { begin: '\\b(\\d[\\d_]*(\\.[0-9_]+)?([eE][+-]?[0-9_]+)?)'
                    + NUMBER_SUFFIX }
         ],
-        relevance: 0
       },
       {
         begin: [

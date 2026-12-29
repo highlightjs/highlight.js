@@ -57,7 +57,6 @@ export default function(hljs) {
               endsWithParent: true,
               keywords: 'in by as',
               contains: [ FILTER ],
-              relevance: 0
             }
           }
         ]

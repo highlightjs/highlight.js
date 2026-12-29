@@ -1,5 +1,5 @@
 /*
-Syntax highlighting with language autodetection.
+Syntax highlighting.
 https://highlightjs.org/
 */
 
@@ -12,6 +12,7 @@ import { compileLanguage } from './lib/mode_compiler.js';
 import * as packageJSON from '../package.json';
 import * as logger from "./lib/logger.js";
 import HTMLInjectionError from "./lib/html_injection_error.js";
+import GRAMMAR_ALIASES from './lib/grammar_aliases.js';
 
 
 /**
@@ -27,10 +28,8 @@ import HTMLInjectionError from "./lib/html_injection_error.js";
 @typedef {import('highlight.js').HighlightedHTMLElement} HighlightedHTMLElement
 @typedef {import('highlight.js').BeforeHighlightContext} BeforeHighlightContext
 @typedef {import('highlight.js/private').MatchType} MatchType
-@typedef {import('highlight.js/private').KeywordData} KeywordData
 @typedef {import('highlight.js/private').EnhancedMatch} EnhancedMatch
 @typedef {import('highlight.js/private').AnnotatedError} AnnotatedError
-@typedef {import('highlight.js').AutoHighlightResult} AutoHighlightResult
 @typedef {import('highlight.js').HighlightAllOptions} HighlightAllOptions
 @typedef {import('highlight.js').HighlightOptions} HighlightOptions
 @typedef {import('highlight.js').HighlightResult} HighlightResult
@@ -40,18 +39,21 @@ import HTMLInjectionError from "./lib/html_injection_error.js";
 const escape = utils.escapeHTML;
 const inherit = utils.inherit;
 const NO_MATCH = Symbol("nomatch");
-const MAX_KEYWORD_HITS = 7;
 
 /**
  * @param {any} hljs - object that is extended (legacy)
  * @returns {HLJSApi}
  */
-const HLJS = function(hljs) {
+const HighlightJS = function() {
+  let hljs = {};
+
   // Global internal variables used within the highlight.js library.
   /** @type {Record<string, Language>} */
   const languages = Object.create(null);
   /** @type {Record<string, string>} */
   const aliases = Object.create(null);
+  /** @type {Record<string, { id: string, url?: string }>} */
+  const grammarModules = Object.create(null);
   /** @type {HLJSPlugin[]} */
   const plugins = [];
 
@@ -60,23 +62,26 @@ const HLJS = function(hljs) {
   let SAFE_MODE = true;
   const LANGUAGE_NOT_FOUND = "Could not find the language '{}', did you forget to load/include a language module?";
   /** @type {Language} */
-  const PLAINTEXT_LANGUAGE = { disableAutodetect: true, name: 'Plain text', contains: [] };
+  const PLAINTEXT_LANGUAGE = { name: 'Plain text', contains: [] };
 
   // Global options used when within external APIs. This is modified when
   // calling the `hljs.configure` function.
   /** @type HLJSOptions */
   let options = {
-    ignoreUnescapedHTML: false,
-    throwUnescapedHTML: false,
     noHighlightRe: /^(no-?highlight)$/i,
     languageDetectRe: /\blang(?:uage)?-([\w-]+)\b/i,
     classPrefix: 'hljs-',
     cssSelector: 'pre code',
-    languages: null,
+    // prefix for dynamic grammar imports; null = derive from import.meta.url
+    // final URL = grammarPath + canonicalId + ".js"
+    grammarPath: null,
     // beta configuration options, subject to change, welcome to discuss
     // https://github.com/highlightjs/highlight.js/issues/1086
     __emitter: TokenTreeEmitter
   };
+
+  /** @type {Map<string, Promise<Language|undefined>>} */
+  const languageLoads = new Map();
 
   /* Utility functions */
 
@@ -88,8 +93,18 @@ const HLJS = function(hljs) {
     return options.noHighlightRe.test(languageName);
   }
 
+  function hasOnlyPlainMarkElements(element) {
+    return Array.from(element.children).every((child) => {
+      if (child.tagName !== 'MARK' || child.attributes.length !== 0) return false;
+      return Array.from(child.childNodes).every((node) => node.nodeType === 3);
+    });
+  }
+
   /**
-   * @param {HighlightedHTMLElement} block - the HTML element to determine language for
+   * Detect a requested language from element classes without requiring its
+   * grammar to be registered yet.
+   * @param {HighlightedHTMLElement} block
+   * @returns {string|undefined}
    */
   function blockLanguage(block) {
     let classes = block.className + ' ';
@@ -99,58 +114,160 @@ const HLJS = function(hljs) {
     // language-* takes precedence over non-prefixed class names.
     const match = options.languageDetectRe.exec(classes);
     if (match) {
-      const language = getLanguage(match[1]);
-      if (!language) {
-        logger.warn(LANGUAGE_NOT_FOUND.replace("{}", match[1]));
-        logger.warn("Falling back to no-highlight mode for this block.", block);
-      }
-      return language ? match[1] : 'no-highlight';
+      return match[1];
     }
 
     return classes
       .split(/\s+/)
-      .find((_class) => shouldNotHighlight(_class) || getLanguage(_class));
+      .find((_class) => shouldNotHighlight(_class) || getLanguage(_class) || resolveGrammarId(_class));
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @returns {string|undefined}
+   */
+  function resolveGrammarId(nameOrAlias) {
+    if (!nameOrAlias) return;
+    const key = String(nameOrAlias).toLowerCase();
+    if (grammarModules[key]) return grammarModules[key].id;
+    if (GRAMMAR_ALIASES[key]) return GRAMMAR_ALIASES[key];
+    if (aliases[key]) return aliases[key];
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @param {string} canonicalId
+   * @returns {string|undefined}
+   */
+  function resolveGrammarUrl(nameOrAlias, canonicalId) {
+    const keys = [
+      String(nameOrAlias || '').toLowerCase(),
+      String(canonicalId || '').toLowerCase()
+    ];
+    for (const key of keys) {
+      if (key && grammarModules[key] && grammarModules[key].url) {
+        return grammarModules[key].url;
+      }
+    }
+  }
+
+  /**
+   * Default grammar directory: sibling `languages/` next to this module.
+   * @returns {string}
+   */
+  function defaultGrammarPath() {
+    return new URL('./languages/', import.meta.url).href;
+  }
+
+  /**
+   * @param {string|null|undefined} [path]
+   * @returns {string}
+   */
+  function normalizeGrammarPath(path) {
+    // eslint-disable-next-line no-undefined
+    if (path === undefined || path === null || path === '') {
+      path = defaultGrammarPath();
+    }
+    return path.endsWith('/') ? path : `${path}/`;
+  }
+
+  /**
+   * @param {string} lookupName
+   * @param {string} languageName
+   * @param {string} [url]
+   */
+  function rememberGrammarModule(lookupName, languageName, url) {
+    const key = String(lookupName).toLowerCase();
+    const previous = grammarModules[key];
+    const entry = { id: languageName };
+    // Only carry the previous URL over when it belongs to the same language;
+    // re-binding an alias to a different language must not inherit the old
+    // module's URL.
+    const previousUrl = previous && previous.id === languageName ? previous.url : null;
+    const resolvedUrl = url || previousUrl;
+    // eslint-disable-next-line no-undefined
+    if (resolvedUrl !== undefined && resolvedUrl !== null && resolvedUrl !== '') {
+      entry.url = resolvedUrl;
+    }
+    grammarModules[key] = entry;
+  }
+
+  /**
+   * @param {string} nameOrAlias
+   * @param {{ grammarPath?: string }} [opts]
+   * @returns {Promise<Language|undefined>}
+   */
+  function loadLanguage(nameOrAlias, opts = {}) {
+    // Already-registered grammars resolve immediately, whether reached by
+    // name or alias; this includes registerLanguage() grammars without
+    // aliases, which have no grammar-module entry for resolveGrammarId.
+    const direct = getLanguage(nameOrAlias);
+    if (direct) return Promise.resolve(direct);
+
+    const canonical = resolveGrammarId(nameOrAlias);
+    if (!canonical) {
+      return Promise.reject(new Error(LANGUAGE_NOT_FOUND.replace("{}", nameOrAlias)));
+    }
+
+    const registered = getLanguage(canonical);
+    if (registered) return Promise.resolve(registered);
+
+    const existing = languageLoads.get(canonical);
+    if (existing) return existing;
+
+    let url = resolveGrammarUrl(nameOrAlias, canonical);
+    if (!url) {
+      try {
+        // eslint-disable-next-line no-undefined
+        const pathOpt = opts.grammarPath !== undefined ? opts.grammarPath : options.grammarPath;
+        url = `${normalizeGrammarPath(pathOpt)}${canonical}.js`;
+      } catch (err) {
+        return Promise.reject(err);
+      }
+    }
+
+    const pending = import(url)
+      .then((mod) => {
+        const fn = mod && mod.default;
+        if (typeof fn !== 'function') {
+          throw new Error(`Grammar module for '${canonical}' does not export a default language function (${url})`);
+        }
+        registerLanguage(canonical, fn);
+        return getLanguage(canonical);
+      })
+      .finally(() => {
+        languageLoads.delete(canonical);
+      });
+
+    languageLoads.set(canonical, pending);
+    return pending;
+  }
+
+  /**
+   * @param {string[]} namesOrAliases
+   * @param {{ grammarPath?: string }} [opts]
+   * @returns {Promise<Array<Language|undefined>>}
+   */
+  function loadLanguages(namesOrAliases, opts = {}) {
+    return Promise.all((namesOrAliases || []).map((name) => loadLanguage(name, opts)));
   }
 
   /**
    * Core highlighting function.
    *
-   * OLD API
-   * highlight(lang, code, ignoreIllegals, continuation)
-   *
-   * NEW API
-   * highlight(code, {lang, ignoreIllegals})
-   *
-   * @param {string} codeOrLanguageName - the language to use for highlighting
-   * @param {string | HighlightOptions} optionsOrCode - the code to highlight
-   * @param {boolean} [ignoreIllegals] - whether to ignore illegal matches, default is to bail
+   * @param {string} code - the code to highlight
+   * @param {HighlightOptions} options - options, including the language to
+   *   use for highlighting
    *
    * @returns {HighlightResult} Result - an object that represents the result
    * @property {string} language - the language name
-   * @property {number} relevance - the relevance score
    * @property {string} value - the highlighted HTML code
    * @property {string} code - the original raw code
    * @property {CompiledMode[]} top - mode stack (continuation)
    * @property {boolean} illegal - indicates whether any illegal matches were found
   */
-  function highlight(codeOrLanguageName, optionsOrCode, ignoreIllegals) {
-    let code = "";
-    let languageName = "";
-    if (typeof optionsOrCode === "object") {
-      code = codeOrLanguageName;
-      ignoreIllegals = optionsOrCode.ignoreIllegals;
-      languageName = optionsOrCode.language;
-    } else {
-      // old API
-      logger.deprecated("10.7.0", "highlight(lang, code, ...args) has been deprecated.");
-      logger.deprecated("10.7.0", "Please use highlight(code, options) instead.\nhttps://github.com/highlightjs/highlight.js/issues/2277");
-      languageName = codeOrLanguageName;
-      code = optionsOrCode;
-    }
-
-    // https://github.com/highlightjs/highlight.js/issues/3149
-    // eslint-disable-next-line no-undefined
-    if (ignoreIllegals === undefined) { ignoreIllegals = true; }
+  function highlight(code, options) {
+    const languageName = options.language;
 
     /** @type {BeforeHighlightContext} */
     const context = {
@@ -161,11 +278,16 @@ const HLJS = function(hljs) {
     // just be changing the object it was passed
     fire("before:highlight", context);
 
+    // normalize whitespace so grammars only see LF and horizontal spaces
+    // (#3298, #4686)
+    context.code = context.code
+      .replace(/\r\n?/g, "\n")
+      .replace(/[\f\v]/g, " ");
     // a before plugin can usurp the result completely by providing it's own
     // in which case we don't even need to call highlight
     const result = context.result
       ? context.result
-      : _highlight(context.language, context.code, ignoreIllegals);
+      : _highlight(context.language, context.code);
 
     result.code = context.code;
     // the plugin can change anything in result to suite it
@@ -179,23 +301,10 @@ const HLJS = function(hljs) {
    *
    * @param {string} languageName - the language to use for highlighting
    * @param {string} codeToHighlight - the code to highlight
-   * @param {boolean?} [ignoreIllegals] - whether to ignore illegal matches, default is to bail
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
     * @returns {HighlightResult} - result of the highlight operation
    */
-  function _highlight(languageName, codeToHighlight, ignoreIllegals, continuation) {
-    const keywordHits = Object.create(null);
-
-    /**
-     * Return keyword data if a match is a keyword
-     * @param {CompiledMode} mode - current mode
-     * @param {string} matchText - the textual match
-     * @returns {KeywordData | false}
-     */
-    function keywordData(mode, matchText) {
-      return mode.keywords[matchText];
-    }
-
+  function _highlight(languageName, codeToHighlight, continuation) {
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
@@ -210,22 +319,13 @@ const HLJS = function(hljs) {
       while (match) {
         buf += modeBuffer.substring(lastIndex, match.index);
         const word = language.case_insensitive ? match[0].toLowerCase() : match[0];
-        const data = keywordData(top, word);
-        if (data) {
-          const [kind, keywordRelevance] = data;
+        const scope = top.keywords[word];
+        if (scope) {
           emitter.addText(buf);
           buf = "";
 
-          keywordHits[word] = (keywordHits[word] || 0) + 1;
-          if (keywordHits[word] <= MAX_KEYWORD_HITS) relevance += keywordRelevance;
-          if (kind.startsWith("_")) {
-            // _ implied for relevance only, do not highlight
-            // by applying a class name
-            buf += match[0];
-          } else {
-            const cssClass = language.classNameAliases[kind] || kind;
-            emitKeyword(match[0], cssClass);
-          }
+          const finalScope = language.scopeAliases[scope] || scope;
+          emitKeyword(match[0], finalScope);
         } else {
           buf += match[0];
         }
@@ -238,27 +338,22 @@ const HLJS = function(hljs) {
 
     function processSubLanguage() {
       if (modeBuffer === "") return;
-      /** @type HighlightResult */
-      let result = null;
 
-      if (typeof top.subLanguage === 'string') {
-        if (!languages[top.subLanguage]) {
-          emitter.addText(modeBuffer);
-          return;
-        }
-        result = _highlight(top.subLanguage, modeBuffer, true, continuations[top.subLanguage]);
-        continuations[top.subLanguage] = /** @type {CompiledMode[]} */ (result._top);
-      } else {
-        result = highlightAuto(modeBuffer, top.subLanguage.length ? top.subLanguage : null);
+      // v12 has no language detection: an array subLanguage is accepted for
+      // compatibility and its first entry is used, exactly like a string.
+      const subLanguage = Array.isArray(top.subLanguage)
+        ? top.subLanguage[0]
+        : top.subLanguage;
+
+      if (!subLanguage || !languages[subLanguage]) {
+        // Unknown or missing language — plain text, the same fallback the
+        // string path has always had.
+        emitter.addText(modeBuffer);
+        return;
       }
 
-      // Counting embedded language score towards the host language may be disabled
-      // with zeroing the containing mode relevance. Use case in point is Markdown that
-      // allows XML everywhere and makes every XML snippet to have a much larger Markdown
-      // score.
-      if (top.relevance > 0) {
-        relevance += result.relevance;
-      }
+      const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage]);
+      continuations[subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       emitter.__addSublanguage(result._emitter, result.language);
     }
 
@@ -292,7 +387,7 @@ const HLJS = function(hljs) {
       const max = match.length - 1;
       while (i <= max) {
         if (!scope._emit[i]) { i++; continue; }
-        const klass = language.classNameAliases[scope[i]] || scope[i];
+        const klass = language.scopeAliases[scope[i]] || scope[i];
         const text = match[i];
         if (klass) {
           emitKeyword(text, klass);
@@ -311,12 +406,12 @@ const HLJS = function(hljs) {
      */
     function startNewMode(mode, match) {
       if (mode.scope && typeof mode.scope === "string") {
-        emitter.openNode(language.classNameAliases[mode.scope] || mode.scope);
+        emitter.openNode(language.scopeAliases[mode.scope] || mode.scope);
       }
       if (mode.beginScope) {
         // beginScope just wraps the begin match itself in a scope
         if (mode.beginScope._wrap) {
-          emitKeyword(modeBuffer, language.classNameAliases[mode.beginScope._wrap] || mode.beginScope._wrap);
+          emitKeyword(modeBuffer, language.scopeAliases[mode.beginScope._wrap] || mode.beginScope._wrap);
           modeBuffer = "";
         } else if (mode.beginScope._multi) {
           // at this point modeBuffer should just be the match
@@ -451,9 +546,6 @@ const HLJS = function(hljs) {
         if (top.scope) {
           emitter.closeNode();
         }
-        if (!top.skip && !top.subLanguage) {
-          relevance += top.relevance;
-        }
         modeStack.pop();
         top = modeStack[modeStack.length - 1];
       }
@@ -513,12 +605,6 @@ const HLJS = function(hljs) {
 
       if (match.type === "begin") {
         return doBeginMatch(match);
-      } else if (match.type === "illegal" && !ignoreIllegals) {
-        // illegal match, we do not continue processing
-        /** @type {AnnotatedError} */
-        const err = new Error('Illegal lexeme "' + lexeme + '" for mode "' + (top.scope || '<unnamed>') + '"');
-        err.mode = top;
-        throw err;
       } else if (match.type === "end") {
         const processed = doEndMatch(match);
         if (processed !== NO_MATCH) {
@@ -527,8 +613,9 @@ const HLJS = function(hljs) {
       }
 
       // edge case for when illegal matches $ (end of line/text) which is technically
-      // a 0 width match but not a begin/end match so it's not caught by the
-      // first handler (when `ignoreIllegals` is true)
+      // a 0 width match but not a begin/end match, so it's not caught by the
+      // begin/end handling; ignored illegal matches remain ordinary text in
+      // the current mode
       if (match.type === "illegal" && lexeme === "") {
         if (match.index === codeToHighlight.length) {
           // we have matched the end of the text, so we can stop without
@@ -579,7 +666,6 @@ const HLJS = function(hljs) {
     const emitter = new options.__emitter(options);
     processContinuations();
     let modeBuffer = '';
-    let relevance = 0;
     let index = 0;
     let iterations = 0;
     let resumeScanAtSamePosition = false;
@@ -619,33 +705,20 @@ const HLJS = function(hljs) {
       return {
         language: languageName,
         value: result,
-        relevance,
         illegal: false,
         _emitter: emitter,
         _top: modeStack
       };
     } catch (err) {
-      if (err.message && err.message.includes('Illegal')) {
-        return {
-          language: languageName,
-          value: escape(codeToHighlight),
-          illegal: true,
-          relevance: 0,
-          _illegalBy: {
-            message: err.message,
-            index,
-            context: codeToHighlight.slice(index - 100, index + 100),
-            mode: err.mode,
-            resultSoFar: result
-          },
-          _emitter: emitter
-        };
-      } else if (SAFE_MODE) {
+      // No throw site produces an "Illegal ..." message anymore (illegal
+      // matches are always ignored), so there is nothing special to catch
+      // here: any error is a real error, soft-failing in safe mode and
+      // throwing otherwise.
+      if (SAFE_MODE) {
         return {
           language: languageName,
           value: escape(codeToHighlight),
           illegal: false,
-          relevance: 0,
           errorRaised: err,
           _emitter: emitter,
           _top: modeStack
@@ -654,78 +727,6 @@ const HLJS = function(hljs) {
         throw err;
       }
     }
-  }
-
-  /**
-   * returns a valid highlight result, without actually doing any actual work,
-   * auto highlight starts with this and it's possible for small snippets that
-   * auto-detection may not find a better match
-   * @param {string} code
-   * @returns {HighlightResult}
-   */
-  function justTextHighlightResult(code) {
-    const result = {
-      value: escape(code),
-      illegal: false,
-      relevance: 0,
-      _top: [PLAINTEXT_LANGUAGE],
-      _emitter: new options.__emitter(options)
-    };
-    result._emitter.addText(code);
-    return result;
-  }
-
-  /**
-  Highlighting with language detection. Accepts a string with the code to
-  highlight. Returns an object with the following properties:
-
-  - language (detected language)
-  - relevance (int)
-  - value (an HTML string with highlighting markup)
-  - secondBest (object with the same structure for second-best heuristically
-    detected language, may be absent)
-
-    @param {string} code
-    @param {Array<string>} [languageSubset]
-    @returns {AutoHighlightResult}
-  */
-  function highlightAuto(code, languageSubset) {
-    languageSubset = languageSubset || options.languages || Object.keys(languages);
-    const plaintext = justTextHighlightResult(code);
-
-    const results = languageSubset.filter(getLanguage).filter(autoDetection).map(name =>
-      _highlight(name, code, false)
-    );
-    results.unshift(plaintext); // plaintext is always an option
-
-    const sorted = results.sort((a, b) => {
-      // sort base on relevance
-      if (a.relevance !== b.relevance) return b.relevance - a.relevance;
-
-      // always award the tie to the base language
-      // ie if C++ and Arduino are tied, it's more likely to be C++
-      if (a.language && b.language) {
-        if (getLanguage(a.language).supersetOf === b.language) {
-          return 1;
-        } else if (getLanguage(b.language).supersetOf === a.language) {
-          return -1;
-        }
-      }
-
-      // otherwise say they are equal, which has the effect of sorting on
-      // relevance while preserving the original ordering - which is how ties
-      // have historically been settled, ie the language that comes first always
-      // wins in the case of a tie
-      return 0;
-    });
-
-    const [best, secondBest] = sorted;
-
-    /** @type {AutoHighlightResult} */
-    const result = best;
-    result.secondBest = secondBest;
-
-    return result;
   }
 
   /**
@@ -746,13 +747,14 @@ const HLJS = function(hljs) {
    * Applies highlighting to a DOM node containing code.
    *
    * @param {HighlightedHTMLElement} element - the HTML element to highlight
+   * @returns {Promise<void>}
   */
-  function highlightElement(element) {
+  async function highlightElement(element) {
     /** @type HTMLElement */
     let node = null;
     const language = blockLanguage(element);
 
-    if (shouldNotHighlight(language)) return;
+    if (!language || shouldNotHighlight(language)) return;
 
     fire("before:highlightElement",
       { el: element, language });
@@ -762,46 +764,35 @@ const HLJS = function(hljs) {
       return;
     }
 
-    // we should be all text, no child nodes (unescaped HTML) - this is possibly
-    // an HTML injection attack - it's likely too late if this is already in
-    // production (the code has likely already done its damage by the time
-    // we're seeing it)... but we yell loudly about this so that hopefully it's
-    // more likely to be caught in development before making it to production
-    if (element.children.length > 0) {
-      if (!options.ignoreUnescapedHTML) {
-        console.warn("One of your code blocks includes unescaped HTML. This is a potentially serious security risk.");
-        console.warn("https://github.com/highlightjs/highlight.js/wiki/security");
-        console.warn("The element with unescaped HTML:");
-        console.warn(element);
-      }
-      if (options.throwUnescapedHTML) {
-        const err = new HTMLInjectionError(
-          "One of your code blocks includes unescaped HTML.",
-          element.innerHTML
-        );
-        throw err;
-      }
+    // Existing markup is potentially an HTML injection attack. Plain mark
+    // elements are tolerated on input (they do not survive highlighting;
+    // the output is rebuilt from textContent); everything else throws.
+    if (element.children.length > 0 && !hasOnlyPlainMarkElements(element)) {
+      console.warn("One of your code blocks includes unescaped HTML. This is a potentially serious security risk.");
+      console.warn("https://github.com/highlightjs/highlight.js/wiki/security");
+      console.warn("The element with unescaped HTML:");
+      console.warn(element);
+      const err = new HTMLInjectionError(
+        "One of your code blocks includes unescaped HTML.",
+        element.innerHTML
+      );
+      throw err;
+    }
+
+    if (!getLanguage(language)) {
+      await loadLanguage(language);
     }
 
     node = element;
     const text = node.textContent;
-    const result = language ? highlight(text, { language, ignoreIllegals: true }) : highlightAuto(text);
+    const result = highlight(text, { language });
 
     element.innerHTML = result.value;
     element.dataset.highlighted = "yes";
     updateClassName(element, language, result.language);
     element.result = {
-      language: result.language,
-      // TODO: remove with version 11.0
-      re: result.relevance,
-      relevance: result.relevance
+      language: result.language
     };
-    if (result.secondBest) {
-      element.secondBest = {
-        language: result.secondBest.language,
-        relevance: result.secondBest.relevance
-      };
-    }
 
     fire("after:highlightElement", { el: element, result, text });
   }
@@ -815,45 +806,42 @@ const HLJS = function(hljs) {
     options = inherit(options, userOptions);
   }
 
-  // TODO: remove v12, deprecated
-  const initHighlighting = () => {
-    highlightAll();
-    logger.deprecated("10.6.0", "initHighlighting() deprecated.  Use highlightAll() now.");
-  };
-
-  // TODO: remove v12, deprecated
-  function initHighlightingOnLoad() {
-    highlightAll();
-    logger.deprecated("10.6.0", "initHighlightingOnLoad() deprecated.  Use highlightAll() now.");
-  }
-
-  let wantsHighlight = false;
-
   /**
    * auto-highlights all pre>code elements on the page (or within a given root)
    *
    * @param {HighlightAllOptions} [userOptions]
+   * @returns {Promise<void>}
    */
   function highlightAll(userOptions) {
     const root = (userOptions && userOptions.root) || document;
 
-    function boot() {
-      // if a highlight was requested before DOM was loaded, do now
-      highlightAll(userOptions);
-    }
-
     // if we are called too early in the loading process
     if (root === document && document.readyState === "loading") {
-      // make sure the event listener is only added once
-      if (!wantsHighlight) {
-        window.addEventListener('DOMContentLoaded', boot, false);
-      }
-      wantsHighlight = true;
-      return;
+      return new Promise((resolve, reject) => {
+        window.addEventListener('DOMContentLoaded', () => {
+          highlightAll(userOptions).then(resolve, reject);
+        }, { once: true });
+      });
     }
 
-    const blocks = root.querySelectorAll(options.cssSelector);
-    blocks.forEach(highlightElement);
+    const blocks = Array.from(root.querySelectorAll(options.cssSelector));
+    return Promise.all(blocks.map((element) => highlightElement(element))).then(() => {});
+  }
+
+  /**
+   * v12 registry invariant: identifiers are strictly lowercase. A mixed-case
+   * name registers under one spelling while every lookup normalizes to another
+   * (#4827); half-working silently is worse than failing at the door, so the
+   * write side rejects uppercase outright. Reads stay case-insensitive.
+   *
+   * @param {string} name - identifier being written to the registry
+   * @param {string} what - human-readable kind, for the error message
+   */
+  function assertCanonicalName(name, what) {
+    const text = typeof name === 'string' ? name : String(name);
+    if (/\p{Lu}/u.test(text)) {
+      throw new TypeError(`${what} must be lowercase; got ${JSON.stringify(text)} (v12 registry invariant)`);
+    }
   }
 
   /**
@@ -863,6 +851,7 @@ const HLJS = function(hljs) {
    * @param {LanguageFn} languageDefinition
    */
   function registerLanguage(languageName, languageDefinition) {
+    assertCanonicalName(languageName, 'language name');
     let lang = null;
     try {
       lang = languageDefinition(hljs);
@@ -892,10 +881,16 @@ const HLJS = function(hljs) {
    * @param {string} languageName
    */
   function unregisterLanguage(languageName) {
+    assertCanonicalName(languageName, 'language name');
     delete languages[languageName];
     for (const alias of Object.keys(aliases)) {
       if (aliases[alias] === languageName) {
         delete aliases[alias];
+      }
+    }
+    for (const key of Object.keys(grammarModules)) {
+      if (grammarModules[key].id === languageName) {
+        delete grammarModules[key];
       }
     }
   }
@@ -919,52 +914,30 @@ const HLJS = function(hljs) {
   /**
    *
    * @param {string|string[]} aliasList - single alias or list of aliases
-   * @param {{languageName: string}} opts
+   * @param {{languageName: string, url?: string}} opts
    */
-  function registerAliases(aliasList, { languageName }) {
+  function registerAliases(aliasList, { languageName, url } = {}) {
+    if (!languageName) {
+      throw new Error('registerAliases requires { languageName }');
+    }
+    assertCanonicalName(languageName, 'languageName option');
     if (typeof aliasList === 'string') {
       aliasList = [aliasList];
     }
-    aliasList.forEach(alias => { aliases[alias.toLowerCase()] = languageName; });
-  }
+    if (!aliasList) aliasList = [];
 
-  /**
-   * Determines if a given language has auto-detection enabled
-   * @param {string} name - name of the language
-   */
-  function autoDetection(name) {
-    const lang = getLanguage(name);
-    return lang && !lang.disableAutodetect;
-  }
-
-  /**
-   * Upgrades the old highlightBlock plugins to the new
-   * highlightElement API
-   * @param {HLJSPlugin} plugin
-   */
-  function upgradePluginAPI(plugin) {
-    // TODO: remove with v12
-    if (plugin["before:highlightBlock"] && !plugin["before:highlightElement"]) {
-      plugin["before:highlightElement"] = (data) => {
-        plugin["before:highlightBlock"](
-          Object.assign({ block: data.el }, data)
-        );
-      };
-    }
-    if (plugin["after:highlightBlock"] && !plugin["after:highlightElement"]) {
-      plugin["after:highlightElement"] = (data) => {
-        plugin["after:highlightBlock"](
-          Object.assign({ block: data.el }, data)
-        );
-      };
-    }
+    rememberGrammarModule(languageName, languageName, url);
+    aliasList.forEach((alias) => {
+      assertCanonicalName(alias, 'alias');
+      aliases[alias.toLowerCase()] = languageName;
+      rememberGrammarModule(alias, languageName, url);
+    });
   }
 
   /**
    * @param {HLJSPlugin} plugin
    */
   function addPlugin(plugin) {
-    upgradePluginAPI(plugin);
     plugins.push(plugin);
   }
 
@@ -992,34 +965,19 @@ const HLJS = function(hljs) {
     });
   }
 
-  /**
-   * DEPRECATED
-   * @param {HighlightedHTMLElement} el
-   */
-  function deprecateHighlightBlock(el) {
-    logger.deprecated("10.7.0", "highlightBlock will be removed entirely in v12.0");
-    logger.deprecated("10.7.0", "Please use highlightElement now.");
-
-    return highlightElement(el);
-  }
-
   /* Interface definition */
   Object.assign(hljs, {
     highlight,
-    highlightAuto,
     highlightAll,
     highlightElement,
-    // TODO: Remove with v12 API
-    highlightBlock: deprecateHighlightBlock,
     configure,
-    initHighlighting,
-    initHighlightingOnLoad,
     registerLanguage,
     unregisterLanguage,
     listLanguages,
     getLanguage,
     registerAliases,
-    autoDetection,
+    loadLanguage,
+    loadLanguages,
     inherit,
     addPlugin,
     removePlugin
@@ -1030,7 +988,7 @@ const HLJS = function(hljs) {
   hljs.versionString = packageJSON.version;
   // returns a new instance of the highlighter to be used for extensions
   // check https://github.com/wooorm/lowlight/issues/47
-  hljs.newInstance = () => HLJS({});
+  hljs.newInstance = () => HighlightJS();
 
   hljs.regex = {
     concat: regex.concat,
@@ -1055,8 +1013,5 @@ const HLJS = function(hljs) {
   return hljs;
 };
 
-// Other names for the variable may break build script
-const highlight = HLJS({});
-
-// export an "instance" of the highlighter
-export default highlight;
+// export the entire highlighter
+export { HighlightJS };

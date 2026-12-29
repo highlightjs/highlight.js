@@ -125,7 +125,6 @@ export default function(hljs) {
       // https://tc39.es/ecma262/#sec-additional-syntax-numeric-literals
       { begin: "\\b0[0-7]+n?\\b" },
     ],
-    relevance: 0
   };
 
   const SUBST = {
@@ -187,11 +186,9 @@ export default function(hljs) {
     /\/\*\*(?!\/)/,
     '\\*/',
     {
-      relevance: 0,
       contains: [
         {
           begin: '(?=@[A-Za-z]+)',
-          relevance: 0,
           contains: [
             {
               className: 'doctag',
@@ -203,19 +200,16 @@ export default function(hljs) {
               end: '\\}',
               excludeEnd: true,
               excludeBegin: true,
-              relevance: 0
             },
             {
               className: 'variable',
               begin: IDENT_RE + '(?=\\s*(-)|$)',
               endsParent: true,
-              relevance: 0
             },
             // eat spaces (not newlines) so we can find
             // types or variables
             {
               begin: /(?=[^\n])\s/,
-              relevance: 0
             }
           ]
         }
@@ -281,7 +275,6 @@ export default function(hljs) {
   ]);
   const PARAMS = {
     className: 'params',
-    // convert this to negative lookbehind in v12
     begin: /(\s*)\(/, // to match the parms with
     end: /\)/,
     excludeBegin: true,
@@ -328,7 +321,6 @@ export default function(hljs) {
   };
 
   const CLASS_REFERENCE = {
-    relevance: 0,
     match:
     regex.either(
       // Hard coded exceptions
@@ -344,20 +336,12 @@ export default function(hljs) {
       // BLAH
       // this will be flagged as a UPPER_CASE_CONSTANT instead
     ),
-    scope: "title.class",
-    keywords: {
-      _: [
-        // se we still get relevance credit for JS library classes
-        ...ECMAScript.TYPES,
-        ...ECMAScript.ERROR_TYPES
-      ]
-    }
+    scope: "title.class"
   };
 
   const USE_STRICT = {
     label: "use_strict",
     scope: 'meta.preprocessor',
-    relevance: 10,
     // whitespace on the directive's own line only, never across a line break (#4582)
     match: /^[^\S\r\n\u2028\u2029]*['"]use (strict|asm)['"]/
   };
@@ -390,7 +374,6 @@ export default function(hljs) {
   };
 
   const UPPER_CASE_CONSTANT = {
-    relevance: 0,
     match: /\b[A-Z][A-Z_0-9]+\b/,
     className: "variable.constant"
   };
@@ -410,7 +393,6 @@ export default function(hljs) {
       ].map(x => `${x}\\s*\\(`)),
       IDENT_RE, regex.lookahead(/\s*\(/)),
     className: "title.function",
-    relevance: 0
   };
 
   const PROPERTY_ACCESS = {
@@ -421,7 +403,6 @@ export default function(hljs) {
     excludeBegin: true,
     keywords: "prototype",
     className: "property",
-    relevance: 0
   };
 
   const GETTER_OR_SETTER = {
@@ -480,7 +461,6 @@ export default function(hljs) {
       hljs.SHEBANG({
         label: "shebang",
         binary: "node",
-        relevance: 5
       }),
       USE_STRICT,
       hljs.APOS_STRING_MODE,
@@ -497,17 +477,14 @@ export default function(hljs) {
       {
         scope: 'attr',
         match: IDENT_RE + regex.lookahead(':'),
-        relevance: 0
       },
       FUNCTION_VARIABLE,
       { // "value" container
         begin: VALUE_START_RE,
         keywords: 'return throw case',
-        // relevance: 0 is load-bearing: VALUE_START_RE matches operator
-        // starters (`{`, `(`, `:`, `<`, `?`…), so without it this container
-        // adds relevance to nearly every JS match and wins sub-language
-        // detection contests (HTTP bodies → javascript, not json).
-        relevance: 0,
+        // VALUE_START_RE matches operator starters (`{`, `(`, `:`, `<`, `?`…),
+        // so this container keeps common expression syntax together without
+        // changing the scopes of the contained constructs.
         contains: [
           COMMENT,
           REGEXP,
@@ -525,7 +502,6 @@ export default function(hljs) {
                 variants: [
                   {
                     begin: hljs.UNDERSCORE_IDENT_RE,
-                    relevance: 0
                   },
                   {
                     className: null,
@@ -546,11 +522,9 @@ export default function(hljs) {
           },
           { // could be a comma delimited list of params to a function call
             begin: /,/,
-            relevance: 0
           },
           {
             match: /\s+/,
-            relevance: 0
           },
           { // JSX
             variants: [
@@ -604,7 +578,6 @@ export default function(hljs) {
       // catch ... so it won't trigger the property rule below
       {
         match: /\.\.\./,
-        relevance: 0
       },
       PROPERTY_ACCESS,
       // hack: prevents detection of keywords in some circumstances
@@ -612,7 +585,6 @@ export default function(hljs) {
       // $keyword = x
       {
         match: '\\$' + IDENT_RE,
-        relevance: 0
       },
       {
         match: [ /\bconstructor(?=\s*\()/ ],
@@ -622,10 +594,7 @@ export default function(hljs) {
       FUNCTION_CALL,
       UPPER_CASE_CONSTANT,
       CLASS_OR_EXTENDS,
-      GETTER_OR_SETTER,
-      {
-        match: /\$[(.]/ // relevance booster for a pattern common to JS libs: `$(something)` and `$.something`
-      }
+      GETTER_OR_SETTER
     ]
   };
 }

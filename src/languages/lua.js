@@ -37,7 +37,6 @@ export default function(hljs) {
       CLOSING_LONG_BRACKET,
       {
         contains: [ LONG_BRACKETS ],
-        relevance: 10
       }
     )
   ];
@@ -67,11 +66,13 @@ export default function(hljs) {
     },
     contains: COMMENTS.concat([
       {
-        className: 'function',
         beginKeywords: 'function',
         end: '\\)',
         contains: [
-          hljs.inherit(hljs.TITLE_MODE, { begin: '([_a-zA-Z]\\w*\\.)*([_a-zA-Z]\\w*:)?[_a-zA-Z]\\w*' }),
+          hljs.inherit(hljs.TITLE_MODE, { 
+            begin: '([_a-zA-Z]\\w*\\.)*([_a-zA-Z]\\w*:)?[_a-zA-Z]\\w*',
+            scope: "title.function"
+          }),
           {
             className: 'params',
             begin: '\\(',
@@ -97,7 +98,6 @@ export default function(hljs) {
         begin: OPENING_LONG_BRACKET,
         end: CLOSING_LONG_BRACKET,
         contains: [ LONG_BRACKETS ],
-        relevance: 5
       }
     ])
   };

@@ -17,12 +17,10 @@ export default function(hljs) {
   };
   const OPERATOR = {
     className: 'operator',
-    relevance: 0,
     begin: /=/
   };
   const PUNCTUATION = {
     className: 'punctuation',
-    relevance: 0,
     begin: /,/
   };
   const NUMBER = {
@@ -31,13 +29,10 @@ export default function(hljs) {
       { begin: /[su]?0[xX][KMLHR]?[a-fA-F0-9]+/ },
       { begin: /[-+]?\d+(?:[.]\d+)?(?:[eE][-+]?\d+(?:[.]\d+)?)?/ }
     ],
-    relevance: 0
   };
   const LABEL = {
     scope: 'symbol',
-    variants: [ { begin: /^[ \t]*[a-z]+:/ }, // labels
-    ],
-    relevance: 0
+    begin: /^[ \t]*[a-z]+:/
   };
   const VARIABLE = {
     className: 'variable',
@@ -48,7 +43,7 @@ export default function(hljs) {
     ]
   };
   const FUNCTION = {
-    className: 'title',
+    className: 'title.function',
     variants: [
       { begin: regex.concat(/@/, IDENT_RE) },
       { begin: /@\d+/ },
@@ -109,7 +104,7 @@ export default function(hljs) {
       // this matches "empty comments"...
       // ...because it's far more likely this is a statement terminator in
       // another language than an actual comment
-      hljs.COMMENT(/;\s*$/, null, { relevance: 0 }),
+      hljs.COMMENT(/;\s*$/, null),
       hljs.COMMENT(/;/, /$/),
       hljs.C_BLOCK_COMMENT_MODE,
       {
