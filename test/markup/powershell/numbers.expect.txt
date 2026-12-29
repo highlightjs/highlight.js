@@ -6,3 +6,4 @@
 <span class="hljs-keyword">if</span> (<span class="hljs-variable">$file</span>.Length <span class="hljs-operator">-gt</span> <span class="hljs-number">10MB</span>) { <span class="hljs-number">1</span>..<span class="hljs-number">10</span> }
 <span class="hljs-variable">$list</span>[<span class="hljs-number">0</span>].Count + <span class="hljs-variable">$x1</span>
 7zip 2nd
+<span class="hljs-variable">$f</span> = <span class="hljs-number">1</span>., <span class="hljs-number">1.e2</span>, <span class="hljs-number">1.e+2</span>

@@ -95,7 +95,7 @@ export default function(hljs) {
   // https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_numeric_literals
   const HEXADECIMAL = /0x[\da-f]+/;
   const BINARY = /0b[01]+/;
-  const DECIMAL = /\d+(\.\d+)?(e[+-]?\d+)?/;
+  const DECIMAL = /\d+(\.\d*)?(e[+-]?\d+)?/;
   // a type suffix (`100L`, `1.5d`) comes before a multiplier (`100MB`, `100Lgb`)
   const TYPE_SUFFIX = /(u?[ysl]|[und])?/;
   const MULTIPLIER = /([kmgtp]b)?/;

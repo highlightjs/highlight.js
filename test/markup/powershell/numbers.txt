@@ -6,3 +6,4 @@ $e = 100Lgb, 1.30Dmb, 0x12Lpb
 if ($file.Length -gt 10MB) { 1..10 }
 $list[0].Count + $x1
 7zip 2nd
+$f = 1., 1.e2, 1.e+2
