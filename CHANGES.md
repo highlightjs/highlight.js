@@ -51,6 +51,13 @@ Grammars:
 - bash: comparisons scoped as operators (60b4a28e); DOS grammar cleanup (bab65547)
 - misc: crmsh types scoped as `type` (6d968c0f); anglescript generics unwrapped from `keyword` with built-ins as `types` (686a3b41, 0e72feb8); arcade attr rule and cruft cleanup (00b308a8, 53404c9e, 0a3ba658); profile improvements (f18616f7); llvm switched to `title.function` (39addaf1); nsis escape-character ordering (3dd983ba); pgsql and http no longer use `subLanguage` (8e441467, 0bb678c0); Rocq fixture migration completed (d6f7ab61)
 
+New Grammars:
+
+- added 3rd party Agent Script grammar to SUPPORTED_LANGUAGES (#4800)
+- added 3rd party Visualforce grammar to SUPPORTED_LANGUAGES (#4811)
+- added 3rd party Rattle and AnTT grammars to SUPPORTED_LANGUAGES (#4791)
+- added 3rd party Blyx grammar to SUPPORTED_LANGUAGES (#4692)
+
 Themes and contrast:
 
 - feat(themes): checkTheme reports signed APCA Lc alongside WCAG ratios (2f4ebbee) and parses colors honestly instead of fabricating values for inputs it cannot read (#4848)
@@ -69,7 +76,7 @@ Docs:
 - VERSION_12_UPGRADE.md drafted and iterated through the window (f3f59977, e3ff7666) with correction passes for the all-entry, results, headings, and TypeScript lists (#4856) and API truth fixes (#4852)
 - Autodetection and relevance mentions purged from documentation (410747d8, 1d1e2346, f551fa4a, 38a1e830)
 - Security posture refreshed for the v12 era (#4873); Subresource Integrity guidance added for CDN scripts (#4683); unsafe-markup rejection documented with the release (17f8d73b)
-- SUPPORTED_LANGUAGES.md grew Agent Script (#4800), Visualforce (#4811), Rattle and AnTT (#4791), and Blyx (#4692); delisted third-party rows restored and Rocq placement fixed (#4855)
+- SUPPORTED_LANGUAGES.md: delisted third-party rows restored and Rocq placement fixed (#4855)
 - Contribution guides rewritten for the build-outside world (b9076d3d) with devDependency, import re-verification, and dist-banner corrections (89b2056d, 4157e16b, 05898a4a); agent workflow notes added (#4688); remaining documentation links moved to https (#4784, #4767); ignoreIllegals behavior clarified (#4776); plugin configuration documented as instance-level (#4729); css-classes-reference renamed to scope-reference (e2437dd4); styles-to-themes rename leftovers finished (#4834, 48e06425, b797ca39)
 
 Thanks to the most active committers this cycle: Joshua Lernerman, Andres-devp, kami, Tobiasz Sawicki, Pusparghya Manna, Nanda Leo Ardana, David Schach, AresWei, Lucky Sharma, and Rahul Chaube, and many others. Full list in the [contributors graph](https://github.com/highlightjs/highlight.js/graphs/contributors).
