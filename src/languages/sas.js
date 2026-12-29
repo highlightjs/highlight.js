@@ -496,9 +496,11 @@ export default function(hljs) {
         // Distinct highlight for proc <proc>, data, run, quit
         className: 'keyword',
         // `[ \t]` not `\s`: a newline-spanning indent scan here went quadratic
-        // on runs of blank lines (#4879). The trailing `[\s;]` stays: it is a
-        // single-char class, and `run\n`-style keywords must keep matching.
-        begin: /^[ \t]*(proc [\w\d_]+|data|run|quit)[\s;]/
+        // on runs of blank lines (#4879). The delimiter stays a single-char
+        // class so `run\n`-style keywords keep matching, but as a zero-width
+        // lookahead: the delimiter (space, `;`, newline) must not land inside
+        // the keyword span.
+        begin: /^[ \t]*(proc [\w\d_]+|data|run|quit)(?=[\s;])/
       },
       {
         // Macro variables
