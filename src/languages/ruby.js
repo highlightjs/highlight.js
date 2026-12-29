@@ -201,7 +201,7 @@ export default function(hljs) {
   // Single-quoted strings and %q/%w percent literals do not interpolate `#{}`
   // and only recognize \\ and the quote/delimiter escapes.
   const SINGLE_QUOTED_STRING = {
-    className: 'string',
+    scope: 'string',
     variants: [
       {
         begin: /'/,

@@ -3,3 +3,7 @@ double = <span class="hljs-string">&quot;yes <span class="hljs-subst">#{interpol
 escaped = <span class="hljs-string">&#x27;it\&#x27;s a \n literal&#x27;</span>
 percent_q = <span class="hljs-string">%q(no #{interpolation})</span>
 percent_Q = <span class="hljs-string">%Q(yes <span class="hljs-subst">#{interpolation}</span>)</span>
+percent_w = <span class="hljs-string">%w[a #{b} c]</span>
+percent_W = <span class="hljs-string">%W[a <span class="hljs-subst">#{b}</span> c]</span>
+nested = <span class="hljs-string">&quot;outer <span class="hljs-subst">#{ <span class="hljs-string">&#x27;inner #{x}&#x27;</span> }</span> end&quot;</span>
+trailing = <span class="hljs-string">&#x27;a\\&#x27;</span> <span class="hljs-comment"># comment</span>
