@@ -17,3 +17,10 @@ echo \$'foo\'
 echo \\$'It\'s'
 echo $$'foo\'
 echo "after all"
+echo \$$'It\'s'
+echo $$$'pid plus ansi-c'
+echo $$$$('four dollars plain')
+# a comment mentioning $'ignored\tvec'
+w=$'raw
+newline inside'
+esc=$'\x41\u0042\tx'

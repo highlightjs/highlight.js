@@ -17,3 +17,10 @@ n=<span class="hljs-string">&quot;<span class="hljs-subst">$(grep -c &#x27;foo$&
 <span class="hljs-built_in">echo</span> \\<span class="hljs-string">$&#x27;It\&#x27;s&#x27;</span>
 <span class="hljs-built_in">echo</span> $$<span class="hljs-string">&#x27;foo\&#x27;</span>
 <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;after all&quot;</span>
+<span class="hljs-built_in">echo</span> \$<span class="hljs-string">$&#x27;It\&#x27;s&#x27;</span>
+<span class="hljs-built_in">echo</span> $$<span class="hljs-string">$&#x27;pid plus ansi-c&#x27;</span>
+<span class="hljs-built_in">echo</span> $$$$(<span class="hljs-string">&#x27;four dollars plain&#x27;</span>)
+<span class="hljs-comment"># a comment mentioning $&#x27;ignored\tvec&#x27;</span>
+w=<span class="hljs-string">$&#x27;raw
+newline inside&#x27;</span>
+esc=<span class="hljs-string">$&#x27;\x41\u0042\tx&#x27;</span>

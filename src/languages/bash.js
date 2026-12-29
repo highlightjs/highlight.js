@@ -80,7 +80,11 @@ export default function(hljs) {
     begin: /\$'/,
     end: /'/,
     contains: [ hljs.BACKSLASH_ESCAPE ],
-    // Ignore $' when the $ is escaped (\$') or paired into the PID variable ($$').
+    // Parity invariant: ANSI-C quoting applies when the run of `$` ending at
+    // this match (counting it) minus the run of backslashes before it, mod 2,
+    // is ODD. The even cases are ignored here: `\$'` (escaped dollar leaves a
+    // literal `$`, so the quote opens a plain string) and `$$'` / `$$$$'`
+    // (PID variables swallow the dollars).
     /** @type {import('highlight.js').ModeCallback} */
     'on:begin': (match, response) => {
       let i = match.index - 1;
