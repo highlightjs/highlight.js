@@ -56,6 +56,21 @@ export default function() {
       language: 'zephir',
       label: 'repeated :: operators',
       attack: '::'.repeat(20 * 1024)
+    },
+    {
+      language: 'python',
+      label: 'zero run defeating integer lookahead',
+      attack: '0'.repeat(40 * 1024) + 'z'
+    },
+    {
+      language: 'ruby',
+      label: 'open heredoc with runaway blank lines',
+      attack: "<<~'A'\n" + '\n'.repeat(40 * 1024)
+    },
+    {
+      language: 'sas',
+      label: 'datalines without terminator',
+      attack: 'datalines;\n' + (' \n').repeat(32 * 1024)
     }
   ];
 
