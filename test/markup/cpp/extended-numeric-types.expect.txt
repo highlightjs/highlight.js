@@ -1,0 +1,12 @@
+<span class="hljs-type">_Float16</span> half_value;
+<span class="hljs-type">_Float32</span> single_value;
+<span class="hljs-type">_Float64</span> double_value;
+<span class="hljs-type">_Float128</span> quad_value;
+<span class="hljs-type">__bf16</span> bfloat_value;
+<span class="hljs-type">__float128</span> gnu_quad_value;
+<span class="hljs-type">__ibm128</span> ibm_quad_value;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">__int128</span> wide_value;
+
+<span class="hljs-function"><span class="hljs-type">__float128</span> <span class="hljs-title">scale_half</span><span class="hljs-params">(<span class="hljs-type">_Float16</span> value)</span></span>;
+<span class="hljs-type">int</span> bfloat_value_bits;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">float128_helper</span><span class="hljs-params">(<span class="hljs-type">int</span> value)</span> </span>{ <span class="hljs-keyword">return</span> value; }

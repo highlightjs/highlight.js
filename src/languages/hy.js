@@ -48,18 +48,15 @@ export default function(hljs) {
 
   const SYMBOL = {
     begin: SYMBOL_RE,
-    relevance: 0
   };
   const NUMBER = {
     className: 'number',
     begin: SIMPLE_NUMBER_RE,
-    relevance: 0
   };
   const STRING = hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null });
   const COMMENT = hljs.COMMENT(
     ';',
-    '$',
-    { relevance: 0 }
+    '$'
   );
   const LITERAL = {
     className: 'literal',
@@ -68,7 +65,6 @@ export default function(hljs) {
   const COLLECTION = {
     begin: '[\\[\\{]',
     end: '[\\]\\}]',
-    relevance: 0
   };
   const HINT = {
     className: 'comment',
@@ -85,11 +81,9 @@ export default function(hljs) {
   };
   const BODY = {
     endsWithParent: true,
-    relevance: 0
   };
   const NAME = {
     className: 'name',
-    relevance: 0,
     keywords: keywords,
     begin: SYMBOL_RE,
     starts: BODY

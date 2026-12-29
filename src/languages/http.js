@@ -1,6 +1,6 @@
 /*
 Language: HTTP
-Description: HTTP request and response headers with automatic body highlighting
+Description: HTTP request and response headers
 Author: Ivan Sagalaev <maniac@softwaremaniacs.org>
 Category: protocols, web
 Website: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
@@ -11,28 +11,21 @@ export default function(hljs) {
   const VERSION = 'HTTP/([32]|1\\.[01])';
   const HEADER_NAME = /[A-Za-z][A-Za-z0-9-]*/;
   const HEADER = {
-    className: 'attribute',
-    begin: regex.concat('^', HEADER_NAME, '(?=\\:\\s)'),
-    starts: { contains: [
-      {
-        className: "punctuation",
-        begin: /: /,
-        relevance: 0,
-        starts: {
-          end: '$',
-          relevance: 0
-        }
-      }
-    ] }
+    begin: [
+      regex.concat('^', HEADER_NAME),
+      /\:/
+    ],
+    beginScope: {
+      1: "attribute",
+      2: "punctuation"
+    },
+    end: /$/
   };
   const HEADERS_AND_BODY = [
     HEADER,
     {
-      begin: '\\n\\n',
-      starts: {
-        subLanguage: [],
-        endsWithParent: true
-      }
+      begin: /\n\n/,
+      end: hljs.MATCH_NOTHING_RE
     }
   ];
 
@@ -89,7 +82,7 @@ export default function(hljs) {
         }
       },
       // to allow headers to work even without a preamble
-      hljs.inherit(HEADER, { relevance: 0 })
+      hljs.inherit(HEADER)
     ]
   };
 }

@@ -205,19 +205,17 @@ export default function(hljs) {
         end: /"|$/,
         contains: [ hljs.BACKSLASH_ESCAPE ]
       },
-      hljs.COMMENT('REM', '$', { relevance: 10 }),
-      hljs.COMMENT('\'', '$', { relevance: 0 }),
+      hljs.COMMENT('REM', '$'),
+      hljs.COMMENT('\'', '$'),
       {
         // Match line numbers
         className: 'symbol',
         begin: '^[0-9]+ ',
-        relevance: 10
       },
       {
         // Match typed numeric constants (1000, 12.34!, 1.2e5, 1.5#, 1.2D2)
         className: 'number',
         begin: '\\b\\d+(\\.\\d+)?([edED]\\d+)?[#\!]?',
-        relevance: 0
       },
       {
         // Match hexadecimal numbers (&Hxxxx)

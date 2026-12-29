@@ -542,7 +542,6 @@ export default function(hljs) {
         end: /[^=]/,
         returnEnd: true,
         illegal: /=/, /* only allow single equal sign at front of line */
-        relevance: 10
       },
       /* technically, there can be more than 2 letters in column names, but this prevents conflict with some keywords */
       {
@@ -551,20 +550,17 @@ export default function(hljs) {
         begin: /\b[A-Z]{1,2}\d+\b/,
         end: /[^\d]/,
         excludeEnd: true,
-        relevance: 0
       },
       {
         /* matches a reference to a range of cells */
         className: 'symbol',
         begin: /[A-Z]{0,2}\d*:[A-Z]{0,2}\d*/,
-        relevance: 0
       },
       hljs.BACKSLASH_ESCAPE,
       hljs.QUOTE_STRING_MODE,
       {
         className: 'number',
         begin: hljs.NUMBER_RE + '(%)?',
-        relevance: 0
       },
       /* Excel formula comments are done by putting the comment in a function call to N() */
       hljs.COMMENT(/\bN\(/, /\)/,

@@ -1,0 +1,5 @@
+<span class="hljs-keyword">val</span> quote = <span class="hljs-string">&#x27;&quot;&#x27;</span>; <span class="hljs-keyword">val</span> s = <span class="hljs-string">&quot;text&quot;</span>
+<span class="hljs-keyword">val</span> escapes = <span class="hljs-type">List</span>(<span class="hljs-string">&#x27;\n&#x27;</span>, <span class="hljs-string">&#x27;\&#x27;&#x27;</span>, <span class="hljs-string">&#x27;\\&#x27;</span>, <span class="hljs-string">&#x27;\u0041&#x27;</span>)
+<span class="hljs-keyword">val</span> brackets = <span class="hljs-type">List</span>(<span class="hljs-string">&#x27;{&#x27;</span>, <span class="hljs-string">&#x27;[&#x27;</span>, <span class="hljs-string">&#x27; &#x27;</span>)
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">f</span></span>(c: <span class="hljs-type">Char</span> = <span class="hljs-string">&#x27;x&#x27;</span>)(<span class="hljs-keyword">using</span> <span class="hljs-type">Quotes</span>) = &#x27;{ g(<span class="hljs-string">&#x27;y&#x27;</span>, ${h(&#x27;z)}) }
+<span class="hljs-keyword">val</span> t = &#x27;[<span class="hljs-type">Int</span>]

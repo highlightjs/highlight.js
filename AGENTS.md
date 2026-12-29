@@ -40,11 +40,9 @@ Do not claim assistance on commits that were fully human.
 { match: /\bfoo\b/, className: "keyword" }
 ```
 
-### `relevance` is deprecated — but don’t drop it where it carries detection
+### `relevance` is removed — do not add it back
 
-`relevance` on modes is **deprecated** (v12 will replace relevance-based auto-detection with a proper engine). Do not add new `relevance` fields.
-
-The former “drop `relevance` when you touch a mode” rule is **suspended for now**. `relevance` is frequently load-bearing for auto-detection, and dropping it regresses detection silently — e.g. a shared shebang mode at `relevance: 0` made `#!/usr/bin/env lasso9` files detect as Apache and shebang-led D files detect as C++ (#4675). When you touch a mode that sets `relevance`, leave it in place unless you have verified the removal does not change detection. We’ll revisit this once the v12 detection engine lands.
+v12 removed relevance-based auto-detection entirely: `highlightAuto` is gone and modes/grammars carry no `relevance` fields. Do not add new `relevance` fields. Legacy `keyword|N` weights inside keyword strings are still tolerated (`compile_keywords` splits them off) but nothing consumes the number — strip them when you touch them.
 
 ### Drop `.join(" ")` on keyword arrays
 
@@ -177,30 +175,51 @@ Same idea applies to “after `:` type” rules, `class`/`enum` titles, etc. See
   language file; `hljs.regex.*` instead references the core at runtime (measured
   ~2 KB raw / ~0.7 KB gzip smaller per language that imports 4 of them).
 
+### Remove `illegal` rules that valid syntax does not need
+
+We don't care about flagging invalid syntax. If a mode's `illegal` rule is not essential for *valid* syntax to parse correctly, remove it. These rules are easy to get wrong: they can fire on valid input and break parsing. The avrasm char-literal `illegal` once matched on a valid escape sequence and swallowed the rest of the file. Only keep `illegal` when correct parsing of valid code truly depends on it.
+
+## Language registry invariants
+
+### Strictly lowercase names, enforced at registration
+
+`registerLanguage()`, `registerAliases()` (the `languageName` option and every
+alias) and `unregisterLanguage()` throw a `TypeError` when handed a name
+containing uppercase characters (Unicode-aware). The registry stores
+identifiers lowercase-only; lookups (`getLanguage()`, `loadLanguage()`,
+grammar `subLanguage:` references) remain case-insensitive, so only the write
+side is strict. Do not add compatibility normalization for mixed-case
+registrations: canonicalize at the call site. Details and migration notes
+live in VERSION_12_UPGRADE.md under API changes (#4827).
+
 ## Running tests
 
-Markup and most mocha suites load the compiler output from **`build/`**, not
-`src/` directly. After editing a grammar under `src/languages/`, rebuild before
-testing or you get `Cannot find module '../build'` / stale results.
+Markup and most mocha suites load the built ESM package tree from
+**`build/esm/`**, not `src/` directly. After editing a grammar under
+`src/languages/`, rebuild before testing or you get stale results /
+module-not-found errors.
 
 ```bash
-# rebuild one language (fast) then run its markup tests
-node tools/build.js -t node rust
-ONLY_LANGUAGES=rust npm run test-markup
+# canonical build (full tree; everything else assumes it exists)
+npm run build            # == npm run build-esm == node tools/build_esm.js
 
-# full node build (all languages)
-node tools/build.js -t node
-
-# full test suite (also needs a prior build)
+# full suite (includes the jsdom DOM-facing suites)
 npm test
 
-# other targeted scripts (see package.json)
-npm run test-markup
-npm run test-detect
+# fast single-language iteration loop
+node tools/build_esm.js --no-minify rust
+ONLY_LANGUAGES=rust npm run test-markup
+
+# isolated CDN-shaped tree (preview/packaging; never touches build/esm)
+npm run build-cdn        # -> build/cdn-assets + DIGESTS.md
 ```
 
 Notes:
 
+- A filtered build (`node tools/build_esm.js <langs>`) emits a tree containing
+  *only* those languages — fine for `npm run test-markup` loops, but the full
+  suite needs everything (api/guard/eager-all imports register every grammar).
+  Always finish with `npm run build` before `npm test`.
 - `ONLY_LANGUAGES` is a space-separated list of **markup folder names**
   (e.g. `rust`, `bash`), matching `test/markup/<lang>/`.
 - Mocha `--grep` often matches poorly here because language suites are nested
@@ -209,15 +228,13 @@ Notes:
   `<name>.expect.txt`. Expect files compare `hljs.highlight(...).value` (trimmed).
 - Do not commit `build/` artifacts from local rebuilds unless the project
   explicitly expects it (normally CI builds).
-- A **partial** build (`node tools/build.js -t node <langs>`) registers *only* the
-  named languages, so `test/api` (which loads all of them) fails until you run a full
-  `node tools/build.js -t node`. Markup tests only need the languages they cover.
-- `npm run test-detect` is currently a **no-op** — `test/detect` is entirely commented
-  out on main (0 tests), so there is nothing to run there.
+- Legacy builders (`tools/build.js -t node|cdn|browser`, `src/stub.js`, the
+  classic IIFE bundle) were REMOVED in the v12 build migration. Docs or
+  habits referencing them are stale — fix on sight.
 - `tsc --noEmit -p tsconfig.json` reports **~585 pre-existing errors** repo-wide;
   leave them alone and just diff the count before/after to show your change added none.
-- Grammar syntax gate: `npm run lint-languages` (eslint with no rules — it only rejects
-  ES2018+ syntax), so keep grammar code ES2015-compatible.
+- Grammar syntax gate: `npm run lint-languages` (eslint pinned to the ES2018
+  floor per #4736 — newer syntax rejected); keep grammar code conservative.
 
 ## Style / hygiene
 

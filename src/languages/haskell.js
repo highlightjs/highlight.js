@@ -24,15 +24,9 @@ export default function(hljs) {
   const symbol = `(${ascSymbol}|(?!(${special}|[_:"']))${uniSymbol})`;
 
   const COMMENT = { variants: [
-    // Double dash forms a valid comment only if it's not part of legal lexeme.
+    // Double dash forms a valid comment only if it's not part of a legal lexeme.
     // See: Haskell 98 report: https://www.haskell.org/onlinereport/lexemes.html
-    //
-    // The commented code does the job, but we can't use negative lookbehind,
-    // due to poor support by Safari browser.
-    // > hljs.COMMENT(`(?<!${symbol})--+(?!${symbol})`, '$'),
-    // So instead, we'll add a no-markup rule before the COMMENT rule in the rules list
-    // to match the problematic infix operators that contain double dash.
-    hljs.COMMENT('--+', '$'),
+    hljs.COMMENT(`(?<!${symbol})--+(?!${symbol})`, '$'),
     hljs.COMMENT(
       /\{-/,
       /-\}/,
@@ -55,7 +49,6 @@ export default function(hljs) {
   const CONSTRUCTOR = {
     className: 'type',
     begin: '\\b[A-Z][\\w\']*', // TODO: other constructors (build-in, infix).
-    relevance: 0
   };
 
   const LIST = {
@@ -82,7 +75,6 @@ export default function(hljs) {
 
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       // decimal floating-point-literal (subsumes decimal-literal)
       { match: `\\b(${decimalDigits})(\\.(${decimalDigits}))?` + `([eE][+-]?(${decimalDigits}))?\\b` },
@@ -127,7 +119,6 @@ export default function(hljs) {
         illegal: '\\W\\.|;'
       },
       {
-        className: 'class',
         begin: '^(\\s*)?(class|instance)\\b',
         end: 'where',
         keywords: 'class family instance where',
@@ -138,7 +129,6 @@ export default function(hljs) {
         ]
       },
       {
-        className: 'class',
         begin: '\\b(data|(new)?type)\\b',
         end: '$',
         keywords: 'data family type newtype deriving where',
@@ -201,11 +191,7 @@ export default function(hljs) {
       NUMBER,
       CONSTRUCTOR,
       hljs.inherit(hljs.TITLE_MODE, { begin: '^[_a-z][\\w\']*' }),
-      // No markup, prevents infix operators from being recognized as comments.
-      { begin: `(?!-)${symbol}--+|--+(?!-)${symbol}`},
-      COMMENT,
-      { // No markup, relevance booster
-        begin: '->|<-' }
+      COMMENT
     ]
   };
 }

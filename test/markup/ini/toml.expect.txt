@@ -1,0 +1,6 @@
+<span class="hljs-comment"># TOML comment at top</span>
+<span class="hljs-section">[package]</span> <span class="hljs-comment"># section with hash comment</span>
+<span class="hljs-attr">name</span> = <span class="hljs-string">&quot;example&quot;</span>
+
+<span class="hljs-section">[dependencies]</span> <span class="hljs-comment"># another section comment</span>
+<span class="hljs-attr">left-pad</span> = <span class="hljs-string">&quot;*&quot;</span>
