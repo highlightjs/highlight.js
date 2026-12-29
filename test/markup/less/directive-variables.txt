@@ -1,0 +1,12 @@
+@import (css) "theme.css";
+@media(min-width: 10px) { .card { color: red; } }
+@page:left { margin: 0; }
+
+@import-path: "theme";
+.card { content: @import-path; }
+
+@media : { color: blue; };
+.panel { @media(); }
+
+@-webkit-keyframes: red;
+.banner { color: @-webkit-keyframes; }
