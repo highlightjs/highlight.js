@@ -46,12 +46,6 @@ module.exports = {
           cjsPlugin(),
           nodeResolve()
         ]
-      },
-      output: {
-        name: "hljs",
-        format: "iife",
-        footer: "hljs = hljs.hljs;",
-        interop: false
       }
     }
   },
