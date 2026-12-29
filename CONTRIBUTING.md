@@ -110,21 +110,21 @@ Please open a new issue before your PR (or join the discussion on the existing i
 
 When contributing a PR (that doesn't make any specific changes to browser features) it's usually sufficient to build and test only the Node.js build.  Our CI process will guarantee that the browser build is still green.
 
-Testing the Node.js build:
+Testing the package (ESM tree + full suite, DOM-facing included):
 
 ```console
 npm run build
-npm run test
+npm test
 ```
 
-The browser library is built and tested separately:
+The ESM package tree powers the test suites (DOM-facing included) and the developer tool alike:
 
 ```console
-npm run build-browser
-npm run test-browser
+npm run build-esm
+npm test
 ```
 
-There's a developer tool ([tools/developer.html](https://github.com/highlightjs/highlight.js/blob/master/tools/developer.html)) for visually testing and debugging language definitions. It requires a browser build to be present. (ie `npm run build-browser` first)
+There's a developer tool ([tools/developer.html](https://github.com/highlightjs/highlight.js/blob/master/tools/developer.html)) for visually testing and debugging language definitions. It needs the ESM tree served over http: run `npm run build-esm && npm run devtool`, then open http://localhost:8080/tools/developer.html.
 
 For more details, see [Building and Testing](https://highlightjs.readthedocs.io/en/latest/building-testing.html) in our docs.
 

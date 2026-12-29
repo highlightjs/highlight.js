@@ -137,7 +137,7 @@ await hljs.highlightAll(); // loads ./languages/go.js beside the core on demand
 </script>
 ```
 
-Custom classic-script builds (`node tools/build.js -t browser`) are still an IIFE that defines a global `hljs` and registers the chosen languages. The output file is now `build/highlight.cjs.bundle.js` (and `.min.js`), not `build/highlight.js`.
+Custom classic-script builds are retired in v12: the `-t browser` IIFE bundle (`highlight.cjs.bundle.js[.min]`) no longer exists. Script-tag users consume the same ESM tree by URL, as shown earlier in this section, via `<script type="module">` imports.
 
 The v11 classic grammar files (`languages/*.min.js` that register themselves on the global `hljs`) have no default export. The v12 loader cannot use them.
 

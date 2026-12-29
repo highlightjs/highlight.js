@@ -296,6 +296,15 @@ declare module 'highlight.js/languages/*.js' {
     export default defineLanguage;
 }
 
+// v12 eager-all entry: same shared core instance, every built-in grammar
+// pre-registered synchronously at module evaluation.
+declare module 'highlight.js/all' {
+    import { HLJSApi } from "highlight.js";
+    const hljs: HLJSApi;
+    export default hljs;
+    export { hljs };
+}
+
 // Legacy deep paths (v11 / transitional node build)
 declare module 'highlight.js/lib/languages/*' {
     import { LanguageFn } from "highlight.js";

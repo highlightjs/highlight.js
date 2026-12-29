@@ -13,10 +13,21 @@ const OUT_FILE = path.join(ROOT, 'src', 'lib', 'grammar_aliases.js');
  * @returns {string[]}
  */
 function extractAliases(source) {
-  const match = source.match(/\baliases\s*:\s*\[([\s\S]*?)\]/);
-  if (!match) return [];
-  return [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((item) => item[1]);
+  const aliases = [];
+  // Object-literal form: `aliases: ['a', 'b']` inside a returned definition.
+  const literal = source.match(/\baliases\s*:\s*\[([\s\S]*?)\]/);
+  if (literal) {
+    aliases.push(...[...literal[1].matchAll(/['"]([^'"]+)['"]/g)].map((item) => item[1]));
+  }
+  // Property-assignment form: `SOMEDEF.aliases = ['ino']` (arduino-style).
+  // Missing this form dropped declared aliases from the static map and
+  // broke COLD loadLanguage() for them (caught by test/api/aliasMapGuard).
+  for (const match of source.matchAll(/\.aliases\s*=\s*\[([^\]]*)\]/g)) {
+    aliases.push(...[...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((item) => item[1]));
+  }
+  return aliases;
 }
+
 
 /** @returns {Record<string, string>} */
 function buildAliasMap() {

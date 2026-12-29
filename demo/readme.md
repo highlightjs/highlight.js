@@ -33,7 +33,6 @@ of dying silently.
 - The old build-time rendering (`build_browser.js` installDemo/renderIndex
   into `build/demo/`) is gone: it referenced pre-rename bundle names and
   read samples from the removed `test/detect` tree, so it could no longer
-  produce a working page. The `-t browser` target still builds the custom
-  classic-script bundle (`build/highlight.cjs.bundle.js[.min]`) — that
-  artifact class survives in v12 by design; only the demo plumbing was
-  retired with it.
+  produce a working page. The `-t browser` classic-script target itself
+  was retired afterwards by the build migration; the ESM tree described
+  above IS the v12 artifact story.

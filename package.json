@@ -30,10 +30,8 @@
     "url": "git://github.com/highlightjs/highlight.js.git"
   },
   "type": "module",
-  "main": "./lib/index.js",
   "types": "./types/index.d.ts",
   "sideEffects": [
-    "./lib/common.js",
     "*.css"
   ],
   "scripts": {
@@ -41,16 +39,12 @@
     "lint": "eslint \"src/*.js\" \"src/lib/*.js\" \"demo/*.js\" \"tools/**/*.js\" --ignore-pattern \"tools/vendor/*\" --no-warn-ignored",
     "lint-languages": "eslint \"src/languages/**/*.js\" --no-warn-ignored",
     "build_and_test": "npm run build && npm run test",
-    "build_and_test_browser": "npm run build-browser && npm run test-browser",
-    "build": "node ./tools/build.js -t node",
-    "build-cdn": "node ./tools/build.js -t cdn",
-    "build-browser": "node ./tools/build.js -t browser :common",
+    "build": "node ./tools/build_esm.js",
+    "build-cdn": "node ./tools/build_esm.js --mode cdn --out build/cdn-assets",
     "build-esm": "node ./tools/build_esm.js",
     "devtool": "npx http-server",
     "test": "mocha test",
     "test-markup": "mocha test/markup",
-    "test-detect": "mocha test/detect",
-    "test-browser": "mocha test/browser",
     "test-parser": "mocha test/parser",
     "typecheck": "tsc -p types/tsconfig.json"
   },
@@ -97,7 +91,6 @@
     "rollup": "^4.0.2",
     "should": "^13.2.3",
     "terser": "^5.21.0",
-    "tiny-worker": "^2.3.0",
     "typescript": "^5.2.2",
     "wcag-contrast": "^3.0.0"
   }

@@ -6,7 +6,7 @@ const fs = _fs.promises
 import { globSync } from 'glob';
 import path from 'path';
 import * as utility from '../utility.js';
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 
 hljs.debugMode();
 

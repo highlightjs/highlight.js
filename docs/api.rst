@@ -22,8 +22,7 @@ Returns an object with the following properties:
 * ``language``: language name, same as the name passed in ``languageName``
 * ``value``: HTML string with highlighting markup
 * ``top``: top of the current mode stack
-* ``illegal``: whether an illegal match stopped highlighting. Illegal matches
-  skipped because ``ignoreIllegals`` is ``true`` do not set this flag.
+* ``illegal``: whether an illegal match stopped highlighting.
 * ``code``: the original raw code
 
 

@@ -2,7 +2,8 @@
 'use strict';
 
 /**
- * ESM packaging build (v12) — parallel to legacy tools/build.js targets.
+ * ESM packaging build (v12) — THE builder: npm tree (build/esm) and, via
+ * --mode cdn [--out dir], the CDN-shaped tree with DIGESTS.md.
  *
  * Layout (npm and cdn share the same tree; mode only changes extras):
  *   build/esm/
@@ -17,6 +18,8 @@ const fs = require('fs');
 const { clean } = require('./lib/makestuff.js');
 const { emitThemes } = require('./esm/emit_themes.js');
 const { emitLanguages } = require('./esm/emit_languages.js');
+const { emitAll } = require('./esm/emit_all.js');
+const { emitDigests } = require('./esm/emit_digests.js');
 const { bundleCore } = require('./esm/bundle_core.js');
 const { emitPackage } = require('./esm/package_json.js');
 const { writeAliasMap } = require('./esm/build_alias_map.js');
@@ -27,7 +30,7 @@ const ESM_BUILD_ROOT = path.join(ROOT, 'build', 'esm');
 
 program
   .name('build_esm')
-  .description('Build ESM package layout (v12). Does not replace legacy -t node|cdn|browser yet.')
+  .description('Build the ESM package layout (v12): npm tree + cdn mode.')
   .option(
     '-m, --mode <mode>',
     `publish mode: ${MODES.join(' | ')}`,
@@ -91,6 +94,10 @@ async function buildMode(m) {
   });
   console.log(`build_esm: languages count=${langStats.count}`);
 
+  console.log('build_esm: writing eager-all entry.');
+  const allStats = await emitAll({ names: langStats.names, minify: doMinify });
+  console.log(`build_esm: all.js ${allStats.count} languages${allStats.minFile ? ` + ${allStats.minFile}` : ''}`);
+
   console.log('build_esm: bundling core.');
   const coreStats = await bundleCore({ minify: doMinify });
   console.log(`build_esm: core ${coreStats.file}${coreStats.minFile ? ` + ${coreStats.minFile}` : ''}`);
@@ -98,6 +105,13 @@ async function buildMode(m) {
   console.log('build_esm: writing package.json.');
   const pkg = emitPackage({ mode: m });
   console.log(`build_esm: package ${pkg.name}@${pkg.version}`);
+
+  let digestStats = null;
+  if (m === 'cdn') {
+    console.log('build_esm: generating DIGESTS.md.');
+    digestStats = emitDigests();
+    console.log(`build_esm: digests ${digestStats.count} files.`);
+  }
 
   const marker = {
     pipeline: 'build_esm',
@@ -107,6 +121,8 @@ async function buildMode(m) {
     languages: languageFilter.length ? languageFilter : null,
     themes: themeStats,
     languageCount: langStats.count,
+    all: allStats,
+    digests: digestStats,
     core: coreStats,
     packageName: pkg.name,
     createdAt: new Date().toISOString()

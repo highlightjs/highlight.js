@@ -1,4 +1,4 @@
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 
 export default function() {
   const tail = '\n$accent = red\n.card\n  color $accent\n  width 10px';

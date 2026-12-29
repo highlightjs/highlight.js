@@ -1,7 +1,7 @@
 'use strict';
 
 
-import { hljs } from "../build/lib/all.js";
+import { hljs } from "../build/esm/all.js";
 
 // Tests specific to the API exposed inside the hljs object.
 // Right now, that only includes tests for several common regular expressions.
@@ -26,5 +26,10 @@ import './regex/index.mjs';
 // isn't actually used to test inside a browser but `jsdom` acts as a virtual
 // browser inside of node.js and runs together with all the other tests.
 import './special/index.mjs';
+
+// v12 step 2B: DOM-facing suites joined the main graph — they need only the
+// ESM tree + jsdom, both guaranteed by the CI wiring. Standalone DOM-only
+// runs: `npx mocha test/browser`.
+import './browser/index.mjs';
 
 hljs.debugMode(); // tests run in debug mode so errors are raised
