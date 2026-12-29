@@ -8,6 +8,7 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  const IMPORT_KEYWORD = /import(?!\p{XID_Continue})/u;
   const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
   const IMPORT_FROM = regex.concat(
     /[ \t]*/,
@@ -15,7 +16,7 @@ export default function(hljs) {
       regex.concat(/(?:\.[ \t]*)*/, MODULE_PATH, /[ \t]+/),
       /(?:\.[ \t]*)+/
     ),
-    /import\b/
+    IMPORT_KEYWORD
   );
   const RESERVED_WORDS = [
     'and',
@@ -497,11 +498,19 @@ export default function(hljs) {
         // Only enter import mode for `from` followed by a module and `import`.
         // Leave `yield from` and `raise ... from` in expression mode.
         begin: regex.either(
-          /\bimport\b/,
-          regex.concat(/\bfrom\b/, regex.lookahead(IMPORT_FROM))
+          regex.concat(/\b/, IMPORT_KEYWORD),
+          regex.concat(/\bfrom(?!\p{XID_Continue})/u, regex.lookahead(IMPORT_FROM))
         ),
+        // A prompt such as ">>> " already consumed its trailing space.
+        // Check the preceding code point without consuming it or using lookbehind.
+        /** @type {import('highlight.js').ModeCallback} */
+        "on:begin": ({ input, index }, response) => {
+          if (!index || !input || input.charCodeAt(index - 1) < 128) return;
+          const before = input.slice(Math.max(0, index - 2), index);
+          if (/\p{XID_Continue}$/u.test(before)) response.ignoreMatch();
+        },
         end: /$/,
-        keywords: "from import as",
+        keywords: { $pattern: IDENT_RE, keyword: "from import as" },
         contains: [ hljs.HASH_COMMENT_MODE ]
       },
       {
