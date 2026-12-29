@@ -1,0 +1,3 @@
+<div>tab</div	>
+<ns:tag>namespace</ns:tag >
+<p>not a closing tag</ p>
