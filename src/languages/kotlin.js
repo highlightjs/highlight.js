@@ -124,7 +124,7 @@ export default function(hljs) {
   };
   const KOTLIN_NESTED_COMMENT = hljs.COMMENT(
     '/\\*', '\\*/',
-    { contains: [ hljs.C_BLOCK_COMMENT_MODE ] }
+    { contains: [ 'self' ] }
   );
   const KOTLIN_PAREN_TYPE = { variants: [
     {
@@ -156,8 +156,9 @@ export default function(hljs) {
         '\\*/',
         {
           contains: [
+            KOTLIN_NESTED_COMMENT,
             {
-              className: 'doctag',
+              scope: 'doctag',
               begin: '@[A-Za-z]+'
             }
           ]
