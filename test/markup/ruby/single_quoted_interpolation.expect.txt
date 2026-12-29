@@ -7,3 +7,7 @@ percent_w = <span class="hljs-string">%w[a #{b} c]</span>
 percent_W = <span class="hljs-string">%W[a <span class="hljs-subst">#{b}</span> c]</span>
 nested = <span class="hljs-string">&quot;outer <span class="hljs-subst">#{ <span class="hljs-string">&#x27;inner #{x}&#x27;</span> }</span> end&quot;</span>
 trailing = <span class="hljs-string">&#x27;a\\&#x27;</span> <span class="hljs-comment"># comment</span>
+percent_w_brace = <span class="hljs-string">%w{a #{b} c}</span>
+brace_end_guard = x = <span class="hljs-string">%w{a #{b} end}</span>
+paren_body = <span class="hljs-string">%q(foo #{bar(1)} baz)</span>
+square_body = <span class="hljs-string">%w[a #{arr[0]} b]</span>

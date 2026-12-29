@@ -198,6 +198,15 @@ export default function(hljs) {
     ]
   };
 
+  // %q/%w do not interpolate, but Ruby percent literals with () [] {} bodies
+  // NEST: a `#{...}` sequence inside such a body is literal text, and its
+  // closer must not end the percent literal early. Consume it exactly the way
+  // SUBST did — paired braces, NO scope — so each variant's end pattern never
+  // sees that closer. Ordinary nested braces (%q{foo {bar} baz}) remain a
+  // pre-existing limitation; this is deliberately not a general balancer.
+  const PERCENT_LITERAL_BRACES = { begin: /#\{/, end: /\}/ };
+  const QW_CONTAINS = [ hljs.BACKSLASH_ESCAPE, PERCENT_LITERAL_BRACES ];
+
   // Single-quoted strings and %q/%w percent literals do not interpolate `#{}`
   // and only recognize \\ and the quote/delimiter escapes.
   const SINGLE_QUOTED_STRING = {
@@ -213,42 +222,42 @@ export default function(hljs) {
       {
         begin: /%[qw]\(/,
         end: /\)/,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        contains: QW_CONTAINS
       },
       {
         begin: /%[qw]\[/,
         end: /\]/,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        contains: QW_CONTAINS
       },
       {
         begin: /%[qw]\{/,
         end: /\}/,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        contains: QW_CONTAINS
       },
       {
         begin: /%[qw]</,
         end: />/,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        contains: QW_CONTAINS
       },
       {
         begin: /%[qw]\//,
         end: /\//,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        contains: QW_CONTAINS
       },
       {
         begin: /%[qw]%/,
         end: /%/,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        contains: QW_CONTAINS
       },
       {
         begin: /%[qw]-/,
         end: /-/,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        contains: QW_CONTAINS
       },
       {
         begin: /%[qw]\|/,
         end: /\|/,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        contains: QW_CONTAINS
       }
     ]
   };
