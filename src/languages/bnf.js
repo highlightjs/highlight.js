@@ -10,16 +10,16 @@ export default function(hljs) {
   const ATTRIBUTE = {
     scope: 'attribute',
     match: /<[a-z][a-z-]*>/
-  }
+  };
 
   const TAG = {
     match: /<[a-z][a-z-]*>/
-  }
+  };
 
   const OPERATOR = {
     scope: "operator",
     match: /\|/
-  }
+  };
 
   return {
     name: 'Backus–Naur Form',
