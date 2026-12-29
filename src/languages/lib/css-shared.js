@@ -349,7 +349,7 @@ export const SCOPE_AT_RULE = (hljs, modes, {
     keywords: {
       // Include a namespace separator in the token so its prefix stays plain.
       $pattern: regex.concat(typeIdent, regex.optional(/\|(?!\|)/)),
-      'selector-tag': TAGS.map(tag => tag + '|0')
+      'selector-tag': TAGS
     },
     contains: [ ...selectorTokens, nestedParens ]
   };

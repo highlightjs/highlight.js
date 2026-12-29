@@ -11,3 +11,5 @@
 @scope (@{tag}[data-kind="section"]) to (:is(section, @{tag}), footer) {
   .body { color: red; }
 }
+
+@scope (svg|circle, *|div, ||) { }

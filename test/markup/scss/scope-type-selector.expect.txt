@@ -17,3 +17,5 @@
 <span class="hljs-keyword">@scope</span> (div#{$suffix}, #{$prefix}div) <span class="hljs-keyword">to</span> (<span class="hljs-selector-tag">footer</span>) {
   <span class="hljs-selector-class">.body</span> { <span class="hljs-attribute">color</span>: red; }
 }
+
+<span class="hljs-keyword">@scope</span> (svg|<span class="hljs-selector-tag">circle</span>, *|<span class="hljs-selector-tag">div</span>, ||) { }

@@ -17,3 +17,5 @@ $prefix: x-;
 @scope (div#{$suffix}, #{$prefix}div) to (footer) {
   .body { color: red; }
 }
+
+@scope (svg|circle, *|div, ||) { }

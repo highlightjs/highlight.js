@@ -6,3 +6,5 @@
   /* section */ to (menu, nav) {
   .body { opacity: 1; }
 }
+
+@scope (svg|circle, *|div, ||) { }

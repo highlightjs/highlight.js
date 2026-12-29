@@ -11,3 +11,5 @@
 <span class="hljs-keyword">@scope</span> (<span class="hljs-variable">@{tag}</span><span class="hljs-selector-attr">[data-kind=<span class="hljs-string">&quot;section&quot;</span>]</span>) <span class="hljs-keyword">to</span> (<span class="hljs-selector-pseudo">:is</span>(section, <span class="hljs-variable">@{tag}</span>), <span class="hljs-selector-tag">footer</span>) {
   <span class="hljs-selector-class">.body</span> { <span class="hljs-attribute">color</span>: red; }
 }
+
+<span class="hljs-keyword">@scope</span> (svg|<span class="hljs-selector-tag">circle</span>, *|<span class="hljs-selector-tag">div</span>, ||) { }

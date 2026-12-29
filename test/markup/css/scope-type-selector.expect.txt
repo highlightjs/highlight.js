@@ -6,3 +6,5 @@
   <span class="hljs-comment">/* section */</span> <span class="hljs-keyword">to</span> (<span class="hljs-selector-tag">menu</span>, <span class="hljs-selector-tag">nav</span>) {
   <span class="hljs-selector-class">.body</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
 }
+
+<span class="hljs-keyword">@scope</span> (svg|<span class="hljs-selector-tag">circle</span>, *|<span class="hljs-selector-tag">div</span>, ||) { }
