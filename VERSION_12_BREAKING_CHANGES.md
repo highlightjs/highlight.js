@@ -540,7 +540,7 @@ import 'highlight.js/themes/github.css';
 
 #### Explicit font size
 
-Every built theme file now starts with `.hljs { font-size: 16px; }`. It applies to both `pre code.hljs` blocks and inline `code.hljs`. Before, code inherited its font size from the page.
+Every built theme file now sets code blocks (`.hljs` inside `<pre>`) to 16px. Inline code still inherits its font size from the surrounding text. Before, blocks inherited their size from the page too.
 
 Before (v11):
 
@@ -551,7 +551,7 @@ Before (v11):
 After (v12):
 
 ```css
-.hljs { font-size: 16px; }
+:where(pre) .hljs { font-size: 16px; }
 
 /* to restore inheritance, load after the theme: */
 .hljs { font-size: inherit; }
