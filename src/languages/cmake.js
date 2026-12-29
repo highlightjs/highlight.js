@@ -59,7 +59,6 @@ export default function(hljs) {
       {
         scope: 'number',
         begin: /\b\d+(\.\d+)?\b/,
-        relevance: 0
       }
     ]
   };

@@ -7,3 +7,8 @@
 <span class="hljs-attr">array</span> = [<span class="hljs-number">1</span>, <span class="hljs-number">2.5</span>, TLSv1.2]
 <span class="hljs-attr">dotted</span> = .3
 <span class="hljs-attr">semver</span> = 1.2.3
+<span class="hljs-attr">ip</span> = 192.168.1.1
+<span class="hljs-attr">version</span> = 12.3.4
+<span class="hljs-attr">host</span> = 10.0.0.1
+<span class="hljs-attr">underscore-dotted</span> = 12_34.5
+<span class="hljs-attr">port</span> = <span class="hljs-number">8080</span>

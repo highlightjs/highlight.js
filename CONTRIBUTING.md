@@ -31,7 +31,7 @@ Contributions are what make the open source community such an amazing place to l
 - Report [new issues or bugs](https://github.com/highlightjs/highlight.js/issues/new/choose) or join the existing discussion on open issues
 - Submit pull requests to resolve issues
 - Write [plugins](https://highlightjs.readthedocs.io/en/latest/plugin-api.html) that extend our core functionality
-- Author [language definitions](https://github.com/highlightjs/highlight.js/blob/master/extra/3RD_PARTY_QUICK_START.md) to improve our language support
+- Author [language definitions](https://highlightjs.readthedocs.io/en/latest/language-contribution.html) to improve our language support
 - Design [new themes](https://highlightjs.readthedocs.io/en/latest/theme-guide.html) to make our highlighting extra beautiful
 - Improve our documentation to better explain all the things to all the peoples
 
@@ -41,7 +41,6 @@ Highlight.js makes an effort to keep the core engine small, simple, and easy to 
 
 - Rather than add lots of tiny features and configuration knobs we [embrace plug-ins and extensions](https://github.com/highlightjs/highlight.js/issues/2225). For example, our [lack of line numbers is considered a feature](https://highlightjs.readthedocs.io/en/latest/line-numbers.html).
 - We do quite bit more than highlight keywords. We often make an attempt to understand local context, yet we do not strive to be a full and correct parser for any language.
-- Our [language auto-detection is unfortunately not magic](https://github.com/highlightjs/highlight.js/issues/1213). It's best effort, not best in class. If you think you could help improve it that'd be a great contribution!
 
 ### Prerequisites
 
@@ -110,21 +109,21 @@ Please open a new issue before your PR (or join the discussion on the existing i
 
 When contributing a PR (that doesn't make any specific changes to browser features) it's usually sufficient to build and test only the Node.js build.  Our CI process will guarantee that the browser build is still green.
 
-Testing the Node.js build:
+Testing the package (ESM tree + full suite, DOM-facing included):
 
 ```console
 npm run build
-npm run test
+npm test
 ```
 
-The browser library is built and tested separately:
+The ESM package tree powers the test suites (DOM-facing included) and the developer tool alike:
 
 ```console
-npm run build-browser
-npm run test-browser
+npm run build-esm
+npm test
 ```
 
-There's a developer tool ([tools/developer.html](https://github.com/highlightjs/highlight.js/blob/master/tools/developer.html)) for visually testing and debugging language definitions. It requires a browser build to be present. (ie `npm run build-browser` first)
+There's a developer tool ([tools/developer.html](https://github.com/highlightjs/highlight.js/blob/master/tools/developer.html)) for visually testing and debugging language definitions. It needs the ESM tree served over http: run `npm run build-esm && npm run devtool`, then open http://localhost:8080/tools/developer.html.
 
 For more details, see [Building and Testing](https://highlightjs.readthedocs.io/en/latest/building-testing.html) in our docs.
 

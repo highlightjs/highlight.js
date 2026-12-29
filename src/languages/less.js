@@ -33,11 +33,10 @@ export default function(hljs) {
     };
   };
 
-  const IDENT_MODE = function(name, begin, relevance) {
+  const IDENT_MODE = function(name, begin) {
     return {
       className: name,
       begin: begin,
-      relevance: relevance
     };
   };
 
@@ -53,7 +52,6 @@ export default function(hljs) {
     end: '\\)',
     contains: VALUE_MODES,
     keywords: AT_KEYWORDS,
-    relevance: 0
   };
 
   // generic Less highlighter (used almost everywhere except selectors):
@@ -67,7 +65,7 @@ export default function(hljs) {
     modes.UNICODE_RANGE,
     modes.HEXCOLOR,
     PARENS_MODE,
-    IDENT_MODE('variable', '@@?' + IDENT_RE, 10),
+    IDENT_MODE('variable', '@@?' + IDENT_RE),
     IDENT_MODE('variable', '@\\{' + IDENT_RE + '\\}'),
     IDENT_MODE('built_in', '~?`[^`]*?`'), // inline javascript (or whatever host language) *multiline* string
     { // @media features (it’s here to not duplicate things in AT_RULE_MODE with extra PARENS_MODE overriding):
@@ -119,7 +117,6 @@ export default function(hljs) {
     begin: /\(/,
     end: /\)/,
     keywords: AT_KEYWORDS,
-    relevance: 0
   };
   const PROPERTY_VALUE_MODES = VALUE_MODES.map((mode) =>
     mode === PARENS_MODE ? PROPERTY_VALUE_PARENS : mode
@@ -153,7 +150,6 @@ export default function(hljs) {
         starts: {
           endsWithParent: true,
           illegal: '[<=$]',
-          relevance: 0,
           contains: PROPERTY_VALUE_MODES
         }
       }
@@ -199,13 +195,9 @@ export default function(hljs) {
   const VAR_RULE_MODE = {
     className: 'variable',
     variants: [
-      // using more strict pattern for higher relevance to increase chances of Less detection.
-      // this is *the only* Less specific statement used in most of the sources, so...
-      // (we’ll still often loose to the css-parser unless there's '//' comment,
-      // simply because 1 variable just can't beat 99 properties :)
+      // Use a strict pattern to avoid matching ordinary CSS identifiers.
       {
         begin: '@' + IDENT_RE + '\\s*:',
-        relevance: 15
       },
       { begin: '@' + IDENT_RE }
     ],
@@ -233,7 +225,6 @@ export default function(hljs) {
     returnBegin: true,
     returnEnd: true,
     illegal: '[<=\'$"]',
-    relevance: 0,
     contains: [
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
@@ -246,7 +237,7 @@ export default function(hljs) {
         className: 'selector-tag'
       },
       modes.CSS_NUMBER_MODE,
-      IDENT_MODE('selector-tag', INTERP_IDENT_RE, 0),
+      IDENT_MODE('selector-tag', INTERP_IDENT_RE),
       IDENT_MODE('selector-id', '#' + INTERP_SELECTOR_RE),
       IDENT_MODE('selector-class', '\\.' + INTERP_SELECTOR_RE, 0),
       IDENT_MODE('selector-tag', '&', 0),
@@ -262,7 +253,6 @@ export default function(hljs) {
       {
         begin: /\(/,
         end: /\)/,
-        relevance: 0,
         contains: VALUE_WITH_RULESETS
       }, // argument list of parametric mixins
       { begin: '!important' }, // eat !important after mixin call or it will be colored as tag

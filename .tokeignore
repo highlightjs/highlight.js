@@ -1,5 +1,5 @@
 test/*
-src/styles/*
+src/themes/*
 *.md
 *.json
 tools
