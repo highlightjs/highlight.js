@@ -37,5 +37,12 @@ line &quot;# raw&quot;##</span>;
 <span class="hljs-meta annotation_">#[doc = <span class="hljs-string">cr#&quot;a &quot;quoted&quot; cstr&quot;#</span>]</span>
 <span class="hljs-meta annotation_">#[doc = <span class="hljs-string">r##&quot;multi
 line &quot;# raw&quot;##</span>]</span>
-<span class="hljs-meta annotation_">#[foo(Bar&lt;<span class="hljs-string">&#x27;a&gt;)]
-</span></span>
+<span class="hljs-meta annotation_">#[foo(Bar&lt;<span class="hljs-symbol">&#x27;a</span>&gt;)]</span>
+
+<span class="hljs-meta annotation_">#[cfg_attr(any(), foo(Bar&lt;<span class="hljs-symbol">&#x27;a</span>&gt;, <span class="hljs-string">&#x27;x&#x27;</span>, <span class="hljs-string">b&#x27;]&#x27;</span>, [<span class="hljs-symbol">&#x27;static</span>, <span class="hljs-symbol">&#x27;_</span>]))]</span>
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">after</span>() {}
+<span class="hljs-comment">// don&#x27;t spawn a lifetime from an apostrophe in a line comment &#x27;a</span>
+<span class="hljs-comment">/* block comments keep their apostrophes too: don&#x27;t &#x27;a */</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">s</span> = <span class="hljs-string">&quot;don&#x27;t &#x27;a&quot;</span>;
+<span class="hljs-keyword">let</span> <span class="hljs-variable">r</span> = <span class="hljs-string">r#&quot;raw don&#x27;t &#x27;a&quot;#</span>;
+invoke!(flag = <span class="hljs-string">&#x27;a&#x27;</span>);

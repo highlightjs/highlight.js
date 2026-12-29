@@ -169,6 +169,11 @@ export default function(hljs) {
     begin: /\b[bc]?r(#{0,255})"/,
     end: /"(#{0,255})/
   });
+  const LIFETIME = {
+    scope: 'symbol',
+    // Do not treat a quoted character as a lifetime.
+    begin: /'[a-zA-Z_][a-zA-Z0-9_]*(?!')/
+  };
   const CHARACTER = {
     scope: 'string',
     begin: /b?'/,
@@ -221,11 +226,7 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE,
       hljs.COMMENT('/\\*', '\\*/', { contains: [ 'self' ] }),
       QUOTE_STRING,
-      {
-        scope: 'symbol',
-        // negative lookahead to avoid matching `'`
-        begin: /'[a-zA-Z_][a-zA-Z0-9_]*(?!')/
-      },
+      LIFETIME,
       RAW_STRING,
       CHARACTER,
       {
@@ -268,6 +269,7 @@ export default function(hljs) {
           ...META_COMMENT,
           QUOTE_STRING,
           RAW_STRING,
+          LIFETIME,
           CHARACTER,
           {
             variants: [
@@ -289,6 +291,7 @@ export default function(hljs) {
               ...META_COMMENT,
               QUOTE_STRING,
               RAW_STRING,
+              LIFETIME,
               CHARACTER
             ]
           }
