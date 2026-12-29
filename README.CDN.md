@@ -9,8 +9,8 @@ This may be what you want if you'd like to install the pre-built distributable h
 To access these files via CDN:<br>
 https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/
 
-**If you just want a single .js file with the common languages built-in:**
-<https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/highlight.min.js>
+**If you just want a single module with every built-in grammar pre-registered:**
+<https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/all.min.js>
 
 ---
 
@@ -18,8 +18,7 @@ https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/
 
 Highlight.js is a syntax highlighter written in JavaScript. It works in
 the browser as well as on the server. It works with pretty much any
-markup, doesn’t depend on any framework, and has automatic language
-detection.
+markup and doesn't depend on any framework.
 
 If you'd like to read the full README:<br>
 <https://github.com/highlightjs/highlight.js/blob/main/README.md>

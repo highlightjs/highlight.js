@@ -31,14 +31,6 @@ module.exports = {
         ]
       }
     },
-    node: {
-      output: {
-        format: "cjs",
-        strict: false,
-        exports: "auto",
-        footer: ""
-      }
-    },
     browser_iife: {
       input: {
         plugins: [
@@ -56,7 +48,6 @@ module.exports = {
     },
     compress: {
       ecma: 2015,
-      unsafe_arrows: true,
       passes: 2,
       unsafe: true,
       warnings: true,

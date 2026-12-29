@@ -37,6 +37,11 @@ function generateExports() {
       import: './all.js',
       default: './all.js'
     },
+    './all.js': {
+      types: './types/index.d.ts',
+      import: './all.js',
+      default: './all.js'
+    },
     './languages/*': './languages/*.js',
     './languages/*.js': './languages/*.js',
     './languages.json': './languages.json',
@@ -65,7 +70,11 @@ function buildPackageJSON(options) {
     license: src.license,
     repository: src.repository,
     type: 'module',
-    sideEffects: ['*.css']
+    // all.js / all.min.js mutate the shared core instance (they call
+    // registerLanguage for every built-in grammar at module evaluation);
+    // bundlers must treat them as side-effectful or tree-shaking drops the
+    // registrations.
+    sideEffects: ['./all.js', './all.min.js', '*.css']
   };
 
   if (mode === 'cdn') {

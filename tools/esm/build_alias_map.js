@@ -33,7 +33,11 @@ function extractAliases(source) {
 function buildAliasMap() {
   /** @type {Record<string, string>} */
   const map = Object.create(null);
-  const files = glob.sync('*.js', { cwd: LANG_DIR });
+  // .sort() for determinism: glob.sync yields filesystem-dependent readdir
+  // order, and an alias claimed by several grammars resolves last-wins. The
+  // sorted order matches emit_languages' sorted registration so the generated
+  // alias map and the runtime registry agree (aliasMapGuard).
+  const files = glob.sync('*.js', { cwd: LANG_DIR }).sort();
 
   for (const file of files) {
     const id = file.replace(/\.js$/, '');
