@@ -12,6 +12,8 @@
 
 <span class="hljs-string">&quot;hello&quot;</span>;
 <span class="hljs-string">b&quot;hello&quot;</span>;
+<span class="hljs-string">c&quot;hello&quot;</span>;
+<span class="hljs-string">c&quot;hello \&quot;world\&quot;&quot;</span>;
 
 <span class="hljs-string">r&quot;hello&quot;</span>;
 <span class="hljs-string">r###&quot;world&quot;###</span>;
@@ -22,11 +24,17 @@
 <span class="hljs-string">br&quot; &quot;</span>;
 <span class="hljs-string">br#&quot;hello&quot;#</span>;
 <span class="hljs-string">br##&quot;foo&quot;##</span>;
+<span class="hljs-string">cr&quot;hello\&quot;</span>;
+<span class="hljs-string">cr#&quot;hello &quot;world&quot;&quot;#</span>;
+<span class="hljs-string">cr##&quot;multi
+line &quot;# raw&quot;##</span>;
 <span class="hljs-string">r################&quot;many hashes&quot;################</span>;
 
 <span class="hljs-meta annotation_">#[error(<span class="hljs-string">&quot;\&quot; appears in a string&quot;</span>)]</span>
 <span class="hljs-meta annotation_">#[doc = <span class="hljs-string">r#&quot;a &quot;quoted&quot; word&quot;#</span>]</span>
 <span class="hljs-meta annotation_">#[doc = <span class="hljs-string">b&quot;bytes&quot;</span>]</span>
+<span class="hljs-meta annotation_">#[doc = <span class="hljs-string">c&quot;cstr&quot;</span>]</span>
+<span class="hljs-meta annotation_">#[doc = <span class="hljs-string">cr#&quot;a &quot;quoted&quot; cstr&quot;#</span>]</span>
 <span class="hljs-meta annotation_">#[doc = <span class="hljs-string">r##&quot;multi
 line &quot;# raw&quot;##</span>]</span>
 <span class="hljs-meta annotation_">#[foo(Bar&lt;<span class="hljs-string">&#x27;a&gt;)]
