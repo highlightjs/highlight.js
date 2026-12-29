@@ -236,11 +236,10 @@ export default function(hljs) {
         begin: '\\b(' + css.TAGS.join('|') + ')\\b',
         className: 'selector-tag'
       },
-      // Less class and mixin names may start with a digit (`.2x()`)
-      IDENT_MODE('selector-class', '\\.' + INTERP_SELECTOR_RE, 0),
       modes.CSS_NUMBER_MODE,
       IDENT_MODE('selector-tag', INTERP_IDENT_RE),
       IDENT_MODE('selector-id', '#' + INTERP_SELECTOR_RE),
+      IDENT_MODE('selector-class', '\\.' + INTERP_SELECTOR_RE, 0),
       IDENT_MODE('selector-tag', '&', 0),
       modes.ATTRIBUTE_SELECTOR_MODE,
       {

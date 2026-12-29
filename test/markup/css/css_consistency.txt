@@ -95,3 +95,13 @@ div {
 .w-1\/2 {}
 .foo\3A bar {}
 #main\@md {}
+
+/* digits after a dot are a number, unless a name goes on after them */
+.5column:hover {}
+@keyframes pulse {
+  .5% { opacity: .5; }
+}
+.5em {
+  width: .5em;
+  grid-template-columns: .5fr 1fr;
+}

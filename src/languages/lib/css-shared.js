@@ -53,17 +53,20 @@ const CSS_LENGTH_UNITS = [
   'lvw', 'lvh', 'lvi', 'lvb',
   'dvw', 'dvh', 'dvi', 'dvb',
   'cqw', 'cqh', 'cqi', 'cqb',
-  'rem', 'dpi', 'kHz',
+  'rcap', 'cap',
+  'rem', 'rex', 'rch', 'ric', 'rlh',
+  'dpi', 'kHz',
   'deg', 'rad',
-  'em', 'ex', 'ch',
+  'em', 'ex', 'ch', 'ic', 'lh', 'fr',
   'vw', 'vh', 'vi', 'vb',
   'cm', 'mm', 'in', 'pt', 'pc', 'px',
   'Hz', 'ms',
-  '%', 's'
+  '%', 's', 'Q'
 ];
 
 export const MODES = (hljs) => {
   const regex = hljs.regex;
+  const CSS_UNIT = regex.optional(regex.either(...CSS_LENGTH_UNITS));
 
   return {
     IMPORTANT: {
@@ -119,18 +122,17 @@ export const MODES = (hljs) => {
     },
     CSS_NUMBER_MODE: {
       scope: 'number',
-      begin: regex.concat(
-        // Numbers may drop the leading zero (`.5em`). `\B` keeps a dot right
-        // after a word character (`a.5`) from starting one.
-        regex.either(hljs.NUMBER_RE, /\B\.\d+/),
-        regex.optional(regex.either(...CSS_LENGTH_UNITS))
-      ),
-      // The last dot of a Stylus range (`1..5`, `1...5`) does not start a number.
-      'on:begin': (match, response) => {
-        if (match[0][0] === '.' && match.input[match.index - 1] === '.') {
-          response.ignoreMatch();
-        }
-      }
+      begin: regex.either(
+        regex.concat(hljs.NUMBER_RE, CSS_UNIT),
+        // Numbers may drop the leading zero (`.5em`), but not right after a word
+        // character (`a.5`), in a Stylus range (`1..5`), or when a name goes on
+        // after the digits (`.5column`).
+        regex.concat(
+          /(?<![\w.])\.\d+(?:[eE][-+]?\d+)?/,
+          CSS_UNIT,
+          /(?!\d|-*[a-zA-Z_])/
+        )
+      )
     },
     // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
     // preserve-3d / --gray-500 start at a letter; --3d starts at '--', before

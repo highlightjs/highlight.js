@@ -95,3 +95,13 @@
 <span class="hljs-selector-class">.w-1\/2</span> {}
 <span class="hljs-selector-class">.foo\3A bar</span> {}
 <span class="hljs-selector-id">#main\@md</span> {}
+
+<span class="hljs-comment">/* digits after a dot are a number, unless a name goes on after them */</span>
+<span class="hljs-selector-class">.5column</span><span class="hljs-selector-pseudo">:hover</span> {}
+<span class="hljs-keyword">@keyframes</span> pulse {
+  <span class="hljs-number">.5%</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">.5</span>; }
+}
+<span class="hljs-number">.5em</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">.5em</span>;
+  <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">.5fr</span> <span class="hljs-number">1fr</span>;
+}
