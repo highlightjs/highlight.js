@@ -4,3 +4,5 @@ it&#x27;s |id}</span> ^ <span class="hljs-string">&quot;c&quot;</span>
 <span class="hljs-keyword">let</span> c = <span class="hljs-string">{%sql|it&#x27;s|}</span> <span class="hljs-keyword">and</span> d = <span class="hljs-string">{%%a.b id|&quot;|id}</span>
 <span class="hljs-keyword">let</span> e = { r <span class="hljs-keyword">with</span> x = <span class="hljs-number">1</span> }
 <span class="hljs-keyword">let</span> f = [| <span class="hljs-number">1</span>; <span class="hljs-number">2</span> |]
+<span class="hljs-keyword">let</span> d1 = <span class="hljs-string">{a1|digit id|a1}</span>
+<span class="hljs-keyword">let</span> d2 = <span class="hljs-string">{foo&#x27;|text|foo&#x27;}</span>

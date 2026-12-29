@@ -11,7 +11,7 @@ export default function(hljs) {
   // {|...|}, {id|...|id} and the extension form {%ext id|...|id}
   const QUOTED_STRING = {
     scope: 'string',
-    match: /\{(?:%%?[\w.]+(?:\s+|(?=\|)))?([a-z_]*)\|[\s\S]*?\|\1\}/
+    match: /\{(?:%%?[\w.]+(?:\s+|(?=\|)))?([a-z_][\w']*)?\|[\s\S]*?\|\1\}/
   };
   // Comment delimiters don't count in the strings and characters of a comment.
   const COMMENT = hljs.COMMENT(
