@@ -190,7 +190,7 @@ identifiers lowercase-only; lookups (`getLanguage()`, `loadLanguage()`,
 grammar `subLanguage:` references) remain case-insensitive, so only the write
 side is strict. Do not add compatibility normalization for mixed-case
 registrations: canonicalize at the call site. Details and migration notes
-live in VERSION_12_UPGRADE.md under API changes (#4827).
+live in VERSION_12_BREAKING_CHANGES.md under API changes (#4827).
 
 ## Running tests
 

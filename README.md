@@ -60,7 +60,7 @@ detection.
 
 #### Upgrading to Version 12
 
-As always, major releases do contain breaking changes which may require action from users.  Please read [VERSION_12_UPGRADE.md](https://github.com/highlightjs/highlight.js/blob/main/VERSION_12_UPGRADE.md) for a detailed summary of breaking changes and any actions you may need to take.
+As always, major releases do contain breaking changes which may require action from users.  Please read [VERSION_12_UPGRADE.md](https://github.com/highlightjs/highlight.js/blob/main/VERSION_12_UPGRADE.md) for the actions you may need to take, and [VERSION_12_BREAKING_CHANGES.md](https://github.com/highlightjs/highlight.js/blob/main/VERSION_12_BREAKING_CHANGES.md) for the complete list.
 
 
 #### Support for older versions <!-- omit in toc -->
