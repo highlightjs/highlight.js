@@ -1,8 +1,8 @@
-<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> <span class="hljs-function">(<span class="hljs-params">a, b</span>) <span class="hljs-keyword">in</span> <span class="hljs-title">GetItems</span>())</span> { }
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> (a, b) <span class="hljs-function"><span class="hljs-keyword">in</span> <span class="hljs-title">GetItems</span>())</span> { }
 
 <span class="hljs-keyword">switch</span> (pair)
 {
-    <span class="hljs-keyword">case</span> <span class="hljs-function">(<span class="hljs-params"><span class="hljs-built_in">int</span> a, <span class="hljs-built_in">int</span> b</span>) <span class="hljs-keyword">when</span> <span class="hljs-title">IsValid</span>(<span class="hljs-params">a</span>):
+    <span class="hljs-keyword">case</span> (<span class="hljs-built_in">int</span> a, <span class="hljs-built_in">int</span> b) <span class="hljs-function"><span class="hljs-keyword">when</span> <span class="hljs-title">IsValid</span>(<span class="hljs-params">a</span>):
         <span class="hljs-keyword">break</span></span>;
 }
 

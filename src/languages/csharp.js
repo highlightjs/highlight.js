@@ -413,7 +413,7 @@ export default function(hljs) {
         // Up to 10 words (modifiers and the return type) in front of the name,
         // so a long run of words is not rescanned from every position of it.
         // The match starts at a word or at the `(` of a tuple return type.
-        begin: '(?:\\b|(?=\\())(' + TYPE_RE + '\\s+){1,10}' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
+        begin: '(?:\\b(?:' + hljs.IDENT_RE + '\\s+){0,9}|(?=\\())' + TYPE_RE + '\\s+' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
         returnBegin: true,
         end: /\s*[{;=]/,
         excludeEnd: true,
