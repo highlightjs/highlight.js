@@ -327,8 +327,7 @@ export default function(hljs) {
     hljs.APOS_STRING_MODE,
     hljs.QUOTE_STRING_MODE,
     TEMPLATE_STRING,
-    NUMBER,
-    hljs.REGEXP_MODE
+    NUMBER
   ];
   const PARAMS_CONTAINS = SUBST.contains.concat([
     hljs.C_BLOCK_COMMENT_MODE,
