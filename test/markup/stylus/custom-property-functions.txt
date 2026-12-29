@@ -6,3 +6,5 @@
   )
   bottom 0
   color red
+
+  --noted calc(var(--size) * 2) // trailing note

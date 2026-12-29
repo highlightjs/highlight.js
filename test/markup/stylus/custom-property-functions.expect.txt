@@ -6,3 +6,5 @@
   )
   <span class="hljs-attribute">bottom</span> <span class="hljs-number">0</span>
   <span class="hljs-attribute">color</span> red
+
+  <span class="hljs-attr">--noted</span> <span class="hljs-built_in">calc</span>(<span class="hljs-built_in">var</span>(<span class="hljs-attr">--size</span>) * <span class="hljs-number">2</span>) <span class="hljs-comment">// trailing note</span>

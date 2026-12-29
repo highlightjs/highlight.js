@@ -28,6 +28,7 @@ export default function(hljs) {
     hljs.QUOTE_STRING_MODE,
     modes.CSS_NUMBER_MODE,
     hljs.C_BLOCK_COMMENT_MODE,
+    hljs.C_LINE_COMMENT_MODE,
     modes.IMPORTANT,
     modes.URL_FUNCTION,
     modes.FUNCTION_DISPATCH,
