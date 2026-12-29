@@ -13,7 +13,6 @@ export default function(hljs) {
       {
         className: 'attribute',
         match: '^dn(?=:)',
-        relevance: 10
       },
       {
         className: 'attribute',

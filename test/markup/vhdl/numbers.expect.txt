@@ -1,0 +1,6 @@
+x &lt;= <span class="hljs-number">16#FF#</span>;
+y &lt;= <span class="hljs-number">1_000</span>;
+z &lt;= <span class="hljs-number">1e-5</span>;
+w &lt;= <span class="hljs-number">42</span>;
+v &lt;= <span class="hljs-number">16#1F#E2</span>;
+u &lt;= <span class="hljs-number">1.5</span>;

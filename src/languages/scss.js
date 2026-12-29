@@ -18,8 +18,7 @@ export default function(hljs) {
   const IDENT_RE = '[a-zA-Z-][a-zA-Z0-9_-]*';
   const VARIABLE = {
     className: 'variable',
-    begin: '(\\$' + IDENT_RE + ')\\b',
-    relevance: 0
+    begin: '(\\$' + IDENT_RE + ')\\b'
   };
 
   return {
@@ -36,19 +35,15 @@ export default function(hljs) {
       {
         className: 'selector-id',
         begin: '#' + css.SELECTOR_IDENT_RE('[A-Za-z0-9_-]', '[A-Za-z0-9_-]'),
-        relevance: 0
       },
       {
         className: 'selector-class',
         begin: '\\.' + css.SELECTOR_IDENT_RE('[A-Za-z0-9_-]', '[A-Za-z0-9_-]'),
-        relevance: 0
       },
       modes.ATTRIBUTE_SELECTOR_MODE,
       {
         className: 'selector-tag',
-        begin: '\\b(' + css.TAGS.join('|') + ')\\b',
-        // was there, before, but why?
-        relevance: 0
+        begin: '\\b(' + css.TAGS.join('|') + ')\\b'
       },
       modes.KEYFRAME_POSITION,
       {
@@ -77,7 +72,6 @@ export default function(hljs) {
           { begin: /:/ }
         ],
         end: /[;}{]/,
-        relevance: 0,
         contains: [
           modes.BLOCK_COMMENT,
           VARIABLE,

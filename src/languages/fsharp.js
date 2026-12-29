@@ -244,7 +244,6 @@ export default function(hljs) {
       // the type name is a normal identifier (we don't use IDENTIFIER_RE because there cannot be another apostrophe here):
       { match: regex.concat(BEGIN_GENERIC_TYPE_SYMBOL_RE, hljs.UNDERSCORE_IDENT_RE) }
     ],
-    relevance: 0
   };
 
   const makeOperatorMode = function({ includeEqual }) {
@@ -277,7 +276,6 @@ export default function(hljs) {
         /:=/, // Reference cell assignment
         /::?/, // : or ::
         /\$/), // A single $ can be used as an operator
-      relevance: 0
     };
   }
 
@@ -311,7 +309,6 @@ export default function(hljs) {
         regex.either(
           /\n/,
           /=/)),
-      relevance: 0,
       // we need the known types, and we need the type constraint keywords and literals. e.g.: when 'a : null
       keywords: hljs.inherit(ALL_KEYWORDS, { type: KNOWN_TYPES }),
       contains: [
@@ -409,7 +406,6 @@ export default function(hljs) {
     scope: 'string',
     begin: /"""/,
     end: /"""/,
-    relevance: 2
   };
   const SUBST = {
     scope: 'subst',
@@ -466,7 +462,6 @@ export default function(hljs) {
       },
       SUBST
     ],
-    relevance: 2
   };
   // '.'
   const CHAR_LITERAL = {
@@ -519,7 +514,7 @@ export default function(hljs) {
     ],
     keywords: ALL_KEYWORDS,
     illegal: /\/\*/,
-    classNameAliases: {
+    scopeAliases: {
       'computation-expression': 'keyword'
     },
     contains: [
@@ -534,7 +529,6 @@ export default function(hljs) {
         scope: 'meta.annotation',
         begin: /\[</,
         end: />\]/,
-        relevance: 2,
         contains: [
           QUOTED_IDENTIFIER,
           // can contain any constant value

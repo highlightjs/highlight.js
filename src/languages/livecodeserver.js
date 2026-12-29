@@ -14,7 +14,6 @@ export default function(hljs) {
       { begin: '\\b([gtps][A-Z]{1}[a-zA-Z0-9]*)(\\[.+\\])?(?:\\s*?)' },
       { begin: '\\$_[A-Z]+' }
     ],
-    relevance: 0
   };
   const COMMENT_MODES = [
     hljs.C_BLOCK_COMMENT_MODE,
@@ -22,11 +21,17 @@ export default function(hljs) {
     hljs.COMMENT('--', '$'),
     hljs.COMMENT('[^:]//', '$')
   ];
-  const TITLE1 = hljs.inherit(hljs.TITLE_MODE, { variants: [
-    { begin: '\\b_*rig[A-Z][A-Za-z0-9_\\-]*' },
-    { begin: '\\b_[a-z0-9\\-]+' }
-  ] });
-  const TITLE2 = hljs.inherit(hljs.TITLE_MODE, { begin: '\\b([A-Za-z0-9_\\-]+)\\b' });
+  const TITLE1 = hljs.inherit(hljs.TITLE_MODE, { 
+    scope: "title.function",
+    variants: [
+      { begin: '\\b_*rig[A-Z][A-Za-z0-9_\\-]*' },
+      { begin: '\\b_[a-z0-9\\-]+' }
+    ]
+   });
+  const TITLE2 = hljs.inherit(hljs.TITLE_MODE, { 
+    scope: "title.function",
+    begin: '\\b([A-Za-z0-9_\\-]+)\\b' 
+  });
   return {
     name: 'LiveCode',
     case_insensitive: false,
@@ -109,10 +114,9 @@ export default function(hljs) {
       VARIABLE,
       {
         className: 'keyword',
-        begin: '\\bend\\sif\\b'
+        match: '\\bend\\sif\\b'
       },
       {
-        className: 'function',
         beginKeywords: 'function',
         end: '$',
         contains: [
@@ -126,7 +130,6 @@ export default function(hljs) {
         ]
       },
       {
-        className: 'function',
         begin: '\\bend\\s+',
         end: '$',
         keywords: 'end',
@@ -134,7 +137,6 @@ export default function(hljs) {
           TITLE2,
           TITLE1
         ],
-        relevance: 0
       },
       {
         beginKeywords: 'command on',
@@ -154,7 +156,6 @@ export default function(hljs) {
         variants: [
           {
             begin: '<\\?(rev|lc|livecode)',
-            relevance: 10
           },
           { begin: '<\\?' },
           { begin: '\\?>' }
@@ -164,8 +165,9 @@ export default function(hljs) {
       hljs.QUOTE_STRING_MODE,
       hljs.BINARY_NUMBER_MODE,
       hljs.C_NUMBER_MODE,
-      TITLE1
-    ].concat(COMMENT_MODES),
+      TITLE1,
+      ...COMMENT_MODES
+    ],
     illegal: ';$|^\\[|^=|&|\\{'
   };
 }

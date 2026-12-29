@@ -244,10 +244,7 @@ export default function(hljs) {
         begin: /@(?:(?:-(?:o|moz|ms|webkit)-)?keyframes\b|layer(?=[\s;{]|\/\*|$))/,
         starts: {
           end: /[{;\n]/,
-          // the name alone is not a useful signal -- keep the prelude at
-          // relevance 0 so the at-rule scores once (the keyword), matching the
-          // other at-rules and not skewing auto-detection
-          relevance: 0,
+          // The name alone is not a useful signal; keep the prelude unscoped.
           contains: [
             hljs.C_LINE_COMMENT_MODE,
             hljs.C_BLOCK_COMMENT_MODE,
@@ -271,7 +268,7 @@ export default function(hljs) {
       },
 
       // In braced descriptor blocks a semicolon terminates a declaration.
-      // Outside them it remains illegal for Stylus auto-detection.
+      // Outside them it remains invalid Stylus syntax.
       {
         begin: either(
           concat(/@view-transition/, block),
