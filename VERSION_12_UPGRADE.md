@@ -95,7 +95,7 @@ The `.js` suffix is optional (`highlight.js/languages/javascript` maps to the sa
 
 #### The default import registers no languages
 
-In v11 `import hljs from 'highlight.js'` registered every language, and `highlight.js/lib/common` registered the common set. In v12 the package entry point is the core only. There is no `common` entry; the full set is available as an explicit `highlight.js/all` import (which pre-registers every built-in grammar), and individual grammars load on demand. Note that `highlight.js/all` is an npm/ESM entry: there is no all-languages single-file build for the CDN. CDN users should load just the grammars they need or use async loading (`loadLanguage` / `highlightElement`).
+In v11 `import hljs from 'highlight.js'` registered every language, and `highlight.js/lib/common` registered the common set. In v12 the package entry point is the core only. There is no `common` entry; the full set is available as an explicit `highlight.js/all` import (which pre-registers every built-in grammar), and individual grammars load on demand. The CDN build ships only the core and individual grammar files — there is no all-languages single-file build for the CDN. CDN users should load just the grammars they need or use async loading (`loadLanguage` / `highlightElement`).
 
 DOM highlighting loads missing grammars for you (see [Grammars load on demand](#grammars-load-on-demand)). `highlight()` stays synchronous and does **not** load anything. Register or load a grammar before you call it.
 

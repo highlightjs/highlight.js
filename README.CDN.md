@@ -9,8 +9,10 @@ This may be what you want if you'd like to install the pre-built distributable h
 To access these files via CDN:<br>
 https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/
 
-**If you just want a single module with every built-in grammar pre-registered:**
-<https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/all.min.js>
+**The CDN build ships only the core and individual grammar files** — there is
+no all-languages single-file build. Load just the grammars you need
+(`build/languages/<name>.min.js`) or use async loading
+(`loadLanguage` / `highlightElement`).
 
 ---
 
