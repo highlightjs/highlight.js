@@ -491,11 +491,11 @@ import onec from 'highlight.js/lib/languages/1c';
 
 After (v12):
 
-Both repositories ship an ES module build in `dist/` (`flix.es.min.js`, `1c-enterprise.es.min.js`).
+Both repositories ship an ES module build in `dist/` (`flix.es.min.js`, `1c-enterprise.min.js`).
 
 ```js
 import flix from './vendor/flix.es.min.js';
-import onec from './vendor/1c-enterprise.es.min.js';
+import onec from './vendor/1c-enterprise.min.js';
 hljs.registerLanguage('flix', flix);
 hljs.registerLanguage('1c', onec);
 // or, for an ES module with a default export:
@@ -760,27 +760,22 @@ await hljs.highlightElement(el);        // Promise<void>
 
 #### Third-party grammar builds
 
-Core is ESM only, but third-party grammars should keep shipping a classic build for now so that v11 users can add them with a script tag. The [grammar template](https://github.com/highlightjs/highlightjs-grammar-template) builds all of these from one source file with Rollup:
+ES modules are the canonical build for third-party grammars. Ship at least `dist/<name>.js` and `dist/<name>.min.js`, each with the grammar as its default export. Supporting v11 as well is your choice.
 
-- `dist/<name>.js`: classic script that registers itself on the global `hljs` (v11 script tags).
-- `dist/<name>.es.js`: ES module with a default export (v12, and v11 module users).
-- `dist/<name>.cjs`: CommonJS (v11 on Node).
+The [grammar template](https://github.com/highlightjs/highlightjs-grammar-template) builds these from one source file with Rollup, plus two optional CJS files for v11:
 
-```js
-// rollup.config.mjs, the classic output
-{
-  file: 'dist/example.js',
-  format: 'iife',
-  name: 'hljsExample',
-  footer: 'hljs.registerLanguage("example", hljsExample);'
-}
-```
+| File | Format | Required |
+|---|---|---|
+| `dist/<name>.js`, `dist/<name>.min.js` | ES module | yes |
+| `dist/<name>.cjs`, `dist/<name>.min.cjs` | CJS, registers itself on the global `hljs` | no, v11 only |
 
 On v12, use the ES module:
 
 ```js
-hljs.registerAliases([], { languageName: 'example', url: '/vendor/example.es.js' });
+hljs.registerAliases([], { languageName: 'example', url: '/vendor/example.min.js' });
 ```
+
+If you publish releases, bump the major version when you move to this layout. See the [language contribution guide](https://highlightjs.readthedocs.io/en/latest/language-contribution.html) for details.
 
 A grammar that only ships a classic build still works on v12 if the global exists before the script runs. `highlightAll()` must wait for it:
 
@@ -789,7 +784,7 @@ A grammar that only ships a classic build still works on v12 if the global exist
 import hljs from '/assets/highlight.min.js';
 window.hljs = hljs;
 const script = document.createElement('script');
-script.src = '/vendor/example.min.js';
+script.src = '/vendor/classic-grammar.min.js';
 script.onload = () => hljs.highlightAll();
 document.head.append(script);
 </script>
