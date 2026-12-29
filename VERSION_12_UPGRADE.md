@@ -114,6 +114,18 @@ await hljs.loadLanguage('python');
 hljs.highlight(code, { language: 'python' });
 ```
 
+#### Canonical package entries
+
+The npm export map is deliberately small. These are the supported specifiers:
+
+- `highlight.js`: the core only. Default-exported `hljs` instance plus the named `hljs` and `HighlightJS` exports.
+- `highlight.js/all`, also spelled `highlight.js/all.js`: the eager bundle that pre-registers every built-in grammar.
+- `highlight.js/languages/<id>`, with the `.js` suffix optional: one grammar, lazily loadable.
+- `highlight.js/languages.json`: the grammar manifest.
+- `highlight.js/themes/*` and `highlight.js/types/*`: theme CSS and declaration files.
+
+One spelling pair was dropped during v12 development: there is no `highlight.js/highlight.js` filename-twin of the core entry. It resolved at runtime but had no matching type declaration, so TypeScript rejected it while Node accepted it (#4750). The bare specifier already covers the same module. The `all` spelling pair is kept because both forms are declared and mirror real file-path usage. A guard test (`test/api/exportsManifest.mjs`) snapshots the export-map key set so undeclared entries cannot creep back in silently.
+
 #### CDN and browser builds
 
 The ESM build (`tools/build_esm.js`) uses the same tree for npm and `@highlightjs/cdn-assets`: `highlight.js` / `highlight.min.js` (ESM core), `languages/<id>.js` / `languages/<id>.min.js`, and `themes/`. There is no separate `es/` directory. The CDN package has no export map, so load files by URL.
