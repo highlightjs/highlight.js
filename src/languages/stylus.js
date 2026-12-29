@@ -187,12 +187,12 @@ export default function(hljs) {
         // The first query may start on the next line; only scope the keyword.
         begin: [
           /@media\b/,
-          /(?:[ \t]*\r?\n)?/
+          /(?:[ \t]*\n)?/
         ],
         beginScope: { 1: 'keyword' },
         starts: {
           // An indented body need not have an opening brace.
-          end: /[{;}\r\n]/,
+          end: /[{;}\n]/,
           keywords: {
             $pattern: /[a-z-]+/,
             keyword: AT_MODIFIERS,
@@ -201,13 +201,13 @@ export default function(hljs) {
           contains: [
             // Stylus joins a query across these line breaks before parsing.
             {
-              match: /[,(:\\][ \t]*\r?\n|\r?\n(?=[ \t]*[,)])/,
+              match: /[,(:\\][ \t]*\n|\n(?=[ \t]*[,)])/,
               skip: true
             },
             {
               // Comments may follow a continuation marker before the newline.
               begin: /[,(:](?=[ \t]*\/[*/])/,
-              end: /\r?\n|(?=[^ \t])/,
+              end: /\n|(?=[^ \t])/,
               contains: [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
             },
             hljs.C_BLOCK_COMMENT_MODE,
