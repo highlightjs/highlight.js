@@ -19,13 +19,13 @@ Original style from softwaremaniacs.org (c) Ivan Sagalaev <Maniac@SoftwareManiac
 .hljs-attribute,
 .hljs-link {
   color: #888;
-}
-
-.hljs-comment,
-.hljs-quote,
+}.hljs-quote,
 .hljs-meta,
 .hljs-deletion {
   color: #ccc;
+}
+.hljs-comment {
+  color: #8e8e8e;
 }
 
 .hljs-keyword,

@@ -23,16 +23,13 @@ export default function(hljs) {
   // `&` and `*` are only node properties where a node can start: at the
   // start of a line, after `- `, `? ` or `: `, after a flow indicator, or
   // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
-  // (A callback because grammars may not use look-behind; Safari.)
-  const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
-  // The text before a match on its own line.
+  // A node property can start after indentation, a block indicator, a flow
+  // indicator, or a tag. Lookbehind keeps the guard in the regex engine.
+  const NODE_START_LOOKBEHIND = /(?<=^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|[ \t])!\S*[ \t]+)/;
+  // The text before a match on its own line, retained for block scalar guards.
   const lineBefore = (match) => {
-    // Slice first so finding the line break itself is also bounded.
     const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
     return lookback.slice(lookback.lastIndexOf('\n') + 1);
-  };
-  const onlyAtNodeStart = (match, response) => {
-    if (!NODE_START_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
   };
 
   // A block scalar header `|` or `>` starts a block node: at the start of a
@@ -53,7 +50,6 @@ export default function(hljs) {
   // Bounded window probe: T key characters immediately before the match.
   // The window is raw text, so leading indentation counts toward the budget
   // too - a conservative bias of at most an indent's width near the limit.
-  // (A callback because grammars may not use look-behind; Safari.)
   const KEY_RUN_CHAR_CLASS = '[\\w*@ :()\\./-]';
   const runProbes = new Map(); // T -> RegExp; <= 1024 immutable entries, safe to share
   const withinImplicitKeyLimit = (match, response) => {
@@ -109,21 +105,18 @@ export default function(hljs) {
 
   const SINGLE_QUOTE_STRING = {
     className: 'string',
-    relevance: 0,
     begin: /'/,
     end: /'/,
     contains: [
       {
         match: /''/,
         scope: 'char.escape',
-        relevance: 0
       }
     ]
   };
 
   const STRING = {
     className: 'string',
-    relevance: 0,
     variants: [
       {
         begin: /"/,
@@ -146,7 +139,6 @@ export default function(hljs) {
       contains: [
         {
           begin: /''/,
-          relevance: 0
         }
       ]
     },
@@ -171,21 +163,18 @@ export default function(hljs) {
     endsWithParent: true,
     excludeEnd: true,
     keywords: LITERALS,
-    relevance: 0
   };
   const OBJECT = {
     begin: /\{/,
     end: /\}/,
     contains: [ VALUE_CONTAINER ],
     illegal: '\\n',
-    relevance: 0
   };
   const ARRAY = {
     begin: '\\[',
     end: '\\]',
     contains: [ VALUE_CONTAINER ],
     illegal: '\\n',
-    relevance: 0
   };
 
   const MODES = [
@@ -193,7 +182,6 @@ export default function(hljs) {
     {
       className: 'meta',
       begin: '^---\\s*$',
-      relevance: 10
     },
     { // multi line string
       // WHY: blank-line pieces stay non-capturing so \2 is the indent
@@ -220,7 +208,6 @@ export default function(hljs) {
       subLanguage: 'ruby',
       excludeBegin: true,
       excludeEnd: true,
-      relevance: 0
     },
     { // named tags
       className: 'type',
@@ -241,19 +228,15 @@ export default function(hljs) {
     },
     { // anchor &ref
       scope: 'meta',
-      match: regex.concat('&', ANCHOR_NAME_RE),
-      'on:begin': onlyAtNodeStart
+      match: regex.concat(NODE_START_LOOKBEHIND, '&', ANCHOR_NAME_RE)
     },
     { // alias *ref
       scope: 'meta',
-      match: regex.concat(/\*/, ANCHOR_NAME_RE),
-      'on:begin': onlyAtNodeStart
+      match: regex.concat(NODE_START_LOOKBEHIND, /\*/, ANCHOR_NAME_RE)
     },
     { // array listing
       className: 'bullet',
-      // TODO: remove |$ hack when we have proper look-ahead support
       begin: '-(?=[ ]|$)',
-      relevance: 0
     },
     hljs.HASH_COMMENT_MODE,
     {
@@ -266,7 +249,6 @@ export default function(hljs) {
     {
       className: 'number',
       begin: hljs.C_NUMBER_RE + '\\b',
-      relevance: 0
     },
     OBJECT,
     ARRAY,
@@ -275,7 +257,7 @@ export default function(hljs) {
   ];
 
   const VALUE_MODES = [ ...MODES ];
-  VALUE_MODES.pop();
+  VALUE_MODES.pop(); // STRING
   VALUE_MODES.push(CONTAINER_STRING);
   VALUE_CONTAINER.contains = VALUE_MODES;
 

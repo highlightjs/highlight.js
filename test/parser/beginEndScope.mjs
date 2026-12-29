@@ -1,6 +1,6 @@
 'use strict';
 
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 hljs.debugMode();
 
 export default function() {

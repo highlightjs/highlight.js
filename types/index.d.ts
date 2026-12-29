@@ -10,48 +10,57 @@ declare module 'highlight.js/private' {
     type EnhancedMatch = RegExpMatchArray & {rule: CompiledMode, type: MatchType}
     type AnnotatedError = Error & {mode?: Mode | Language, languageName?: string, badRule?: Mode}
 
-    type KeywordData = [string, number];
-    type KeywordDict = Record<string, KeywordData>
+    // Compiled keywords: each keyword maps to its scope name. The legacy
+    // `keyword|N` relevance weights are split off by compile_keywords; v12
+    // has no relevance, so no numeric component remains.
+    type KeywordDict = Record<string, string>
 }
+
 declare module 'highlight.js' {
 
     import { KeywordDict } from "highlight.js/private";
 
     export type HLJSApi = PublicApi & ModesAPI
 
-    export interface VuePlugin {
-        install: (vue: any) => void
-    }
-
     // perhaps make this an interface?
     type RegexEitherOptions = {
         capture?: boolean
     }
 
+    export interface LoadLanguageOptions {
+        grammarPath?: string
+    }
+
+    export interface RegisterAliasesOptions {
+        languageName: string
+        /** Full module URL for dynamic import (skips grammarPath). */
+        url?: string
+    }
+
     interface PublicApi {
         highlight(code: string, options: HighlightOptions): HighlightResult
-        /** @deprecated use `highlight(code, {language: ..., ignoreIllegals: ...})` */
-        highlight(languageName: string, code: string, ignoreIllegals?: boolean): HighlightResult
-        highlightAuto: (code: string, languageSubset?: string[]) => AutoHighlightResult
-        highlightBlock: (element: HTMLElement) => void
-        highlightElement: (element: HTMLElement) => void
+        /** v12: may load grammar then paint; rejects on load failure. */
+        highlightElement: (element: HTMLElement) => Promise<void>
         configure: (options: Partial<HLJSOptions>) => void
-        initHighlighting: () => void
-        initHighlightingOnLoad: () => void
-        highlightAll: (options?: HighlightAllOptions) => void
+        /** v12: may load grammars then paint; rejects if any block fails. */
+        highlightAll: (options?: HighlightAllOptions) => Promise<void>
         registerLanguage: (languageName: string, language: LanguageFn) => void
         unregisterLanguage: (languageName: string) => void
         listLanguages: () => string[]
-        registerAliases: (aliasList: string | string[], { languageName } : {languageName: string}) => void
+        /**
+         * Register aliases for getLanguage and the dynamic loader.
+         */
+        registerAliases: (aliasList: string | string[], options: RegisterAliasesOptions) => void
         getLanguage: (languageName: string) => Language | undefined
-        autoDetection: (languageName: string) => boolean
+        /** Dynamically import and register a grammar (deduped). */
+        loadLanguage: (nameOrAlias: string, options?: LoadLanguageOptions) => Promise<Language | undefined>
+        loadLanguages: (namesOrAliases: string[], options?: LoadLanguageOptions) => Promise<Array<Language | undefined>>
         inherit: <T>(original: T, ...args: Record<string, any>[]) => T
         addPlugin: (plugin: HLJSPlugin) => void
         removePlugin: (plugin: HLJSPlugin) => void
         debugMode: () => void
         safeMode: () => void
         versionString: string
-        vuePlugin: () => VuePlugin
         regex: {
             concat: (...args: (RegExp | string)[]) => string,
             lookahead: (re: RegExp | string) => string,
@@ -60,7 +69,6 @@ declare module 'highlight.js' {
             optional: (re: RegExp | string) => string,
             anyNumberOfTimes: (re: RegExp | string) => string
         }
-        newInstance: () => HLJSApi
     }
 
     interface ModesAPI {
@@ -96,19 +104,15 @@ declare module 'highlight.js' {
 
     export interface HighlightResult {
         code?: string
-        relevance : number
         value : string
         language? : string
         illegal : boolean
         errorRaised? : Error
-        // * for auto-highlight
-        secondBest? : Omit<HighlightResult, 'second_best'>
         // private
         _illegalBy? : illegalData
         _emitter : Emitter
         _top? : Language | CompiledMode | CompiledMode[]
     }
-    export interface AutoHighlightResult extends HighlightResult {}
 
     export interface illegalData {
         message: string
@@ -129,9 +133,6 @@ declare module 'highlight.js' {
         'before:highlight'?: (context: BeforeHighlightContext) => void,
         'after:highlightElement'?: (data: { el: Element, result: HighlightResult, text: string}) => void,
         'before:highlightElement'?: (data: { el: Element, language: string}) => void,
-        // TODO: Old API, remove with v12
-        'after:highlightBlock'?: (data: { block: Element, result: HighlightResult, text: string}) => void,
-        'before:highlightBlock'?: (data: { block: Element, language: string}) => void,
     }
 
     interface EmitterConstructor {
@@ -144,7 +145,6 @@ declare module 'highlight.js' {
 
     export interface HighlightOptions {
         language: string
-        ignoreIllegals?: boolean
     }
 
     export interface HLJSOptions {
@@ -152,10 +152,12 @@ declare module 'highlight.js' {
         languageDetectRe: RegExp
         classPrefix: string
         cssSelector: string
-        languages?: string[]
+        /**
+         * Prefix for dynamic grammar modules (`prefix + id + ".js"`).
+         * When null/omitted, defaults to `./languages/` beside the core module.
+         */
+        grammarPath?: string | null
         __emitter: EmitterConstructor
-        ignoreUnescapedHTML?: boolean
-        throwUnescapedHTML?: boolean
     }
 
     export interface CallbackResponse {
@@ -173,7 +175,6 @@ declare module 'highlight.js' {
         unicodeRegex?: boolean
         rawDefinition?: () => Language
         aliases?: string[]
-        disableAutodetect?: boolean
         contains: (Mode)[]
         case_insensitive?: boolean
         keywords?: string | string[] | Record<string, string | string[] | RegExp>
@@ -181,7 +182,6 @@ declare module 'highlight.js' {
         exports?: any,
         scopeAliases?: Record<string, string>
         compilerExtensions?: CompilerExt[]
-        supersetOf?: string
     }
 
     // technically private, but exported for convenience as this has
@@ -195,7 +195,7 @@ declare module 'highlight.js' {
         __addSublanguage(emitter: Emitter, subLanguageName: string): void
     }
 
-    export type HighlightedHTMLElement = HTMLElement & {result?: object, secondBest?: object, parentNode: HTMLElement}
+    export type HighlightedHTMLElement = HTMLElement & {result?: object, parentNode: HTMLElement}
 
     /* modes */
 
@@ -257,7 +257,6 @@ declare module 'highlight.js' {
         lexemes?: string | RegExp
         keywords?: string | string[] | Record<string, string | string[] | RegExp>
         beginKeywords?: string
-        relevance?: number
         illegal?: string | RegExp | Array<string | RegExp>
         variants?: Mode[]
         cachedVariants?: Mode[]
@@ -267,13 +266,61 @@ declare module 'highlight.js' {
         label?: string
     }
 
-    const hljs : HLJSApi;
-    export default hljs;
+    /** Factory / constructable highlighter (v12 ESM core export). */
+    export interface HighlightJSConstructor {
+        new (): HLJSApi
+        (): HLJSApi
+    }
 
+    export const HighlightJS: HighlightJSConstructor;
+
+    /** Default ready-to-use instance (same as default export). */
+    export const hljs: HLJSApi;
+
+    const _default: HLJSApi;
+    export default _default;
 }
 
+// v12 package layout: highlight.js/languages/<id>.js
+declare module 'highlight.js/languages/*' {
+    import { LanguageFn } from "highlight.js";
+    const defineLanguage: LanguageFn;
+    export default defineLanguage;
+}
+
+// Explicit .js suffix (Node16/NodeNext moduleResolution)
+declare module 'highlight.js/languages/*.js' {
+    import { LanguageFn } from "highlight.js";
+    const defineLanguage: LanguageFn;
+    export default defineLanguage;
+}
+
+// v12 eager-all entry: same shared core instance, every built-in grammar
+// pre-registered synchronously at module evaluation.
+declare module 'highlight.js/all' {
+    import { HLJSApi } from "highlight.js";
+    const hljs: HLJSApi;
+    export default hljs;
+    export { hljs };
+}
+
+// Legacy deep paths (v11 / transitional node build)
 declare module 'highlight.js/lib/languages/*' {
     import { LanguageFn } from "highlight.js";
     const defineLanguage: LanguageFn;
     export default defineLanguage;
+}
+
+declare module 'highlight.js/lib/core' {
+    import { HighlightJSConstructor, HLJSApi } from "highlight.js";
+    export const HighlightJS: HighlightJSConstructor;
+    const hljs: HLJSApi;
+    export default hljs;
+}
+
+declare module 'highlight.js/lib/core.js' {
+    import { HighlightJSConstructor, HLJSApi } from "highlight.js";
+    export const HighlightJS: HighlightJSConstructor;
+    const hljs: HLJSApi;
+    export default hljs;
 }

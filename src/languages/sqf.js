@@ -48,7 +48,7 @@ export default function(hljs) {
   // in SQF, a function should fit myTag_fnc_myFunction pattern
   // https://community.bistudio.com/wiki/Functions_Library_(Arma_3)#Adding_a_Function
   const FUNCTION = {
-    className: 'title',
+    className: 'title.function',
     begin: /[a-zA-Z][a-zA-Z_0-9]*_fnc_[a-zA-Z_0-9]+/
   };
 
@@ -63,7 +63,6 @@ export default function(hljs) {
         contains: [
           {
             begin: '""',
-            relevance: 0
           }
         ]
       },
@@ -73,7 +72,6 @@ export default function(hljs) {
         contains: [
           {
             begin: '\'\'',
-            relevance: 0
           }
         ]
       }
@@ -2779,7 +2777,6 @@ export default function(hljs) {
     contains: [
       {
         begin: /\\\n/,
-        relevance: 0
       },
       hljs.inherit(STRINGS, { className: 'string' }),
       {

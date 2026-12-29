@@ -14,27 +14,6 @@ class ContentAdder {
   }
 }
 
-class OldPlugin {
-  'before:highlightBlock'({ block, language }) {}
-  'after:highlightBlock'({ block, result, text }) {}
-}
-
-describe('old highlightBlock plugin', function() {
-  it("is upgraded to new API automatically", async function() {
-    // we need a stub testcase juts for buildFakeDOM to work
-    const testCase = newTestCase({ html: "" });
-    await buildFakeDOM.bind(this)(testCase);
-
-    const old = new OldPlugin();
-    should(old["after:highlightElement"]).be.undefined();
-    should(old["before:highlightElement"]).be.undefined();
-    this.hljs.addPlugin(old);
-    should(old["after:highlightElement"]).not.be.undefined();
-    should(old["before:highlightElement"]).not.be.undefined();
-  });
-}
-);
-
 describe('callback system', function() {
   it("supports class based plugins", async function() {
     const testCase = newTestCase({
@@ -45,7 +24,7 @@ describe('callback system', function() {
     await buildFakeDOM.bind(this)(testCase);
 
     this.hljs.addPlugin(new ContentAdder({content:" = 5;"}))
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     const actual = this.block.innerHTML;
     actual.should.equal(testCase.expect);
 
@@ -61,7 +40,7 @@ describe('before:highlightElement', function() {
         called = true;
       }
     });
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     called.should.equal(true);
   })
   it('can modify block content before highlight', async function() {
@@ -78,7 +57,7 @@ describe('before:highlightElement', function() {
       }
     });
 
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     const actual = this.block.innerHTML;
     actual.should.equal(
       `<span class="hljs-keyword">var</span> a;`);
@@ -95,7 +74,7 @@ describe('after:highlightElement', function() {
         called = true;
       }
     });
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     called.should.equal(true);
   })
   it('receives result data', async function() {
@@ -104,11 +83,11 @@ describe('after:highlightElement', function() {
     this.hljs.addPlugin({
       'after:highlightElement': ({el, result}) => {
         result.language.should.equal("javascript")
-        result.relevance.should.above(0)
+        result.value.includes("hljs-keyword").should.equal(true)
       }
     });
 
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
   });
   it('can override language if not originally provided (in class)', async function() {
     var test = newTestCase({
@@ -124,7 +103,7 @@ describe('after:highlightElement', function() {
       }
     });
 
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     should(this.block.className).equal(`hljs language-basic`);
 
   })
@@ -140,13 +119,13 @@ describe('after:highlightElement', function() {
       }
     });
 
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     this.block.outerHTML.should.equal(`<code class="language-javascript hljs" data-highlighted="yes">redacted</code>`);
   })
 })
 
 describe('removePlugin', () => {
-  it("can remove added plugin", async() => {
+  it("can remove added plugin", async function() {
     const testCase = newTestCase({
       code: "This is the original content.",
       language: "javascript"
@@ -161,7 +140,7 @@ describe('removePlugin', () => {
     };
     this.hljs.addPlugin(plugin);
 
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     this.hljs.removePlugin(plugin);
     const actual = this.block.innerHTML;
     actual.should.equal(
@@ -170,7 +149,7 @@ describe('removePlugin', () => {
     this.block.innerHTML = "";
     this.hljs.removePlugin(plugin);
     await buildFakeDOM.bind(this)(testCase);
-    this.hljs.highlightElement(this.block);
+    await this.hljs.highlightElement(this.block);
     const origin = this.block.innerHTML;
     origin.should.equal(`<span class="hljs-title class_">This</span> is the original content.`);
   });

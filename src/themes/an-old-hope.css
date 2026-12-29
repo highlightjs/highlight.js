@@ -13,13 +13,11 @@
 {
   background: #1C1D21;
   color: #c0c5ce;
-}
-
-/* Death Star Comment */
-.hljs-comment,
-.hljs-quote
-{
+}.hljs-quote {
   color: #B6B18B;
+}
+.hljs-comment {
+  color: #bab692;
 }
 
 /* Darth Vader */

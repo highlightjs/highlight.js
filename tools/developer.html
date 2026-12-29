@@ -68,7 +68,7 @@
       <p>
         <button id="update-highlighting">Update highlighting</button>
         <button id="show-structure">Show/hide structure</button>
-        Language: <select class="languages"><option value="">(Auto)</option></select>
+        Language: <select class="languages"></select>
         Theme: <select class="theme">
           <option>1c-light.css</option>
           <option>a11y-dark.css</option>
@@ -338,12 +338,28 @@
     </div>
   </div>
 
-  <!-- <script src="../build/highlight.js"></script> -->
   <script src="vendor/jquery-2.1.1.min.js"></script>
-  <script>
-    import { HighlightJS } from "../build/highlight.js";
+  <script type="module">
+    // v12 ESM core. Grammars load on demand from the sibling languages/
+    // directory (the core's default grammarPath), so this page must be
+    // served over http: npm run build-esm && npm run devtool, then open
+    // http://localhost:8080/tools/developer.html
+    import { HighlightJS } from "../build/esm/highlight.js";
     let hljs = new HighlightJS();
     hljs.debugMode();
+
+    // Catalog shipped beside the build: name / prettyName / categories /
+    // requires. Drives the language dropdown and dependency-aware loading.
+    let manifest;
+    try {
+      manifest = await (await fetch("../build/esm/languages.json")).json();
+    } catch (err) {
+      document.querySelectorAll(".hljs").forEach((el) => {
+        el.textContent = "Language catalog unavailable — run `npm run build-esm`, then serve the repo root with `npm run devtool` and reload. (" + err.message + ")";
+      });
+      throw err;
+    }
+    const langsByName = new Map(manifest.languages.map((entry) => [entry.name, entry]));
 
     function saveSettings() {
       var editor = $("body .editor");
@@ -357,9 +373,12 @@
 
     $(document).ready(function() {
       var select = $('.languages');
-      hljs.listLanguages().forEach(function(l) {
-        select.append('<option>' + l + '</option>');
-      });
+      manifest.languages
+        .slice()
+        .sort((a, b) => (a.prettyName || a.name).localeCompare(b.prettyName || b.name))
+        .forEach(function(entry) {
+          select.append($('<option></option>').attr("value", entry.name).text(entry.prettyName || entry.name));
+        });
 
       $(".theme").change(function(e) {
         var css = e.target.value;
@@ -368,21 +387,38 @@
         localStorage.setItem(key_THEME, css);
       })
 
-      function update() {
+      async function update() {
         var editor = $(this).parents('.editor');
         var language = editor.find('.languages').val();
         var source = editor.find('textarea').val();
         var start_time = +new Date();
-        var result = hljs.getLanguage(language) ? hljs.highlight(source, { language, ignoreIllegals: true}) : hljs.highlightAuto(source);
+        if (!language) {
+          editor.find('.hljs').text('Select a language to highlight.');
+          editor.find('.rendering_stats').text('');
+          editor.find('.rendering_time').text('');
+          editor.find('output').text('');
+          return;
+        }
+        try {
+          // Dynamic loading: fetch the grammar (plus anything it requires)
+          // from the sibling languages/ directory on first use.
+          var entry = langsByName.get(language);
+          var needed = entry && entry.requires ? entry.requires.concat(language) : [language];
+          await hljs.loadLanguages(needed);
+        } catch (err) {
+          editor.find('.hljs').text('Could not load "' + language + '": ' + err.message);
+          editor.find('.rendering_stats').text('');
+          editor.find('.rendering_time').text('');
+          editor.find('output').text('');
+          return;
+        }
+        var result = hljs.highlight(source, { language });
         var rendering_time = +new Date() - start_time;
         editor.find('.hljs').html(result.value);
         $(".hljs span").each((_,el) => {
           $(el).attr("data-klass", el.className.replace("hljs-",""))
         })
-        var rendering_stats = result.language + ': relevance ' + (result.relevance );
-        if (result.secondBest) {
-            rendering_stats += ', ' + result.secondBest.language + ': ' + (result.secondBest.relevance || result.secondBest.r);
-        }
+        var rendering_stats = result.language || language;
         editor.find('.rendering_stats').text(rendering_stats);
         editor.find('.rendering_time').text(rendering_time);
         editor.find('output').text(result.value);

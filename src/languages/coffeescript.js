@@ -59,7 +59,6 @@ export default function(hljs) {
     hljs.BINARY_NUMBER_MODE,
     hljs.inherit(hljs.C_NUMBER_MODE, { starts: {
       end: '(\\s*/)?',
-      relevance: 0
     } }), // a number tries to eat the following slash to prevent treating it as a regexp
     {
       className: 'string',
@@ -105,15 +104,12 @@ export default function(hljs) {
         },
         {
           begin: '//[gim]{0,3}(?=\\W)',
-          relevance: 0
         },
         {
           // regex can't start with space to parse x / 2 / 3 as two divisions
           // regex can't start with *, and it supports an "illegal" in the main mode
           begin: /\/(?![ *]).*?(?![\\]).\/[gim]{0,3}(?=\W)/ }
       ]
-    },
-    { begin: '@' + JS_IDENT_RE // relevance booster
     },
     {
       subLanguage: 'javascript',
@@ -133,7 +129,7 @@ export default function(hljs) {
   ];
   SUBST.contains = EXPRESSIONS;
 
-  const TITLE = hljs.inherit(hljs.TITLE_MODE, { begin: JS_IDENT_RE });
+  const TITLE_FUNCTION = hljs.inherit(hljs.TITLE_MODE, { begin: JS_IDENT_RE, scope: "title.function" });
   const POSSIBLE_PARAMS_RE = '(\\(.*\\)\\s*)?\\B[-=]>';
   const PARAMS = {
     className: 'params',
@@ -185,22 +181,19 @@ export default function(hljs) {
       hljs.COMMENT('###', '###'),
       hljs.HASH_COMMENT_MODE,
       {
-        className: 'function',
         begin: '^\\s*' + JS_IDENT_RE + '\\s*=\\s*' + POSSIBLE_PARAMS_RE,
         end: '[-=]>',
         returnBegin: true,
         contains: [
-          TITLE,
+          TITLE_FUNCTION,
           PARAMS
         ]
       },
       {
         // anonymous function start
         begin: /[:\(,=]\s*/,
-        relevance: 0,
         contains: [
           {
-            className: 'function',
             begin: POSSIBLE_PARAMS_RE,
             end: '[-=]>',
             returnBegin: true,
@@ -214,7 +207,6 @@ export default function(hljs) {
         end: ':',
         returnBegin: true,
         returnEnd: true,
-        relevance: 0
       }
     ]
   };

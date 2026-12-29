@@ -155,9 +155,8 @@ Aurora
 .hljs-quote {
   color: #4C566A;
 }
-
 .hljs-comment {
-  color: #4C566A;
+  color: #b5bcca;
 }
 
 .hljs-doctag {
@@ -248,7 +247,8 @@ Aurora
   color: #EBCB8B;
 }
 
-.language-coq .hljs-built_in {
+.language-coq .hljs-built_in,
+.language-rocq .hljs-built_in {
   color: #88C0D0;
 }
 

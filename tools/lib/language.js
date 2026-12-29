@@ -9,7 +9,6 @@ const REQUIRES_REGEX = /\/\*.*?Requires: (.*?)\r?\n/s;
 const CATEGORY_REGEX = /\/\*.*?Category: (.*?)\r?\n/s;
 const LANGUAGE_REGEX = /\/\*.*?Language: (.*?)\r?\n/s;
 const { rollupCode } = require("./bundling.js");
-const { getThirdPartyPackages } = require("./external_language.js");
 
 class Language {
   constructor(name, path) {
@@ -17,7 +16,7 @@ class Language {
     this.prettyName = name;
     this.requires = [];
     this.categories = [];
-    this.third_party = false;
+    this.loader = undefined;
 
     // compiled code
     this.module = "";
@@ -31,24 +30,6 @@ class Language {
   async compile(options) {
     await compileLanguage(this, options);
     return this;
-  }
-
-  get sample() {
-    if (this._sample) return this._sample;
-
-    this._sample = "";
-    if (fs.existsSync(this.samplePath)) { this._sample = fs.readFileSync(this.samplePath, { encoding: "utf8" }); }
-    return this._sample;
-  }
-
-  get samplePath() {
-    if (this.moduleDir) {
-      // this is the 'extras' case.
-      return `${this.moduleDir}/test/detect/${this.name}/default.txt`;
-    } else {
-      // this is the common/built-in case.
-      return `./test/detect/${this.name}/default.txt`;
-    }
   }
 
   loadMetadata() {
@@ -109,16 +90,6 @@ async function getLanguages() {
   glob.sync("./src/languages/*.js").forEach((file) => {
     languages.push(Language.fromFile(`./${file}`));
   });
-  const extraPackages = await getThirdPartyPackages();
-  for (const ext of extraPackages) {
-    for (const file of ext.files) {
-      const l = Language.fromFile(file);
-      l.loader = ext.loader;
-      l.third_party = true;
-      l.moduleDir = ext.dir;
-      languages.push(l);
-    }
-  }
   return languages;
 }
 

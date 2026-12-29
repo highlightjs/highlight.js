@@ -25,11 +25,11 @@ Author: Pedro Oliveira <kanytu@gmail . com>
 .hljs-template-variable,
 .hljs-link {
   color: #629755;
-}
-
-.hljs-comment,
-.hljs-quote {
+}.hljs-quote {
   color: #808080;
+}
+.hljs-comment {
+  color: #b8b8b8;
 }
 
 .hljs-meta {

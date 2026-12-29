@@ -1,47 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- This file is intended to be built using the instructions here: http://highlightjs.readthedocs.io/en/latest/building-testing.html#building -->
+<!-- v12 ESM-native demo: assembled entirely at runtime by demo.js.
+     No build step renders this file anymore. Requirements: the repo root
+     served over http (npm run devtool) + build/esm present (npm run
+     build-esm). file:// can never work (module + fetch CORS). -->
 <head>
   <meta charset="utf-8">
   <title>highlight.js demo</title>
   <link rel="shortcut icon" type="image/png" href="https://highlightjs.org/static/favicon.png">
   <link rel="stylesheet" href="style.css">
-
-  <link rel="stylesheet" title="Default" href="themes/default.css">
-  <% themes.forEach(({ name, path }) => {%>
-  <link rel="alternate stylesheet" title="<%= name %>" href="<%= path %>" disabled="disabled">
-  <% }); %>
-
-  <script defer src="../highlight<%= minify ? '.min' : '' %>.js"></script>
-  <script defer src="demo.js"></script>
+  <!-- Single theme link; demo.js swaps its href among the compiled
+       themes discovered in build/esm/themes/ (replaces the old stack of
+       disabled alternate stylesheets). -->
+  <link id="theme-css" rel="stylesheet" href="../build/esm/themes/default.css">
+  <script type="module" src="demo.js"></script>
 </head>
 <body>
   <aside>
     <header>
       <h1><a href="https://highlightjs.org">highlight.js</a> demo</h1>
     </header>
+    <p id="bootstrap-error" class="demo-error" hidden></p>
+    <p id="demo-status" class="demo-status" role="status" aria-live="polite">Starting…</p>
     <h2>Language Categories</h2>
-    <ul class="categories">
-      <% categories.forEach(({category, count}, i) => {%>
-      <li><a <%= i ? '' : 'class="current"'%> data-category="<%= category %>" href="#<%= category %>"><%= `${category} (${count})` %></a></li>
-      <% }); %>
-    </ul>
+    <ul class="categories"></ul>
     <h2>Themes</h2>
-    <ul class="themes">
-      <li><a class="current" href="#default">Default</a></li>
-      <% themes.forEach(({name}) => {%>
-      <li><a href="#<%= name %>"><%= name %></a></li>
-      <% }); %>
-    </ul>
+    <ul class="themes"></ul>
   </aside>
 
-  <main>
-    <% languages.forEach(({categories, name, prettyName, sample}) => { %>
-    <div class="<%= categories.includes('common') ? '' : 'hidden ' %><%= categories.join(' ') %>">
-      <h2><%= prettyName %></h2>
-      <pre><code class="language-<%= name %>"><%- sample %></code></pre>
-    </div>
-    <% }); %>
-  </main>
+  <main></main>
 </body>
 </html>

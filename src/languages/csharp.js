@@ -174,7 +174,6 @@ export default function(hljs) {
       { begin: '(-?)\\b0[xX]_*[a-fA-F0-9](_*[a-fA-F0-9])*' + INTEGER_SUFFIX },
       { begin: '(-?)(\\b' + DIGITS + '(\\.(' + DIGITS + ')?)?|\\.' + DIGITS + ')([eE][-+]?' + DIGITS + ')?' + REAL_SUFFIX }
     ],
-    relevance: 0
   };
   const RAW_STRING = {
     scope: 'string',
@@ -266,7 +265,6 @@ export default function(hljs) {
     // prevents expressions like `@class` from incorrect flagging
     // `class` as a keyword
     begin: "@" + hljs.IDENT_RE,
-    relevance: 0
   };
 
   return {
@@ -289,7 +287,6 @@ export default function(hljs) {
               variants: [
                 {
                   begin: '///',
-                  relevance: 0
                 },
                 { begin: '<!--|-->' },
                 {
@@ -313,7 +310,6 @@ export default function(hljs) {
       NUMBERS,
       {
         beginKeywords: 'class interface',
-        relevance: 0,
         end: /[{;=]/,
         illegal: /[^\s:,]/,
         contains: [
@@ -326,7 +322,6 @@ export default function(hljs) {
       },
       {
         beginKeywords: 'namespace',
-        relevance: 0,
         end: /[{;=]/,
         illegal: /[^\s:]/,
         contains: [
@@ -337,7 +332,6 @@ export default function(hljs) {
       },
       {
         beginKeywords: 'record',
-        relevance: 0,
         end: /[{;=]/,
         illegal: /[^\s:]/,
         contains: [
@@ -366,7 +360,6 @@ export default function(hljs) {
         // Expression keywords prevent 'keyword Name(...)' from being
         // recognized as a function definition
         beginKeywords: 'new return throw await else',
-        relevance: 0
       },
       {
         scope: 'function',
@@ -381,7 +374,6 @@ export default function(hljs) {
           // prevents these from being highlighted `title`
           {
             beginKeywords: FUNCTION_MODIFIERS.join(" "),
-            relevance: 0
           },
           {
             begin: hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
@@ -390,7 +382,6 @@ export default function(hljs) {
               hljs.TITLE_MODE,
               GENERIC_MODIFIER
             ],
-            relevance: 0
           },
           { match: /\(\)/ },
           {
@@ -400,7 +391,6 @@ export default function(hljs) {
             excludeBegin: true,
             excludeEnd: true,
             keywords: KEYWORDS,
-            relevance: 0,
             contains: [
               STRING,
               NUMBERS,

@@ -21,11 +21,13 @@
 .hljs {
   color: var(--hljs-mono-1);
   background: var(--hljs-bg)
-}
-.hljs-comment,
-.hljs-quote,
+}.hljs-quote,
 .hljs-code {
   color: var(--hljs-mono-3);
+  font-style: italic
+}
+.hljs-comment {
+  color: #adb2bb;
   font-style: italic
 }
 .hljs-doctag,

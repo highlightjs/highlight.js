@@ -49,7 +49,7 @@ We provide a tool to auto-checking your theme to see that it provides good scope
 
 ::
 
-  ./tools/checkTheme.js src/styles/your_theme.css
+  ./tools/checkTheme.js src/themes/your_theme.css
 
 Follow the simple guidance provided to fix any issues.
 

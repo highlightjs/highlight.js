@@ -14,6 +14,10 @@ as-is from the repository directly without the need for a build step
 
 Typically this "required" baseline CSS is added by `makestuff.js` during build.
 */
+.hljs {
+  font-size: 16px;
+}
+
 pre code.hljs {
   display: block;
   overflow-x: auto;
@@ -43,7 +47,7 @@ code.hljs {
 .hljs-params {}
 
 .hljs-comment {
-  color: #697070;
+  color: #696f6f;
 }
 .hljs-tag,
 .hljs-punctuation {
@@ -94,13 +98,13 @@ code.hljs {
 .hljs-selector-attr,
 .hljs-operator,
 .hljs-selector-pseudo {
-  color: #ab5656;
+  color: #aa5454;
 }
 
 /* Language color: hue: 90; */
 
 .hljs-literal {
-  color: #517943;
+  color: #517944;
 }
 
 .hljs-built_in,
@@ -118,7 +122,7 @@ code.hljs {
 }
 
 .hljs-meta .hljs-string {
-  color: #38a;
+  color: #2d7795;
 }
 
 

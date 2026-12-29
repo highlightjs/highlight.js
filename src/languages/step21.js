@@ -18,13 +18,11 @@ export default function(hljs) {
   };
   const STEP21_START = {
     scope: 'meta.processing',
-    begin: 'ISO-10303-21;',
-    relevance: 10
+    begin: /^ISO-10303-21;/
   };
   const STEP21_CLOSE = {
     scope: 'meta.processing',
-    begin: 'END-ISO-10303-21;',
-    relevance: 10
+    begin: /^END-ISO-10303-21;/
   };
 
   return {

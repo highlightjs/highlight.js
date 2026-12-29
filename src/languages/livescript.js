@@ -89,10 +89,8 @@ export default function(hljs) {
     {
       className: 'number',
       begin: '(\\b0[xX][a-fA-F0-9_]+)|(\\b\\d(\\d|_\\d)*(\\.(\\d(\\d|_\\d)*)?)?(_*[eE]([-+]\\d(_\\d|\\d)*)?)?[_a-z]*)',
-      relevance: 0,
       starts: {
         end: '(\\s*/)?',
-        relevance: 0
       } // a number tries to eat the following slash to prevent treating it as a regexp
     },
     {
@@ -212,7 +210,7 @@ export default function(hljs) {
     contains: EXPRESSIONS.concat([
       hljs.COMMENT('\\/\\*', '\\*\\/'),
       hljs.HASH_COMMENT_MODE,
-      SYMBOLS, // relevance booster
+      SYMBOLS,
       {
         scope: 'function',
         contains: [
@@ -241,7 +239,6 @@ export default function(hljs) {
         end: ':',
         returnBegin: true,
         returnEnd: true,
-        relevance: 0
       }
     ])
   };

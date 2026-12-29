@@ -238,11 +238,11 @@ export default function(hljs) {
     ],
     illegal: /\n/,
     contains: [
-      ESCAPE_CHARS,
       CONSTANTS,
       DEFINES,
       VARIABLES,
-      LANGUAGES
+      LANGUAGES,
+      ESCAPE_CHARS
     ]
   };
 
@@ -570,8 +570,7 @@ export default function(hljs) {
       hljs.C_BLOCK_COMMENT_MODE,
       hljs.COMMENT(
         ';',
-        '$',
-        { relevance: 0 }
+        '$'
       ),
       VARIABLE_DEFINITION,
       FUNCTION_DEFINITION,
