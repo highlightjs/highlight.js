@@ -1,6 +1,6 @@
 /*
 Language: HTTP
-Description: HTTP request and response headers with automatic body highlighting
+Description: HTTP request and response headers
 Author: Ivan Sagalaev <maniac@softwaremaniacs.org>
 Category: protocols, web
 Website: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
