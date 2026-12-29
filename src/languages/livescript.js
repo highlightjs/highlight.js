@@ -1,5 +1,6 @@
 /*
 Language: LiveScript
+Requires: javascript.js
 Author: Taneli Vatanen <taneli.vatanen@gmail.com>
 Contributors: Jen Evers-Corvina <jen@sevvie.net>
 Origin: coffeescript.js

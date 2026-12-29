@@ -1,5 +1,6 @@
 /*
 Language: Caché Object Script
+Requires: javascript.js, sql.js, xml.js
 Author: Nikita Savchenko <zitros.lab@gmail.com>
 Category: enterprise, scripting
 Website: https://cedocs.intersystems.com/latest/csp/docbook/DocBook.UI.Page.cls

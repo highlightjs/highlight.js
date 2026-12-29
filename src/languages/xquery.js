@@ -1,5 +1,6 @@
 /*
 Language: XQuery
+Requires: xml.js
 Author: Dirk Kirsten <dk@basex.org>
 Contributor: Duncan Paterson
 Description: Supports XQuery 3.1 including XQuery Update 3, so also XPath (as it is a superset)
