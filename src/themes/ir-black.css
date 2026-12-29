@@ -5,12 +5,12 @@
 .hljs {
   background: #000;
   color: #f8f8f8;
-}
-
-.hljs-comment,
-.hljs-quote,
+}.hljs-quote,
 .hljs-meta {
   color: #7c7c7c;
+}
+.hljs-comment {
+  color: #b1b1b1;
 }
 
 .hljs-keyword,

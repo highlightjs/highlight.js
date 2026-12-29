@@ -49,13 +49,13 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 .hljs-title.class_,
 .hljs-class .hljs-title {
   color: white;
-}
-
-.hljs-comment,
-.hljs-quote,
+}.hljs-quote,
 .hljs-deletion,
 .hljs-meta {
   color: #75715e;
+}
+.hljs-comment {
+  color: #bbb8aa;
 }
 
 .hljs-keyword,

@@ -31,14 +31,6 @@ module.exports = {
         ]
       }
     },
-    node: {
-      output: {
-        format: "cjs",
-        strict: false,
-        exports: "auto",
-        footer: ""
-      }
-    },
     browser_iife: {
       input: {
         plugins: [
@@ -46,12 +38,6 @@ module.exports = {
           cjsPlugin(),
           nodeResolve()
         ]
-      },
-      output: {
-        name: "hljs",
-        format: "iife",
-        footer: "if (typeof exports === 'object' && typeof module !== 'undefined') { module.exports = hljs; }",
-        interop: false
       }
     }
   },
@@ -62,7 +48,6 @@ module.exports = {
     },
     compress: {
       ecma: 2015,
-      unsafe_arrows: true,
       passes: 2,
       unsafe: true,
       warnings: true,

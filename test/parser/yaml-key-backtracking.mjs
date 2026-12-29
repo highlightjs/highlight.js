@@ -1,5 +1,5 @@
 
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 hljs.debugMode(); // tests run in debug mode so errors are raised
 
 // While the run of key characters in the YAML `KEY` rule was unbounded, a long

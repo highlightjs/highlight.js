@@ -46,3 +46,4 @@
 <span class="hljs-keyword">op_defaults</span><span class="hljs-title"> op-options:</span> \
 	<span class="hljs-attr">timeout=</span><span class="hljs-number">600</span> \
 	<span class="hljs-attr">record-pending=</span><span class="hljs-literal">true</span>
+<span class="hljs-keyword">property</span><span class="hljs-title"> </span>disk-fence <span class="hljs-attr">is-managed=</span><span class="hljs-literal">true</span> <span class="hljs-type">number</span>

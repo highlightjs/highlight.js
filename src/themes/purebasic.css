@@ -34,14 +34,14 @@ NOTE_2:	Color names provided in comments were derived using "Name that Color" on
 .hljs-params,
 .hljs-subst {
 	color: #000000; /* Black */
-}
-
-.hljs-comment, /* --- used for PureBASIC Comments --- */
-.hljs-regexp,
+}.hljs-regexp,
 .hljs-section,
 .hljs-selector-pseudo,
 .hljs-addition {
 	color: #00AAAA; /* Persian Green (approx.) */
+}
+.hljs-comment {
+	color: #009a9a; /* Persian Green (approx.) */
 }
 
 .hljs-keyword, /* --- used for PureBASIC Keywords --- */

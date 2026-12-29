@@ -32,9 +32,18 @@ function generateExports() {
       import: './highlight.js',
       default: './highlight.js'
     },
+    './all': {
+      types: './types/index.d.ts',
+      import: './all.js',
+      default: './all.js'
+    },
+    './all.js': {
+      types: './types/index.d.ts',
+      import: './all.js',
+      default: './all.js'
+    },
     './languages/*': './languages/*.js',
     './languages/*.js': './languages/*.js',
-    './languages/index.js': './languages/index.js',
     './languages.json': './languages.json',
     './themes/*': './themes/*',
     './types/*': './types/*'
@@ -61,7 +70,11 @@ function buildPackageJSON(options) {
     license: src.license,
     repository: src.repository,
     type: 'module',
-    sideEffects: ['*.css']
+    // all.js / all.min.js mutate the shared core instance (they call
+    // registerLanguage for every built-in grammar at module evaluation);
+    // bundlers must treat them as side-effectful or tree-shaking drops the
+    // registrations.
+    sideEffects: ['./all.js', './all.min.js', '*.css']
   };
 
   if (mode === 'cdn') {
@@ -125,7 +138,7 @@ function emitPackage(options = {}) {
     }
   }
 
-  // Core-oriented d.ts used by some consumers / older paths
+  // Core-oriented d.ts for deep imports / tooling
   const coreDts = path.join(ROOT, 'src', 'core.d.ts');
   if (fs.existsSync(coreDts)) {
     install(coreDts, 'highlight.d.ts');

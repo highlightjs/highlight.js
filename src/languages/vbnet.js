@@ -61,7 +61,6 @@ export default function(hljs) {
 
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       {
         // Float
@@ -106,8 +105,7 @@ export default function(hljs) {
     // TODO: Use multi-class for indentation once available
     begin: /[\t ]*#(const|disable|else|elseif|enable|end|externalsource|if|region)\b/,
     end: /$/,
-    keywords: { keyword:
-        'const disable else elseif enable end externalsource if region then' },
+    keywords: 'const disable else elseif enable end externalsource if region then',
     contains: [ COMMENT ]
   };
 

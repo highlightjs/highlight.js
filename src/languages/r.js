@@ -155,71 +155,21 @@ export default function(hljs) {
           {
             begin: '"',
             end: '"',
-            relevance: 0
           },
           {
             begin: "'",
             end: "'",
-            relevance: 0
           }
         ],
       },
 
-      // Matching numbers immediately following punctuation and operators is
-      // tricky since we need to look at the character ahead of a number to
-      // ensure the number is not part of an identifier, and we cannot use
-      // negative look-behind assertions. So instead we explicitly handle all
-      // possible combinations of (operator|punctuation), number.
-      // TODO: replace with negative look-behind when available
-      // { begin: /(?<![a-zA-Z0-9._])0[xX][0-9a-fA-F]+\.[0-9a-fA-F]*[pP][+-]?\d+i?/ },
-      // { begin: /(?<![a-zA-Z0-9._])0[xX][0-9a-fA-F]+([pP][+-]?\d+)?[Li]?/ },
-      // { begin: /(?<![a-zA-Z0-9._])(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?[Li]?/ }
       {
-        relevance: 0,
-        variants: [
-          {
-            scope: {
-              1: 'operator',
-              2: 'number'
-            },
-            match: [
-              OPERATORS_RE,
-              NUMBER_TYPES_RE
-            ]
-          },
-          {
-            scope: {
-              1: 'operator',
-              2: 'number'
-            },
-            match: [
-              /%[^%]*%/,
-              NUMBER_TYPES_RE
-            ]
-          },
-          {
-            scope: {
-              1: 'punctuation',
-              2: 'number'
-            },
-            match: [
-              PUNCTUATION_RE,
-              NUMBER_TYPES_RE
-            ]
-          },
-          {
-            scope: { 2: 'number' },
-            match: [
-              /[^a-zA-Z0-9._]|^/, // not part of an identifier, or start of document
-              NUMBER_TYPES_RE
-            ]
-          }
-        ]
+        scope: 'number',
+        match: regex.concat(/(?<![a-zA-Z0-9._])/, NUMBER_TYPES_RE)
       },
 
-      // Operators/punctuation when they're not directly followed by numbers
       {
-        // Relevance boost for the most common assignment form.
+        // Scope the most common assignment form.
         scope: { 3: 'operator' },
         match: [
           IDENT_RE,
@@ -230,7 +180,6 @@ export default function(hljs) {
 
       {
         scope: 'operator',
-        relevance: 0,
         variants: [
           { match: OPERATORS_RE },
           { match: /%[^%]*%/ }
@@ -239,7 +188,6 @@ export default function(hljs) {
 
       {
         scope: 'punctuation',
-        relevance: 0,
         match: PUNCTUATION_RE
       },
 

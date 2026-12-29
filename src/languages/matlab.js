@@ -13,7 +13,6 @@ Category: scientific
 export default function(hljs) {
   const TRANSPOSE_RE = '(\'|\\.\')+';
   const TRANSPOSE = {
-    relevance: 0,
     contains: [ { begin: TRANSPOSE_RE } ]
   };
 
@@ -44,11 +43,12 @@ export default function(hljs) {
     illegal: '(//|"|#|/\\*|\\s+/\\w+)',
     contains: [
       {
-        className: 'function',
         beginKeywords: 'function',
         end: '$',
         contains: [
-          hljs.UNDERSCORE_TITLE_MODE,
+          hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, {
+            scope: "title.function"
+          }),
           {
             className: 'params',
             variants: [
@@ -67,28 +67,24 @@ export default function(hljs) {
       {
         className: 'built_in',
         begin: /true|false/,
-        relevance: 0,
         starts: TRANSPOSE
       },
       {
         begin: '[a-zA-Z][a-zA-Z_0-9]*' + TRANSPOSE_RE,
-        relevance: 0
       },
       {
         className: 'number',
         begin: hljs.C_NUMBER_RE,
-        relevance: 0,
         starts: TRANSPOSE
       },
       {
         className: 'string',
-        begin: '\'',
-        end: '\'',
-        contains: [ { begin: '\'\'' } ]
+        begin: /'/,
+        end: /'/,
+        contains: [ { begin: /''/ } ]
       },
       {
         begin: /\]|\}|\)/,
-        relevance: 0,
         starts: TRANSPOSE
       },
       {
@@ -98,8 +94,8 @@ export default function(hljs) {
         contains: [ { begin: '""' } ],
         starts: TRANSPOSE
       },
-      hljs.COMMENT('^\\s*%\\{\\s*$', '^\\s*%\\}\\s*$'),
-      hljs.COMMENT('%', '$')
+      hljs.COMMENT(/^\s*%\{\s*$/, /^\s*%\}\s*$/),
+      hljs.COMMENT(/%/, /$/)
     ]
   };
 }

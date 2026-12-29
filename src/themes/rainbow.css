@@ -7,12 +7,12 @@ Style with support for rainbow parens
 .hljs {
   background: #474949;
   color: #d1d9e1;
-}
-
-
-.hljs-comment,
-.hljs-quote {
+}.hljs-quote {
   color: #969896;
+  font-style: italic;
+}
+.hljs-comment {
+  color: #c7c8c7;
   font-style: italic;
 }
 

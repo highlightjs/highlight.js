@@ -95,7 +95,6 @@ export default function(hljs) {
         // literal highlight actually makes it stand out more.
       }
     ],
-    relevance: 0
   };
 
   // `#include` is the only preprocessor directive that takes an angle-bracket
@@ -138,7 +137,6 @@ export default function(hljs) {
   const PREPROCESSOR_CONTAINS = [
     {
       begin: /\\\n/,
-      relevance: 0
     },
     hljs.inherit(STRINGS, { className: 'string' }),
     C_LINE_COMMENT_MODE,
@@ -194,7 +192,6 @@ export default function(hljs) {
   const TITLE_MODE = {
     className: 'title',
     begin: regex.optional(NAMESPACE_RE) + hljs.IDENT_RE,
-    relevance: 0
   };
 
   // Bounded on purpose: an unbounded quantifier here consumes an arbitrarily
@@ -322,170 +319,16 @@ export default function(hljs) {
     'unsigned',
     'signed',
     'const',
-    'static'
-  ];
-
-  const TYPE_HINTS = [
-    'any',
-    'auto_ptr',
-    'barrier',
-    'binary_semaphore',
-    'bitset',
-    'complex',
-    'condition_variable',
-    'condition_variable_any',
-    'counting_semaphore',
-    'deque',
-    'false_type',
-    'flat_map',
-    'flat_set',
-    'future',
-    'imaginary',
-    'initializer_list',
-    'istringstream',
-    'jthread',
-    'latch',
-    'lock_guard',
-    'multimap',
-    'multiset',
-    'mutex',
-    'optional',
-    'ostringstream',
-    'packaged_task',
-    'pair',
-    'promise',
-    'priority_queue',
-    'queue',
-    'recursive_mutex',
-    'recursive_timed_mutex',
-    'scoped_lock',
-    'set',
-    'shared_future',
-    'shared_lock',
-    'shared_mutex',
-    'shared_timed_mutex',
-    'shared_ptr',
-    'stack',
-    'string_view',
-    'stringstream',
-    'timed_mutex',
-    'thread',
-    'true_type',
-    'tuple',
-    'unique_lock',
-    'unique_ptr',
-    'unordered_map',
-    'unordered_multimap',
-    'unordered_multiset',
-    'unordered_set',
-    'variant',
-    'vector',
-    'weak_ptr',
-    'wstring',
-    'wstring_view'
-  ];
-
-  const FUNCTION_HINTS = [
-    'abort',
-    'abs',
-    'acos',
-    'apply',
-    'as_const',
-    'asin',
-    'atan',
-    'atan2',
-    'calloc',
-    'ceil',
-    'cerr',
-    'cin',
-    'clog',
-    'cos',
-    'cosh',
-    'cout',
-    'declval',
-    'endl',
-    'exchange',
-    'exit',
-    'exp',
-    'fabs',
-    'floor',
-    'fmod',
-    'forward',
-    'fprintf',
-    'fputs',
-    'free',
-    'frexp',
-    'fscanf',
-    'future',
-    'invoke',
-    'isalnum',
-    'isalpha',
-    'iscntrl',
-    'isdigit',
-    'isgraph',
-    'islower',
-    'isprint',
-    'ispunct',
-    'isspace',
-    'isupper',
-    'isxdigit',
-    'labs',
-    'launder',
-    'ldexp',
-    'log',
-    'log10',
-    'make_pair',
-    'make_shared',
-    'make_shared_for_overwrite',
-    'make_tuple',
-    'make_unique',
-    'malloc',
-    'memchr',
-    'memcmp',
-    'memcpy',
-    'memset',
-    'modf',
-    'move',
-    'pow',
-    'printf',
-    'putchar',
-    'puts',
-    'realloc',
-    'scanf',
-    'sin',
-    'sinh',
-    'snprintf',
-    'sprintf',
-    'sqrt',
-    'sscanf',
-    'std',
-    'stderr',
-    'stdin',
-    'stdout',
-    'strcat',
-    'strchr',
-    'strcmp',
-    'strcpy',
-    'strcspn',
-    'strlen',
-    'strncat',
-    'strncmp',
-    'strncpy',
-    'strpbrk',
-    'strrchr',
-    'strspn',
-    'strstr',
-    'swap',
-    'tan',
-    'tanh',
-    'terminate',
-    'to_underlying',
-    'tolower',
-    'toupper',
-    'vfprintf',
-    'visit',
-    'vprintf',
-    'vsprintf'
+    'static',
+    // Target-dependent numeric types exposed by compilers.
+    '_Float16',
+    '_Float32',
+    '_Float64',
+    '_Float128',
+    '__bf16',
+    '__float128',
+    '__ibm128',
+    '__int128'
   ];
 
   const LITERALS = [
@@ -546,8 +389,7 @@ export default function(hljs) {
     type: RESERVED_TYPES,
     keyword: RESERVED_KEYWORDS,
     literal: LITERALS,
-    built_in: BUILT_IN,
-    _type_hints: TYPE_HINTS
+    built_in: BUILT_IN
   };
 
   const RESERVED_KEYWORD_RE = regex.either(
@@ -556,9 +398,6 @@ export default function(hljs) {
 
   const FUNCTION_DISPATCH = {
     scope: 'function.dispatch',
-    keywords: {
-      // Only for relevance, not highlighting.
-      _hint: FUNCTION_HINTS },
     begin: regex.concat(
       /\b/,
       `(?!${RESERVED_KEYWORD_RE}\\b)`,
@@ -601,10 +440,8 @@ export default function(hljs) {
         end: /\)/,
         keywords: CPP_KEYWORDS,
         contains: EXPRESSION_CONTAINS.concat([ 'self' ]),
-        relevance: 0
       }
     ]),
-    relevance: 0
   };
 
   const FUNCTION_DECLARATION = {
@@ -619,23 +456,16 @@ export default function(hljs) {
       { // to prevent it from being confused as the function title
         begin: DECLTYPE_AUTO_RE,
         keywords: CPP_KEYWORDS,
-        relevance: 0
       },
       {
         begin: FUNCTION_TITLE,
         returnBegin: true,
         contains: [ TITLE_MODE ],
-        relevance: 0
-      },
-      // needed because we do not have look-behind on the below rule
-      // to prevent it from grabbing the final : in a :: pair
-      {
-        begin: /::/,
-        relevance: 0
       },
       // initializers
       {
-        begin: /:/,
+        // Exclude both colons of a scope operator from being read as an initializer.
+        begin: /(?<!:):(?!:)/,
         endsWithParent: true,
         contains: [
           STRINGS,
@@ -645,7 +475,6 @@ export default function(hljs) {
       // allow for multiple declarations, e.g.:
       // extern void f(int), g(char);
       {
-        relevance: 0,
         match: /,/
       },
       {
@@ -653,7 +482,6 @@ export default function(hljs) {
         begin: /\(/,
         end: /\)/,
         keywords: CPP_KEYWORDS,
-        relevance: 0,
         contains: [
           C_LINE_COMMENT_MODE,
           hljs.C_BLOCK_COMMENT_MODE,
@@ -665,7 +493,6 @@ export default function(hljs) {
             begin: /\(/,
             end: /\)/,
             keywords: CPP_KEYWORDS,
-            relevance: 0,
             contains: [
               'self',
               C_LINE_COMMENT_MODE,
@@ -731,7 +558,7 @@ export default function(hljs) {
             /\s+/,
             /\w+/
           ],
-          className: {
+          scope: {
             1: 'keyword',
             3: 'title.class'
           }

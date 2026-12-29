@@ -1,6 +1,6 @@
 'use strict';
 
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 
 const pattern = new RegExp(`^${hljs.RE_STARTERS_RE}$`);
 

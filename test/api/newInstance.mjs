@@ -1,6 +1,6 @@
 'use strict';
 
-import { hljs } from "../../build/lib/all.js";
+import { hljs } from "../../build/esm/all.js";
 import should from 'should';
 
 export default function() {
