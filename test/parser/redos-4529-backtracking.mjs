@@ -71,6 +71,11 @@ export default function() {
       language: 'sas',
       label: 'datalines without terminator',
       attack: 'datalines;\n' + (' \n').repeat(32 * 1024)
+    },
+    {
+      language: 'sas',
+      label: 'blank-line runs (keyword-rule indent scan)',
+      attack: (' \n').repeat(40 * 1024)
     }
   ];
 

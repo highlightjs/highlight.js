@@ -398,15 +398,24 @@ export function checkScslre({ pattern, rulePath }) {
       reportTypes: { Trade: true, Self: true, Move: false }
     });
   } catch (err) {
-    // Pattern JS accepts but scslre cannot parse. The upstream parseRegex gate
-    // already guards syntax validity, so stay silent rather than double-report.
-    return messages;
+    // scslre throws SyntaxError for literals it cannot parse; the upstream
+    // parseRegex gate already owns syntax validity, so stay silent there.
+    // Anything else is an internal invariant failure inside scslre: let it
+    // surface loudly instead of failing open as a silent pass (Neon review,
+    // 2026-12-29).
+    if (err instanceof SyntaxError) {
+      return messages;
+    }
+    throw err;
   }
 
   for (const report of result.reports) {
     const degree = report.exponential ? 'exponential' : 'polynomial';
+    const how = report.type === 'Self'
+      ? 'a quantifier trading characters with itself across the iterations of its parent quantifier'
+      : 'overlapping quantifiers trading characters between each other';
     messages.push(`${rulePath}: scslre reports ${degree} super-linear backtracking (${report.type}).`
-      + `\n\nRepeating the character ${JSON.stringify(report.character.pick)} can force the engine to trade characters between overlapping quantifiers.`
+      + `\n\nRepeating the character ${JSON.stringify(report.character.pick)} can force ${how}.`
       + `\n\nTo fix this, anchor the pattern, bound the quantifiers involved, or rewrite the overlapping sections so one repeated character cannot be distributed between them in multiple ways.`
       + `\n\nFull pattern:\n${re}`);
   }

@@ -512,8 +512,10 @@ export default function(hljs) {
           // `[ \t]` not `\s` in pieces 1 and 4: a newline-spanning `\s*` lets
           // the indent scan swallow (and then backtrack over) whole runs of
           // blank lines at every trial position, quadratic on unterminated
-          // blocks (#4879). Piece 4's terminator is a `;` line; with the `m`
-          // flag `$` still matches before CR, so CRLF inputs keep working.
+          // blocks (#4879). Piece 4's terminator is a `;` line; v12 core
+          // normalizes CRLF to LF before highlighting (#3298), and on raw CRLF
+          // input piece 3's `(?:.*\n)+` behaves exactly as before this change
+          // (`.` never crossed `\r` either way).
           /^[ \t]*/,
           /datalines;|cards;/,
           /(?:.*\n)+/,

@@ -192,7 +192,7 @@ for (const target of TARGETS) {
     }
     const pattern = f.pattern.length > 60 ? `${f.pattern.slice(0, 57)}...` : f.pattern;
     const gist = f.message.split('\n')[0].replace(/^\S+: /, '');
-    console.log(`  - ${f.kind.padEnd(5)} ${f.rulePath}  ${pattern}`);
+    console.log(`  - ${f.kind.padEnd(6)} ${f.rulePath}  ${pattern}`);
     console.log(`        ${gist}`);
     if (VERBOSE) {
       console.log(f.message.split('\n').slice(1).map((l) => `        ${l}`).join('\n'));
