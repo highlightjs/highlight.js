@@ -6,7 +6,8 @@ Due to both time and resource constraints the Highlight.js core team fully suppo
 
 | Version    | Support | Status  |
 | :-----:    | :-: | :------ |
-| 11.x       | :white_check_mark: |  The 11.x series receives regular updates, new features & security fixes. |
+| 12.x       | :white_check_mark: |  The 12.x series receives regular updates, new features & security fixes. ESM-only. |
+| 11.x       | :lock: |  The 11.x series only receives security fixes. <br>See [VERSION_12_UPGRADE.md](https://github.com/highlightjs/highlight.js/blob/master/VERSION_12_UPGRADE.md).|
 | 10.7.x     | :x: |  No longer supported. <br>See [VERSION_11_UPGRADE.md](https://github.com/highlightjs/highlight.js/blob/master/VERSION_11_UPGRADE.md).|
 | <= 10.4.0  | :x: | Known vulnerabilities. |
 | <= 9.18.5  | :x: | Known vulnerabilities. [EOL](https://github.com/highlightjs/highlight.js/issues/2877) |
