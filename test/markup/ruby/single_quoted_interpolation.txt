@@ -1,0 +1,5 @@
+single = 'no #{interpolation} here'
+double = "yes #{interpolation} here"
+escaped = 'it\'s a \n literal'
+percent_q = %q(no #{interpolation})
+percent_Q = %Q(yes #{interpolation})

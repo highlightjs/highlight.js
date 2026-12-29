@@ -129,10 +129,6 @@ export default function(hljs) {
     ],
     variants: [
       {
-        begin: /'/,
-        end: /'/
-      },
-      {
         begin: /"/,
         end: /"/
       },
@@ -141,35 +137,35 @@ export default function(hljs) {
         end: /`/
       },
       {
-        begin: /%[qQwWx]?\(/,
+        begin: /%[QWx]?\(/,
         end: /\)/
       },
       {
-        begin: /%[qQwWx]?\[/,
+        begin: /%[QWx]?\[/,
         end: /\]/
       },
       {
-        begin: /%[qQwWx]?\{/,
+        begin: /%[QWx]?\{/,
         end: /\}/
       },
       {
-        begin: /%[qQwWx]?</,
+        begin: /%[QWx]?</,
         end: />/
       },
       {
-        begin: /%[qQwWx]?\//,
+        begin: /%[QWx]?\//,
         end: /\//
       },
       {
-        begin: /%[qQwWx]?%/,
+        begin: /%[QWx]?%/,
         end: /%/
       },
       {
-        begin: /%[qQwWx]?-/,
+        begin: /%[QWx]?-/,
         end: /-/
       },
       {
-        begin: /%[qQwWx]?\|/,
+        begin: /%[QWx]?\|/,
         end: /\|/
       },
       // in the following expressions, \B in the beginning suppresses recognition of ?-sequences
@@ -198,6 +194,61 @@ export default function(hljs) {
             ]
           })
         ]
+      }
+    ]
+  };
+
+  // Single-quoted strings and %q/%w percent literals do not interpolate `#{}`
+  // and only recognize \\ and the quote/delimiter escapes.
+  const SINGLE_QUOTED_STRING = {
+    className: 'string',
+    variants: [
+      {
+        begin: /'/,
+        end: /'/,
+        contains: [
+          { begin: /\\['\\]/ }
+        ]
+      },
+      {
+        begin: /%[qw]\(/,
+        end: /\)/,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
+      },
+      {
+        begin: /%[qw]\[/,
+        end: /\]/,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
+      },
+      {
+        begin: /%[qw]\{/,
+        end: /\}/,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
+      },
+      {
+        begin: /%[qw]</,
+        end: />/,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
+      },
+      {
+        begin: /%[qw]\//,
+        end: /\//,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
+      },
+      {
+        begin: /%[qw]%/,
+        end: /%/,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
+      },
+      {
+        begin: /%[qw]-/,
+        end: /-/,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
+      },
+      {
+        begin: /%[qw]\|/,
+        end: /\|/,
+        contains: [ hljs.BACKSLASH_ESCAPE ]
       }
     ]
   };
@@ -350,6 +401,7 @@ export default function(hljs) {
   };
 
   const RUBY_DEFAULT_CONTAINS = [
+    SINGLE_QUOTED_STRING,
     STRING,
     CLASS_DEFINITION,
     INCLUDE_EXTEND,
@@ -371,6 +423,7 @@ export default function(hljs) {
       className: 'symbol',
       begin: ':(?!\\s)',
       contains: [
+        SINGLE_QUOTED_STRING,
         STRING,
         { begin: RUBY_METHOD_RE }
       ],
