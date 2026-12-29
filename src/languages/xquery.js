@@ -1,5 +1,6 @@
 /*
 Language: XQuery
+Requires: xml.js
 Author: Dirk Kirsten <dk@basex.org>
 Contributor: Duncan Paterson
 Description: Supports XQuery 3.1 including XQuery Update 3, so also XPath (as it is a superset)
@@ -256,7 +257,6 @@ export default function(hljs) {
   const NUMBER = {
     className: 'number',
     begin: /(\b0[0-7_]+)|(\b0x[0-9a-fA-F_]+)|(\b[1-9][0-9_]*(\.[0-9_]+)?)|[0_]\b/,
-    relevance: 0
   };
 
   const STRING = {
@@ -268,7 +268,6 @@ export default function(hljs) {
         contains: [
           {
             begin: /""/,
-            relevance: 0
           }
         ]
       },
@@ -278,7 +277,6 @@ export default function(hljs) {
         contains: [
           {
             begin: /''/,
-            relevance: 0
           }
         ]
       }
@@ -294,7 +292,6 @@ export default function(hljs) {
     className: 'comment',
     begin: /\(:/,
     end: /:\)/,
-    relevance: 10,
     contains: [
       {
         className: 'doctag',
@@ -335,24 +332,6 @@ export default function(hljs) {
     ]
   };
 
-  const CONTAINS = [
-    VAR,
-    BUILT_IN,
-    STRING,
-    NUMBER,
-    COMMENT,
-    ANNOTATION,
-    TITLE,
-    COMPUTED,
-    DIRECT
-  ];
-
-  const METHOD = {
-    begin: /\{/,
-    end: /\}/,
-    contains: CONTAINS
-  };
-
   return {
     name: 'XQuery',
     aliases: [
@@ -368,6 +347,16 @@ export default function(hljs) {
       type: TYPES,
       literal: LITERALS
     },
-    contains: CONTAINS
+    contains: [
+      VAR,
+      BUILT_IN,
+      STRING,
+      NUMBER,
+      COMMENT,
+      ANNOTATION,
+      TITLE,
+      COMPUTED,
+      DIRECT
+    ]
   };
 }

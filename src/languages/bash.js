@@ -40,24 +40,11 @@ export default function(hljs) {
   };
   // a comment begins at the start of a line or after whitespace,
   // `foo#bar` (as in `nix run nixpkgs#btop`) is not a comment
-  function COMMENT_BOUNDARY_CALLBACK(match, response) {
-    if (match.index === 0) {
-      return;
-    }
-
-    const charBeforeMatch = match.input[match.index - 1];
-    if (/\s/.test(charBeforeMatch)) {
-      return;
-    }
-
-    response.ignoreMatch();
-  }
-
   // note: we can not use an array `match` + `scope: {}` here as that
   // would silently drop the `contains` of COMMENT() (ie. doctags)
   const COMMENT = hljs.inherit(
     hljs.COMMENT(/#/, /$/),
-    { 'on:begin': COMMENT_BOUNDARY_CALLBACK }
+    { begin: /(?<!\S)#/ }
   );
   const HERE_DOC = {
     begin: /<<-?\s*(?=\w+)/,
@@ -116,14 +103,10 @@ export default function(hljs) {
   ];
   const KNOWN_SHEBANG = hljs.SHEBANG({
     binary: `(${SH_LIKE_SHELLS.join("|")})`,
-    relevance: 10
   });
   const FUNCTION = {
-    scope: 'function',
-    begin: /\b\w+\s*\(\s*\)\s*\{/,
-    returnBegin: true,
-    contains: [ hljs.inherit(hljs.TITLE_MODE, { begin: /\w+/ }) ],
-    relevance: 0
+    scope: 'title.function',
+    begin: /\b\w+(?=\s*\(\s*\)\s*\{)/
   };
 
   const BASH_ARGUMENTS = {
@@ -179,6 +162,15 @@ export default function(hljs) {
     "trap",
     "umask",
     "unset"
+  ];
+
+  const COMPARISONS = [
+    "-eq",
+    "-ne",
+    "-lt",
+    "-le",
+    "-gt",
+    "-ge"
   ];
 
   const BASH_BUILT_INS = [
@@ -383,6 +375,17 @@ export default function(hljs) {
     "yes"
   ];
 
+  const COMPARISON = {
+    // Comparison operators are test operators (inside `[ ]`), never CLI
+    // flags — scope them `operator` everywhere. Consumes leading HORIZONTAL
+    // whitespace ([ \t], NOT \s — a \s+ run across blank lines backtracks
+    // O(n²) and trips the blank-lines-backtracking guard) so it ties with
+    // BASH_ARGUMENTS at the same match position and (being ordered before it
+    // in `contains`) wins the tie; `(?![\w-])` keeps `-equal`/`-eq-foo` out.
+    match: [/[ \t]+/, regex.concat(regex.either(...COMPARISONS), /(?![\w-])/)],
+    scope: { 2: "operator" }
+  };
+
   return {
     name: 'Bash',
     aliases: [
@@ -404,11 +407,12 @@ export default function(hljs) {
       ]
     },
     contains: [
-      KNOWN_SHEBANG, // to catch known shells and boost relevancy
+      KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang
       FUNCTION,
       ARITHMETIC,
       COMMENT,
+      COMPARISON,
       BASH_ARGUMENTS,
       HERE_DOC,
       PATH_MODE,

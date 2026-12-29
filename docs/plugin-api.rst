@@ -84,8 +84,6 @@ You'll likely need to use a class based plugin and add a guard so that your
 plugin code is only triggered on the initial call to ``highlight`` and not on
 any internal calls your plugin itself is making.
 
-Note: This callback does not fire from highlighting resulting from auto-language detection.
-
 It returns nothing.
 
 
@@ -97,8 +95,6 @@ after:highlight
 This callback function is passed the ``result`` object after highlighting is
 complete. Your plugin may make any changes it desires to the result object
 and that will be the final return value of the initial call to ``highlight``.
-
-Note: This callback does not fire from highlighting resulting from auto-language detection.
 
 It returns nothing.
 
@@ -115,7 +111,7 @@ el
   The HTML element that's been highlighted.
 
 result
-  The result object returned by `highlight` or `highlightAuto`.
+  The result object returned by `highlight`.
 
 text
   The raw text that was to be highlighted.
@@ -137,16 +133,3 @@ language
   The language determined from the class attribute (or undefined).
 
 It returns nothing.
-
-Deprecated
-----------
-
-after:highlightBlock
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. deprecated:: 10.7  Please use ``after:highlightElement``.
-
-before:highlightBlock
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. deprecated:: 10.7 Please use ``before:highlightElement``.

@@ -8,44 +8,30 @@ Category: functional
 
 export default function(hljs) {
   const ATOM = {
-
     begin: /[a-z][A-Za-z0-9_]*/,
-    relevance: 0
   };
 
   const VAR = {
-
     className: 'symbol',
     variants: [
       { begin: /[A-Z][a-zA-Z0-9_]*/ },
       { begin: /_[A-Za-z0-9_]*/ }
     ],
-    relevance: 0
   };
 
   const PARENTED = {
-
     begin: /\(/,
     end: /\)/,
-    relevance: 0
   };
 
   const LIST = {
-
     begin: /\[/,
     end: /\]/
   };
 
-  const LINE_COMMENT = {
-
-    className: 'comment',
-    begin: /%/,
-    end: /$/,
-    contains: [ hljs.PHRASAL_WORDS_MODE ]
-  };
+  const LINE_COMMENT = hljs.COMMENT(/%/, /$/);
 
   const BACKTICK_STRING = {
-
     className: 'string',
     begin: /`/,
     end: /`/,
@@ -62,11 +48,11 @@ export default function(hljs) {
     begin: /0'\\s/ // 0'\s
   };
 
-  const PRED_OP = { // relevance booster
-    begin: /:-/ };
+  const PRED_OP = {
+    match: /:-/
+  };
 
   const inner = [
-
     ATOM,
     VAR,
     PARENTED,
@@ -87,9 +73,8 @@ export default function(hljs) {
 
   return {
     name: 'Prolog',
-    contains: inner.concat([
-      { // relevance booster
-        begin: /\.$/ }
-    ])
+    contains: [
+      ...inner
+    ]
   };
 }

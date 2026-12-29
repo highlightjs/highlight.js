@@ -1,0 +1,6 @@
+# TOML comment at top
+[package] # section with hash comment
+name = "example"
+
+[dependencies] # another section comment
+left-pad = "*"

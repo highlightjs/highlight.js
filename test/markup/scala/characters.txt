@@ -1,0 +1,5 @@
+val quote = '"'; val s = "text"
+val escapes = List('\n', '\'', '\\', '\u0041')
+val brackets = List('{', '[', ' ')
+def f(c: Char = 'x')(using Quotes) = '{ g('y', ${h('z)}) }
+val t = '[Int]
