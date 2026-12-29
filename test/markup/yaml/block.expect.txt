@@ -46,4 +46,19 @@
   <span class="hljs-comment"># a comment</span>
 <span class="hljs-attr">digit-header:</span> <span class="hljs-string">&gt;2
   # content, not a comment
+</span><span class="hljs-attr">tag-in-plain:</span> <span class="hljs-string">rating</span> <span class="hljs-type">!flag</span> <span class="hljs-string">&gt;2</span>
+  <span class="hljs-comment"># a comment</span>
+<span class="hljs-attr">anchor-in-plain:</span> <span class="hljs-string">rating</span> <span class="hljs-string">&amp;flag</span> <span class="hljs-string">&gt;2</span>
+  <span class="hljs-comment"># a comment</span>
+<span class="hljs-attr">tag-and-anchor:</span> <span class="hljs-type">!!str</span> <span class="hljs-meta">&amp;flag</span> <span class="hljs-string">&gt;2
+  # content, not a comment
+</span><span class="hljs-attr">literal-tag-in-plain:</span> <span class="hljs-string">rating</span> <span class="hljs-type">!flag</span> <span class="hljs-string">|2</span>
+  <span class="hljs-comment"># a comment</span>
+<span class="hljs-attr">anchor-and-tag:</span> <span class="hljs-meta">&amp;flag</span> <span class="hljs-type">!!str</span> <span class="hljs-string">|2
+  # content, not a comment
+</span><span class="hljs-bullet">-</span> <span class="hljs-meta">&amp;item</span> <span class="hljs-type">!!str</span> <span class="hljs-string">|
+  # content, not a comment
+</span><span class="hljs-string">?</span> <span class="hljs-string">key</span>
+<span class="hljs-string">:</span> <span class="hljs-bullet">-</span> <span class="hljs-type">!!str</span> <span class="hljs-string">|
+    # content, not a comment
 </span><span class="hljs-attr">next:</span> <span class="hljs-string">value</span>
