@@ -182,7 +182,6 @@ declare module 'highlight.js' {
         exports?: any,
         scopeAliases?: Record<string, string>
         compilerExtensions?: CompilerExt[]
-        supersetOf?: string
     }
 
     // technically private, but exported for convenience as this has
