@@ -49,7 +49,8 @@ Read the complete list carefully, plus everything above.
 
 ### A third-party grammar or plugin
 
-- Keep shipping a classic build for v11 users, and add an ES module build for v12. The [grammar template](https://github.com/highlightjs/highlightjs-grammar-template) produces both.
+- Ship ES module builds (readable and minified). Supporting v11 too is your choice. The [grammar template](https://github.com/highlightjs/highlightjs-grammar-template) shows how to do both.
+- If you publish releases, bump the major version when you change your `dist/` files.
 - `classNameAliases` is now `scopeAliases`.
 - `relevance` and `disableAutodetect` are ignored, and `illegal` no longer stops parsing.
 
