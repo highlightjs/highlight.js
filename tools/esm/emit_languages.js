@@ -29,8 +29,6 @@ async function emitLanguages(options = {}) {
   mkdir('languages');
 
   let languages = await getLanguages();
-  // built-ins only for the esm package tree unless extras are present and filtered in
-  languages = languages.filter((l) => !l.third_party);
   languages = filter(languages, options.languages || []);
 
   const names = [];
