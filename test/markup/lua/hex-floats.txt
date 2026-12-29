@@ -5,3 +5,5 @@ local d = 0xFFp+1
 local e = 0xff
 local f = 0x0.1E
 local g = 3.5e2
+local h = 0xA.
+local i = -0x1p4

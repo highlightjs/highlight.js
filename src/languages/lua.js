@@ -7,6 +7,7 @@ Website: https://www.lua.org
 */
 
 export default function(hljs) {
+  const regex = hljs.regex;
   const OPENING_LONG_BRACKET = '\\[=*\\[';
   const CLOSING_LONG_BRACKET = '\\]=*\\]';
   // A long bracket of level n is closed only by `]`, n `=` and `]`. Levels 1
@@ -41,6 +42,26 @@ export default function(hljs) {
       }
     )
   ];
+  // https://www.lua.org/manual/5.4/manual.html#3.1
+  const HEX_EXPONENT = /([pP][-+]?\d+)?/;
+  const NUMBER = {
+    scope: 'number',
+    relevance: 0,
+    variants: [
+      // hexadecimal float with a fraction: 0xA.8, 0xA., 0x.1p-2
+      {
+        match: regex.concat(
+          /-?\b0[xX]/,
+          regex.either(/[0-9a-fA-F]+\.[0-9a-fA-F]*/, /\.[0-9a-fA-F]+/),
+          HEX_EXPONENT
+        )
+      },
+      // hexadecimal integer, or float with only an exponent: 0xff, 0x1p4
+      { match: regex.concat(/-?\b0[xX][0-9a-fA-F]+/, HEX_EXPONENT) },
+      // decimal integer and float
+      { match: hljs.C_NUMBER_RE }
+    ]
+  };
   return {
     name: 'Lua',
     aliases: ['pluto'],
@@ -80,12 +101,7 @@ export default function(hljs) {
           }
         ].concat(COMMENTS)
       },
-      {
-        // hexadecimal floats: fraction and/or binary exponent (manual §3.1)
-        scope: 'number',
-        match: /\b0[xX](?:[0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?|\.[0-9a-fA-F]+)(?:[pP][-+]?\d+)?/
-      },
-      hljs.C_NUMBER_MODE,
+      NUMBER,
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,
       {

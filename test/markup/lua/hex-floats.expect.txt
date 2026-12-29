@@ -5,3 +5,5 @@
 <span class="hljs-keyword">local</span> e = <span class="hljs-number">0xff</span>
 <span class="hljs-keyword">local</span> f = <span class="hljs-number">0x0.1E</span>
 <span class="hljs-keyword">local</span> g = <span class="hljs-number">3.5e2</span>
+<span class="hljs-keyword">local</span> h = <span class="hljs-number">0xA.</span>
+<span class="hljs-keyword">local</span> i = <span class="hljs-number">-0x1p4</span>
