@@ -19,3 +19,28 @@ line = gets until /^\S/ =~ line
 
 # a slash after a value is still division
 half = total / 2 if total / 2 > 1
+
+next while /^#/ =~ line
+valid = blank or /\w/ =~ text
+invalid = not /\w/ =~ text
+if ready then /go/ =~ cmd end
+
+case input
+in /^\d+$/ then :number
+end
+
+if x then
+  /foo/ =~ y
+end
+
+# keywords used as method names, symbols and keys: still division
+a = foo.in / 2
+b = foo.then / 2
+c = foo&.if / 2
+d = Foo::in / 2
+e = x.if_present / 3
+f = @and / 2
+g = {if: 1}
+h = :if / 2
+puts "#{foo.in / 2}"
+x = 3 / 4

@@ -401,9 +401,12 @@ export default function(hljs) {
     },
     BLOCK_PARAMS,
     { // regexp container
-      begin: regex.concat(
-        regex.either(hljs.RE_STARTERS_RE, regex.concat(/\b/, regex.either(...REGEXP_KEYWORDS), /\b/)),
-        /\s*/
+      begin: regex.either(
+        regex.concat(regex.either(hljs.RE_STARTERS_RE), /\s*/),
+        // only when a `/` follows: keeps the newline (and a prompt on the
+        // next line) out of the match; the lookbehind skips method calls
+        // named like keywords (`foo.in / 2`, `foo&.then / 2`, `Foo::or / 2`)
+        regex.concat(/(?<!\.|::)\b/, regex.either(...REGEXP_KEYWORDS), /\b\s*(?=\/)/)
       ),
       keywords: { keyword: REGEXP_KEYWORDS },
       contains: [
