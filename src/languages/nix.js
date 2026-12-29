@@ -1,5 +1,6 @@
 /*
 Language: Nix
+Requires: markdown.js
 Author: Domen Kožar <domen@dev.si>
 Description: Nix functional language
 Website: http://nixos.org/nix
