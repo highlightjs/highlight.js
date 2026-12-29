@@ -1,0 +1,5 @@
+<span class="hljs-code">```diff
+<span class="language-diff"><span class="hljs-deletion">-old</span>
+<span class="hljs-addition">+new</span>
+context line
+</span>```</span>

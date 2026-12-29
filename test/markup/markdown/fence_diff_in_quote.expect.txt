@@ -1,0 +1,5 @@
+<span class="hljs-quote">&gt; <span class="hljs-code">~~~diff
+&gt; <span class="language-diff"><span class="hljs-deletion">-old</span></span>
+&gt; <span class="language-diff"><span class="hljs-addition">+new</span></span>
+&gt; <span class="language-diff">context line</span>
+&gt; ~~~</span></span>
