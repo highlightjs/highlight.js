@@ -927,9 +927,12 @@ const HighlightJS = function() {
     if (!aliasList) aliasList = [];
 
     // Validate every alias before mutating any registry state, so a rejected
-    // (e.g. mixed-case) alias late in the list cannot leave partial state
-    // behind (atomicity).
+    // (e.g. mixed-case or non-string) alias late in the list cannot leave
+    // partial state behind (atomicity).
     aliasList.forEach((alias) => {
+      if (typeof alias !== 'string') {
+        throw new TypeError(`alias must be a string; got ${typeof alias} ${JSON.stringify(alias)} (v12 registry invariant)`);
+      }
       assertCanonicalName(alias, 'alias');
     });
 
