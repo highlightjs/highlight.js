@@ -22,5 +22,12 @@ export default function() {
         '<span class="hljs-type">int</span> z)</span>;'
       );
     });
+    it('should escape only the characters that need escaping (#4812)', () => {
+      // text with nothing to escape skips escapeHTML(); output must be identical either way
+      hljs.highlight(`a < b & c > d "e" 'f'`, { language: "plaintext" }).value
+        .should.equal(`a &lt; b &amp; c &gt; d &quot;e&quot; &#x27;f&#x27;`);
+      hljs.highlight(`plain text 123`, { language: "plaintext" }).value
+        .should.equal(`plain text 123`);
+    });
   });
 }
