@@ -16,7 +16,8 @@
 //   node tools/scan_regex.mjs [--verbose] <grammar-asset...>
 //
 // Exit codes: 0 clean · 1 findings · 2 usage/load errors.
-// Finding kinds: octal | exp | poly (exponential / polynomial backtracking).
+// Finding kinds: octal | exp | poly | scslre (single-character super-linear
+// analysis via Trade/Self reports; Move reports are audit material, not gated).
 //
 // Context note: since third-party grammars no longer build inside the core
 // tree (extra/ retired), this tool is how external authors get regex scrutiny
@@ -32,7 +33,8 @@ import {
   createCaches,
   checkOctalEscapes,
   checkExponentialBacktracking,
-  checkPolynomialBacktracking
+  checkPolynomialBacktracking,
+  checkScslre
 } from '../test/regex/lib/detection.js';
 
 const VERBOSE = process.argv.includes('--verbose');
@@ -151,6 +153,9 @@ async function scanAsset(file) {
       }
       for (const message of checkPolynomialBacktracking({ ...ctx, cache: caches.poly })) {
         findings.push({ file, language: name, kind: 'poly', rulePath: rule.path, pattern: String(rule.re), message });
+      }
+      for (const message of checkScslre(ctx)) {
+        findings.push({ file, language: name, kind: 'scslre', rulePath: rule.path, pattern: String(rule.re), message });
       }
     }
   }
