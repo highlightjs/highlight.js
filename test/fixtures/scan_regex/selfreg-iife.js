@@ -6,7 +6,7 @@
     return {
       name: 'Selfreg IIFE',
       contains: [
-        { match: /(a+)+b/, className: 'bad' }
+        { match: /(a+)+b/, scope: 'bad' }
       ]
     };
   });

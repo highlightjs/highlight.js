@@ -91,6 +91,17 @@ let overrides = [
     rules: {
       camelcase: "off"
     }
+  },
+  {
+    // ESM tools: module source type + Node globals.
+    files: ["tools/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "module",
+      globals: {
+        ...globals.node
+      }
+    }
   }
 ]
 

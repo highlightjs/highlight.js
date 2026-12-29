@@ -10,10 +10,10 @@ export default function (hljs) {
     name: 'Vuln ESM',
     contains: [
       hljs.COMMENT('#', '$'),
-      { match: /(a+)+b/, className: 'bad' },
-      { match: /(?:[ab]|\w)+/, className: 'bad' },
-      { match: /\d+\d+/, className: 'bad' },
-      { match: /a[\1]b/, className: 'bad' }
+      { match: /(a+)+b/, scope: 'bad' },
+      { match: /(?:[ab]|\w)+/, scope: 'bad' },
+      { match: /\d+\d+/, scope: 'bad' },
+      { match: /a[\1]b/, scope: 'bad' }
     ]
   };
 }

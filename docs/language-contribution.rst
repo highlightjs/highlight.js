@@ -95,8 +95,8 @@ your README, and for the ``SUPPORTED_LANGUAGES.md`` pull request. The core
 build no longer parses third-party grammars, so nothing consumes them
 automatically anymore.
 
-If your grammar requires other languages, declare them in the header AND in
-your README, and tell consumers the loading order: dependencies must be
+If your grammar requires other languages, document them in your
+README, and tell consumers the loading order: dependencies must be
 registered (or loaded) BEFORE your grammar — with the v12 loader that means
 calling ``loadLanguage()`` for each dependency first.
 
@@ -129,10 +129,11 @@ and the config reads::
     },
     {
       // CommonJS — THE self-registering asset: registers against the
-      // host's EXISTING hljs global (window.hljs in a browser, a global
-      // assignment in Node), never loads highlight.js itself, and exports
-      // NOTHING — require() returns {} by design, exactly like evaluating
-      // the classic script-tag asset did.
+      // host's EXISTING hljs global (a global assignment in Node), never
+      // loads highlight.js itself, and exports NOTHING — require()
+      // returns {} by design. Node require() shape, not a browser
+      // <script>: v12 ships no global-script build, so browsers use the
+      // ESM file (see below).
       input: 'src/cjs-entry.js',
       output: { file: `dist/example${ext}.cjs`, format: 'cjs', banner },
       plugins: MINIFY ? [terser()] : []
@@ -174,7 +175,7 @@ ESM file as a module and register explicitly::
     import hljs from "https://cdn.example.com/highlight.min.js";
     import example from "https://unpkg.com/example-grammar/dist/example.min.js";
     hljs.registerLanguage("example", example);
-    hljs.highlightAll();
+    await hljs.highlightAll();
   </script>
 
 The matching ``package.json`` contract::
@@ -204,20 +205,25 @@ build time).
 Markup tests: keep pairs under ``test/markup/<grammar>/`` (input ``.txt`` +
 expected ``.expect.txt``). The scaffold's mocha run exercises them against
 your built ESM dist — that is your regression net. Detection fixtures are a
-thing of the past: v12 deprecated relevance-based auto-detection, so there is
+thing of the past: v12 removed relevance-based auto-detection, so there is
 no ``test/detect`` convention to follow anymore.
 
 The scaffold devDepends on the highlight.js major your tests run against and
-imports the bare core from it (``highlight.js/lib/core`` on v11) to register
+imports the bare core from it (``highlight.js/lib/core`` on v11,
+``highlight.js`` on v12) to register
 the grammar. Nothing in the shipped artifacts imports the core — the
 devDependency is test-only. Entry-point paths are not guaranteed stable
 across majors: when you move to a new core major, bump the devDep and
 re-verify that import in the same change.
 
-Regex security: core no longer scans third-party grammars automatically —
-run the shared scanner yourself, from a highlight.js checkout::
+Regex security: core no longer scans third-party grammars automatically.
+Run the shared scanner yourself. It ships in a highlight.js checkout and
+imports the real core + detection library from that checkout, so build it
+first (``npm install && npm run build``). Then point it at your built assets
+from your grammar repo, since the asset paths resolve against your current
+directory::
 
-  node tools/scan_regex.mjs dist/example.js dist/example.min.js dist/example.cjs dist/example.min.cjs
+  node /path/to/highlight.js/tools/scan_regex.mjs dist/example.js dist/example.min.js dist/example.cjs dist/example.min.cjs
 
 It loads each asset through the real registration funnel, compiles it, and
 checks every regex for octal escapes, exponential backtracking, and

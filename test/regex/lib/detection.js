@@ -44,7 +44,6 @@ export function checkExponentialBacktracking({ ast, pattern, rulePath, cache }) 
   const patternStr = String(pattern);
   if (cache[patternStr] === false) {
     // we know that the pattern won't cause exp backtracking because we checked before
-    cache[patternStr] = false;
     return messages;
   }
 
@@ -171,7 +170,6 @@ export function checkPolynomialBacktracking({ ast, pattern, rulePath, cache }) {
   const patternStr = String(pattern);
   if (cache[patternStr] === false) {
     // we know that the pattern won't cause poly backtracking because we checked before
-    cache[patternStr] = false;
     return messages;
   }
 

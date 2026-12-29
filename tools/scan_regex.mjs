@@ -50,12 +50,6 @@ function deriveName(file) {
     .replace(/\.(js|mjs|cjs)$/i, '');
 }
 
-const KIND_BY_SOURCE = [
-  ['octal', 'octal'],
-  ['exp', 'exp'],
-  ['poly', 'poly']
-];
-
 async function scanAsset(file) {
   const findings = [];
   const loadErrors = [];
@@ -92,7 +86,12 @@ async function scanAsset(file) {
           instance.registerLanguage(deriveName(file), m);
         } else if (m && typeof m.definer === 'function') {
           instance.registerLanguage(deriveName(file), m.definer); // historical extra/ package shape
+        } else if (registered.length === 0) {
+          // Loaded but exposed no grammar function and registered nothing;
+          // without this the CLI would report a false [OK] with 0 findings.
+          loadErrors.push(`import failed (${importErr.message}); require fallback exposed no grammar function and registered nothing`);
         }
+        // else: self-registering asset; registered was populated during require.
       } catch (err2) {
         loadErrors.push(`import failed (${importErr.message}); require fallback failed (${err2.message})`);
       }
@@ -100,6 +99,13 @@ async function scanAsset(file) {
       // Goes through the WRAPPER (not origRegister) so the name is captured
       // for the scan loop below.
       instance.registerLanguage(deriveName(file), mod.default);
+    } else if (mod && typeof mod.definer === 'function') {
+      // historical extra/ package shape (module.exports.definer / { definer }).
+      // Plain import() does NOT throw for valid CJS, so the definer compat in
+      // the require fallback above is unreachable for it; handle it here.
+      instance.registerLanguage(deriveName(file), mod.definer);
+    } else if (mod && mod.default && typeof mod.default.definer === 'function') {
+      instance.registerLanguage(deriveName(file), mod.default.definer);
     } else if (registered.length === 0) {
       loadErrors.push('asset exposes no grammar function (default export) and registered nothing');
     }
