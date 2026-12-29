@@ -23,6 +23,27 @@ export default function() {
       result.code.should.equal("a b c");
     });
 
+    // A single leading BOM is dropped so sliced text and parser offsets agree
+    // (micromark strips it internally; keeping it drifted every offset by one, #4691)
+    it('highlight: should strip a single leading BOM', () => {
+      const text = "\uFEFFthis is a test";
+      let result = hljs.highlight(text, {language: "plaintext"});
+      result.value.should.equal(hljs.highlight("this is a test", {language: "plaintext"}).value);
+      result.code.should.not.containEql("\uFEFF");
+    });
+
+    it('highlight: should strip only the first of multiple leading BOMs', () => {
+      const text = "\uFEFF\uFEFFabc";
+      let result = hljs.highlight(text, {language: "plaintext"});
+      result.value.should.equal("\uFEFFabc");
+    });
+
+    it('highlight: should preserve BOMs that are not leading', () => {
+      const text = "a\uFEFFb";
+      let result = hljs.highlight(text, {language: "plaintext"});
+      result.value.should.equal("a\uFEFFb");
+    });
+
     // Token-boundary regression from #4754 (pv2cpa): replacing \f/\v with a
     // space must keep C tokens separated exactly as ordinary spaces do.
     it('highlight: should preserve C token boundaries around horizontal whitespace', () => {

@@ -279,8 +279,11 @@ const HighlightJS = function() {
     fire("before:highlight", context);
 
     // normalize whitespace so grammars only see LF and horizontal spaces
-    // (#3298, #4686)
+    // (#3298, #4686); drop a single leading BOM so what grammars slice and
+    // what parsers index agree on offsets (micromark drops it internally,
+    // which drifted every token offset by one in #4691)
     context.code = context.code
+      .replace(/^\uFEFF/, "")
       .replace(/\r\n?/g, "\n")
       .replace(/[\f\v]/g, " ");
     // a before plugin can usurp the result completely by providing it's own
