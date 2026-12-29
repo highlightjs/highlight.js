@@ -29,13 +29,11 @@ export default function(hljs) {
       {
         className: 'number',
         begin: /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d{1,5})?\b/,
-        relevance: 5
       },
       // Other numbers
       {
         className: 'number',
         begin: /\b\d+\b/,
-        relevance: 0
       },
       // Requests
       {
@@ -44,11 +42,9 @@ export default function(hljs) {
         end: /"/,
         keywords: HTTP_VERBS,
         illegal: /\n/,
-        relevance: 5,
         contains: [
           {
             begin: /HTTP\/[12]\.\d'/,
-            relevance: 5
           }
         ]
       },
@@ -60,22 +56,19 @@ export default function(hljs) {
         // found in other languages
         begin: /\[\d[^\]\n]{8,}\]/,
         illegal: /\n/,
-        relevance: 1
       },
       {
         className: 'string',
         begin: /\[/,
         end: /\]/,
         illegal: /\n/,
-        relevance: 0
       },
-      // User agent / relevance boost
+      // User agent
       {
         className: 'string',
         begin: /"Mozilla\/\d\.\d \(/,
         end: /"/,
         illegal: /\n/,
-        relevance: 3
       },
       // Strings
       {
@@ -83,7 +76,6 @@ export default function(hljs) {
         begin: /"/,
         end: /"/,
         illegal: /\n/,
-        relevance: 0
       }
     ]
   };

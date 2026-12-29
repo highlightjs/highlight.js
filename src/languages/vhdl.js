@@ -195,9 +195,8 @@ export default function(hljs) {
       hljs.COMMENT('--', '$'),
       hljs.QUOTE_STRING_MODE,
       {
-        className: 'number',
-        begin: NUMBER_RE,
-        relevance: 0
+        scope: 'number',
+        begin: NUMBER_RE
       },
       {
         className: 'string',

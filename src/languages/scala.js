@@ -52,22 +52,25 @@ export default function(hljs) {
         begin: '[a-z]+"""',
         end: '"""',
         contains: [ SUBST ],
-        relevance: 10
       }
     ]
 
   };
 
+  // unlike quoted code (`'{ ... }`, `'x`), a character has a closing quote
+  const CHARACTER = {
+    scope: 'string',
+    match: /'(?:\\u+[0-9a-fA-F]{4}|\\.|[^\\'\n])'/
+  };
+
   const TYPE = {
     className: 'type',
     begin: '\\b[A-Z][A-Za-z0-9_]*',
-    relevance: 0
   };
 
   const NAME = {
     className: 'title',
     begin: /[^0-9\n\t "'(),.`{}\[\]:;][^\n\t "'(),.`{}\[\]:;]+|[^0-9\n\t "'(),.`{}\[\]:;=]/,
-    relevance: 0
   };
 
   const CLASS = {
@@ -80,14 +83,12 @@ export default function(hljs) {
       hljs.C_BLOCK_COMMENT_MODE,
       {
         beginKeywords: 'extends with',
-        relevance: 10
       },
       {
         begin: /\[/,
         end: /\]/,
         excludeBegin: true,
         excludeEnd: true,
-        relevance: 0,
         contains: [ 
           TYPE, 
           hljs.C_LINE_COMMENT_MODE, 
@@ -100,7 +101,6 @@ export default function(hljs) {
         end: /\)/,
         excludeBegin: true,
         excludeEnd: true,
-        relevance: 0,
         contains: [ 
           TYPE, 
           hljs.C_LINE_COMMENT_MODE, 
@@ -140,12 +140,9 @@ export default function(hljs) {
     }
   };
 
-  // TODO: use negative look-behind in future
-  //       /(?<!\.)\binline(?=\s)/
   const INLINE_MODES = [
-    { match: /\.inline\b/ },
     {
-      begin: /\binline(?=\s)/,
+      begin: /(?<!\.)\binline(?=\s)/,
       keywords: 'inline'
     }
   ];
@@ -197,6 +194,7 @@ export default function(hljs) {
       USING_DIRECTIVE,
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
+      CHARACTER,
       STRING,
       TYPE,
       METHOD,

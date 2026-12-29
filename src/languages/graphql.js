@@ -26,7 +26,6 @@ export default function(hljs) {
     name: "GraphQL",
     aliases: [ "gql" ],
     // names are case-sensitive: `Query` or `Type` is a type name, not a keyword
-    disableAutodetect: false,
     keywords: {
       keyword: [
         "query",
@@ -60,17 +59,14 @@ export default function(hljs) {
       {
         scope: "punctuation",
         match: /[.]{3}/,
-        relevance: 0
       },
       {
         scope: "punctuation",
         begin: /[\!\(\)\:\=\[\]\{\|\}]{1}/,
-        relevance: 0
       },
       {
         scope: "variable",
         match: regex.concat(/\$/, GQL_NAME),
-        relevance: 0
       },
       {
         scope: "meta.annotation",
@@ -80,7 +76,6 @@ export default function(hljs) {
       {
         scope: "symbol",
         begin: regex.concat(GQL_NAME, regex.lookahead(/\s*:/)),
-        relevance: 0
       }
     ],
     illegal: [
