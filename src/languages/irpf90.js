@@ -25,10 +25,9 @@ export default function(hljs) {
       { begin: regex.concat(/\b\d+/, OPTIONAL_NUMBER_EXP, OPTIONAL_NUMBER_SUFFIX) },
       { begin: regex.concat(/\.\d+/, OPTIONAL_NUMBER_EXP, OPTIONAL_NUMBER_SUFFIX) }
     ],
-    relevance: 0
   };
 
-  const F_KEYWORDS = {
+  const KEYWORDS = {
     literal: '.False. .True.',
     keyword: 'kind do while private call intrinsic where elsewhere '
       + 'type endtype endmodule endselect endinterface end enddo endif if forall endforall only contains default return stop then '
@@ -77,28 +76,21 @@ export default function(hljs) {
   return {
     name: 'IRPF90',
     case_insensitive: true,
-    keywords: F_KEYWORDS,
+    keywords: KEYWORDS,
     illegal: /\/\*/,
     contains: [
-      hljs.inherit(hljs.APOS_STRING_MODE, {
-        className: 'string',
-        relevance: 0
-      }),
-      hljs.inherit(hljs.QUOTE_STRING_MODE, {
-        className: 'string',
-        relevance: 0
-      }),
+      hljs.APOS_STRING_MODE,
+      hljs.QUOTE_STRING_MODE,
       {
-        className: 'function',
         beginKeywords: 'subroutine function program',
         illegal: '[${=\\n]',
         contains: [
-          hljs.UNDERSCORE_TITLE_MODE,
+          hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, {scope: "title.function" }),
           PARAMS
         ]
       },
-      hljs.COMMENT('!', '$', { relevance: 0 }),
-      hljs.COMMENT('begin_doc', 'end_doc', { relevance: 10 }),
+      hljs.COMMENT('!', '$'),
+      hljs.COMMENT('begin_doc', 'end_doc'),
       NUMBER
     ]
   };

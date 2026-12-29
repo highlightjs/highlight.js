@@ -11,12 +11,10 @@ export default function(hljs) {
   const ATTRIBUTE = {
     className: 'attr',
     begin: /(("(\\.|[^\\"\r\n])*")|('(\\.|[^\\'\r\n])*'))(?=\s*:)/,
-    relevance: 1.01
   };
   const PUNCTUATION = {
     match: /[{}[\],:]/,
     className: "punctuation",
-    relevance: 0
   };
   const LITERALS = [
     "true",

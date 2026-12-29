@@ -8,7 +8,29 @@ Category: functional
 */
 
 export default function(hljs) {
-  /* missing support for heredoc-like string (OCaml 4.0.2+) */
+  // {|...|}, {id|...|id} and the extension form {%ext id|...|id}
+  const QUOTED_STRING = {
+    scope: 'string',
+    match: /\{(?:%%?[\w.]+(?:\s+|(?=\|)))?([a-z_][\w']*)?\|[\s\S]*?\|\1\}/
+  };
+  // Comment delimiters don't count in the strings and characters of a comment.
+  const COMMENT = hljs.COMMENT(
+    /\(\*/,
+    /\*\)/,
+    {
+      contains: [
+        'self',
+        { match: QUOTED_STRING.match },
+        { match: /'(?:\\.|[^\\'\n])'/ },
+        {
+          begin: /"/,
+          end: /"/,
+          contains: [ { match: /\\[\s\S]/ } ]
+        }
+      ]
+    }
+  );
+
   return {
     name: 'OCaml',
     aliases: [ 'ml' ],
@@ -35,13 +57,9 @@ export default function(hljs) {
       {
         className: 'literal',
         begin: '\\[(\\|\\|)?\\]|\\(\\)',
-        relevance: 0
       },
-      hljs.COMMENT(
-        '\\(\\*',
-        '\\*\\)',
-        { contains: [ 'self' ] }
-      ),
+      COMMENT,
+      QUOTED_STRING,
       { /* type variable */
         className: 'symbol',
         begin: '\'[A-Za-z_](?!\')[\\w\']*'
@@ -54,27 +72,20 @@ export default function(hljs) {
       { /* module or constructor */
         className: 'type',
         begin: '\\b[A-Z][\\w\']*',
-        relevance: 0
       },
       { /* don't color identifiers, but safely catch all identifiers with ' */
         begin: '[a-z_]\\w*\'[\\w\']*',
-        relevance: 0
       },
-      hljs.inherit(hljs.APOS_STRING_MODE, {
-        className: 'string',
-        relevance: 0
-      }),
+      hljs.APOS_STRING_MODE,
       hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null }),
       {
         className: 'number',
-        begin:
-          '\\b(0[xX][a-fA-F0-9_]+[Lln]?|'
-          + '0[oO][0-7_]+[Lln]?|'
-          + '0[bB][01_]+[Lln]?|'
-          + '[0-9][0-9_]*([Lln]|(\\.[0-9_]*)?([eE][-+]?[0-9_]+)?)?)',
-        relevance: 0
-      },
-      { begin: /->/ // relevance booster
+        variants: [
+          { match: '\\b0[xX][a-fA-F0-9_]+[Lln]?' },
+          { match: '\\b0[oO][0-7_]+[Lln]?' },
+          { match: '\\b0[bB][01_]+[Lln]?' },
+          { match: '\\b[0-9][0-9_]*([Lln]|(\\.[0-9_]*)?([eE][-+]?[0-9_]+)?)?' }
+        ]
       }
     ]
   };

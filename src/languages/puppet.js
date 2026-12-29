@@ -6,6 +6,7 @@ Category: config
 */
 
 export default function(hljs) {
+  const regex = hljs.regex;
   const PUPPET_KEYWORDS = {
     keyword:
     /* language keywords */
@@ -107,13 +108,11 @@ export default function(hljs) {
           {
             className: 'keyword',
             begin: hljs.IDENT_RE,
-            relevance: 0.2
           },
           {
             begin: /\{/,
             end: /\}/,
             keywords: PUPPET_KEYWORDS,
-            relevance: 0,
             contains: [
               STRING,
               COMMENT,
@@ -130,14 +129,18 @@ export default function(hljs) {
               },
               {
                 className: 'number',
-                begin: '(\\b0[0-7_]+)|(\\b0x[0-9a-fA-F_]+)|(\\b[1-9][0-9_]*(\\.[0-9_]+)?)|\\b0\\b',
-                relevance: 0
+                // octal, hexadecimal, decimal and a lone zero
+                match: regex.either(
+                  /\b0[0-7_]+/,
+                  /\b0x[0-9a-fA-F_]+/,
+                  /\b[1-9][0-9_]*(\.[0-9_]+)?/,
+                  /\b0\b/
+                )
               },
               VARIABLE
             ]
           }
         ],
-        relevance: 0
       }
     ]
   };
