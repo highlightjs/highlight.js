@@ -36,6 +36,16 @@ export default function(hljs) {
       'mkd'
     ],
     __emitTokens(code, emitter) {
+      // Micromark's preprocess() drops a single leading BOM internally but
+      // reports token offsets against the original string, so keeping the BOM
+      // in `code` shifted every slice boundary by one character (#4691
+      // review, pv2cpa). Strip it before parsing and emit it once as plain
+      // text so no byte is lost. Cores that normalize input already leave no
+      // BOM here, making this a harmless no-op there.
+      if (code.charCodeAt(0) === 0xFEFF) {
+        emitter.addText('\uFEFF');
+        code = code.slice(1);
+      }
       const chunks = preprocess()(code, undefined, true);
       const events = postprocess(parse().document().write(chunks));
 
