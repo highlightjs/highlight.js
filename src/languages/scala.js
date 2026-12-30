@@ -24,13 +24,14 @@ export default function(hljs) {
       }
     ]
   };
+  const ESCAPED_DOLLAR = { match: /\$\$/ };
 
   const STRING = {
-    className: 'string',
+    scope: 'string',
     variants: [
       {
         begin: '"""',
-        end: '"""'
+        end: /"""(?!")/
       },
       {
         begin: '"',
@@ -39,22 +40,21 @@ export default function(hljs) {
         contains: [ hljs.BACKSLASH_ESCAPE ]
       },
       {
+        begin: '[a-z]+"""',
+        end: /"""(?!")/,
+        contains: [ ESCAPED_DOLLAR, SUBST ]
+      },
+      {
         begin: '[a-z]+"',
         end: '"',
         illegal: '\\n',
         contains: [
           hljs.BACKSLASH_ESCAPE,
+          ESCAPED_DOLLAR,
           SUBST
         ]
-      },
-      {
-        className: 'string',
-        begin: '[a-z]+"""',
-        end: '"""',
-        contains: [ SUBST ],
       }
     ]
-
   };
 
   // unlike quoted code (`'{ ... }`, `'x`), a character has a closing quote
