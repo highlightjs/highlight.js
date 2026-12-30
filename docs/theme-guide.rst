@@ -69,6 +69,10 @@ Comment styling checklist
   ``/** @param {string} name - User name. */`` in JavaScript. Both mark
   ``@param`` as a doctag. JavaScript also marks ``string`` and ``name``
   with separate scopes, so check that your theme keeps those readable too.
+* Keep comment colors accessible by default and support optional fading via
+  ``opacity: var(--hljs-comments-fade, 1);`` on ``.hljs-comment``. Consumers
+  who prefer softer comments can then set ``--hljs-comments-fade: 0.7;`` on a
+  container element without lowering default contrast.
 
 Theming dos and don'ts
 ------------------------------------
