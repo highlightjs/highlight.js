@@ -163,7 +163,7 @@ export default function(hljs) {
       CLASS_DECLARATION,
       IMPORT_INCLUDE,
       FUNCTION_DECLARATION,
-      hljs.METHOD_GUARD
+      hljs.modes.METHOD_GUARD  // Per skill guideline #3: use hljs.modes.* namespace forbuilt-ins
     ]
   };
 }
