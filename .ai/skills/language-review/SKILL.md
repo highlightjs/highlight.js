@@ -164,6 +164,13 @@ After code changes, ensure test coverage:
 - Cover major syntax categories plus edge cases identified during audit
 - **Fill every gap you find.** A mode with zero fixture coverage (e.g. a block mode no sample exercises) is not "verified by inspection"—author a real pair that exercises it. If you cannot yet confirm a valid input shape, mark it `.skip` (see harness below) and say so; do NOT leave it silently uncovered.
 - Run filtered build/test cycle: `node tools/build_esm.js --no-minify <lang>` then `ONLY_LANGUAGES=<lang> npm run test-markup`
+- **Per-grammar iteration stays filtered.** Do not run a bare `npm run build`
+  or `npm test` after every grammar commit — the full build and the
+  1,900-line mocha output flood the session. Iterate with the filtered
+  build/test above (pipe the markup run through `grep -E 'passing|failing'`
+  or `tail` for the summary), and run the full `npm run build` + `npm test`
+  exactly once at the end of the batch, also piped to a summary. The
+  standalone `tools/buildSizeReport.js` is unused — never run it per commit.
 - Full suite sanity check: `npm test`
 
 Only proceed once tests pass cleanly. Then lint gate: `npm run lint-languages` ensures syntax floor compliance.
