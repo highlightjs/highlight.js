@@ -50,7 +50,6 @@ export default function(hljs) {
 
   return {
     name: "dsconfig",
-    keywords: ["dsconfig"],
     contains: [
       DSCONFIG_COMMAND,
       VERB,
