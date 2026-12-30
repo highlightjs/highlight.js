@@ -21,6 +21,12 @@ export default function(hljs) {
     className: 'symbol',
     begin: /&[a-z][a-z0-9]*;|&#[0-9]+;|&#x[a-f0-9]+;/
   };
+  // HTML5 also ends comments at `--!>` (the comment-end-bang state, kept
+  // for legacy compatibility); this grammar serves html, so accept both.
+  const XML_COMMENT = hljs.COMMENT(
+    /<!--/,
+    /--!?>/
+  );
   const XML_META_KEYWORDS = {
     begin: /\s/,
     contains: [
@@ -101,6 +107,12 @@ export default function(hljs) {
             contains: [
               {
                 scope: 'meta.processing',
+                begin: /<\?/,
+                end: /\?>/
+              },
+              XML_COMMENT,
+              {
+                scope: 'meta.processing',
                 begin: /<![a-z]/,
                 end: />/,
                 contains: [
@@ -114,12 +126,7 @@ export default function(hljs) {
           }
         ]
       },
-      // HTML5 also ends comments at `--!>` (the comment-end-bang state, kept
-      // for legacy compatibility); this grammar serves html, so accept both.
-      hljs.COMMENT(
-        /<!--/,
-        /--!?>/
-      ),
+      XML_COMMENT,
       {
         begin: /<!\[CDATA\[/,
         end: /\]\]>/,
