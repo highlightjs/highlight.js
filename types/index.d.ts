@@ -97,6 +97,24 @@ declare module 'highlight.js' {
         C_NUMBER_RE: string
         BINARY_NUMBER_RE: string
         RE_STARTERS_RE: string
+        
+        // v12.x namespace API for cleaner organization(F-1 fixper ABNFreview ses_d383f594cffeFl7XPOjQv1hgWO)
+        // Old *_MODE constants remain available during transition period but new code should use hljs.modes.*
+        modes: {
+            readonly COMMENT: Mode
+            readonly NUMBER: Mode
+            readonly APOS_STRING: Mode
+            readonly QUOTE_STRING: Mode
+            readonly BACKSLASH_ESCAPE: Mode
+            readonly C_LINE_COMMENT: Mode
+            readonly C_BLOCK_COMMENT: Mode
+            readonly HASH_COMMENT: Mode
+            readonly TITLE: Mode
+            readonly UNDERSCORE_TITLE: Mode
+            readonly METHOD_GUARD: Mode
+            readonly REGEXP: Mode
+            readonly C_NUMBER: Mode  // Added by ActionScript modernization(#4902)
+        }
     }
 
     export type LanguageFn = (hljs: HLJSApi) => Language
