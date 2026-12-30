@@ -46,6 +46,9 @@ When reviewing or updating any grammar, grade it on:
 - Unbounded quantifiers on critical paths (`.*?` followed by more `.*?`) causing quadratic blowup
 - ASCII-only boundaries (\b) mixed with Unicode identifiers without proper lookahead guards
 
+### Legacy Features to Avoid
+- **`illegal` rules**: These are legacy from auto-detection days (pre-v12). In v12+, illegal matches are always ignored (never thrown), so they're purely decorative. Remove them whenever possible unless there's a specific reason to keep defensive documentation. They add cognitive load without functional benefit in modern Highlight.js.
+
 ## Good Grammar Patterns
 
 ### Keywords Style
@@ -80,8 +83,8 @@ const IDENT_RE = /[\p{L}_][\p{L}\p{Nd}_]*/u;
 const STRING_MODE = {
   scope: 'string',
   begin: '"',
-  end: '"',
-  illegal: '\n'
+  end: '"'
+  // No illegal rule needed—v12 ignores them anyway
 };
 
 export default function(hljs) {
