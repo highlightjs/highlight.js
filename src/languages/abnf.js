@@ -92,8 +92,8 @@ export default function(hljs) {
       REPETITION,
       ALTERNATION,
       GROUPING,
-      hljs.modes.QUOTE_STRING,  // New v12.x API example
-      hljs.NUMBER_MODE           // Old API still supported during transition
+      hljs.modes.QUOTE_STRING,
+      hljs.modes.NUMBER
     ]
   };
 }
