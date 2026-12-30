@@ -16,7 +16,7 @@ export default function(hljs) {
   const IDENT_FUNC_RETURN_TYPE_RE = /([*]|[a-zA-Z_$][a-zA-Z0-9_$]*)/;
 
   const AS3_REST_ARG = {
-    scope: "rest_arg",
+    scope: "params",
     match: regex.concat(/[.]{3}\s*/, IDENT_RE)
   };
 

@@ -255,6 +255,28 @@ If you touch keywords, verify identity preservation before/after conversion (sam
 
 Prefer linear-time algorithms over exponential ones even if they require slightly more code upfront.
 
+## Scope Validation Rule
+
+**All scopes must be documented in `docs/scope-reference.rst`.** Custom invented names like `"rest_arg"`, `"custom-type"`, etc. are violations—do not create them.
+
+Allowed patterns:
+- Built-in top-level scopes (`keyword`, `number`, `string`, `title.*`, `params`, `meta.*`, etc.)
+- Dot-separated sub-scopes of those (e.g., `variable.language`, `title.class.inherited`)
+
+When you see an undocumented scope name during refresh:
+1. Check if there's a documented equivalent that fits semantically
+2. If none exists, choose the closest reasonable built-in or leave unscoped until discussion
+3. Never keep custom names just because "it was already there"—they're bugs per policy
+
+Example correction from ActionScript:
+```javascript
+// ❌ Wrong: rest_arg is NOT in scope-reference.rst
+scope: "rest_arg"
+
+// ✅ Right: use existing params scope for function parameter blocks
+scope: "params"
+```
+
 ## Notes Cache Location
 
 Maintain understanding notes in `.brain/grammars/<language>.md` capturing:
