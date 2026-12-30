@@ -112,6 +112,15 @@ After code changes, ensure test coverage:
 
 Only proceed once tests pass cleanly. Then lint gate: `npm run lint-languages` ensures syntax floor compliance.
 
+**Final verification step**: Before reporting completion, dispatch a cheap-model subagent review (Glimmer 1.5 via OpenRouter, or similar) against the modified grammar file(s). The reviewer should:
+1. Run `/tmp/audit-touched-grammars.sh` style checks on changed files only
+2. Verify no `_MODE` suffixes remain in touched code  
+3. Confirm keyword weights stripped if present originally
+4. Check exclusion flags have documentation comments per skill requirement
+5. Validate test results match expected output patterns
+
+This catches missed rules before owner sees incomplete work—don't throw the ball back until you've thrown it to yourself first with automated audit + model review. Document findings in `.brain/grammars/<lang>.md` with commit SHA and what was verified clean vs any remaining issues requiring manual attention.
+
 Each step builds on previous ones—you can't skip straight to #5 if modes are still inline (#2), or rename symbols mid-stream (#3) before extraction finishes. Sequential discipline keeps diffs reviewable and mental overhead manageable.
 
 ---
