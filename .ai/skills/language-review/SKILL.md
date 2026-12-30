@@ -21,7 +21,7 @@ When reviewing or updating any grammar, grade it on:
 - Fixture pairs cover both valid AND invalid shapes
 
 ### Maintainability
-- Keywords as comma-delimited list, one per line (see style rules below)
+- **Keywords must be one per line**: Arrays should use vertical layout with each element on its own line—no horizontal multi-item lines like `["a", "b", "c"]` or comma-packed arrays spread across wrapped lines. This makes diffs cleaner (one addition/removal = one changed line) and enables easy alphabetical sorting/maintenance. The compact format saves no meaningful space while breaking readability when adding keywords later.
 - Constants defined for modes, then top-level `contains` is just a list of those constants
 - Named captures used when backreferences are needed rather than numeric indices
 - No duplicate logic across variants—factor shared helpers instead
