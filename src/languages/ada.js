@@ -45,9 +45,6 @@ export default function(hljs) {
   const VARIABLE_DECLARATIONS = {
     begin: '\\s+:\\s+',
     end: '\\s*(:=|;|\\)|=>|$)',
-    // Need illegal rule because bad chars here would break highlighting on malformed input
-    // but are not part of valid Ada syntax that needs special handling
-    illegal: BAD_CHARS,
     contains: [
       {
         // Workaround to avoid highlighting named loops and declare blocks
@@ -117,9 +114,7 @@ export default function(hljs) {
     // Need both exclusions: begin captures leading optional words, 
     // end stops before 'is' keyword which should remain visible
     excludeBegin: true,
-    excludeEnd: true,
-    // Illegal rule prevents parsing issues on malformed input outside valid syntax context
-    illegal: BAD_CHARS
+    excludeEnd: true
   };
 
   // Function/procedure declaration/definition (possibly overriding/generic)
@@ -137,9 +132,7 @@ export default function(hljs) {
         begin: '(\\bwith\\s+)?\\b(function|procedure)\\s+',
         end: '(\\(|\\s+|$)',
         excludeBegin: true,
-        excludeEnd: true,
-        // Prevents parsing errors on invalid identifier patterns within function names
-        illegal: BAD_CHARS
+        excludeEnd: true
       },
       VARIABLE_DECLARATIONS,
       {
@@ -151,9 +144,7 @@ export default function(hljs) {
         excludeBegin: true,
         excludeEnd: true,
         // Ends parent context since return type completes function signature parsing
-        endsParent: true,
-        // Guards against malformed return type specifications beyond valid Ada syntax
-        illegal: BAD_CHARS
+        endsParent: true
       }
     ]
   };
@@ -165,9 +156,7 @@ export default function(hljs) {
     end: '\\s+',
     keywords: 'type',
     // ExcludeBegin preserves 'type/subtype' keyword visibility while scoping just the new name
-    excludeBegin: true,
-    // Malformed type specs trigger parse failure instead of incorrect highlighting
-    illegal: BAD_CHARS
+    excludeBegin: true
   };
 
   return {
