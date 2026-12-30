@@ -1,9 +1,9 @@
 <span class="hljs-keyword">package</span> <span class="hljs-title class_">com.example.test</span>
 
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">MyClass</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Foo</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Bar</span>, Baz {
-  <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">calculate</span><span class="hljs-params">(a: int, b: String)</span><span class="hljs-variable">: *</span> { <span class="hljs-keyword">return</span> a; }
+  <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">calculate</span><span class="hljs-params">(<span class="hljs-punctuation">a: </span>int, <span class="hljs-punctuation">b: </span>String)</span><span class="hljs-variable">: *</span> { <span class="hljs-keyword">return</span> a; }
   
-  <span class="hljs-keyword">private</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">method</span><span class="hljs-params">(<span class="hljs-params">...args</span>)</span> {
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">method</span><span class="hljs-params">(<span class="hljs-punctuation">...</span>args)</span> {
     <span class="hljs-keyword">var</span> rest = args[<span class="hljs-number">0</span>]; <span class="hljs-comment">// Test AS3_REST_ARG_MODE</span>
   }
 }
@@ -15,8 +15,8 @@
   addEventListener(type: String, listener: Function): <span class="hljs-keyword">void</span>;
 }
 
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">recursiveFunction</span><span class="hljs-params">(n: Number)</span><span class="hljs-variable">: Number</span> {
-  <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">1</span>) {
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">recursiveFunction</span><span class="hljs-params">(<span class="hljs-punctuation">n: </span>Number<span class="hljs-punctuation">): </span>Number {
+<span class="hljs-punctuation">  i</span>f (n &lt;= 1)</span> {
     <span class="hljs-keyword">return</span> n;
   }
   <span class="hljs-keyword">return</span> n * recursiveFunction(n - <span class="hljs-number">1</span>);

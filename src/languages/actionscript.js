@@ -124,7 +124,8 @@ export default function(hljs) {
       hljs.modes.QUOTE_STRING,
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
-      AS3_REST_ARG
+      // Rest arg: ... is punctuation, args stays unscoped inside param context
+      { match: [/.../, /[a-zA-Z_$][a-zA-Z0-9_$]*/], beginScope: { 1: "punctuation" } }
     ]
   };
 
