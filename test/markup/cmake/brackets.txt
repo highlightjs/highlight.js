@@ -1,0 +1,24 @@
+#[=[ A bracket comment with ]] and "quotes"
+that ends here: ]=] message("a")
+message(#[==[ ]=] ]==] "b") # a line comment
+
+set(script [[
+  if [ "$a" = "it's ${b}" ]; then # not a comment
+]])
+set(text [=[ "a" ]] ]=] "c")
+if(a MATCHES [=[[[:space:]]"]=])
+  message("[[ d ]]" ${e})
+endif()
+message([=[a]]=] [==[a]=]==])
+message(foo#[[a comment]])
+target_compile_definitions(app PRIVATE MY_ATTR=[[nodiscard]])
+if(x MATCHES ^[[a-z])
+  message("after")
+endif()
+message(a\ [[literal)
+message("still highlighted")
+message(a\\ [[bracket argument]])
+message(foo\#[=[literal)
+message(foo\#[[literal)
+message(foo\\#[=[bracket comment]=])
+message("after escaped hashes")

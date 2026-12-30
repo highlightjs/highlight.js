@@ -18,9 +18,11 @@ import oxygeneRawStringBacktracking from './oxygene-raw-string-backtracking.mjs'
 import redos4529Backtracking from './redos-4529-backtracking.mjs';
 import yamlKeyBacktracking from './yaml-key-backtracking.mjs';
 import cssNumberBacktracking from './css-number-backtracking.mjs';
+import javaAnnotationLiterals from './java-annotation-literals.mjs';
 
 describe('hljs', function() {
   describe('look-ahead end matchers', lookAheadEndMatchers.bind(this));
+  describe('Java annotation literals', javaAnnotationLiterals.bind(this));
   describe('resume scanning', resumeScan.bind(this));
   describe('ends with parent', reuseEndsWithParent.bind(this));
   describe('should not destroy data', shouldNotDestroyData.bind(this));

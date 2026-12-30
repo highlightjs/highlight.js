@@ -1,0 +1,7 @@
+irb(main):001:0> if x then
+irb(main):002:1*   y
+irb(main):003:1> end
+=> nil
+>> a and
+>> b
+=> false
