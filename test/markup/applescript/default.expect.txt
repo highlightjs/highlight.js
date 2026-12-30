@@ -7,7 +7,7 @@
 <span class="hljs-keyword">end</span> <span class="hljs-keyword">repeat</span>
 
 <span class="hljs-comment">(* comment <span class="hljs-comment">(*nested comment*)</span> *)</span>
-<span class="hljs-keyword">on</span> do_something(s, y)
+<span class="hljs-keyword">on</span> <span class="hljs-title">do_something</span>(s, y)
     <span class="hljs-keyword">return</span> {s + <span class="hljs-literal">pi</span>, y <span class="hljs-keyword">mod</span> <span class="hljs-number">4</span>}
 <span class="hljs-keyword">end</span> do_something
 
