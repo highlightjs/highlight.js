@@ -91,6 +91,7 @@ Apply this retroactively: when you touch an existing grammar with abbreviated co
 Now that naming is fixed, migrate remaining deprecations:
 - `className` → `scope`/`beginScope` (object sugar compiles automatically)
 - Legacy keyword formats → direct arrays
+- **String-based patterns → regex literals**: When you encounter string patterns like `'\\s+:'` or `'(is|$)'`, convert them to regex literals `/\\s+:/` or `/(is|$/)` whenever easily possible. This improves readability (regex syntax visible at glance without escape-string parsing overhead), enables better tooling support for pattern validation/editing, and aligns with modern JavaScript conventions where regex literals are preferred over constructor-style patterns. Exceptions remain valid when building dynamic patterns via concatenation (`regex.concat(...)`)—but static literal strings should always become `/.../`. Retroactive application during refresh: if touching existing code with string-based begin/end/match fields and the pattern is simple enough to convert cleanly, do so as part of cleanup work.
 - Any other AGENTS.md violations found during audit
 
 ### 5. Ruthless Simplification Pass
