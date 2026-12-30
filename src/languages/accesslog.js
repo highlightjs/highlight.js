@@ -43,7 +43,7 @@ export default function(hljs) {
         end: /"/,
         contains: [
           // Protocol version markers within requests
-          { begin: /HTTP\/[12]\.\d'/ }
+          { match: /HTTP\/[12]\.\d'/ }
         ]
       },
       // Date/time stamps in brackets

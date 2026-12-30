@@ -40,6 +40,17 @@ When reviewing or updating any grammar, grade it on:
 - Using `on:begin` callbacks when look-behind suffices (prefer pure regex per AGENTS.md guidance)
 - String concatenation inside grammars (`"\\d+" + "|[a-z]+"`)—use template literals `${'['}...${']'}` instead
 
+### Mode Declaration Best Practices
+- **Use `match` over `begin` for single-token patterns**: If a mode has only a beginning with no corresponding `end`, use `{ match: /pattern/, scope: "..." }` instead of `{ begin: /pattern/, scope: "..." }`. The latter creates unnecessary state tracking for what is essentially a one-shot match. This reduces cognitive overhead and aligns with how highlight.js optimizes simple pattern matching.
+
+```javascript
+// ❌ Avoid: begin without end (creates unnecessary state)
+{ begin: /\w+/, scope: "keyword" }
+
+// ✅ Prefer: match-only mode (cleaner intent)  
+{ match: /\w+/, scope: "keyword" }
+```
+
 ### Regex Anti-Patterns
 - Duplicate rules across lowercase/upcase sigils—factor into shared helper modes
 - Global mutable state within closures that break isolation between invocations
