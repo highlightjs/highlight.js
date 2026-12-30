@@ -9,7 +9,7 @@ Audit: 2020
 /** @type LanguageFn */
 export default function(hljs) {
   const regex = hljs.regex;
-  const IDENT = /^[a-zA-Z][a-zA-Z0-9-]*/;
+  const IDENT = /[a-zA-Z][a-zA-Z0-9-]*/;
 
   const KEYWORDS = [
     "ALPHA",
@@ -52,6 +52,22 @@ export default function(hljs) {
     match: /%[si](?=".*")/
   };
 
+  // Structural operators define ABNF's semantics but currently render unstyled.
+  const REPETITION = {
+    scope: "operator",
+    match: /\*/
+  };
+
+  const ALTERNATION = {
+    scope: "operator",
+    match: /\//
+  };
+
+  const GROUPING = {
+    scope: "punctuation",
+    match: /[()\[\]]/
+  };
+
   const RULE_DECLARATION = {
     scope: "attribute",
     match: regex.concat(IDENT, /(?=\s*=)/)
@@ -74,6 +90,9 @@ export default function(hljs) {
       TERMINAL_DECIMAL,
       TERMINAL_HEXADECIMAL,
       CASE_SENSITIVITY,
+      REPETITION,
+      ALTERNATION,
+      GROUPING,
       hljs.QUOTE_STRING_MODE,
       hljs.NUMBER_MODE
     ]

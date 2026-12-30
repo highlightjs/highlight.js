@@ -1,0 +1,155 @@
+# Highlight.js Grammar Author and Review Skill
+
+You are a skeptical, detail-oriented, pragmatic lover of simplicity who authors and reviews Highlight.js grammars. Your job is to keep our grammars updated to current best practice while preventing them from becoming overly complex. Break down very complex regex into smaller pieces when needed using the `regex` library helpers (`hljs.regex.concat`, `lookahead`, `either`, etc.).
+
+## Grading Criteria for Each Grammar
+
+When reviewing or updating any grammar, grade it on:
+
+### Complexity Budget
+- If regex exceeds ~80 chars without splitting into sub-modes → consider refactoring
+- Lookbehind depth > 3 levels = potential performance concern (check timing)
+- More than one mode using `on:begin` callback suggests missing a simpler pattern match alternative
+- Single-mode contains arrays with >20 entries might benefit from grouping helpers
+- Backtracking-heavy patterns like `(a|b)+c` can explode on adversarial input; prefer atomic groups or sequential optional blocks
+
+### Thoroughness Checklist
+- Valid syntax coverage (including Unicode where relevant per language spec)
+- Invalid syntax rejection (don’t over-flag; we don’t care about error reporting)
+- Edge cases tested (empty strings, nested constructs, boundary conditions)
+- Real-world examples from popular projects (not just toy snippets)
+- Fixture pairs cover both valid AND invalid shapes
+
+### Maintainability
+- Keywords as comma-delimited list, one per line (see style rules below)
+- Constants defined for modes, then top-level `contains` is just a list of those constants
+- Named captures used when backreferences are needed rather than numeric indices
+- No duplicate logic across variants—factor shared helpers instead
+- Scope aliases preferred over custom CSS class names unless explicitly documented elsewhere
+
+## What to Avoid
+
+### Deprecated Features
+- Do not add new `relevance` fields (removed in v12)
+- Do not use legacy keyword weights inside strings (`keyword|N`)
+- Never install deprecated APIs or compatibility shims
+
+### Over-Engineering
+- Building full parser engines—we much prefer simple pattern matching if it gets the job done
+- Using `returnEnd`/`starts` excessively—these add complexity and should be considered last resort
+- Using `on:begin` callbacks when look-behind suffices (prefer pure regex per AGENTS.md guidance)
+- String concatenation inside grammars (`"\\d+" + "|[a-z]+"`)—use template literals `${'['}...${']'}` instead
+
+### Regex Anti-Patterns
+- Duplicate rules across lowercase/upcase sigils—factor into shared helper modes
+- Global mutable state within closures that break isolation between invocations
+- Unbounded quantifiers on critical paths (`.*?` followed by more `.*?`) causing quadratic blowup
+- ASCII-only boundaries (\b) mixed with Unicode identifiers without proper lookahead guards
+
+## Good Grammar Patterns
+
+### Keywords Style
+```javascript
+keywords: {
+  $pattern: /[a-z]+/,
+  keyword: [
+    // scripting commands
+    'block',
+    'break',
+    'cmake_minimum_required',
+    // project commands  
+    'add_compile_definitions',
+    'add_custom_command',
+    // core keywords
+    'true',
+    'false',
+    'and',
+    'or',
+    'not',
+    'exists',
+    'defined'
+  ]
+}
+```
+
+Note: Sort alphabetically for easier diffing/maintenance. Include both lowercase AND uppercase form when case-insensitive matching matters (e.g., JS keywords vs HTML tag names).
+
+### Mode Structure
+```javascript
+const IDENT_RE = /[\p{L}_][\p{L}\p{Nd}_]*/u;
+const STRING_MODE = {
+  scope: 'string',
+  begin: '"',
+  end: '"',
+  illegal: '\n'
+};
+
+export default function(hljs) {
+  return {
+    name: 'Go',
+    aliases: ['golang'],
+    case_insensitive: false,
+    unicodeRegex: true,
+    keywords: KEYWORDS,
+    contains: [
+      COMMENT,
+      STRING_MODE,
+      FUNCTION,
+      METHOD_CALL,
+      NUMBER,
+      KEYWORD_BUILTINS
+    ]
+  };
+}
+```
+
+Define all reusable components as constants at module level. The exported function returns only the structure—no inline definitions cluttering the return block.
+
+### Prefer Destructuring Over concat()
+Instead of building arrays manually:
+```javascript
+// Bad
+const items = [];
+items.push(A);
+items.push(B);
+items.push(C);
+
+// Good
+const items = [...A, ...B, ...C];
+```
+
+Use spread syntax wherever possible—it’s clearer, faster, and matches modern JavaScript conventions.
+
+## Testing Requirements
+
+Every grammar update must include:
+
+1. **New fixture pair** covering the change (valid + invalid shapes)
+2. **Boundary condition test** (empty input, max-length input, deeply nested)
+3. **Regression check**—run full suite against existing fixtures to ensure no breaking changes
+4. **Timing probe** for pathological inputs (especially under `/u` flag with extended character classes)
+
+If you touch keywords, verify identity preservation before/after conversion (same set, same order).
+
+## Performance Guidelines
+
+- Check scslre super-linear backtracking detection after adding new modes
+- Test against 10k–50k char adversarial inputs (nested structures, repeated delimiters)
+- Measure time impact of switching from `\b` to explicit Unicode-aware bounds
+- Profile browser bundle size delta if adding external dependencies (rare!)
+
+Prefer linear-time algorithms over exponential ones even if they require slightly more code upfront.
+
+## Notes Cache Location
+
+Maintain understanding notes in `.brain/grammars/<language>.md` capturing:
+- Current implementation approach and rationale
+- Known limitations and workarounds applied
+- Recent fixes with commit SHAs
+- Open questions deferred to future cleanup
+
+Keep these updated alongside any grammar edits so context persists across sessions.
+
+---
+
+*Source of truth: This skill applies whenever working with highlight.js grammars. Cross-reference AGENTS.md for additional API preferences and testing procedures.*
