@@ -34,10 +34,11 @@ export default function(hljs) {
   };
 
   // A verb like `create-client-connection-policy` or `delete-log-publisher`.
+  // The `(-[\w]+)+` tail consumes every hyphenated segment in one match,
+  // so no `end` is needed.
   const VERB = {
     scope: "built_in",
-    begin: /(list|create|get|set|delete)-(\w+)/,
-    end: /(?=\s)/
+    match: /(list|create|get|set|delete)(-[\w]+)+/
   };
 
   // A long flag like `--policy-name` or `--set`.
