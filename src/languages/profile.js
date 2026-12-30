@@ -25,7 +25,7 @@ export default function(hljs) {
 
   // A parenthesized function name, e.g. `(__cmp__)`: only the inner name
   // is a string; the parentheses stay plain.
-  const CALL_ARGS = {
+  const CALL_ARGUMENTS = {
     match: [
       /\(/,
       /.*?/,
@@ -42,7 +42,7 @@ export default function(hljs) {
       HEADER_ROW,
       hljs.modes.APOS_STRING,
       hljs.modes.QUOTE_STRING,
-      CALL_ARGS
+      CALL_ARGUMENTS
     ]
   };
 }
