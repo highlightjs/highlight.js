@@ -69,6 +69,20 @@ Once constants are lifted, rename them following our naming convention:
 
 See "Naming: Drop _MODE Suffixes" section below for details.
 
+### Naming Rule: Spell Out Full Words (No Abbreviations)
+
+Constant names should spell out complete words rather than using cryptic abbreviations. This improves readability and reduces cognitive load—future maintainers shouldn't have to guess what `DECLS` means.
+
+Examples:
+- ❌ Wrong: `VAR_DECLS`, `FUNC_PARAMS`, `RET_TYPE_ANOTATION`  
+- ✅ Right: `VARIABLE_DECLARATIONS`, `FUNCTION_PARAMETERS`, `RETURN_TYPE_ANNOTATION`
+
+Abbreviations only acceptable when universally clear in context (like `_RE` for "regular expression", which is established convention). But for custom names created during refresh or cleanup work—always prefer explicitness over brevity. The extra characters cost nothing; clarity pays dividends across dozens of future edits.
+
+**Rationale**: Constant names appear multiple times throughout grammars—in declarations, references, documentation comments. Shortening saves negligible typing effort but makes every occurrence harder to parse mentally. Modern tooling auto-completes long names anyway, so verbosity isn't actually burdensome in practice.
+
+Apply this retroactively: when you touch an existing grammar with abbreviated constant names (during step #2 lift), expand them to full spelling if they're ambiguous at all. Only leave abbreviation as-is if meaning is immediately obvious from language spec or codebase context (e.g., HTML_TAGS vs tag identifiers within markup contexts).
+
 ### 4. Convert Deprecated Features
 Now that naming is fixed, migrate remaining deprecations:
 - `className` → `scope`/`beginScope` (object sugar compiles automatically)

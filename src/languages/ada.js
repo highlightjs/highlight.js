@@ -41,8 +41,8 @@ export default function(hljs) {
   // Line comments (Ada doesn't have block comments)
   const COMMENTS = hljs.COMMENT('--', '$');
 
-  // Variable declarations: Foo : Bar := Baz; where only Bar is highlighted
-  const VAR_DECLS = {
+  // Variable declarations of the form Foo : Bar := Baz; where only Bar is highlighted
+  const VARIABLE_DECLARATIONS = {
     begin: '\\s+:\\s+',
     end: '\\s*(:=|;|\\)|=>|$)',
     // Need illegal rule because bad chars here would break highlighting on malformed input
@@ -141,7 +141,7 @@ export default function(hljs) {
         // Prevents parsing errors on invalid identifier patterns within function names
         illegal: BAD_CHARS
       },
-      VAR_DECLS,
+      VARIABLE_DECLARATIONS,
       {
         // Return type annotation after 'return' keyword
         scope: "type",
@@ -186,7 +186,7 @@ export default function(hljs) {
       PACKAGE_DECLARATION,
       FUNCTION_DECLARATION,
       TYPE_DECLARATION,
-      VAR_DECLS
+      VARIABLE_DECLARATIONS
     ]
   };
 }
