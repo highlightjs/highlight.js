@@ -41,11 +41,11 @@ export default function(hljs) {
     match: /(list|create|get|set|delete)(-[\w]+)+/
   };
 
-  // A long flag like `--policy-name` or `--set`.
+  // A long flag like `--policy-name`, or with an inline value like
+  // `--queue-address=myQueue`. One match covers hyphens, `=`, and `/`.
   const FLAG = {
     scope: "built_in",
-    begin: /--(\w+)/,
-    end: /(?=\s)/
+    match: /--[\w\-=\/]+/
   };
 
   return {
