@@ -62,7 +62,7 @@ Comment
     String
     &quot;&quot;&quot;</span>
 
-    <span class="hljs-meta">@assert</span> <span class="hljs-literal">π</span> &gt; e
+    <span class="hljs-meta annotation_">@assert</span> <span class="hljs-literal">π</span> &gt; e
 
     s = <span class="hljs-number">1.2</span>
     変数 = <span class="hljs-string">&quot;variable&quot;</span>
@@ -73,7 +73,7 @@ Comment
         println(<span class="hljs-string">&quot;s is <span class="hljs-variable">$s</span> and 変数 is <span class="hljs-variable">$変数</span>&quot;</span>)
     <span class="hljs-keyword">else</span>
         x = [<span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>; <span class="hljs-number">4</span> <span class="hljs-number">5</span> <span class="hljs-number">6</span>]
-        <span class="hljs-meta">@show</span> x&#x27;
+        <span class="hljs-meta annotation_">@show</span> x&#x27;
     <span class="hljs-keyword">end</span>
 
     <span class="hljs-keyword">local</span> var = rand(<span class="hljs-number">10</span>)

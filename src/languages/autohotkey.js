@@ -21,13 +21,9 @@ export default function(hljs) {
     contains: [
       BACKTICK_ESCAPE,
       hljs.inherit(hljs.QUOTE_STRING_MODE, { contains: [ BACKTICK_ESCAPE ] }),
-      hljs.COMMENT(';', '$', { relevance: 0 }),
+      hljs.COMMENT(';', '$'),
       hljs.C_BLOCK_COMMENT_MODE,
-      {
-        className: 'number',
-        begin: hljs.NUMBER_RE,
-        relevance: 0
-      },
+      hljs.NUMBER_MODE,
       {
         // subst would be the most accurate however fails the point of
         // highlighting. variable is comparably the most accurate that actually
@@ -49,25 +45,20 @@ export default function(hljs) {
           { begin: '^[^\\n";]+::(?!=)' },
           {
             begin: '^[^\\n";]+:(?!=)',
-            // zero relevance as it catches a lot of things
+            // This catches a broad range of command forms.
             // followed by a single ':' in many languages
-            relevance: 0
           }
         ]
       },
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '^\\s*#\\w+',
         end: '$',
-        relevance: 0
       },
       {
         className: 'built_in',
         begin: 'A_[a-zA-Z0-9]+'
-      },
-      {
-        // consecutive commas, not for highlighting but just for relevance
-        begin: ',\\s*,' }
+      }
     ]
   };
 }

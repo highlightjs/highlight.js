@@ -1,0 +1,3 @@
+local d = 1
+--[==[ never closed TODO: ]] ]=]
+local e = 2

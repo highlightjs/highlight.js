@@ -1,0 +1,14 @@
+def first[T](items: list[T], default: T = None) -> T: ...
+def pair[K: str, V: (int, float) = int, *Ts, **P](key: K, value: V) -> None: ...
+
+class Box[T](Base):
+    pass
+
+class Plain[T]:
+    pass
+
+type Point[T] = tuple[T, T]
+type Alias = int | None
+
+if type(obj) is type and type in kinds:
+    pass

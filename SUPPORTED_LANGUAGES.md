@@ -7,7 +7,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 <!-- LANGLIST -->
 | Language                | Aliases                | Package |
 | :-----------------------| :--------------------- | :------ |
-| 1C                      | 1c                     |         |
+| 1C                      | 1c                     | [highlightjs-1c-enterprise](https://github.com/highlightjs/highlightjs-1c-enterprise) |
 | 4D                      | 4d                     |[highlightjs-4d](https://github.com/highlightjs/highlightjs-4d) |
 | ABAP                    | sap-abap, abap         |[highlight-sap-abap](https://github.com/highlightjs/highlightjs-sap-abap) |
 | Abc Notation            | abc                    |[highlightjs-abc](https://github.com/nocpiun/highlightjs-abc)|
@@ -15,10 +15,12 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Access logs             | accesslog              |         |
 | ActionScript            | actionscript, as       |         |
 | Ada                     | ada                    |         |
+| Agent Script            | agentscript            | [highlightjs-agentscript](https://github.com/dschach/highlightjs-agentscript) |
 | Aiken                   | aiken, ak              | [highlightjs-aiken](https://github.com/yHSJ/highlightjs-aiken) |
 | Alan                    | ln                     | [highlightjs-alan](https://github.com/alantech/highlightjs-alan) |
 | Alan IF                 | alan, i                | [highlightjs-alan](https://github.com/highlightjs/highlightjs-alan) |
 | AngelScript             | angelscript, asc       |         |
+| AnTT                    | antt                   | [highlightjs-rattle](https://github.com/rattle-school/highlightjs-rattle) |
 | Apache                  | apache, apacheconf     |         |
 | Apex                    | apex                   | [highlightjs-apex](https://github.com/highlightjs/highlightjs-apex/)   |
 | AppleScript             | applescript, osascript |         |
@@ -38,6 +40,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | BBCode                  | bbcode                 | [highlightjs-bbcode](https://github.com/RedGuy12/highlightjs-bbcode) |
 | Bicep                   | bicep                  | [highlightjs-bicep](https://github.com/Azure/bicep/blob/main/docs/highlighting.md#highlightjs) |
 | Blade (Laravel)         | blade                  | [highlightjs-blade](https://github.com/miken32/highlightjs-blade) |
+| Blyx                    | blyx                   | [highlightjs-blyx](https://github.com/Rahulchaube1/highlightjs-blyx) |
 | BNF                     | bnf                    |         |
 | BQN                     | bqn                    | [highlightjs-bqn](https://github.com/razetime/highlightjs-bqn) |
 | Brainfuck               | brainfuck, bf          |         |
@@ -61,7 +64,6 @@ The table below shows the full list of languages (and corresponding classes/alia
 | COBOL                   | cobol, standard-cobol  | [highlightjs-cobol](https://github.com/otterkit/highlightjs-cobol) |
 | CODEOWNERS              | codeowners             | [highlightjs-codeowners](https://github.com/highlightjs/highlightjs-codeowners) |
 | CoffeeScript            | coffeescript, coffee, cson, iced | |
-| Rocq                    | coq, rocq              |         |
 | CpcdosC+                | cpc                    | [highlightjs-cpcdos](https://github.com/SPinti-Software/highlightjs-cpcdos) |
 | Crmsh                   | crmsh, crm, pcmk       |         |
 | Crystal                 | crystal, cr            |         |
@@ -181,6 +183,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Mizar                   | mizar                  |         |
 | MKB                     | mkb                    | [highlightjs-mkb](https://github.com/Dereavy/highlightjs-mkb) |
 | MLIR                    | mlir                   | [highlightjs-mlir](https://github.com/highlightjs/highlightjs-mlir) |
+| Modelica                | modelica               | [highlightjs-modelica](https://github.com/commenthol/highlightjs-modelica) |
 | Mojolicious             | mojolicious            |         |
 | Monkey                  | monkey                 |         |
 | MoonBit                 | moonbit, mbt           | [highlightjs-moonbit](https://github.com/Kaida-Amethyst/highlightjs-moonbit)  |
@@ -239,6 +242,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | RakuQuoting             | rakuquoting            | [highlightjs-raku](https://github.com/highlightjs/highlightjs-raku) |
 | RakuRegexe              | rakuregexe                           | [highlightjs-raku](https://github.com/highlightjs/highlightjs-raku) |
 | RAScript                | rascript               | [highlightjs-rascript](https://github.com/joshraphael/highlightjs-rascript) |
+| Rattle                  | rattle, rt             | [highlightjs-rattle](https://github.com/rattle-school/highlightjs-rattle) |
 | Razor CSHTML            | cshtml, razor, razor-cshtml | [highlightjs-cshtml-razor](https://github.com/highlightjs/highlightjs-cshtml-razor) |
 | ReasonML                | reasonml, re           |         |
 | Rebol & Red             | redbol, rebol, red, red-system | [highlightjs-redbol](https://github.com/oldes/highlightjs-redbol) |
@@ -249,6 +253,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | RiScript                | risc, riscript         | [highlightjs-riscript](https://github.com/highlightjs/highlightjs-riscript) |
 | Roboconf                | roboconf, graph, instances |         |
 | Robot Framework         | robot, rf              | [highlightjs-robot](https://github.com/highlightjs/highlightjs-robot) |
+| Rocq                    | rocq, coq              |         |
 | RPM spec files          | rpm-specfile, rpm, spec, rpm-spec, specfile | [highlightjs-rpm-specfile](https://github.com/highlightjs/highlightjs-rpm-specfile) |
 | RQL (RavenDB Query Language) | rql | [highlightjs-rql](https://github.com/ravendb/highlightjs-rql) |
 | Ruby                    | ruby, rb, gemspec, podspec, thor, irb | |
@@ -304,6 +309,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Veryl                   | veryl                  | [highlightjs-veryl](https://github.com/veryl-lang/veryl/tree/master/support/highlightjs) |
 | VHDL                    | vhdl                   |         |
 | Vim Script              | vim                    |         |
+| Visualforce             | visualforce, vf        | [highlightjs-visualforce](https://github.com/dschach/highlightjs-visualforce) |
 | VoltScript              | voltscript, vss, lotusscript, lss | [highlightjs-voltscript](https://github.com/HCL-TECH-SOFTWARE/highlightjs-voltscript) |
 | Wang                    | wang                   | [wang-highlighters](https://github.com/neko233-com/wang-highlighters#highlightjs) |
 | WebAssembly             | wasm                   |         |
@@ -320,7 +326,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | YAML                    | yml, yaml              |         |
 | ZenScript               | zenscript, zs          |[highlightjs-zenscript](https://github.com/highlightjs/highlightjs-zenscript) |
 | Zephir                  | zephir, zep            |         |
-| Zig                     | zig                    |[highlightjs-zig](https://github.com/fwx5618177/highlightjs-zig) |
+| Zig                     | zig                    |[highlightjs-zig](https://github.com/AshAmetrine/highlightjs-zig) |
 <!-- LANGLIST_END -->
 
 The following languages are included in the "common" subset:

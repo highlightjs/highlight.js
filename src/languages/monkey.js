@@ -9,7 +9,6 @@ Category: gaming
 export default function(hljs) {
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       { begin: '[$][a-fA-F0-9]+' },
       hljs.NUMBER_MODE
@@ -146,11 +145,7 @@ export default function(hljs) {
     illegal: /\/\*/,
     contains: [
       hljs.COMMENT('#rem', '#end'),
-      hljs.COMMENT(
-        "'",
-        '$',
-        { relevance: 0 }
-      ),
+      hljs.COMMENT("'",'$'),
       FUNC_DEFINITION,
       CLASS_DEFINITION,
       {
@@ -158,7 +153,7 @@ export default function(hljs) {
         begin: /\b(self|super)\b/
       },
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: /\s*#/,
         end: '$',
         keywords: { keyword: 'if else elseif endif end then' }
@@ -168,7 +163,7 @@ export default function(hljs) {
           /^\s*/,
           /strict\b/
         ],
-        scope: { 2: "meta" }
+        scope: { 2: "meta.preprocessor" }
       },
       {
         beginKeywords: 'alias',

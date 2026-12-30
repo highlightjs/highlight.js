@@ -1,6 +1,6 @@
 {
   "name": "highlight.js",
-  "description": "Syntax highlighting with language autodetection.",
+  "description": "JavaScript syntax highlighter with zero dependencies.",
   "keywords": [
     "highlight",
     "syntax"
@@ -29,33 +29,27 @@
     "type": "git",
     "url": "git://github.com/highlightjs/highlight.js.git"
   },
-  "type": "commonjs",
-  "main": "./lib/index.js",
+  "type": "module",
   "types": "./types/index.d.ts",
   "sideEffects": [
-    "./es/common.js",
-    "./lib/common.js",
-    "*.css",
-    "*.scss"
+    "*.css"
   ],
   "scripts": {
     "mocha": "mocha",
-    "lint": "eslint src/*.js src/lib/*.js demo/*.js tools/**/*.js --ignore-pattern vendor",
-    "lint-languages": "eslint --no-eslintrc -c .eslintrc.lang.js src/languages/**/*.js",
+    "lint": "eslint \"src/*.js\" \"src/lib/*.js\" \"demo/*.js\" \"tools/**/*.js\" \"tools/**/*.mjs\" --ignore-pattern \"tools/vendor/*\" --no-warn-ignored",
+    "lint-languages": "eslint \"src/languages/**/*.js\" --no-warn-ignored",
     "build_and_test": "npm run build && npm run test",
-    "build_and_test_browser": "npm run build-browser && npm run test-browser",
-    "build": "node ./tools/build.js -t node",
-    "build-cdn": "node ./tools/build.js -t cdn",
-    "build-browser": "node ./tools/build.js -t browser :common",
+    "build": "node ./tools/build_esm.js",
+    "build-cdn": "node ./tools/build_esm.js --mode cdn --out build/cdn-assets",
+    "build-esm": "node ./tools/build_esm.js",
     "devtool": "npx http-server",
     "test": "mocha test",
     "test-markup": "mocha test/markup",
-    "test-detect": "mocha test/detect",
-    "test-browser": "mocha test/browser",
-    "test-parser": "mocha test/parser"
+    "test-parser": "mocha test/parser",
+    "typecheck": "tsc -p types/tsconfig.json"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0"
   },
   "overrides": {
     "mocha": {
@@ -74,6 +68,7 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "ansis": "^4.3.1",
+    "apca-w3": "^0.1.9",
     "clean-css": "^5.3.2",
     "cli-table": "^0.3.1",
     "commander": "^15.1.0",
@@ -87,16 +82,15 @@
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-promise": "^6.1.1",
     "glob": "^15.0.2",
-    "handlebars": "^4.7.8",
     "http-server": "^14.1.1",
     "jsdom": "^31.0.1",
     "lodash": "^4.17.20",
     "mocha": "^12.0.3",
     "refa": "^0.12.1",
     "rollup": "^4.0.2",
+    "scslre": "^0.3.0",
     "should": "^13.2.3",
     "terser": "^5.21.0",
-    "tiny-worker": "^2.3.0",
     "typescript": "^5.2.2",
     "wcag-contrast": "^3.0.0"
   }

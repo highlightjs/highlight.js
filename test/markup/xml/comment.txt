@@ -1,0 +1,4 @@
+<!-- normal comment -->
+<b>after normal</b>
+<!-- legacy comment --!>
+<i>after bang</i>

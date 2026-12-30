@@ -1,0 +1,26 @@
+echo $'It\'s ready!'
+if [ -f config.txt ]; then
+  echo "Starting server"
+fi
+delim=$'\''
+# Next line comment
+path=$'C:\\'
+empty=$''
+echo 'foo\'
+echo "inside double: $'It\'s'"
+x=$(printf $'don\'t\n')
+n="$(grep -c 'foo$' list.txt)"
+if [ $n -gt 0 ]; then
+  echo "found"
+fi
+echo \$'foo\'
+echo \\$'It\'s'
+echo $$'foo\'
+echo "after all"
+echo \$$'It\'s'
+echo $$$'pid plus ansi-c'
+echo $$$$'abc'
+# a comment mentioning $'ignored\tvec'
+w=$'raw
+newline inside'
+esc=$'\x41\u0042\tx'

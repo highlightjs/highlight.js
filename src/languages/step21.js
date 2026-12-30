@@ -17,14 +17,12 @@ export default function(hljs) {
     ]
   };
   const STEP21_START = {
-    className: 'meta',
-    begin: 'ISO-10303-21;',
-    relevance: 10
+    scope: 'meta.processing',
+    begin: /^ISO-10303-21;/
   };
   const STEP21_CLOSE = {
-    className: 'meta',
-    begin: 'END-ISO-10303-21;',
-    relevance: 10
+    scope: 'meta.processing',
+    begin: /^END-ISO-10303-21;/
   };
 
   return {

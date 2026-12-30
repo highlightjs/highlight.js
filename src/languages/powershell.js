@@ -49,15 +49,16 @@ export default function(hljs) {
     + '-split|-wildcard|-xor';
 
   const KEYWORDS = {
-    $pattern: /-?[A-z\.\-]+\b/,
+    // [A-Za-z_] rather than the [A-z] range, which also matches [ \ ] ^ and
+    // backtick; `_` is a legal name character (Get-My_Var, $my_var).
+    $pattern: /-?[A-Za-z_\.\-]+\b/,
     keyword:
       'if else foreach return do while until elseif begin for trap data dynamicparam '
       + 'end break throw param continue finally in switch exit filter try process catch '
       + 'hidden static parameter',
-    // "echo" relevance has been set to 0 to avoid auto-detect conflicts with shell transcripts
     built_in:
       'ac asnp cat cd CFS chdir clc clear clhy cli clp cls clv cnsn compare copy cp '
-      + 'cpi cpp curl cvpa dbp del diff dir dnsn ebp echo|0 epal epcsv epsn erase etsn exsn fc fhx '
+      + 'cpi cpp curl cvpa dbp del diff dir dnsn ebp echo epal epcsv epsn erase etsn exsn fc fhx '
       + 'fl ft fw gal gbp gc gcb gci gcm gcs gdr gerr ghy gi gin gjb gl gm gmo gp gps gpv group '
       + 'gsn gsnp gsv gtz gu gv gwmi h history icm iex ihy ii ipal ipcsv ipmo ipsn irm ise iwmi '
       + 'iwr kill lp ls man md measure mi mount move mp mv nal ndr ni nmo npssc nsn nv ogv oh '
@@ -71,7 +72,6 @@ export default function(hljs) {
 
   const BACKTICK_ESCAPE = {
     begin: '`[\\s\\S]',
-    relevance: 0
   };
 
   const VAR = {
@@ -91,6 +91,24 @@ export default function(hljs) {
     begin: /\$(null|true|false)\b/
   };
 
+  // https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_numeric_literals
+  const HEXADECIMAL = /0x[\da-f]+/;
+  const BINARY = /0b[01]+/;
+  const DECIMAL = /\d+(\.\d*)?(e[+-]?\d+)?/;
+  // a type suffix (`100L`, `1.5d`) comes before a multiplier (`100MB`, `100Lgb`)
+  const TYPE_SUFFIX = /(u?[ysl]|[und])?/;
+  const MULTIPLIER = /([kmgtp]b)?/;
+  const NUMBER = {
+    scope: 'number',
+    match: hljs.regex.concat(
+      /\b/,
+      hljs.regex.either(HEXADECIMAL, BINARY, DECIMAL),
+      TYPE_SUFFIX,
+      MULTIPLIER,
+      /\b/
+    ),
+  };
+
   const QUOTE_STRING = {
     className: "string",
     variants: [
@@ -105,12 +123,7 @@ export default function(hljs) {
     ],
     contains: [
       BACKTICK_ESCAPE,
-      VAR,
-      {
-        className: 'variable',
-        begin: /\$[A-z]/,
-        end: /[^A-z]/
-      }
+      VAR
     ]
   };
 
@@ -167,7 +180,6 @@ export default function(hljs) {
     beginKeywords: 'class enum',
     end: /\s*[{]/,
     excludeEnd: true,
-    relevance: 0,
     contains: [ hljs.TITLE_MODE ]
   };
 
@@ -177,23 +189,19 @@ export default function(hljs) {
     end: /\s*\{|$/,
     excludeEnd: true,
     returnBegin: true,
-    relevance: 0,
     contains: [
       {
         begin: "function",
-        relevance: 0,
         className: "keyword"
       },
       {
         className: "title",
         begin: TITLE_NAME_RE,
-        relevance: 0
       },
       {
         begin: /\(/,
         end: /\)/,
         className: "params",
-        relevance: 0,
         contains: [ VAR ]
       }
       // CMDLETS
@@ -225,7 +233,6 @@ export default function(hljs) {
     {
       className: 'literal',
       begin: /(-){1,2}[\w\d-]+/,
-      relevance: 0
     }
   ] };
 
@@ -246,7 +253,6 @@ export default function(hljs) {
   const HASH_SIGNS = {
     className: 'selector-tag',
     begin: /@\B/,
-    relevance: 0
   };
 
   const PS_NEW_OBJECT_TYPE = {
@@ -257,7 +263,6 @@ export default function(hljs) {
     contains: [
       {
         begin: /New-Object\s+/,
-        relevance: 0
       },
       {
         className: 'meta',
@@ -290,7 +295,6 @@ export default function(hljs) {
           KEYWORDS.keyword.toString().replace(/\s/g, '|'
           ), ')\\b'),
         endsParent: true,
-        relevance: 0
       },
       hljs.inherit(hljs.TITLE_MODE, { endsParent: true })
     ]
@@ -301,7 +305,7 @@ export default function(hljs) {
     PS_METHODS,
     PS_COMMENT,
     BACKTICK_ESCAPE,
-    hljs.NUMBER_MODE,
+    NUMBER,
     QUOTE_STRING,
     APOS_STRING,
     // PS_NEW_OBJECT_TYPE,
@@ -316,19 +320,16 @@ export default function(hljs) {
     end: /\]/,
     excludeBegin: true,
     excludeEnd: true,
-    relevance: 0,
     contains: [].concat(
       'self',
       GENTLEMANS_SET,
       {
         begin: "(" + TYPES.join("|") + ")",
         className: "built_in",
-        relevance: 0
       },
       {
         className: 'type',
         begin: /[\.\w\d]+/,
-        relevance: 0
       }
     )
   };

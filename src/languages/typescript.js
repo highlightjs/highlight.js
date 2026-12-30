@@ -40,7 +40,24 @@ export default function(hljs) {
     }
   };
   const INTERFACE = {
-    beginKeywords: 'interface',
+    variants: [
+      {
+        begin: [
+          /(?<![\w$.])interface/,
+          /\s+/,
+          IDENT_RE
+        ],
+        beginScope: {
+          1: "keyword",
+          3: "title.class"
+        }
+      },
+      // Preserve header parsing when a comment separates the keyword and name.
+      {
+        begin: /(?<![\w$.])interface(?=\s*\/[/*])/,
+        beginScope: 'keyword'
+      }
+    ],
     end: /\{/,
     excludeEnd: true,
     keywords: {
@@ -59,8 +76,7 @@ export default function(hljs) {
     ]
   };
   const USE_STRICT = {
-    scope: 'meta',
-    relevance: 10,
+    scope: 'meta.preprocessor',
     // whitespace on the directive's own line only, never across a line break (#4582)
     match: /^[^\S\r\n\u2028\u2029]*['"]use strict['"]/
   };
@@ -93,7 +109,7 @@ export default function(hljs) {
   };
 
   const DECORATOR = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@' + IDENT_RE,
   };
 
@@ -139,7 +155,6 @@ export default function(hljs) {
   swapMode(tsLanguage, "use_strict", USE_STRICT);
 
   const functionDeclaration = tsLanguage.contains.find(m => m.label === "func.def");
-  functionDeclaration.relevance = 0; // () => {} is more typical in TypeScript
 
   // function identity<T>(arg: T): T {}
   // the type parameters sit between the name and the params, so the JS

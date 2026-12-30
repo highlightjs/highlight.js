@@ -1,0 +1,12 @@
+导入import数量 = "你好" + str(42)
+import值 = 5
+from 包 import 助手as名称 as 甲
+if enabled:import print as 结果
+𐐀import = 3
+>>> import len as length
+returné = 1
+éreturn = 2
+_print = 3
+Trueé = 4
+def example():
+    return print(True)

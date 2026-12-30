@@ -1,0 +1,62 @@
+<span class="hljs-keyword">case</span> line
+<span class="hljs-keyword">when</span> <span class="hljs-regexp">/^#/</span> <span class="hljs-keyword">then</span> <span class="hljs-symbol">:comment</span>
+<span class="hljs-keyword">when</span> <span class="hljs-regexp">/&#x27;/</span>, <span class="hljs-regexp">/&quot;/</span> <span class="hljs-keyword">then</span> <span class="hljs-symbol">:quote</span>
+<span class="hljs-keyword">when</span> <span class="hljs-regexp">/\d+%/</span> <span class="hljs-keyword">then</span> <span class="hljs-symbol">:percent</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">iis_version</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-regexp">/IIS\/(\d+)/</span> =~ <span class="hljs-variable constant_">ENV</span>[<span class="hljs-string">&quot;SERVER_SOFTWARE&quot;</span>] ? <span class="hljs-variable">$1</span>.to_i : <span class="hljs-literal">nil</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-regexp">/\A\s*\z/</span> =~ text
+  <span class="hljs-symbol">:blank</span>
+<span class="hljs-keyword">elsif</span> <span class="hljs-regexp">/&#x27;/</span> =~ text <span class="hljs-keyword">and</span> <span class="hljs-regexp">/&quot;/</span> =~ text
+  <span class="hljs-symbol">:mixed</span>
+<span class="hljs-keyword">end</span>
+
+warn <span class="hljs-string">&quot;no digits&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-regexp">/\d/</span> =~ input
+line = gets <span class="hljs-keyword">until</span> <span class="hljs-regexp">/^\S/</span> =~ line
+
+<span class="hljs-comment"># a slash after a value is still division</span>
+half = total / <span class="hljs-number">2</span> <span class="hljs-keyword">if</span> total / <span class="hljs-number">2</span> &gt; <span class="hljs-number">1</span>
+
+<span class="hljs-keyword">next</span> <span class="hljs-keyword">while</span> <span class="hljs-regexp">/^#/</span> =~ line
+valid = blank <span class="hljs-keyword">or</span> <span class="hljs-regexp">/\w/</span> =~ text
+invalid = (<span class="hljs-keyword">not</span> <span class="hljs-regexp">/\w/</span> =~ text)
+<span class="hljs-keyword">if</span> ready <span class="hljs-keyword">then</span> <span class="hljs-regexp">/go/</span> =~ cmd <span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">case</span> input
+<span class="hljs-keyword">in</span> <span class="hljs-regexp">/^\d+$/</span> <span class="hljs-keyword">then</span> <span class="hljs-symbol">:number</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> x <span class="hljs-keyword">then</span>
+  <span class="hljs-regexp">/foo/</span> =~ y
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-comment"># keywords used as method names, symbols and keys: still division</span>
+a = foo.<span class="hljs-keyword">in</span> / <span class="hljs-number">2</span>
+b = foo.<span class="hljs-keyword">then</span> / <span class="hljs-number">2</span>
+c = foo&amp;.<span class="hljs-keyword">if</span> / <span class="hljs-number">2</span>
+d = <span class="hljs-title class_">Foo</span>::<span class="hljs-keyword">in</span> / <span class="hljs-number">2</span>
+e = x.if_present / <span class="hljs-number">3</span>
+f = <span class="hljs-variable">@and</span> / <span class="hljs-number">2</span>
+g = {<span class="hljs-symbol">if:</span> <span class="hljs-number">1</span>}
+h = <span class="hljs-symbol">:if</span> / <span class="hljs-number">2</span>
+puts <span class="hljs-string">&quot;<span class="hljs-subst">#{foo.<span class="hljs-keyword">in</span> / <span class="hljs-number">2</span>}</span>&quot;</span>
+x = <span class="hljs-number">3</span> / <span class="hljs-number">4</span>
+j = foo. <span class="hljs-keyword">in</span> / <span class="hljs-number">2</span>
+k = foo&amp;.
+  <span class="hljs-keyword">then</span> / <span class="hljs-number">2</span>
+l = <span class="hljs-title class_">Foo</span>:: <span class="hljs-keyword">or</span> / <span class="hljs-number">2</span>
+m = foo. <span class="hljs-comment"># dispatch continues below</span>
+  <span class="hljs-keyword">then</span> / <span class="hljs-number">2</span>
+n = foo. \
+  <span class="hljs-keyword">then</span> / <span class="hljs-number">2</span>
+平均<span class="hljs-keyword">in</span> = <span class="hljs-number">8</span>
+平均<span class="hljs-keyword">in</span> / <span class="hljs-number">2</span>
+x = <span class="hljs-number">3</span>
+
+<span class="hljs-comment"># A comment ending in a period.</span>
+<span class="hljs-keyword">unless</span> <span class="hljs-regexp">/^#/</span> =~ line
+  <span class="hljs-symbol">:ok</span>
+<span class="hljs-keyword">end</span>

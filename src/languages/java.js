@@ -127,7 +127,7 @@ export default function(hljs) {
   };
 
   const ANNOTATION = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@' + JAVA_IDENT_RE,
     contains: [
       {
@@ -157,7 +157,6 @@ export default function(hljs) {
     begin: /\(/,
     end: /\)/,
     keywords: KEYWORDS,
-    relevance: 0,
     contains: [ hljs.C_BLOCK_COMMENT_MODE ],
     endsParent: true
   };
@@ -172,12 +171,10 @@ export default function(hljs) {
         '/\\*\\*',
         '\\*/',
         {
-          relevance: 0,
           contains: [
             {
               // eat up @'s in emails to prevent them to be recognized as doctags
               begin: /\w+@/,
-              relevance: 0
             },
             {
               className: 'doctag',
@@ -186,12 +183,6 @@ export default function(hljs) {
           ]
         }
       ),
-      // relevance boost
-      {
-        begin: /import java\.[a-z]+\./,
-        keywords: "import",
-        relevance: 2
-      },
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
       {
@@ -222,7 +213,6 @@ export default function(hljs) {
         // Expression keywords prevent keyword-led expressions from being
         // recognized as variable or method declarations.
         beginKeywords: 'new throw return else yield assert',
-        relevance: 0
       },
       {
         begin: [
@@ -273,7 +263,6 @@ export default function(hljs) {
             begin: /\(/,
             end: /\)/,
             keywords: KEYWORDS,
-            relevance: 0,
             contains: [
               ANNOTATION,
               hljs.APOS_STRING_MODE,

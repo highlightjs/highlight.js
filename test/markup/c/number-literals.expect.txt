@@ -17,8 +17,17 @@
 
 <span class="hljs-comment">/* Integer literals. */</span>
 <span class="hljs-comment">// Binary.</span>
-+<span class="hljs-number">0b1</span> <span class="hljs-comment">// Note: Not standard C, but valid in some compilers</span>
-<span class="hljs-number">0B</span>01 <span class="hljs-comment">// Note: Not standard C, but valid in some compilers</span>
++<span class="hljs-number">0b1</span>
+<span class="hljs-number">0B01</span>
+<span class="hljs-number">0b1010&#x27;0110ULL</span>
+<span class="hljs-number">0B11lu</span>
+<span class="hljs-number">-0B10&#x27;01L</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> MASK <span class="hljs-number">0b10&#x27;\
+01ULL</span></span>
+<span class="hljs-type">int</span> sentinel = <span class="hljs-number">4</span>;
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> OTHER <span class="hljs-number">0B10\
+&#x27;01u</span></span>
+<span class="hljs-type">char</span> marker = <span class="hljs-string">&#x27;x&#x27;</span>;
 
 <span class="hljs-comment">// Hexadecimal.</span>
 +<span class="hljs-number">0x1</span>
@@ -49,11 +58,11 @@
 <span class="hljs-number">0x1ULL</span> <span class="hljs-number">0x1Ull</span> <span class="hljs-number">0x1uLL</span> <span class="hljs-number">0x1ull</span>
 <span class="hljs-number">0x1LLU</span> <span class="hljs-number">0x1LLu</span> <span class="hljs-number">0x1llU</span> <span class="hljs-number">0x1llu</span>
 
-<span class="hljs-meta">#<span class="hljs-keyword">define</span> C23_DIGIT_SEPARATOR <span class="hljs-number">10&#x27;000</span></span>
-<span class="hljs-meta">#<span class="hljs-keyword">define</span> CONTINUED_DIGIT_SEPARATOR <span class="hljs-number">10&#x27;\
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> C23_DIGIT_SEPARATOR <span class="hljs-number">10&#x27;000</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> CONTINUED_DIGIT_SEPARATOR <span class="hljs-number">10&#x27;\
 000</span></span>
-<span class="hljs-meta">#<span class="hljs-keyword">if</span> 1&#x27;000 &gt; 0</span>
-<span class="hljs-meta">#<span class="hljs-keyword">endif</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">if</span> 1&#x27;000 &gt; 0</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">endif</span></span>
 
 <span class="hljs-comment">// Character array.</span>
 <span class="hljs-type">char</span> word[] = { <span class="hljs-string">&#x27;3&#x27;</span>, <span class="hljs-string">&#x27;\0&#x27;</span> };

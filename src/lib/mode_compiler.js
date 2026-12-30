@@ -312,8 +312,6 @@ export function compileLanguage(language) {
       // do this later so compiler extensions that come earlier have access to the
       // raw array if they wanted to perhaps manipulate it, etc.
       EXT.compileIllegal,
-      // default to 1 relevance if not specified
-      EXT.compileRelevance
     ].forEach(ext => ext(mode, parent));
 
     mode.isCompiled = true;
@@ -369,7 +367,7 @@ export function compileLanguage(language) {
   }
 
   // we need a null object, which inherit will guarantee
-  language.classNameAliases = inherit(language.classNameAliases || {});
+  language.scopeAliases = inherit(language.scopeAliases || {});
 
   return compileMode(/** @type Mode */ (language));
 }
@@ -389,6 +387,14 @@ function dependencyOnParent(mode) {
   if (!mode) return false;
 
   return mode.endsWithParent || dependencyOnParent(mode.starts);
+}
+
+/**
+ * @param {Mode} mode
+ * @returns {Mode}
+ */
+function cloneParentDependentMode(mode) {
+  return inherit(mode, { starts: mode.starts ? inherit(mode.starts) : null });
 }
 
 /**
@@ -412,7 +418,10 @@ function expandOrCloneMode(mode) {
   // if we have variants then essentially "replace" the mode with the variants
   // this happens in compileMode, where this function is called from
   if (mode.cachedVariants) {
-    return mode.cachedVariants;
+    // Leave parent-dependent variants uncompiled in the cache so each parent
+    // gets its own end matcher.
+    return mode.cachedVariants.map((variant) =>
+      dependencyOnParent(variant) ? cloneParentDependentMode(variant) : variant);
   }
 
   // CLONE
@@ -420,7 +429,7 @@ function expandOrCloneMode(mode) {
   // instance of ourselves, so we can be reused with many
   // different parents without issue
   if (dependencyOnParent(mode)) {
-    return inherit(mode, { starts: mode.starts ? inherit(mode.starts) : null });
+    return cloneParentDependentMode(mode);
   }
 
   if (Object.isFrozen(mode)) {

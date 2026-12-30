@@ -95,7 +95,6 @@ export default function(hljs) {
           // [ ] because \s would be too broad (matching newlines)
           regex.anyNumberOfTimes(regex.concat(/[ ]+/, COMMENT_WORD))
         ),
-        relevance: 0
       }
     ]
   };
@@ -108,7 +107,7 @@ export default function(hljs) {
     contains: [
       hljs.COMMENT(/^\$ontext/, /^\$offtext/),
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '^\\$[a-z0-9]+',
         end: '$',
         returnBegin: true,

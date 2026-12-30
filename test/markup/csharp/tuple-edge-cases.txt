@@ -1,0 +1,17 @@
+foreach (var (a, b) in GetItems()) { }
+
+switch (pair)
+{
+    case (int a, int b) when IsValid(a):
+        break;
+}
+
+public ((int, string) First, (int, string) Second) Foo() { }
+
+public Task<((int, string) First, (int, string) Second)> Foo(int x) { }
+
+public (int, (int, string) Inner, (int, int) Third) Foo(int x) { }
+
+public ref (int, int) GetRef() { }
+
+public readonly (int, int) GetReadonly() { }

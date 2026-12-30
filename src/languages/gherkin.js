@@ -62,7 +62,7 @@ export default function(hljs) {
           /@[^@\s]+(?:[ \t]+@[^@\s]+)*/
         ],
         beginScope: {
-          2: 'meta'
+          2: 'meta.annotation'
         }
       },
       {

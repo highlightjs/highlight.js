@@ -18,11 +18,10 @@ export default function(hljs) {
   const NUMBERS = {
     className: 'number',
     begin: '\\b\\d+(\\.\\d+)?(e-?\\d+)?', // adds 1e5, 1e-10
-    relevance: 0
   };
   const STRING = hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null });
   const PREPRO = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     keywords: { keyword: 'include use' },
     begin: 'include|use <',
     end: '>'
@@ -41,15 +40,13 @@ export default function(hljs) {
   };
   const MODIFIERS = {
     begin: '[*!#%]',
-    relevance: 0
   };
   const FUNCTIONS = {
-    className: 'function',
     beginKeywords: 'module function',
     end: /=|\{/,
     contains: [
       PARAMS,
-      hljs.UNDERSCORE_TITLE_MODE
+      hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.function" })
     ]
   };
 

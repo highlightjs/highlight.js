@@ -8,6 +8,7 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  const IMPORT_KEYWORD = /import(?!\p{XID_Continue})/u;
   const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
   const IMPORT_FROM = regex.concat(
     /[ \t]*/,
@@ -15,7 +16,7 @@ export default function(hljs) {
       regex.concat(/(?:\.[ \t]*)*/, MODULE_PATH, /[ \t]+/),
       /(?:\.[ \t]*)+/
     ),
-    /import\b/
+    IMPORT_KEYWORD
   );
   const RESERVED_WORDS = [
     'and',
@@ -142,7 +143,7 @@ export default function(hljs) {
 
   // https://docs.python.org/3/library/typing.html
   // TODO: Could these be supplemented by a CamelCase matcher in certain
-  // contexts, leaving these remaining only for relevance hinting?
+  // contexts?
   const TYPES = [
     "Any",
     "Callable",
@@ -160,7 +161,7 @@ export default function(hljs) {
   ];
 
   const KEYWORDS = {
-    $pattern: /[A-Za-z]\w+|__\w+__/,
+    $pattern: IDENT_RE,
     keyword: RESERVED_WORDS,
     built_in: BUILT_INS,
     literal: LITERALS,
@@ -171,11 +172,11 @@ export default function(hljs) {
     variants: [
       {
         match: [/^[ \t]{0,40}/, />>> /],
-        scope: { 2: 'meta' }
+        scope: { 2: 'meta.prompt' }
       },
       {
         match: /^\.\.\. /,
-        scope: 'meta'
+        scope: 'meta.prompt'
       }
     ]
   };
@@ -221,7 +222,6 @@ export default function(hljs) {
 
   const LITERAL_BRACKET = {
     begin: /\{\{/,
-    relevance: 0
   };
 
   // a backslash never escapes `{` in f-strings and t-strings: in `rf"\{x}"`
@@ -247,7 +247,6 @@ export default function(hljs) {
           hljs.BACKSLASH_ESCAPE,
           PROMPT
         ],
-        relevance: 10
       },
       {
         begin: /([uU]|[bB]|[rR]|[bB][rR]|[rR][bB])?"""/,
@@ -256,7 +255,6 @@ export default function(hljs) {
           hljs.BACKSLASH_ESCAPE,
           PROMPT
         ],
-        relevance: 10
       },
       {
         begin: /[fFtT]'''/,
@@ -303,12 +301,10 @@ export default function(hljs) {
       {
         begin: /([uU]|[rR])'/,
         end: /'/,
-        relevance: 10
       },
       {
         begin: /([uU]|[rR])"/,
         end: /"/,
-        relevance: 10
       },
       {
         begin: /([bB]|[bB][rR]|[rR][bB])'/,
@@ -372,7 +368,6 @@ export default function(hljs) {
   const lookahead = `\\b|${RESERVED_WORDS.join('|')}`;
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       // exponentfloat, pointfloat
       // https://docs.python.org/3.9/reference/lexical_analysis.html#floating-point-literals
@@ -385,10 +380,10 @@ export default function(hljs) {
       // because both MUST contain a decimal point and so cannot be confused with
       // the interior part of an identifier
       {
-        begin: `(\\b(${digitpart})|(${pointfloat}))[eE][+-]?(${digitpart})[jJ]?(?=${lookahead})`
+        match: `(\\b(${digitpart})|(${pointfloat}))[eE][+-]?(${digitpart})[jJ]?(?=${lookahead})`
       },
       {
-        begin: `(${pointfloat})[jJ]?`
+        match: `(${pointfloat})[jJ]?`
       },
 
       // decinteger, bininteger, octinteger, hexinteger
@@ -398,22 +393,26 @@ export default function(hljs) {
       // decinteger is optionally imaginary
       // https://docs.python.org/3.9/reference/lexical_analysis.html#imaginary-literals
       {
-        begin: `\\b([1-9](_?[0-9])*|0+(_?0)*)[lLjJ]?(?=${lookahead})`
+        // `0(_?0)*` not `0+(_?0)*`: same language (the first zero pins the
+        // match, remaining zeros are absorbed deterministically by the
+        // `(_?0)` iterations), but without the quantifier-inside-quantifier
+        // shape that backtracked quadratically on long zero runs (#4879).
+        match: `\\b([1-9](_?[0-9])*|0(_?0)*)[lLjJ]?(?=${lookahead})`
       },
       {
-        begin: `\\b0[bB](_?[01])+[lL]?(?=${lookahead})`
+        match: `\\b0[bB](_?[01])+[lL]?(?=${lookahead})`
       },
       {
-        begin: `\\b0[oO](_?[0-7])+[lL]?(?=${lookahead})`
+        match: `\\b0[oO](_?[0-7])+[lL]?(?=${lookahead})`
       },
       {
-        begin: `\\b0[xX](_?[0-9a-fA-F])+[lL]?(?=${lookahead})`
+        match: `\\b0[xX](_?[0-9a-fA-F])+[lL]?(?=${lookahead})`
       },
 
       // imagnumber (digitpart-based)
       // https://docs.python.org/3.9/reference/lexical_analysis.html#imaginary-literals
       {
-        begin: `\\b(${digitpart})[jJ](?=${lookahead})`
+        match: `\\b(${digitpart})[jJ](?=${lookahead})`
       }
     ]
   };
@@ -496,19 +495,26 @@ export default function(hljs) {
       {
         // eat "if" prior to string so that it won't accidentally be
         // labeled as an f-string
-        beginKeywords: "if",
-        relevance: 0
+        beginKeywords: "if"
       },
       { match: /\bor\b/, scope: "keyword" },
       {
         // Only enter import mode for `from` followed by a module and `import`.
         // Leave `yield from` and `raise ... from` in expression mode.
         begin: regex.either(
-          /\bimport\b/,
-          regex.concat(/\bfrom\b/, regex.lookahead(IMPORT_FROM))
+          regex.concat(/\b/, IMPORT_KEYWORD),
+          regex.concat(/\bfrom(?!\p{XID_Continue})/u, regex.lookahead(IMPORT_FROM))
         ),
+        // A prompt such as ">>> " already consumed its trailing space.
+        // Check the preceding code point without consuming it or using lookbehind.
+        /** @type {import('highlight.js').ModeCallback} */
+        "on:begin": ({ input, index }, response) => {
+          if (!index || !input || input.charCodeAt(index - 1) < 128) return;
+          const before = input.slice(Math.max(0, index - 2), index);
+          if (/\p{XID_Continue}$/u.test(before)) response.ignoreMatch();
+        },
         end: /$/,
-        keywords: "from import as",
+        keywords: { $pattern: IDENT_RE, keyword: "from import as" },
         contains: [ hljs.HASH_COMMENT_MODE ]
       },
       {
@@ -531,6 +537,20 @@ export default function(hljs) {
           2: "property"
         }
       },
+      {
+        // PEP 695 `type` statement (soft keyword): `type Point[T] = tuple[T, T]`
+        // `type(obj)` and other uses keep the built-in scope.
+        match: regex.concat(
+          /\btype/,
+          regex.lookahead(regex.concat(
+            /[ \t]+/,
+            `(?!(?:${RESERVED_WORDS.join('|')})\\b)`,
+            IDENT_RE,
+            /[ \t]*(?:\[|=(?!=))/
+          ))
+        ),
+        scope: "keyword"
+      },
       STRING,
       COMMENT_TYPE,
       hljs.HASH_COMMENT_MODE,
@@ -543,7 +563,33 @@ export default function(hljs) {
           1: "keyword",
           3: "title.function"
         },
-        contains: [ PARAMS ]
+        // `BRACKETS` consumes a PEP 695 type parameter list (`def f[T](x)`)
+        // so the parameter list after it is still highlighted.
+        contains: [
+          BRACKETS,
+          PARAMS
+        ]
+      },
+      {
+        // PEP 695 generic class: `class Box[T](Base):`
+        match: [
+          /\bclass/, /\s+/,
+          IDENT_RE,
+          /(?=\[)/
+        ],
+        scope: {
+          1: "keyword",
+          3: "title.class"
+        },
+        contains: [
+          BRACKETS,
+          {
+            match: [
+              /\(\s*/, IDENT_RE, /\s*\)/
+            ],
+            scope: { 2: "title.class.inherited" }
+          }
+        ]
       },
       {
         variants: [
@@ -568,7 +614,7 @@ export default function(hljs) {
         }
       },
       {
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: /^[\t ]*@/,
         end: /(?=#)|$/,
         contains: [

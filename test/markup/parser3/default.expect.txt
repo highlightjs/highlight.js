@@ -1,10 +1,10 @@
-<span class="hljs-meta">@CLASS</span><span class="language-xml">
+<span class="hljs-meta preprocessor_">@CLASS</span><span class="language-xml">
 base
 
-</span><span class="hljs-meta">@USE</span><span class="language-xml">
+</span><span class="hljs-meta preprocessor_">@USE</span><span class="language-xml">
 module.p
 
-</span><span class="hljs-meta">@BASE</span><span class="language-xml">
+</span><span class="hljs-meta preprocessor_">@BASE</span><span class="language-xml">
 class
 
 </span><span class="hljs-comment"># Comment for code</span><span class="language-xml">

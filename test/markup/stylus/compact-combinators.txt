@@ -11,9 +11,33 @@
 .menu>button
   color: red
 
+.a+.b~.c
+  color blue
+
+.wrapper
+  .list>li:hover
+    color green
+  .next
+    opacity 1
+
 a = 3
 if a>1
   .warning
     opts = { width: 1px }
     width: opts.width+1px
     color: #f00
+
+.menu>button // .hint
+  color red
+.nav>span /* .badge */
+  display block
+
+.menu>button // {
+  opacity 1
+.next
+  margin 2px
+
+.menu>button[title="{"]
+  opacity 1
+.next
+  margin 2px

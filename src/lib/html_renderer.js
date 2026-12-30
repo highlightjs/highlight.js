@@ -65,7 +65,8 @@ export default class HTMLRenderer {
    *
    * @param {string} text */
   addText(text) {
-    this.buffer += escapeHTML(text);
+    // fast path: text with nothing to escape skips escapeHTML()'s five replaces (#4812)
+    this.buffer += /[&<>"']/.test(text) ? escapeHTML(text) : text;
   }
 
   /**

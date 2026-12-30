@@ -3663,7 +3663,7 @@ export default function(hljs) {
           VALID_IDENTIFIER_RE
         ],
         scope: {
-          1: "meta",
+          1: "meta.preprocessor",
           3: "variable.constant",
           4: "punctuation",
           5: "variable.constant"
@@ -3683,7 +3683,7 @@ export default function(hljs) {
           VALID_IDENTIFIER_RE
         ],
         scope: {
-          1: "meta",
+          1: "meta.preprocessor",
           3: "variable.constant"
         },
         contains: [
@@ -3696,7 +3696,7 @@ export default function(hljs) {
       },
       {
         begin: /#(end)?region\b/,
-        beginScope: "meta",
+        beginScope: "meta.preprocessor",
         contains: [COMMENT_LINE_INNER]
       }
     ]

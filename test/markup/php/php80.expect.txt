@@ -1,4 +1,4 @@
-<span class="hljs-meta">&lt;?php</span>
+<span class="hljs-meta processing_">&lt;?php</span>
 
 <span class="hljs-keyword">match</span> (<span class="hljs-variable">$key</span>) {
     <span class="hljs-number">1</span> =&gt; <span class="hljs-string">&#x27;Integer 1&#x27;</span>,

@@ -113,14 +113,13 @@ export default function(hljs) {
 
   const PREPROCESSOR =
   {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: '#',
     end: '$',
     keywords: { keyword: 'define definecs|10 undef ifdef ifndef iflight ifdllcall ifmac ifos2win ifunix else endif lineson linesoff srcfile srcline' },
     contains: [
       {
         begin: /\\\n/,
-        relevance: 0
       },
       {
         beginKeywords: 'include',
@@ -150,7 +149,6 @@ export default function(hljs) {
       {
         className: "type",
         begin: hljs.UNDERSCORE_IDENT_RE,
-        relevance: 0
       }
     ]
   };
@@ -164,7 +162,6 @@ export default function(hljs) {
       excludeBegin: true,
       excludeEnd: true,
       endsWithParent: true,
-      relevance: 0,
       contains: [
         { // dots
           className: 'literal',
@@ -182,7 +179,6 @@ export default function(hljs) {
   {
     className: "title",
     begin: hljs.UNDERSCORE_IDENT_RE,
-    relevance: 0
   };
 
   const DEFINITION = function(beginKeywords, end, inherits) {
@@ -215,7 +211,6 @@ export default function(hljs) {
     begin: '"',
     end: '"',
     contains: [ hljs.BACKSLASH_ESCAPE ],
-    relevance: 0
   };
 
   const FUNCTION_REF =
@@ -224,14 +219,12 @@ export default function(hljs) {
     begin: hljs.UNDERSCORE_IDENT_RE + '\\s*\\(',
     returnBegin: true,
     keywords: KEYWORDS,
-    relevance: 0,
     contains: [
       { beginKeywords: KEYWORDS.keyword },
       BUILT_IN_REF,
-      { // ambiguously named function calls get a relevance of 0
+      {
         className: 'built_in',
         begin: hljs.UNDERSCORE_IDENT_RE,
-        relevance: 0
       }
     ]
   };
@@ -241,7 +234,6 @@ export default function(hljs) {
     // className: "fn_ref_params",
     begin: /\(/,
     end: /\)/,
-    relevance: 0,
     keywords: {
       built_in: KEYWORDS.built_in,
       literal: KEYWORDS.literal
@@ -282,7 +274,6 @@ export default function(hljs) {
         beginKeywords: 'for threadfor',
         end: /;/,
         // end: /\(/,
-        relevance: 0,
         contains: [
           hljs.C_BLOCK_COMMENT_MODE,
           AT_COMMENT_MODE,
@@ -295,7 +286,6 @@ export default function(hljs) {
           { begin: hljs.UNDERSCORE_IDENT_RE + '\\.' + hljs.UNDERSCORE_IDENT_RE },
           { begin: hljs.UNDERSCORE_IDENT_RE + '\\s*=' }
         ],
-        relevance: 0
       },
       FUNCTION_REF,
       STRUCT_TYPE

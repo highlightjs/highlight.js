@@ -2,6 +2,21 @@
   puts num
 end
 
+[1, 2, 3].each do|n|
+  puts n
+end
+
 names |= users.map do |user|
   user.name
 end
+
+[1, 2, 3].map {|n| n * 2 }
+[1, 2, 3].map { |n| n * 2 }
+
+setup do
+  # code
+end
+
+bitwise_or = 1 | 2
+todo | 1
+not_registered_as_param

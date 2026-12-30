@@ -72,9 +72,9 @@ export default function(hljs) {
                  + ')[pP][+-]?' + decimal_integer_nosus_re + ')';
 
   const integer_re = '('
-      + decimal_integer_re + '|'
+      + hexadecimal_integer_re + '|'
       + binary_integer_re + '|'
-       + hexadecimal_integer_re
+      + decimal_integer_re
     + ')';
 
   const float_re = '('
@@ -103,8 +103,7 @@ export default function(hljs) {
    */
   const D_INTEGER_MODE = {
     className: 'number',
-    begin: '\\b' + integer_re + '(L|u|U|Lu|LU|uL|UL)?',
-    relevance: 0
+    begin: '\\b' + integer_re + '(Lu|LU|uL|UL|L|u|U)?',
   };
 
   /**
@@ -114,10 +113,9 @@ export default function(hljs) {
   const D_FLOAT_MODE = {
     className: 'number',
     begin: '\\b('
-        + float_re + '([fF]|L|i|[fF]i|Li)?|'
-        + integer_re + '(i|[fF]i|Li)'
+        + float_re + '([fF]i|Li|[fF]|L|i)?|'
+        + integer_re + '([fF]i|Li|i)'
       + ')',
-    relevance: 0
   };
 
   /**
@@ -139,7 +137,6 @@ export default function(hljs) {
    */
   const D_ESCAPE_SEQUENCE = {
     begin: escape_sequence_re,
-    relevance: 0
   };
 
   /**
@@ -163,7 +160,6 @@ export default function(hljs) {
     className: 'string',
     begin: '[rq]"',
     end: '"[cwd]?',
-    relevance: 5
   };
 
   /**
@@ -185,7 +181,6 @@ export default function(hljs) {
   const D_HEX_STRING_MODE = {
     className: 'string',
     begin: 'x"[\\da-fA-F\\s\\n\\r]*"[cwd]?',
-    relevance: 10
   };
 
   /**
@@ -204,12 +199,7 @@ export default function(hljs) {
    *
    * @type {Object}
    */
-  const D_HASHBANG_MODE = {
-    className: 'meta',
-    begin: '^#!',
-    end: '$',
-    relevance: 5
-  };
+  const D_HASHBANG_MODE = hljs.SHEBANG();
 
   /**
    * D special token sequence
@@ -217,10 +207,9 @@ export default function(hljs) {
    * @type {Object}
    */
   const D_SPECIAL_TOKEN_SEQUENCE_MODE = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     begin: '#(line)',
-    end: '$',
-    relevance: 5
+    end: '$'
   };
 
   /**
@@ -243,7 +232,6 @@ export default function(hljs) {
     '\\+\\/',
     {
       contains: [ 'self' ],
-      relevance: 10
     }
   );
 

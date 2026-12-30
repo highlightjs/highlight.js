@@ -1,0 +1,12 @@
+<span class="hljs-keyword">val</span> greeting = <span class="hljs-string">s&quot;&quot;&quot;
+  |Hello, &quot;<span class="hljs-subst">$name</span>&quot;!
+  |Count: <span class="hljs-subst">${items.size}</span>
+  &quot;&quot;&quot;</span>.stripMargin
+<span class="hljs-keyword">val</span> path = <span class="hljs-string">raw&quot;&quot;&quot;C:\temp\&quot;&quot;&quot;</span>
+<span class="hljs-keyword">val</span> quoted = <span class="hljs-string">&quot;&quot;&quot;say &quot;hi&quot;&quot;&quot;&quot;</span>
+<span class="hljs-keyword">val</span> interpolatedQuoted = <span class="hljs-string">s&quot;&quot;&quot;say &quot;<span class="hljs-subst">$name</span>&quot;&quot;&quot;&quot;</span>
+<span class="hljs-keyword">val</span> empty = <span class="hljs-string">&quot;&quot;&quot;&quot;&quot;&quot;</span>
+<span class="hljs-keyword">val</span> single = <span class="hljs-string">s&quot;Hello <span class="hljs-subst">$name</span>&quot;</span>
+<span class="hljs-keyword">val</span> dollars = <span class="hljs-string">s&quot;&quot;&quot;$$name $$<span class="hljs-subst">$name</span> $${name}&quot;&quot;&quot;</span>
+<span class="hljs-keyword">val</span> singleDollars = <span class="hljs-string">s&quot;$$name $$<span class="hljs-subst">$name</span>&quot;</span>
+<span class="hljs-keyword">val</span> x = <span class="hljs-number">1</span>

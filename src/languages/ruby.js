@@ -14,7 +14,7 @@ export default function(hljs) {
   const CLASS_NAME_RE = regex.either(
     /\b([A-Z]+[a-z0-9]+)+/,
     // ends in caps
-    /\b([A-Z]+[a-z0-9]+)+[A-Z]+/,
+    /\b([A-Z]+[a-z0-9]+)+[A-Z]+/
   )
   ;
   const CLASS_NAME_WITH_NAMESPACE_RE = regex.concat(CLASS_NAME_RE, /(::\w+)*/)
@@ -100,18 +100,14 @@ export default function(hljs) {
     begin: '#<',
     end: '>'
   };
+  const LINE_COMMENT = hljs.COMMENT('#', '$', { contains: [ YARDOCTAG ] });
   const COMMENT_MODES = [
-    hljs.COMMENT(
-      '#',
-      '$',
-      { contains: [ YARDOCTAG ] }
-    ),
+    LINE_COMMENT,
     hljs.COMMENT(
       '^=begin',
       '^=end',
       {
         contains: [ YARDOCTAG ],
-        relevance: 10
       }
     ),
     hljs.COMMENT('^__END__', hljs.MATCH_NOTHING_RE)
@@ -130,10 +126,6 @@ export default function(hljs) {
     ],
     variants: [
       {
-        begin: /'/,
-        end: /'/
-      },
-      {
         begin: /"/,
         end: /"/
       },
@@ -142,35 +134,35 @@ export default function(hljs) {
         end: /`/
       },
       {
-        begin: /%[qQwWx]?\(/,
+        begin: /%[QWx]?\(/,
         end: /\)/
       },
       {
-        begin: /%[qQwWx]?\[/,
+        begin: /%[QWx]?\[/,
         end: /\]/
       },
       {
-        begin: /%[qQwWx]?\{/,
+        begin: /%[QWx]?\{/,
         end: /\}/
       },
       {
-        begin: /%[qQwWx]?</,
+        begin: /%[QWx]?</,
         end: />/
       },
       {
-        begin: /%[qQwWx]?\//,
+        begin: /%[QWx]?\//,
         end: /\//
       },
       {
-        begin: /%[qQwWx]?%/,
+        begin: /%[QWx]?%/,
         end: /%/
       },
       {
-        begin: /%[qQwWx]?-/,
+        begin: /%[QWx]?-/,
         end: /-/
       },
       {
-        begin: /%[qQwWx]?\|/,
+        begin: /%[QWx]?\|/,
         end: /\|/
       },
       // in the following expressions, \B in the beginning suppresses recognition of ?-sequences
@@ -187,7 +179,9 @@ export default function(hljs) {
         // positive (auto-detect, etc.)
         begin: regex.concat(
           /<<[-~]?'?/,
-          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?\s*\1\b/)
+          // `[ \t]*` not `\s*`: \s would span newlines and trade with the lazy
+          // line-star, going quadratic on runs of blank lines (#4879).
+          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?[ \t]*\1\b/)
         ),
         contains: [
           hljs.END_SAME_AS_BEGIN({
@@ -203,6 +197,70 @@ export default function(hljs) {
     ]
   };
 
+  // %q/%w do not interpolate, but Ruby percent literals with () [] {} bodies
+  // NEST: a `#{...}` sequence inside such a body is literal text, and its
+  // closer must not end the percent literal early. Consume it exactly the way
+  // SUBST did — paired braces, NO scope — so each variant's end pattern never
+  // sees that closer. Ordinary nested braces (%q{foo {bar} baz}) remain a
+  // pre-existing limitation; this is deliberately not a general balancer.
+  const PERCENT_LITERAL_BRACES = { begin: /#\{/, end: /\}/ };
+  const QW_CONTAINS = [ hljs.BACKSLASH_ESCAPE, PERCENT_LITERAL_BRACES ];
+
+  // Single-quoted strings and %q/%w percent literals do not interpolate `#{}`
+  // and only recognize \\ and the quote/delimiter escapes.
+  const SINGLE_QUOTED_STRING = {
+    scope: 'string',
+    variants: [
+      {
+        begin: /'/,
+        end: /'/,
+        contains: [
+          { begin: /\\['\\]/ }
+        ]
+      },
+      {
+        begin: /%[qw]\(/,
+        end: /\)/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\[/,
+        end: /\]/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\{/,
+        end: /\}/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]</,
+        end: />/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\//,
+        end: /\//,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]%/,
+        end: /%/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]-/,
+        end: /-/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\|/,
+        end: /\|/,
+        contains: QW_CONTAINS
+      }
+    ]
+  };
+
   // Ruby syntax is underdocumented, but this grammar seems to be accurate
   // as of version 2.7.2 (confirmed with (irb and `Ripper.sexp(...)`)
   // https://docs.ruby-lang.org/en/2.7.0/doc/syntax/literals_rdoc.html#label-Numbers
@@ -210,7 +268,6 @@ export default function(hljs) {
   const digits = '[0-9](_?[0-9])*';
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     variants: [
       // decimal integer/float, optionally exponential or rational, optionally imaginary
       { begin: `\\b(${decimal})(\\.(${digits}))?([eE][+-]?(${digits})|r)?i?\\b` },
@@ -244,6 +301,35 @@ export default function(hljs) {
     }
   ];
 
+  // After these keywords a `/` can only start a regexp literal, never a
+  // division, e.g. `when /^#/`, `if /x/ =~ s`, `return /y/`.
+  const REGEXP_KEYWORDS = [
+    "and",
+    "elsif",
+    "if",
+    "in",
+    "not",
+    "or",
+    "return",
+    "then",
+    "unless",
+    "until",
+    "when",
+    "while"
+  ];
+  const KEYWORD_BEFORE_SLASH = regex.concat(regex.either(...REGEXP_KEYWORDS), /\b\s*(?=\/)/);
+  // Claim the method name from the dispatch operator, before the regexp rule
+  // can see it. Ruby allows comments and escaped newlines after dispatch.
+  const KEYWORD_METHOD = {
+    begin: regex.concat(
+      /(?:(?<!\.)\.(?!\.)|::)/,
+      regex.lookahead(regex.concat(/(?:[ \t\n]|\\\n|#[^\n]*\n)*/, KEYWORD_BEFORE_SLASH))
+    ),
+    end: regex.concat(regex.either(...REGEXP_KEYWORDS), /\b/),
+    endScope: 'keyword',
+    contains: [LINE_COMMENT]
+  };
+
   const REGEXP = {
     scope: 'regexp',
     contains: REGEXP_CONTAINS,
@@ -270,6 +356,15 @@ export default function(hljs) {
         keywords: RUBY_KEYWORDS,
       }
     ]
+  };
+
+  const BLOCK_PARAMS = {
+    className: 'params',
+    begin: /(\bdo[ \t]*|\{[ \t]*)\|(?!=)/,
+    end: /\|/,
+    excludeBegin: true,
+    excludeEnd: true,
+    keywords: RUBY_KEYWORDS
   };
 
   const INCLUDE_EXTEND = {
@@ -308,7 +403,6 @@ export default function(hljs) {
   };
 
   const UPPER_CASE_CONSTANT = {
-    relevance: 0,
     match: /\b[A-Z][A-Z_0-9]+\b/,
     className: "variable.constant"
   };
@@ -328,7 +422,6 @@ export default function(hljs) {
   };
 
   const OBJECT_CREATION = {
-    relevance: 0,
     match: [
       CLASS_NAME_WITH_NAMESPACE_RE,
       /\.new[. (]/
@@ -340,12 +433,12 @@ export default function(hljs) {
 
   // CamelCase
   const CLASS_REFERENCE = {
-    relevance: 0,
     match: CLASS_NAME_RE,
     scope: "title.class"
   };
 
   const RUBY_DEFAULT_CONTAINS = [
+    SINGLE_QUOTED_STRING,
     STRING,
     CLASS_DEFINITION,
     INCLUDE_EXTEND,
@@ -354,6 +447,7 @@ export default function(hljs) {
     CLASS_REFERENCE,
     METHOD_DEFINITION,
     REGEXP,
+    KEYWORD_METHOD,
     {
       // swallow the scope resolution operator so `::` is not read as a symbol
       begin: '::'
@@ -362,16 +456,15 @@ export default function(hljs) {
       scope: 'symbol',
       // `name:` is a symbol key, but `Name::method` is a scope resolution
       begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /(!|\?)?:(?!:)/),
-      relevance: 0
     },
     {
       className: 'symbol',
       begin: ':(?!\\s)',
       contains: [
+        SINGLE_QUOTED_STRING,
         STRING,
         { begin: RUBY_METHOD_RE }
       ],
-      relevance: 0
     },
     NUMBER,
     {
@@ -380,22 +473,28 @@ export default function(hljs) {
       className: "variable",
       begin: '(\\$\\W)|((\\$|@@?)(\\w+))(?=[^@$?])' + `(?![A-Za-z])(?![@$?'])`
     },
-    {
-      className: 'params',
-      begin: /\|(?!=)/,
-      end: /\|/,
-      excludeBegin: true,
-      excludeEnd: true,
-      relevance: 0, // this could be a lot of things (in other languages) other than params
-      keywords: RUBY_KEYWORDS
-    },
+    BLOCK_PARAMS,
     { // regexp container
-      begin: '(' + hljs.RE_STARTERS_RE + '|unless)\\s*',
-      keywords: 'unless',
+      begin: regex.either(
+        regex.concat(regex.either(hljs.RE_STARTERS_RE), /\s*/),
+        // Only when a `/` follows, so an IRB prompt on the next line is safe.
+        // Ruby identifiers can also end in non-ASCII characters.
+        regex.concat(/(?<![\w\u0080-\uFFFF])/, KEYWORD_BEFORE_SLASH)
+      ),
+      keywords: { keyword: REGEXP_KEYWORDS },
       contains: [
         {
           scope: 'regexp',
-          contains: REGEXP_CONTAINS,
+          // Unlike %r{...}, a slash-delimited regexp need not balance braces.
+          contains: [
+            hljs.BACKSLASH_ESCAPE,
+            SUBST,
+            {
+              begin: /\[/,
+              end: /\]/,
+              contains: [ hljs.BACKSLASH_ESCAPE, SUBST ]
+            }
+          ],
           illegal: /\n/,
           variants: [
             {
@@ -405,7 +504,6 @@ export default function(hljs) {
           ]
         }
       ].concat(IRB_OBJECT, COMMENT_MODES),
-      relevance: 0
     }
   ].concat(IRB_OBJECT, COMMENT_MODES);
 
