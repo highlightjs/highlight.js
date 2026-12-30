@@ -20,9 +20,8 @@ export default function(hljs) {
       'true false null'
   };
   // `any text` can be used as a name, and is not searched for keywords
-  const QUOTED_IDENT_RE = /`[^`\r\n]+`/;
   const QUOTED_IDENT = {
-    begin: QUOTED_IDENT_RE
+    match: /`[^`\n]+`/
   };
   const KEYWORDS_WITH_LABEL = {
     className: 'keyword',
@@ -190,7 +189,7 @@ export default function(hljs) {
           },
           {
             scope: 'title.function',
-            begin: QUOTED_IDENT_RE
+            match: QUOTED_IDENT.match
           },
           {
             className: 'type',
