@@ -148,7 +148,6 @@ export default function(hljs) {
   swapMode(tsLanguage, "use_strict", USE_STRICT);
 
   const functionDeclaration = tsLanguage.contains.find(m => m.label === "func.def");
-  functionDeclaration.relevance = 0; // () => {} is more typical in TypeScript
 
   // function identity<T>(arg: T): T {}
   // the type parameters sit between the name and the params, so the JS

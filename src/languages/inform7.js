@@ -14,7 +14,6 @@ export default function(hljs) {
     aliases: [ 'i7' ],
     case_insensitive: true,
     keywords: {
-      // Some keywords more or less unique to I7, for relevance.
       keyword:
         // kind:
         'thing room person man woman animal container '
@@ -30,7 +29,6 @@ export default function(hljs) {
         className: 'string',
         begin: '"',
         end: '"',
-        relevance: 0,
         contains: [
           {
             className: 'subst',
@@ -43,19 +41,6 @@ export default function(hljs) {
         className: 'section',
         begin: /^(Volume|Book|Part|Chapter|Section|Table)\b/,
         end: '$'
-      },
-      {
-        // Rule definition
-        // This is here for relevance.
-        begin: /^(Check|Carry out|Report|Instead of|To|Rule|When|Before|After)\b/,
-        end: ':',
-        contains: [
-          {
-            // Rule name
-            begin: '\\(This',
-            end: '\\)'
-          }
-        ]
       },
       {
         className: 'comment',

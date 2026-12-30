@@ -19,7 +19,7 @@ Defining a theme
 ----------------
 
 A theme is a single CSS file defining styles for the scopes listed in the
-:doc:`scopes reference </css-classes-reference>`. The general guideline is to
+:doc:`scopes reference </scope-reference>`. The general guideline is to
 style the core/common set of classes, however an author may deliberately choose
 to exclude some (for example, ``.attr`` is usually left unstyled).  Use our
 :ref:`auto-check<autocheck>` tool to provide additional guidance on this.
@@ -49,7 +49,7 @@ We provide a tool to auto-checking your theme to see that it provides good scope
 
 ::
 
-  ./tools/checkTheme.js src/styles/your_theme.css
+  ./tools/checkTheme.js src/themes/your_theme.css
 
 Follow the simple guidance provided to fix any issues.
 
@@ -69,6 +69,10 @@ Comment styling checklist
   ``/** @param {string} name - User name. */`` in JavaScript. Both mark
   ``@param`` as a doctag. JavaScript also marks ``string`` and ``name``
   with separate scopes, so check that your theme keeps those readable too.
+* Keep comment colors accessible by default and support optional fading via
+  ``opacity: var(--hljs-comments-fade, 1);`` on ``.hljs-comment``. Consumers
+  who prefer softer comments can then set ``--hljs-comments-fade: 0.7;`` on a
+  container element without lowering default contrast.
 
 Theming dos and don'ts
 ------------------------------------

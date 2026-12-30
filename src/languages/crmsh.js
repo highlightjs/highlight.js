@@ -28,7 +28,8 @@ export default function(hljs) {
     ],
     case_insensitive: true,
     keywords: {
-      keyword: KEYWORDS + ' ' + OPERATORS + ' ' + TYPES,
+      keyword: KEYWORDS + ' ' + OPERATORS,
+      type: TYPES,
       literal: LITERALS
     },
     contains: [
@@ -70,28 +71,23 @@ export default function(hljs) {
       {
         className: 'meta',
         begin: '(ocf|systemd|service|lsb):[\\w_:-]+',
-        relevance: 0
       },
       {
         className: 'number',
         begin: '\\b\\d+(\\.\\d+)?(ms|s|h|m)?',
-        relevance: 0
       },
       {
         className: 'literal',
         begin: '[-]?(infinity|inf)',
-        relevance: 0
       },
       {
         className: 'attr',
         begin: /([A-Za-z$_#][\w_-]+)=/,
-        relevance: 0
       },
       {
         className: 'tag',
         begin: '</?',
         end: '/?>',
-        relevance: 0
       }
     ]
   };

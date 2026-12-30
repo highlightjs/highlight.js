@@ -1,0 +1,12 @@
+<span class="hljs-keyword">query</span> Boundaries<span class="hljs-punctuation">(</span><span class="hljs-variable">$id</span><span class="hljs-punctuation">:</span> ID<span class="hljs-punctuation">!</span>, <span class="hljs-variable">$ids</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>ID<span class="hljs-punctuation">!</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">=</span> <span class="hljs-punctuation">[</span><span class="hljs-variable">$id</span><span class="hljs-punctuation">]</span>, <span class="hljs-variable">$last</span><span class="hljs-punctuation">:</span> Int
+<span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+  nodes<span class="hljs-punctuation">(</span><span class="hljs-symbol">ids</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-variable">$id</span><span class="hljs-punctuation">]</span>, <span class="hljs-symbol">first</span><span class="hljs-punctuation">:</span> <span class="hljs-variable">$last</span>	<span class="hljs-symbol">after</span><span class="hljs-punctuation">:</span> <span class="hljs-variable">$id</span>
+  <span class="hljs-punctuation">)</span>
+  node<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span><span class="hljs-variable">$id</span>, <span class="hljs-symbol">name</span><span class="hljs-punctuation">:</span><span class="hljs-variable">$last</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">}</span>
+
+<span class="hljs-comment"># not variables</span>
+$ $<span class="hljs-number">123</span>
+
+<span class="hljs-comment"># a variable at the end of the input</span>
+<span class="hljs-punctuation">{</span> node<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">}</span> <span class="hljs-variable">$id</span>

@@ -43,12 +43,11 @@ export default function(hljs) {
     begin: "0'.\\|0[box][0-9a-fA-F]*"
   };
 
-  const ATOM = hljs.inherit(hljs.APOS_STRING_MODE, { relevance: 0 });
-  const STRING = hljs.inherit(hljs.QUOTE_STRING_MODE, { relevance: 0 });
+  const ATOM = hljs.APOS_STRING_MODE;
+  const STRING = hljs.inherit(hljs.QUOTE_STRING_MODE);
   const STRING_FMT = {
     className: 'subst',
     begin: '\\\\[abfnrtv]\\|\\\\x[0-9a-fA-F]*\\\\\\|%[-+# *.0-9]*[dioxXucsfeEgGp]',
-    relevance: 0
   };
   STRING.contains = STRING.contains.slice(); // we need our own copy of contains
   STRING.contains.push(STRING_FMT);
@@ -59,11 +58,9 @@ export default function(hljs) {
       { begin: '<=>' },
       {
         begin: '<=',
-        relevance: 0
       },
       {
         begin: '=>',
-        relevance: 0
       },
       { begin: '/\\\\' },
       { begin: '\\\\/' }
@@ -76,7 +73,6 @@ export default function(hljs) {
       { begin: ':-\\|-->' },
       {
         begin: '=',
-        relevance: 0
       }
     ]
   };
@@ -96,11 +92,7 @@ export default function(hljs) {
       NUMCODE,
       hljs.NUMBER_MODE,
       ATOM,
-      STRING,
-      { // relevance booster
-        begin: /:-/ },
-      { // relevance booster
-        begin: /\.$/ }
+      STRING
     ]
   };
 }

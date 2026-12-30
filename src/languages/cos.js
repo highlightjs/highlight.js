@@ -1,5 +1,6 @@
 /*
 Language: Caché Object Script
+Requires: javascript.js, sql.js, xml.js
 Author: Nikita Savchenko <zitros.lab@gmail.com>
 Category: enterprise, scripting
 Website: https://cedocs.intersystems.com/latest/csp/docbook/DocBook.UI.Page.cls
@@ -16,7 +17,6 @@ export default function cos(hljs) {
         contains: [
           { // escaped
             begin: "\"\"",
-            relevance: 0
           }
         ]
       }
@@ -26,7 +26,6 @@ export default function cos(hljs) {
   const NUMBERS = {
     className: "number",
     begin: "\\b(\\d+(\\.\\d*)?|\\.\\d+)",
-    relevance: 0
   };
 
   const COS_KEYWORDS =
@@ -89,7 +88,6 @@ export default function cos(hljs) {
         className: "comment",
         begin: /;/,
         end: "$",
-        relevance: 0
       },
       { // Functions and user-defined functions: write $ztime(60*60*3), $$myFunc(10), $$^Val(1)
         className: "built_in",
@@ -108,8 +106,8 @@ export default function cos(hljs) {
         begin: /\^%?[a-zA-Z][\w]*/
       },
       { // Some control constructions: do ##class(Package.ClassName).Method(), ##super()
-        className: "keyword",
-        begin: /##class|##super|#define|#dim/
+        scope: "keyword",
+        match: /##class|##super|#define|#dim/
       },
       // sub-languages: are not fully supported by hljs by 11/15/2015
       // left for the future implementation.

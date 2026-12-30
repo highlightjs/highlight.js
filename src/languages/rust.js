@@ -18,7 +18,6 @@ export default function(hljs) {
   // ============================================
   const FUNCTION_INVOKE = {
     scope: "title.function.invoke",
-    relevance: 0,
     begin: regex.concat(
       /\b/,
       /(?!(?:let|for|while|if|else|match)\b)/,
@@ -162,14 +161,19 @@ export default function(hljs) {
     "debug_assert_ne!"
   ];
   const QUOTE_STRING = hljs.inherit(hljs.QUOTE_STRING_MODE, {
-    begin: /b?"/,
+    begin: /(?:\b[bc])?"/,
     illegal: null
   });
   const RAW_STRING = hljs.END_SAME_AS_BEGIN({
     scope: 'string',
-    begin: /b?r(#{0,255})"/,
+    begin: /\b[bc]?r(#{0,255})"/,
     end: /"(#{0,255})/
   });
+  const LIFETIME = {
+    scope: 'symbol',
+    // Do not treat a quoted character as a lifetime.
+    begin: /'[a-zA-Z_][a-zA-Z0-9_]*(?!')/
+  };
   const CHARACTER = {
     scope: 'string',
     begin: /b?'/,
@@ -222,11 +226,7 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE,
       hljs.COMMENT('/\\*', '\\*/', { contains: [ 'self' ] }),
       QUOTE_STRING,
-      {
-        scope: 'symbol',
-        // negative lookahead to avoid matching `'`
-        begin: /'[a-zA-Z_][a-zA-Z0-9_]*(?!')/
-      },
+      LIFETIME,
       RAW_STRING,
       CHARACTER,
       {
@@ -238,7 +238,6 @@ export default function(hljs) {
           { begin: '\\b(\\d[\\d_]*(\\.[0-9_]+)?([eE][+-]?[0-9_]+)?)'
                    + NUMBER_SUFFIX }
         ],
-        relevance: 0
       },
       {
         begin: [
@@ -270,6 +269,7 @@ export default function(hljs) {
           ...META_COMMENT,
           QUOTE_STRING,
           RAW_STRING,
+          LIFETIME,
           CHARACTER,
           {
             variants: [
@@ -291,6 +291,7 @@ export default function(hljs) {
               ...META_COMMENT,
               QUOTE_STRING,
               RAW_STRING,
+              LIFETIME,
               CHARACTER
             ]
           }

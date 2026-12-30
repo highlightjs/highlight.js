@@ -7,6 +7,7 @@ Website: https://www.lua.org
 */
 
 export default function(hljs) {
+  const regex = hljs.regex;
   const OPENING_LONG_BRACKET = '\\[=*\\[';
   const CLOSING_LONG_BRACKET = '\\]=*\\]';
   // A long bracket of level n is closed only by `]`, n `=` and `]`. Levels 1
@@ -37,10 +38,28 @@ export default function(hljs) {
       CLOSING_LONG_BRACKET,
       {
         contains: [ LONG_BRACKETS ],
-        relevance: 10
       }
     )
   ];
+  // https://www.lua.org/manual/5.4/manual.html#3.1
+  const HEX_EXPONENT = /([pP][-+]?\d+)?/;
+  const NUMBER = {
+    scope: 'number',
+    variants: [
+      // hexadecimal float with a fraction: 0xA.8, 0xA., 0x.1p-2
+      {
+        match: regex.concat(
+          /-?\b0[xX]/,
+          regex.either(/[0-9a-fA-F]+\.[0-9a-fA-F]*/, /\.[0-9a-fA-F]+/),
+          HEX_EXPONENT
+        )
+      },
+      // hexadecimal integer, or float with only an exponent: 0xff, 0x1p4
+      { match: regex.concat(/-?\b0[xX][0-9a-fA-F]+/, HEX_EXPONENT) },
+      // decimal integer and float
+      { match: hljs.C_NUMBER_RE }
+    ]
+  };
   return {
     name: 'Lua',
     aliases: ['pluto'],
@@ -67,11 +86,13 @@ export default function(hljs) {
     },
     contains: COMMENTS.concat([
       {
-        className: 'function',
         beginKeywords: 'function',
         end: '\\)',
         contains: [
-          hljs.inherit(hljs.TITLE_MODE, { begin: '([_a-zA-Z]\\w*\\.)*([_a-zA-Z]\\w*:)?[_a-zA-Z]\\w*' }),
+          hljs.inherit(hljs.TITLE_MODE, { 
+            begin: '([_a-zA-Z]\\w*\\.)*([_a-zA-Z]\\w*:)?[_a-zA-Z]\\w*',
+            scope: "title.function"
+          }),
           {
             className: 'params',
             begin: '\\(',
@@ -80,7 +101,7 @@ export default function(hljs) {
           }
         ].concat(COMMENTS)
       },
-      hljs.C_NUMBER_MODE,
+      NUMBER,
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,
       {
@@ -97,7 +118,6 @@ export default function(hljs) {
         begin: OPENING_LONG_BRACKET,
         end: CLOSING_LONG_BRACKET,
         contains: [ LONG_BRACKETS ],
-        relevance: 5
       }
     ])
   };

@@ -23,22 +23,44 @@ language module.  If you already started work in the main source tree - it's
 trivial to convert your existing work into a 3rd party module. (you pretty much
 just move your files into a new project folder)
 
+2. Set up your own repository
+-----------------------------
 
-2. Read extra/3RD_PARTY_QUICK_START.md
---------------------------------------
+Grammar development happens OUTSIDE the highlight.js source tree. The core
+repository no longer carries an ``extra/`` folder for building third-party
+grammars, and new grammars are not merged into core.
 
-Next, read ``extra/3RD_PARTY_QUICK_START.md``.  This should provide you with a
-very high-level overview of the steps for creating a third-party language
-grammar for Highlight.js.
+Start from the official scaffold:
+https://github.com/highlightjs/highlightjs-grammar-template
 
+It provides:
+
+* ``src/languages/<grammar>.js`` — the grammar definition (ES module)
+* ``src/cjs-entry.js`` — the CJS build input: registers the grammar against
+  the host's ``hljs`` global and exports nothing (step 5)
+* ``test/markup/<grammar>/`` — markup test pairs (``default.txt`` +
+  ``default.expect.txt``)
+* ``rollup.config.mjs`` — the reference build (step 5)
+* ``package.json`` wired for ``npm install`` / ``npm test`` / ``npm run build``
+
+Workflow::
+
+  npm install
+  npm test          # builds, then runs your markup tests against the ESM build
+  npm run build     # writes dist/
+
+Commit the generated ``dist/`` files together with your source — they are the
+published artifact consumers download.
 
 3. Create a language grammar definition file
 --------------------------------------------
 
 The file defines a function accepting a reference to the library and returning a language object.
 The library parameter (``hljs``) is useful to access common modes and regexps. You should not
-immediately call this function (you only need to export it). Calling it is handled by the build
-process and details differ for different build targets.
+immediately call this function (you only need to export it). Whether, when, and how it gets
+called is the consumer's business: your bundler config, the v12 loader, or — for the CJS
+asset — the ``registerLanguage`` call in its ``src/cjs-entry.js`` build input (step 5),
+which registers against the host's existing ``hljs`` global and exports nothing.
 
 ::
 
@@ -50,50 +72,166 @@ process and details differ for different build targets.
     }
   }
 
-The name of the file is used as a short language identifier and should be usable
-as a class name in HTML and CSS.  Typically you'll place this file in your
-new grammar repository under ``my_new_grammar/src/languages/``.
-
+The name of the file is used as the short language identifier in your package
+and should be usable as a class name in HTML and CSS. Typically you'll place
+this file in ``src/languages/`` of your grammar repository.
 
 4. Add language metadata
-----------------------------
+------------------------
 
-At the top of the file there is a specially formatted comment with meta data processed by a build system.
-Meta data format is simply key-value pairs each occupying its own line:
-
-::
+Each grammar file starts with a specially formatted comment block::
 
   /*
-  Language: Superlanguage
-  Requires: java.js, sql.js
+  Grammar: Superlanguage
+  Description: Some cool language definition
+  Category: syntax
   Author: John Smith <email@domain.com>
   Contributors: Mike Johnson <...@...>, Matt Wilson <...@...>
-  Description: Some cool language definition
   Website: https://superlanguage.example.com
   */
 
-``Language`` — the only required header giving a human-readable language name.
+These fields are documentation: they describe your grammar for humans, for
+your README, and for the ``SUPPORTED_LANGUAGES.md`` pull request. The core
+build no longer parses third-party grammars, so nothing consumes them
+automatically anymore.
 
-``Requires`` — a list of other language files required for this language to work.
-This make it possible to describe languages that extend definitions of other ones.
-Required files aren't processed in any special way.
-The build system just makes sure that they will be in the final package in
-``LANGUAGES`` object.
+If your grammar requires other languages, document them in your
+README, and tell consumers the loading order: dependencies must be
+registered (or loaded) BEFORE your grammar — with the v12 loader that means
+calling ``loadLanguage()`` for each dependency first.
 
-The meaning of the other headers should be pretty obvious.
+5. Build the dist assets — reference rollup config
+--------------------------------------------------
 
+The scaffold's ``rollup.config.mjs`` is the complete, working reference
+build. One config, two passes — the build script chains them::
 
-5. Create a code example
-------------------------
+  "build": "rollup -c && rollup -c --environment MINIFY:1"
 
-The code example is used both to test language detection and for the demo page
-on https://highlightjs.org/. Put it in ``test/detect/<language>/default.txt``.
+and the config reads::
 
-Take inspiration from other languages in ``test/detect/`` and read
-:ref:`testing instructions <basic-testing>` for more details.
+  import terser from '@rollup/plugin-terser';
 
+  const banner = '/*! `example` grammar for Highlight.js */\n';
 
-6. Write a class reference if your class uses custom classes
+  // One config file, two passes: plain `rollup -c` writes the readable
+  // assets, `rollup -c --environment MINIFY:1` writes the .min pair.
+  const MINIFY = !!process.env.MINIFY;
+  const ext = MINIFY ? '.min' : '';
+
+  export default [
+    {
+      // Pure ES module — the v12/npm asset. No side effects; consumers
+      // register explicitly (or via <script type="module"> + register).
+      input: 'src/languages/example.js',
+      output: { file: `dist/example${ext}.js`, format: 'es', banner },
+      plugins: MINIFY ? [terser()] : []
+    },
+    {
+      // CommonJS — THE self-registering asset: registers against the
+      // host's EXISTING hljs global (a global assignment in Node), never
+      // loads highlight.js itself, and exports NOTHING — require()
+      // returns {} by design. Node require() shape, not a browser
+      // <script>: v12 ships no global-script build, so browsers use the
+      // ESM file (see below).
+      input: 'src/cjs-entry.js',
+      output: { file: `dist/example${ext}.cjs`, format: 'cjs', banner },
+      plugins: MINIFY ? [terser()] : []
+    }
+  ];
+
+The CJS pair builds from a tiny companion entry rather than the grammar
+itself — ``src/cjs-entry.js``::
+
+  // Register against the host's existing hljs global and export nothing:
+  // the CDN asset's contract, carried into a require()-able module.
+  import grammar from './languages/example.js';
+  hljs.registerLanguage("example", grammar);
+
+(add ``@rollup/plugin-terser`` as a devDependency.)
+
+The banner is version-free on purpose. The grammar builds with its own
+rollup setup, not against a particular highlight.js release, so there is no
+version worth stamping — and a stamped one would go stale while making
+identical sources build to different bytes depending on install date.
+
+The four committed artifacts, from one grammar source:
+
+* ``dist/example.js`` — pure ES module, ``export default`` grammar function.
+  The v12/npm asset: import it and register explicitly. No side effects.
+* ``dist/example.min.js`` — minified ESM; same contract.
+* ``dist/example.cjs`` — THE self-registering asset, and the classic CDN
+  asset's contract carried into a require()-able module: it registers the
+  grammar against the host's ``hljs`` global and exports NOTHING —
+  ``require('example-grammar')`` returns ``{}`` by design. The same
+  assumption the classic script-tag assets made: the host provides the
+  global, and the asset never loads highlight.js itself.
+* ``dist/example.min.cjs`` — minified CJS; same contract.
+
+There is no separate IIFE/global-script asset. Browser consumers load the
+ESM file as a module and register explicitly::
+
+  <script type="module">
+    import hljs from "https://cdn.example.com/highlight.min.js";
+    import example from "https://unpkg.com/example-grammar/dist/example.min.js";
+    hljs.registerLanguage("example", example);
+    await hljs.highlightAll();
+  </script>
+
+The matching ``package.json`` contract::
+
+  {
+    "type": "module",
+    "main": "dist/example.cjs",
+    "module": "dist/example.js",
+    "exports": {
+      ".": {
+        "import": "./dist/example.js",
+        "require": "./dist/example.cjs"
+      }
+    },
+    "files": [ "src", "dist" ]
+  }
+
+``"type": "module"`` is what makes ``example.js`` resolve as ESM; the
+``.cjs`` extension keeps the CommonJS pair unambiguous regardless. The
+``.min`` files are CDN/manual-download artifacts — the exports map
+intentionally points at the readable builds (bundlers minify at consumer
+build time).
+
+6. Test your grammar
+--------------------
+
+Markup tests: keep pairs under ``test/markup/<grammar>/`` (input ``.txt`` +
+expected ``.expect.txt``). The scaffold's mocha run exercises them against
+your built ESM dist — that is your regression net. Detection fixtures are a
+thing of the past: v12 removed relevance-based auto-detection, so there is
+no ``test/detect`` convention to follow anymore.
+
+The scaffold devDepends on the highlight.js major your tests run against and
+imports the bare core from it (``highlight.js/lib/core`` on v11,
+``highlight.js`` on v12) to register
+the grammar. Nothing in the shipped artifacts imports the core — the
+devDependency is test-only. Entry-point paths are not guaranteed stable
+across majors: when you move to a new core major, bump the devDep and
+re-verify that import in the same change.
+
+Regex security: core no longer scans third-party grammars automatically.
+Run the shared scanner yourself. It ships in a highlight.js checkout and
+imports the real core + detection library from that checkout, so build it
+first (``npm install && npm run build``). Then point it at your built assets
+from your grammar repo, since the asset paths resolve against your current
+directory::
+
+  node /path/to/highlight.js/tools/scan_regex.mjs dist/example.js dist/example.min.js dist/example.cjs dist/example.min.cjs
+
+It loads each asset through the real registration funnel, compiles it, and
+checks every regex for octal escapes, exponential backtracking, and
+polynomial backtracking. It exits non-zero when anything is found — wire it
+into your own CI exactly the way core does for built-in grammars. Point it at
+every asset you ship, ESM or not.
+
+7. Write a class reference if your class uses custom classes
 ------------------------------------------------------------
 
 A class reference document should typically be placed at the root of your
@@ -105,15 +243,14 @@ Note: If you use custom classes please be aware that all the build-in themes
 are not going to support your custom classes and you should likely also
 distribute your own custom theme.
 
-
-7. Host your repository
------------------------
+8. Host your repository, then tell us about it
+----------------------------------------------
 
 Host your grammar repository yourself or with your language community. We no
 longer host new 3rd party grammar repositories in the ``highlightjs``
 organization.
 
-8. Create a pull request
-------------------------
-
-Submit a PR to add your language to `SUPPORTED_LANGUAGES.md <https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md>`_.
+When your grammar is ready, open a pull request adding it to
+`SUPPORTED_LANGUAGES.md <https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md>`_
+so people can find it. Include the display name, the identifier(s)/aliases,
+and a link to your repository.
