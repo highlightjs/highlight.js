@@ -1,0 +1,12 @@
+x = /^ext\s*{\s*/
+y = 1
+def foo
+  :bar
+end
+
+x = /a{2/
+y = 2
+x = /[#{prefix}]+/
+x = /[\]#{prefix}]+/
+x = /[\/#{prefix}]+/
+x = /a{2,3}\//i

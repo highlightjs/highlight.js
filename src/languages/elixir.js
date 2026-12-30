@@ -64,7 +64,6 @@ export default function(hljs) {
   const NUMBER = {
     className: 'number',
     begin: '(\\b0o[0-7_]+)|(\\b0b[01_]+)|(\\b0x[0-9a-fA-F_]+)|(-?\\b[0-9][0-9_]*(\\.[0-9_]+([eE][-+]?[0-9]+)?)?)',
-    relevance: 0
   };
   // TODO: could be tightened
   // https://elixir-lang.readthedocs.io/en/latest/intro/18.html
@@ -76,10 +75,27 @@ export default function(hljs) {
   const BACKSLASH_ESCAPE = {
     match: ESCAPES_RE,
     scope: "char.escape",
-    relevance: 0
+  };
+  // Leave the newline available to the heredoc closing matcher.
+  const HEREDOC_ESCAPE = {
+    match: /\\(?:[^\n]|(?=\n))/,
+    scope: "char.escape",
   };
   const SIGIL_DELIMITERS = '[/|([{<"\']';
+  const DOUBLE_QUOTED_HEREDOC_END = /\n[ \t]*"""/;
+  const SINGLE_QUOTED_HEREDOC_END = /\n[ \t]*'''/;
   const SIGIL_DELIMITER_MODES = [
+    // heredocs come first, or `"` and `'` would match their opening quotes
+    {
+      begin: /"""/,
+      end: DOUBLE_QUOTED_HEREDOC_END,
+      escapeEnd: /"""/
+    },
+    {
+      begin: /'''/,
+      end: SINGLE_QUOTED_HEREDOC_END,
+      escapeEnd: /'''/
+    },
     {
       begin: /"/,
       end: /"/
@@ -113,11 +129,10 @@ export default function(hljs) {
       end: />/
     }
   ];
-  const escapeSigilEnd = (end) => {
+  const escapeSigilEnd = ({ end, escapeEnd = end }) => {
     return {
       scope: "char.escape",
-      begin: regex.concat(/\\/, end),
-      relevance: 0
+      begin: regex.concat(/\\/, escapeEnd),
     };
   };
   const LOWERCASE_SIGIL = {
@@ -125,8 +140,8 @@ export default function(hljs) {
     begin: '~[a-z]' + '(?=' + SIGIL_DELIMITERS + ')',
     contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
       { contains: [
-        escapeSigilEnd(x.end),
-        BACKSLASH_ESCAPE,
+        escapeSigilEnd(x),
+        x.escapeEnd ? HEREDOC_ESCAPE : BACKSLASH_ESCAPE,
         SUBST
       ] }
     ))
@@ -136,7 +151,7 @@ export default function(hljs) {
     className: 'string',
     begin: '~[A-Z]' + '(?=' + SIGIL_DELIMITERS + ')',
     contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
-      { contains: [ escapeSigilEnd(x.end) ] }
+      { contains: [ escapeSigilEnd(x) ] }
     ))
   };
 
@@ -149,8 +164,8 @@ export default function(hljs) {
           {
             end: regex.concat(x.end, /[uismxfU]{0,7}/),
             contains: [
-              escapeSigilEnd(x.end),
-              BACKSLASH_ESCAPE,
+              escapeSigilEnd(x),
+              x.escapeEnd ? HEREDOC_ESCAPE : BACKSLASH_ESCAPE,
               SUBST
             ]
           }
@@ -161,7 +176,7 @@ export default function(hljs) {
         contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
           {
             end: regex.concat(x.end, /[uismxfU]{0,7}/),
-            contains: [ escapeSigilEnd(x.end) ]
+            contains: [ escapeSigilEnd(x) ]
           })
         )
       }
@@ -185,7 +200,7 @@ export default function(hljs) {
       },
       {
         begin: /~S"""/,
-        end: /"""/,
+        end: DOUBLE_QUOTED_HEREDOC_END,
         contains: [] // override default
       },
       {
@@ -195,7 +210,7 @@ export default function(hljs) {
       },
       {
         begin: /~S'''/,
-        end: /'''/,
+        end: SINGLE_QUOTED_HEREDOC_END,
         contains: [] // override default
       },
       {
@@ -229,10 +244,18 @@ export default function(hljs) {
     beginKeywords: 'defimpl defmodule defprotocol defrecord',
     end: /\bdo\b|$|;/
   });
+  // ?a, ?", ?#, ?\n, ?\x41, ?\u{1F600}; the lookbehind skips the `?` that ends
+  // a name, as in `valid?("x")`
   const CHAR_LITERAL = {
     scope: 'string',
-    match: /\?'/,
-    relevance: 0
+    match: regex.concat(
+      /(?<![\w?!])\?/,
+      regex.either(
+        /\\[xu](\{[\da-fA-F]{1,6}\}|[\da-fA-F]{1,4})/,
+        /\\\S/,
+        /[^\s\\][\uDC00-\uDFFF]?/ // may be a surrogate pair
+      )
+    )
   };
   const ELIXIR_DEFAULT_CONTAINS = [
     CHAR_LITERAL,
@@ -251,17 +274,14 @@ export default function(hljs) {
         STRING,
         { begin: ELIXIR_METHOD_RE }
       ],
-      relevance: 0
     },
     {
       className: 'symbol',
       begin: ELIXIR_IDENT_RE + ':(?!:)',
-      relevance: 0
     },
     { // Usage of a module, struct, etc.
       className: 'title.class',
       begin: /(\b[A-Z][a-zA-Z0-9_]+)/,
-      relevance: 0
     },
     NUMBER,
     {

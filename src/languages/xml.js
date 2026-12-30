@@ -19,8 +19,14 @@ export default function(hljs) {
   const XML_IDENT_RE = /[\p{L}0-9._:-]+/u;
   const XML_ENTITIES = {
     className: 'symbol',
-    begin: /&[a-z]+;|&#[0-9]+;|&#x[a-f0-9]+;/
+    begin: /&[a-z][a-z0-9]*;|&#[0-9]+;|&#x[a-f0-9]+;/
   };
+  // HTML5 also ends comments at `--!>` (the comment-end-bang state, kept
+  // for legacy compatibility); this grammar serves html, so accept both.
+  const XML_COMMENT = hljs.COMMENT(
+    /<!--/,
+    /--!?>/
+  );
   const XML_META_KEYWORDS = {
     begin: /\s/,
     contains: [
@@ -40,16 +46,13 @@ export default function(hljs) {
   const TAG_INTERNALS = {
     endsWithParent: true,
     illegal: /</,
-    relevance: 0,
     contains: [
       {
         className: 'attr',
         begin: XML_IDENT_RE,
-        relevance: 0
       },
       {
         begin: /=\s*/,
-        relevance: 0,
         contains: [
           {
             className: 'string',
@@ -93,7 +96,6 @@ export default function(hljs) {
         scope: 'meta.processing',
         begin: /<![a-z]/,
         end: />/,
-        relevance: 10,
         contains: [
           XML_META_KEYWORDS,
           QUOTE_META_STRING_MODE,
@@ -103,6 +105,12 @@ export default function(hljs) {
             begin: /\[/,
             end: /\]/,
             contains: [
+              {
+                scope: 'meta.processing',
+                begin: /<\?/,
+                end: /\?>/
+              },
+              XML_COMMENT,
               {
                 scope: 'meta.processing',
                 begin: /<![a-z]/,
@@ -118,16 +126,10 @@ export default function(hljs) {
           }
         ]
       },
-      // HTML5 also ends comments at `--!>` (the comment-end-bang state, kept
-      // for legacy compatibility); this grammar serves html, so accept both.
-      hljs.COMMENT(
-        /<!--/,
-        /--!?>/
-      ),
+      XML_COMMENT,
       {
         begin: /<!\[CDATA\[/,
         end: /\]\]>/,
-        relevance: 10
       },
       XML_ENTITIES,
       // xml processing instructions
@@ -137,9 +139,9 @@ export default function(hljs) {
         variants: [
           {
             begin: /<\?xml/,
-            relevance: 10,
             contains: [
-              QUOTE_META_STRING_MODE
+              QUOTE_META_STRING_MODE,
+              APOS_META_STRING_MODE
             ]
           },
           {
@@ -160,7 +162,7 @@ export default function(hljs) {
         keywords: { name: 'style' },
         contains: [ TAG_INTERNALS ],
         starts: {
-          end: /<\/style>/,
+          end: /<\/style\s*>/,
           returnEnd: true,
           subLanguage: 'css'
         }
@@ -173,7 +175,7 @@ export default function(hljs) {
         keywords: { name: 'script' },
         contains: [ TAG_INTERNALS ],
         starts: {
-          end: /<\/script>/,
+          end: /<\/script\s*>/,
           returnEnd: true,
           subLanguage: 'javascript'
         }
@@ -201,7 +203,6 @@ export default function(hljs) {
           {
             className: 'name',
             begin: TAG_NAME_RE,
-            relevance: 0,
             starts: TAG_INTERNALS
           }
         ]
@@ -212,19 +213,15 @@ export default function(hljs) {
         begin: regex.concat(
           /<\//,
           regex.lookahead(regex.concat(
-            TAG_NAME_RE, />/
+            // whitespace is allowed before the `>`: `</a >`, `</a\n>`
+            TAG_NAME_RE, /\s*>/
           ))
         ),
+        end: />/,
         contains: [
           {
             className: 'name',
             begin: TAG_NAME_RE,
-            relevance: 0
-          },
-          {
-            begin: />/,
-            relevance: 0,
-            endsParent: true
           }
         ]
       }

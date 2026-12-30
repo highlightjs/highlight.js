@@ -25,7 +25,6 @@ export default function(hljs) {
         begin: /---$/,
         end: '\\.\\.\\.$',
         subLanguage: 'yaml',
-        relevance: 0
       },
       // testcase number
       {

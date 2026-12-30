@@ -23,25 +23,39 @@ export default function(hljs) {
   // `&` and `*` are only node properties where a node can start: at the
   // start of a line, after `- `, `? ` or `: `, after a flow indicator, or
   // after a tag. Elsewhere they are part of a plain scalar (`see *notes`).
-  // (A callback because grammars may not use look-behind; Safari.)
-  const NODE_START_BEFORE_RE = /(?:^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|\s)!\S*[ \t]+)$/;
-  // The text before a match on its own line.
-  const lineBefore = (match) => {
-    // Slice first so finding the line break itself is also bounded.
-    const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
-    return lookback.slice(lookback.lastIndexOf('\n') + 1);
-  };
-  const onlyAtNodeStart = (match, response) => {
-    if (!NODE_START_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
-  };
+  // A node property can start after indentation, a block indicator, a flow
+  // indicator, or a tag. Lookbehind keeps the guard in the regex engine.
+  const NODE_START_LOOKBEHIND = /(?<=^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|[ \t])!\S*[ \t]+)/;
 
   // A block scalar header `|` or `>` starts a block node: at the start of a
-  // line, after `---`, `- ` or `? ` indicators there, after `: `, or after a
-  // tag or anchor that follows whitespace. Flow collections can't hold one.
-  // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`.
-  const BLOCK_HEADER_BEFORE_RE = /(?:^[ \t]*(?:(?:---|[-?])[ \t]+)*|:[ \t]+|(?:^|[ \t])[!&]\S*[ \t]+)$/;
-  const onlyAtBlockNodeStart = (match, response) => {
-    if (!BLOCK_HEADER_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
+  // line, after `---` at column 0, after `- ` or `? ` indicators there, or
+  // after `: ` (itself optionally followed by `- ` or `? `), each optionally
+  // followed by tags and anchors. An indented or nested `---` is plain text
+  // (`- --- |`). Flow collections can't hold one.
+  // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`,
+  // `rating !flag >2`.
+  const BLOCK_HEADER_LOOKBEHIND = /(?<=(?:^(?:---[ \t]+|[ \t]*)(?:[-?][ \t]+)*|:[ \t]+(?:[-?][ \t]+)*)(?:[!&]\S*[ \t]+)*)/;
+  const BLOCK_PARENT_LOOKBACK = 128;
+  const checkBlockIndent = (match, response) => {
+    // The key or list marker may be above a header on its own line.
+    // Keep the entire header line, but bound the search on previous lines.
+    const lineStart = match.index === 0 ? 0 : match.input.lastIndexOf('\n', match.index - 1) + 1;
+    const start = Math.max(0, lineStart - BLOCK_PARENT_LOOKBACK);
+    const lines = match.input.slice(start, match.index).split('\n');
+    if (start < lineStart && start > 0 && match.input[start - 1] !== '\n') lines.shift();
+
+    while (lines.length) {
+      // Append a space so a final list marker is treated like "- |".
+      const line = lines.pop().replace(/(?:^|[ \t])#.*/, '') + ' ';
+      const prefix = /^[ \t]*(?:[-?:][ \t]+)*/.exec(line)[0];
+      // The last marker owns a direct scalar. A compact mapping instead
+      // starts at its key, after any preceding list or mapping markers.
+      const direct = /^(?:[!&]\S*[ \t]+)*$/.test(line.slice(prefix.length));
+      const indent = direct ? prefix.search(/[-?:][ \t]+$/) : prefix.length;
+      if (indent < 0) continue;
+      if (match[2].length <= indent) response.ignoreMatch();
+      return;
+    }
   };
 
   // The bounded KEY run below can also start in the middle of a long plain
@@ -53,7 +67,6 @@ export default function(hljs) {
   // Bounded window probe: T key characters immediately before the match.
   // The window is raw text, so leading indentation counts toward the budget
   // too - a conservative bias of at most an indent's width near the limit.
-  // (A callback because grammars may not use look-behind; Safari.)
   const KEY_RUN_CHAR_CLASS = '[\\w*@ :()\\./-]';
   const runProbes = new Map(); // T -> RegExp; <= 1024 immutable entries, safe to share
   const withinImplicitKeyLimit = (match, response) => {
@@ -109,21 +122,18 @@ export default function(hljs) {
 
   const SINGLE_QUOTE_STRING = {
     className: 'string',
-    relevance: 0,
     begin: /'/,
     end: /'/,
     contains: [
       {
         match: /''/,
         scope: 'char.escape',
-        relevance: 0
       }
     ]
   };
 
   const STRING = {
     className: 'string',
-    relevance: 0,
     variants: [
       {
         begin: /"/,
@@ -146,7 +156,6 @@ export default function(hljs) {
       contains: [
         {
           begin: /''/,
-          relevance: 0
         }
       ]
     },
@@ -171,21 +180,18 @@ export default function(hljs) {
     endsWithParent: true,
     excludeEnd: true,
     keywords: LITERALS,
-    relevance: 0
   };
   const OBJECT = {
     begin: /\{/,
     end: /\}/,
     contains: [ VALUE_CONTAINER ],
     illegal: '\\n',
-    relevance: 0
   };
   const ARRAY = {
     begin: '\\[',
     end: '\\]',
     contains: [ VALUE_CONTAINER ],
     illegal: '\\n',
-    relevance: 0
   };
 
   const MODES = [
@@ -193,25 +199,22 @@ export default function(hljs) {
     {
       className: 'meta',
       begin: '^---\\s*$',
-      relevance: 10
     },
     { // multi line string
       // WHY: blank-line pieces stay non-capturing so \2 is the indent
       // group `( +)`. Capturing them would make indent \3 and \2 empty,
       // so the block would swallow following keys.
       scope: 'string',
-      'on:begin': onlyAtBlockNodeStart,
+      'on:begin': checkBlockIndent,
       begin: regex.concat(
+        BLOCK_HEADER_LOOKBEHIND,
         /[\|>]/, // | or > indicator
         /([1-9][+-]?|[+-][1-9]?)?/, // optional indent / chomp indicators, either order
         /(?:[ \t]+#[^\n]*|[ \t]*)\n/, // end of the header line, optionally a comment
         /(?:[ ]*\n)*/, // leading blank lines
-        /( +)/, // indent of the first content line (\2)
-        /[^ ][^\n]*\n/, // first non-blank content line
-        regex.anyNumberOfTimes(regex.concat(
-          regex.anyNumberOfTimes(/[ ]*\n/), // blank lines between content
-          /\2[^\n]+\n?/ // same indent; final newline optional
-        ))
+        /(?=( +)[^ \n])/, // capture the first non-blank line's indent (\2) without backtracking
+        /\2[^\n]+\n/,
+        /(?:(?: *\n)*(?! *$)\2[^\n]+(?:\n|$))*/ // blank lines followed by an indented content line
       )
     },
     { // Ruby/Rails erb
@@ -220,7 +223,6 @@ export default function(hljs) {
       subLanguage: 'ruby',
       excludeBegin: true,
       excludeEnd: true,
-      relevance: 0
     },
     { // named tags
       className: 'type',
@@ -241,19 +243,15 @@ export default function(hljs) {
     },
     { // anchor &ref
       scope: 'meta',
-      match: regex.concat('&', ANCHOR_NAME_RE),
-      'on:begin': onlyAtNodeStart
+      match: regex.concat(NODE_START_LOOKBEHIND, '&', ANCHOR_NAME_RE)
     },
     { // alias *ref
       scope: 'meta',
-      match: regex.concat(/\*/, ANCHOR_NAME_RE),
-      'on:begin': onlyAtNodeStart
+      match: regex.concat(NODE_START_LOOKBEHIND, /\*/, ANCHOR_NAME_RE)
     },
     { // array listing
       className: 'bullet',
-      // TODO: remove |$ hack when we have proper look-ahead support
       begin: '-(?=[ ]|$)',
-      relevance: 0
     },
     hljs.HASH_COMMENT_MODE,
     {
@@ -266,7 +264,6 @@ export default function(hljs) {
     {
       className: 'number',
       begin: hljs.C_NUMBER_RE + '\\b',
-      relevance: 0
     },
     OBJECT,
     ARRAY,
@@ -275,7 +272,7 @@ export default function(hljs) {
   ];
 
   const VALUE_MODES = [ ...MODES ];
-  VALUE_MODES.pop();
+  VALUE_MODES.pop(); // STRING
   VALUE_MODES.push(CONTAINER_STRING);
   VALUE_CONTAINER.contains = VALUE_MODES;
 

@@ -1,0 +1,40 @@
+<span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">Demo.Button</span></span> <span class="hljs-keyword">do</span>
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">render</span></span>(assigns) <span class="hljs-keyword">do</span>
+    <span class="hljs-string">~H&quot;&quot;&quot;
+    &lt;button class=&quot;btn&quot; title={@title}&gt;it&#x27;s {@label}&lt;/button&gt;
+    &lt;!-- Literal &quot;&quot;&quot; stays inside the template --&gt;
+    &quot;&quot;&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">query</span></span>(id), <span class="hljs-symbol">do:</span> <span class="hljs-string">~s&quot;&quot;&quot;
+  select &quot;name&quot; from users where id = <span class="hljs-subst">#{id}</span> and note = <span class="hljs-char escape_">\&quot;&quot;&quot;</span>
+  &quot;&quot;&quot;</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">words</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-string">~w&#x27;&#x27;&#x27;
+  don&#x27;t stop &#x27;&#x27;&#x27; mid-line
+  &#x27;&#x27;&#x27;</span>a
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">pattern</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-regex">~r&quot;&quot;&quot;
+  &quot;(<span class="hljs-char escape_">\w</span>+)&quot; # a quoted word
+  &quot;&quot;&quot;x</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">raw</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-regex">~R&#x27;&#x27;&#x27;
+  &#x27;#{no}&#x27;
+  &#x27;&#x27;&#x27;iu</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">raw_string</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-string">~S&quot;&quot;&quot;
+  literal &quot;&quot;&quot; and #{no}
+  &quot;&quot;&quot;</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">raw_single_quotes</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-string">~S&#x27;&#x27;&#x27;
+  literal &#x27;&#x27;&#x27; and #{no}
+  &#x27;&#x27;&#x27;</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">continuation</span></span>, <span class="hljs-symbol">do:</span> {<span class="hljs-string">~s&quot;&quot;&quot;
+  text<span class="hljs-char escape_">\</span>
+  &quot;&quot;&quot;</span>, <span class="hljs-regex">~r&#x27;&#x27;&#x27;
+  word<span class="hljs-char escape_">\</span>
+  &#x27;&#x27;&#x27;x</span>, <span class="hljs-symbol">:ok</span>}
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">single</span></span>, <span class="hljs-symbol">do:</span> {<span class="hljs-string">~H&quot;&lt;br&gt;&quot;</span>, <span class="hljs-string">~s&#x27;&#x27;</span>, <span class="hljs-regex">~r&quot;&quot;</span>, <span class="hljs-symbol">:ok</span>}
+<span class="hljs-keyword">end</span>

@@ -1,0 +1,15 @@
+interface row { value: number }
+
+interface box extends row { child: row }
+
+interface snake_case_name { }
+
+export interface pair<t> { item: t }
+declare interface pair<t> { next: t }
+interface /* comment */ Existing {}
+
+const myinterface = interfaceX;
+let $interface = 0;
+obj.interface;
+const text = "interface fake {}";
+// interface fake {}

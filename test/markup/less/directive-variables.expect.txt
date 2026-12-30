@@ -1,0 +1,12 @@
+<span class="hljs-keyword">@import</span> (css) <span class="hljs-string">&quot;theme.css&quot;</span>;
+<span class="hljs-keyword">@media</span>(<span class="hljs-attribute">min-width</span>: <span class="hljs-number">10px</span>) { <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; } }
+<span class="hljs-keyword">@page</span>:left { <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>; }
+
+<span class="hljs-variable">@import-path:</span> <span class="hljs-string">&quot;theme&quot;</span>;
+<span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">content</span>: <span class="hljs-variable">@import-path</span>; }
+
+<span class="hljs-variable">@media :</span> { <span class="hljs-attribute">color</span>: blue; };
+<span class="hljs-selector-class">.panel</span> { <span class="hljs-variable">@media</span>(); }
+
+<span class="hljs-variable">@-webkit-keyframes:</span> red;
+<span class="hljs-selector-class">.banner</span> { <span class="hljs-attribute">color</span>: <span class="hljs-variable">@-webkit-keyframes</span>; }

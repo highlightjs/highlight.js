@@ -3,4 +3,4 @@ let inf = Infinity
 Number(undefined)
 let today = new Date()
 self
-
+alert("Hello")

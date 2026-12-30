@@ -296,7 +296,6 @@ export default function(hljs) {
       'postgres',
       'postgresql'
     ],
-    supersetOf: "sql",
     case_insensitive: true,
     keywords: {
       keyword:
@@ -374,7 +373,6 @@ export default function(hljs) {
       {
         // className: 'built_in',
         begin: /\b(PG_\w+?|HAS_[A-Z_]+_PRIVILEGE)\b/,
-        relevance: 10
       },
       // extract
       {
@@ -458,33 +456,10 @@ export default function(hljs) {
         begin: '(e|E|u&|U&)\'',
         end: '\'',
         contains: [ { begin: '\\\\.' } ],
-        relevance: 10
       },
       hljs.END_SAME_AS_BEGIN({
         begin: DOLLAR_STRING,
         end: DOLLAR_STRING,
-        contains: [
-          {
-            // actually we want them all except SQL; listed are those with known implementations
-            // and XML + JSON just in case
-            subLanguage: [
-              'pgsql',
-              'perl',
-              'python',
-              'tcl',
-              'r',
-              'lua',
-              'java',
-              'php',
-              'ruby',
-              'bash',
-              'scheme',
-              'xml',
-              'json'
-            ],
-            endsWithParent: true
-          }
-        ]
       }),
       // identifiers in quotes
       {
@@ -504,7 +479,6 @@ export default function(hljs) {
         variants: [
           { // %TYPE, %ROWTYPE
             begin: '%(ROW)?TYPE',
-            relevance: 10
           },
           { // $n
             begin: '\\$\\d+' },
@@ -518,7 +492,6 @@ export default function(hljs) {
       {
         className: 'symbol',
         begin: LABEL,
-        relevance: 10
       }
     ]
   };

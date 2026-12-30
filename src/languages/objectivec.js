@@ -221,7 +221,6 @@ export default function(hljs) {
         contains: [
           {
             begin: /\\\n/,
-            relevance: 0
           },
           hljs.inherit(hljs.QUOTE_STRING_MODE, { className: 'string' }),
           {
@@ -235,7 +234,6 @@ export default function(hljs) {
         ]
       },
       {
-        className: 'class',
         begin: '(' + CLASS_KEYWORDS.keyword.join('|') + ')\\b',
         end: /(\{|$)/,
         excludeEnd: true,
@@ -243,8 +241,8 @@ export default function(hljs) {
         contains: [ hljs.UNDERSCORE_TITLE_MODE ]
       },
       {
+        // guard
         begin: '\\.' + hljs.UNDERSCORE_IDENT_RE,
-        relevance: 0
       }
     ]
   };
