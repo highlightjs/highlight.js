@@ -55,86 +55,76 @@ export default function(hljs) {
   BUILT_IN_TYPE.contains = [GENERIC];
   OBJECT_HANDLE.contains = [GENERIC];
 
-  // Keywords sorted alphabetically (per skill: no grouping comments needed → alphabetical order)
+  // Keywords audited againstofficialAngelScript SDK reserved/context-sensitive lists (doc_reserved_keywords.html)
+  // Reserved keywords that can't be usedas identifiers + context-sensitive keywords dependingon position
   const KEYWORDS = [
-    "abstract",
-    "and",
-    "array",
-    "auto",
-    "bool",
-    "break",
-    "case",          // Restored per Sol M3 finding—was dropped during refresh
-    "cast",
-    "catch",
-    "const",
-    "continue",
-    "default",
-    "dictionary",
-    "do",
-    "double",
-    "else",
-    "enum",
-    "explicit",
-    "export",
-    "external",
-    "false",
-    "final",
-    "float",
-    "for",
-    "from",
-    "funcdef",
-    "function",
-    "get",
-    "if",
-    "import",
-    "in",
-    "inline",
-    "int",
-    "interface",
-    "internal",
-    "inout",
-    "is",
-    "literal",
-    "mixin",
-    "namespace",
-    "new",
-    "not",
-    "null",
-    "or",
-    "out",
-    "override",
-    "package",
-    "private",
-    "property",      // Restored per Sol M3 finding—was dropped during refresh  
-    "protected",
-    "public",
-    "ref",
-    "return",
-    "sealed",
-    "set",
-    "shared",
-    "sizeof",
-    "static",
-    "string",
-    "struct",
-    "super",
-    "switch",
-    "template",
-    "this",
-    "throw",
-    "true",
-    "try",
-    "typedef",
-    "uint",
-    "union",
-    "unsigned",
-    "using",
-    "var",
-    "void",
-    "volatile",
-    "while",
-    "with",
-    "xor"
+    "abstract",      // Context-sensitive(officialSDK list)
+    "auto",          // Reserved(officialSDK list)  
+    "bool",          // Reserved(officialSDK list)
+    "break",         // Reserved(officialSDK list)
+    "case",          // Reserved(officialSDK list)—restoredper SolM3 finding
+    "cast",          // Reserved(officialSDK list)
+    "catch",         // Reserved(officialSDK list)
+    "class",         // Reserved(officialSDK list)—was missing,now added
+    "const",         // Reserved(officialSDK list)
+    "continue",      // Reserved(officialSDK list)
+    "default",       // Reserved(officialSDK list)
+    "do",            // Reserved(officialSDK list)
+    "double",        // Reserved(officialSDK list)
+    "else",          // Reserved(officialSDK list)
+    "enum",          // Reserved(officialSDK list)
+    "explicit",      // Context-sensitive(officialSDK list)
+    "external",      // Context-sensitive(officialSDK list)
+    "false",         // Reserved(officialSDK list)
+    "final",         // Context-sensitive(officialSDK list)
+    "float",         // Reserved(officialSDK list)
+    "for",           // Reserved(officialSDK list)
+    "foreach",       // Reserved(officialSDK list)—was missing,now added
+    "from",          // Context-sensitive(officialSDK list)
+    "funcdef",       // Reserved(officialSDK list)
+    "function",      // Context-sensitive(officialSDK list)
+    "get",           // Context-sensitive(officialSDK list)
+    "if",            // Reserved(officialSDK list)
+    "import",        // Reserved(officialSDK list)
+    "in",            // Reserved(officialSDK list)
+    "int",           // Reserved(officialSDK list)
+    "int8",          // Reserved(officialSDK list)—was missing,now added  
+    "int16",         // Reserved(officialSDK list)—was missing,now added
+    "int32",         // Reserved(officialSDK list)—was missing,now added
+    "int64",         // Reserved(officialSDK list)—was missing,now added
+    "interface",     // Reserved(officialSDK list)
+    "inout",         // Reserved(officialSDK list)
+    "is",            // Reserved(officialSDK list)
+    "mixin",         // Reserved(officialSDK list)
+    "namespace",     // Reserved(officialSDK list)
+    "not",           // Reserved(officialSDK list)
+    "null",          // Reserved(officialSDK list)
+    "or",            // Reserved(officialSDK list)
+    "out",           // Reserved(officialSDK list)
+    "override",      // Context-sensitive(officialSDK list)
+    "private",       // Reserved(officialSDK list)
+    "property",      // Context-sensitive(officialSDK list)—restoredper SolM3 finding
+    "protected",     // Reserved(officialSDK list)
+    "return",        // Reserved(officialSDK list)
+    "set",           // Context-sensitive(officialSDK list)
+    "shared",        // Context-sensitive(officialSDK list)
+    "super",         // Context-sensitive(officialSDK list)
+    "switch",        // Reserved(officialSDK list)
+    "this",          // Context-sensitive(officialSDK list)
+    "true",          // Reserved(officialSDK list)
+    "try",           // Reserved(officialSDK list)
+    "typedef",       // Reserved(officialSDK list)
+    "uint",          // Reserved(officialSDK list)
+    "uint8",         // Reserved(officialSDK list)—was missing,now added
+    "uint16",        // Reserved(officialSDK list)—was missing,now added
+    "uint32",        // Reserved(officialSDK list)—was missing,now added
+    "uint64",        // Reserved(officialSDK list)—was missing,now added
+    "using",         // Reserved(officialSDK list)
+    "void",          // Reserved(officialSDK list)
+    "while",         // Reserved(officialSDK list)
+    "xor"            // Reserved(officialSDK list)
+    // REMOVED perSol's SDKaudit: package,sealed,public,inline,internal,literal,new,sizeof,static,string,struct,template,throw,union,unsigned,var,volatile,with(and,export)—not inofficialreserved/context lists
+    // NOTE: array/dictionary/ref are HOST ADD-ONS not corelanguage primitives—theyshoulduseBUILT_IN_TYPE scopeinsteadofKEYWORDS(already handledvia BUILT_IN_TYPES array)
   ];
 
   // Single-quoted strings 'foo' with escape sequence support
