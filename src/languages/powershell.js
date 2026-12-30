@@ -74,6 +74,7 @@ export default function(hljs) {
     begin: '`[\\s\\S]',
   };
 
+  const VARIABLE_NAME = /\$\w[\w:]*/;
   const VAR = {
     className: 'variable',
     variants: [
@@ -82,7 +83,7 @@ export default function(hljs) {
         className: 'keyword',
         begin: /\$this/
       },
-      { begin: /\$[\w\d][\w\d_:]*/ }
+      { begin: VARIABLE_NAME }
     ]
   };
 
@@ -106,6 +107,18 @@ export default function(hljs) {
       TYPE_SUFFIX,
       MULTIPLIER,
       /\b/
+    ),
+  };
+  // Limit signed numbers to simple assignments at the start of a line.
+  // In command arguments such as `git log -1`, keep the existing flag scope.
+  const NEGATIVE_ASSIGNMENT_NUMBER = {
+    scope: 'number',
+    match: hljs.regex.concat(
+      '(?<=^[ \\t]*',
+      VARIABLE_NAME,
+      '[ \\t]*=[ \\t]*)',
+      /-/,
+      NUMBER.match
     ),
   };
 
@@ -305,6 +318,7 @@ export default function(hljs) {
     PS_METHODS,
     PS_COMMENT,
     BACKTICK_ESCAPE,
+    NEGATIVE_ASSIGNMENT_NUMBER,
     NUMBER,
     QUOTE_STRING,
     APOS_STRING,

@@ -1,0 +1,11 @@
+$value = -1
+$mask=-0xFF
+  $script:rate = -1.5e-3
+$size = -100MB
+$bits = -0b1010
+
+git log -1
+ping -4
+tool -8bit
+tool --option=-1
+tool $value=-1

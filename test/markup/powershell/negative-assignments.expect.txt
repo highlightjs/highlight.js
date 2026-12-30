@@ -1,0 +1,11 @@
+<span class="hljs-variable">$value</span> = <span class="hljs-number">-1</span>
+<span class="hljs-variable">$mask</span>=<span class="hljs-number">-0xFF</span>
+  <span class="hljs-variable">$script:rate</span> = <span class="hljs-number">-1.5e-3</span>
+<span class="hljs-variable">$size</span> = <span class="hljs-number">-100MB</span>
+<span class="hljs-variable">$bits</span> = <span class="hljs-number">-0b1010</span>
+
+git log <span class="hljs-literal">-1</span>
+ping <span class="hljs-literal">-4</span>
+tool <span class="hljs-literal">-8bit</span>
+tool <span class="hljs-literal">--option</span>=<span class="hljs-literal">-1</span>
+tool <span class="hljs-variable">$value</span>=<span class="hljs-literal">-1</span>
