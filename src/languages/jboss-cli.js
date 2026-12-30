@@ -13,7 +13,9 @@ export default function(hljs) {
       /[\w-]+/,
       / *=/
     ],
-    scope: [null, "attr", null]
+    beginScope: {
+      1: "attr"
+    }
   };
 
   // A parenthesized parameter block, e.g. `(code=UsersRoles, ...)`.
