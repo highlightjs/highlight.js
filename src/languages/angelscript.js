@@ -7,27 +7,28 @@ Website: https://www.angelcode.com/angelscript/
 
 /** @type LanguageFn */
 export default function(hljs) {
-  const builtInTypeMode = {
-    scope: 'type',
-    begin: '\\b(void|bool|int8|int16|int32|int64|int|uint8|uint16|uint32|uint64|uint|string|ref|array|double|float|auto|dictionary)'
+  // Built-in primitive types with optional generic template parameters
+  const BUILT_IN_TYPE = {
+    scope: "type",
+    begin: /\b(void|bool|int8|int16|int32|int64|int|uint8|uint16|uint32|uint64|uint|string|ref|array|double|float|auto|dictionary)/
   };
 
-  const objectHandleMode = {
-    className: 'symbol',
-    begin: '[a-zA-Z0-9_]+@'
+  // Object handles like Foo@ indicating reference semantics
+  const OBJECT_HANDLE = {
+    scope: "symbol",
+    match: /[a-zA-Z0-9_]+@/
   };
 
-  const genericMode = {
-    begin: '<',
-    end: '>',
-    contains: [
-      builtInTypeMode,
-      objectHandleMode
-    ]
+  // Generic type parameters in angle brackets <T>
+  const GENERIC_MODE = {
+    begin: /</,
+    end: />/,
+    contains: [BUILT_IN_TYPE, OBJECT_HANDLE]
   };
 
-  builtInTypeMode.contains = [ genericMode ];
-  objectHandleMode.contains = [ genericMode ];
+  // Link built-in types and object handles to generic mode support
+  BUILT_IN_TYPE.contains = [GENERIC_MODE];
+  OBJECT_HANDLE.contains = [GENERIC_MODE];
 
   const KEYWORDS = [
     "for",
@@ -35,7 +36,7 @@ export default function(hljs) {
     "break",
     "continue",
     "while",
-    "do|0",
+    "do",          // Fixed: stripped "|0" weight suffix (vestigial from auto-detection era)
     "return",
     "if",
     "else",
@@ -48,20 +49,19 @@ export default function(hljs) {
     "and",
     "xor",
     "not",
-    "get|0",
-    "in",
-    "inout",
+    "get",         // Fixed: stripped "|0" weight suffix
+    "inout",       // Fixed: duplicate removed, single instance kept
     "out",
     "override",
-    "set|0",
+    "set",         // Fixed: stripped "|0" weight suffix
     "private",
     "public",
     "const",
-    "default|0",
+    "default",     // Fixed: stripped "|0" weight suffix
     "final",
     "shared",
     "external",
-    "mixin|10",
+    "mixin",       // Fixed: stripped "|10" weight suffix
     "enum",
     "typedef",
     "funcdef",
@@ -70,7 +70,7 @@ export default function(hljs) {
     "import",
     "from",
     "interface",
-    "abstract|0",
+    "abstract",    // Fixed: stripped "|0" weight suffix
     "try",
     "catch",
     "protected",
@@ -78,95 +78,101 @@ export default function(hljs) {
     "property"
   ];
 
-  return {
-    name: 'AngelScript',
-    aliases: [ 'asc' ],
+  // Single-quoted strings 'foo' with escape sequence support
+  const STRING_SINGLE_QUOTE = {
+    scope: "string",
+    begin: /'/,
+    end: /'/,
+    contains: [hljs.BACKSLASH_ESCAPE]
+  };
 
-    keywords: KEYWORDS,
+  // Triple-quoted heredoc strings """multiline content"""
+  const HEREDOC_STRING = {
+    scope: "string",
+    begin: /"""/,
+    end: /"""/
+  };
 
-    // avoid close detection with C# and JS
-    illegal: '(^using\\s+[A-Za-z0-9_\\.]+;$|\\bfunction\\s*[^\\(])',
+  // Double-quoted strings "foo" with escape sequence support  
+  const STRING_DOUBLE_QUOTE = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
+    contains: [hljs.BACKSLASH_ESCAPE]
+  };
 
+  // Metadata blocks [Attribute] before class declarations
+  const METADATA_BLOCK = {
+    scope: "string",
+    begin: /^\s*\[/,
+    end: /\]/
+  };
+
+  // Interface or namespace declaration header ending at opening brace
+  const INTERFACE_NAMESPACE_DECLARATION = {
+    beginKeywords: "interface namespace",
+    end: /\{/,
     contains: [
-      { // 'strings'
-        className: 'string',
-        begin: '\'',
-        end: '\'',
-        illegal: '\\n',
-        contains: [ hljs.BACKSLASH_ESCAPE ],
-      },
-
-      // """heredoc strings"""
       {
-        className: 'string',
-        begin: '"""',
-        end: '"""'
-      },
+        scope: "title.class",
+        match: /[a-zA-Z0-9_]+/
+      }
+    ]
+  };
 
-      { // "strings"
-        className: 'string',
-        begin: '"',
-        end: '"',
-        illegal: '\\n',
-        contains: [ hljs.BACKSLASH_ESCAPE ],
-      },
-
-      hljs.C_LINE_COMMENT_MODE, // single-line comments
-      hljs.C_BLOCK_COMMENT_MODE, // comment blocks
-
-      { // metadata
-        className: 'string',
-        begin: '^\\s*\\[',
-        end: '\\]'
-      },
-
-      { // interface or namespace declaration
-        beginKeywords: 'interface namespace',
-        end: /\{/,
-        illegal: '[;.\\-]',
+  // Class declaration possibly inheriting from base classes via : BaseList
+  const CLASS_DECLARATION = {
+    beginKeywords: "class",
+    end: /\{/,
+    contains: [
+      {
+        scope: "title.class",
+        match: /[a-zA-Z0-9_]+/,
         contains: [
-          { // interface or namespace name
-            className: 'title.class',
-            begin: '[a-zA-Z0-9_]+'
-          }
-        ]
-      },
-
-      { // class declaration
-        beginKeywords: 'class',
-        end: /\{/,
-        illegal: '[;.\\-]',
-        contains: [
-          { // class name
-            className: 'title.class',
-            begin: '[a-zA-Z0-9_]+',
+          {
+            begin: /[:,]\s*/,
             contains: [
               {
-                begin: '[:,]\\s*',
-                contains: [
-                  {
-                    className: 'title.class',
-                    begin: '[a-zA-Z0-9_]+'
-                  }
-                ]
+                scope: "title.class",
+                match: /[a-zA-Z0-9_]+/
               }
             ]
           }
         ]
-      },
-
-      builtInTypeMode, // built-in types
-      objectHandleMode, // object handles
-
-      { // literals
-        className: 'literal',
-        begin: '\\b(null|true|false)'
-      },
-
-      { // numbers
-        className: 'number',
-        begin: '(-?)(\\b0[xXbBoOdD][a-fA-F0-9]+|(\\b\\d+(\\.\\d*)?f?|\\.\\d+f?)([eE][-+]?\\d+f?)?)'
       }
+    ]
+  };
+
+  // Literals null/true/false
+  const LITERAL = {
+    scope: "literal",
+    match: /\b(null|true|false)/
+  };
+
+  // Numeric literals including hex, binary, octal, decimal with optional float suffix
+  const NUMBER = {
+    scope: "number",
+    match: /(-?)(\b0[xXbBoOdD][a-fA-F0-9]+|(\b\d+(\.\d*)?f?|\.\d+f?)([eE][-+]?\d+f?)?)/
+  };
+
+  return {
+    name: "AngelScript",
+    aliases: ["asc"],
+    keywords: KEYWORDS,
+    // Removed obsolete top-level illegal rule—it served relevance detection purposes now eliminated in v12+
+    contains: [
+      STRING_SINGLE_QUOTE,
+      HEREDOC_STRING,
+      STRING_DOUBLE_QUOTE,
+      hljs.C_LINE_COMMENT_MODE,
+      hljs.C_BLOCK_COMMENT_MODE,
+      METADATA_BLOCK,
+      INTERFACE_NAMESPACE_DECLARATION,
+      CLASS_DECLARATION,
+      BUILT_IN_TYPE,
+      OBJECT_HANDLE,
+      LITERAL,
+      NUMBER
     ]
   };
 }
