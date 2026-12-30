@@ -201,10 +201,20 @@ export default function(hljs) {
     match: /\b(null|true|false)/
   };
 
-  // Numeric literals including hex, binary, octal, decimal with optional float suffix
+  // Numeric literal variants (split per-type for readability)
+  const HEX_NUMBER = /\\b0[xX][a-fA-F0-9]+/;
+  const BINARY_NUMBER = /\\b0[bB][01]+/;
+  const OCTAL_NUMBER = /\\b0[oO][0-7]+/;
+  const DECIMAL_INTEGER = /\\b\\d+/;
+  const FLOAT_WITH_FRACTION = /\\d+(\\.\\d*)?f?/;
+  const EXPONENT_FORM = /[eE][-+]?\\d+f?/;
+  
+  // Decimal with optional exponent or fraction + integer parts
+  const DECIMAL_LITERAL = regex.concat(FLOAT_WITH_FRACTION, '(?:', EXPONENT_FORM, ')?');
+
   const NUMBER = {
     scope: "number",
-    match: /(-?)(\b0[xXbBoOdD][a-fA-F0-9]+|(\b\d+(\.\d*)?f?|\.\d+f?)([eE][-+]?\d+f?)?)/
+    match: regex.either(HEX_NUMBER, BINARY_NUMBER, OCTAL_NUMBER, DECIMAL_LITERAL, DECIMAL_INTEGER)
   };
 
   return {
