@@ -7,46 +7,47 @@ Category: common, protocols, web
 
 import { EXTENDED_NUMBER_MODE } from "./lib/ecmascript";
 
+/** @type LanguageFn */
 export default function(hljs) {
+  // An attribute name: a quoted string immediately before a colon.
   const ATTRIBUTE = {
-    className: 'attr',
-    begin: /(("(\\.|[^\\"\r\n])*")|('(\\.|[^\\'\r\n])*'))(?=\s*:)/,
+    scope: "attr",
+    begin: /(("(\\.|[^\\"\n])*")|('(\\.|[^\\'\n])*'))(?=\s*:)/,
   };
+
   const PUNCTUATION = {
     match: /[{}[\],:]/,
-    className: "punctuation",
+    scope: "punctuation",
   };
+
   const LITERALS = [
     "true",
     "false",
     "null"
   ];
-  // NOTE: normally we would rely on `keywords` for this but using a mode here allows us
-  // - to use the very tight `illegal: \S` rule later to flag any other character
-  // - as illegal indicating that despite looking like JSON we do not truly have
-  // - JSON and thus improve false-positively greatly since JSON will try and claim
-  // - all sorts of JSON looking stuff
-  const LITERALS_MODE = {
+
+  // Literals are matched as a mode (not just `keywords`) so they get a
+  // wrapping `literal` scope around the inner keyword.
+  const LITERAL = {
     scope: "literal",
     beginKeywords: LITERALS.join(" "),
   };
 
   return {
-    name: 'JSON',
-    aliases: ['jsonc', 'json5'],
-    keywords:{
+    name: "JSON",
+    aliases: ["jsonc", "json5"],
+    keywords: {
       literal: LITERALS,
     },
     contains: [
       ATTRIBUTE,
       PUNCTUATION,
-      hljs.APOS_STRING_MODE,
-      hljs.QUOTE_STRING_MODE,
-      LITERALS_MODE,
+      hljs.modes.APOS_STRING,
+      hljs.modes.QUOTE_STRING,
+      LITERAL,
       EXTENDED_NUMBER_MODE,
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE
-    ],
-    illegal: '\\S'
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT
+    ]
   };
 }
