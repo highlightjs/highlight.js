@@ -172,7 +172,7 @@ export default function(hljs) {
     scope: "title",
     begin: /(\bwith\s+)?(\bprivate\s+)?\bpackage\s+(\bbody\s+)?/,
     end: /(is|$)/,
-    keywords: 'package body',
+    keywords: ["package", "body"],  // Fixed: use array instead of space-separated string
     // Need both exclusions: begin captures leading optional words, 
     // end stops before 'is' keyword which should remain visible
     excludeBegin: true,
@@ -183,7 +183,7 @@ export default function(hljs) {
   const FUNCTION_DECLARATION = {
     begin: /(\b(with|overriding)\s+)?\b(function|procedure)\s+/,
     end: /(\bis|\bwith|\brenames|\)\s*;)/,
-    keywords: 'overriding function procedure with is renames return',
+    keywords: ["overriding", "function", "procedure", "with", "is", "renames", "return"],  // Fixed: use array
     // Need returnBegin: re-match 'function' keyword so title mode matches only once per occurrence
     returnBegin: true,
     contains: [
@@ -204,7 +204,7 @@ export default function(hljs) {
         scope: "type",
         begin: /\breturn\s+/,
         end: /(\s+|;|$)/,
-        keywords: 'return',
+        keywords: ["return"],  // Fixed: use array instead of space-separated string
         // Need both exclusions: begin captures only leading whitespace/keyword without 
         // matching actual return type name; end stops before space/semicolon/newline—not part of type itself
         excludeBegin: true,
