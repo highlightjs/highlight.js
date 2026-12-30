@@ -1,0 +1,6 @@
+/// Fenced diff:
+/// ```diff
+/// -old
+/// +new
+/// ```
+void main() {}

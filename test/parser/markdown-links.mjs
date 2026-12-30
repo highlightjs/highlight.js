@@ -26,13 +26,36 @@ export default function() {
     render('[guide]( **more**').should.equal('[guide]( <span class="hljs-strong">**more**</span>');
   });
 
-  it('keeps text, destinations and labels on one line', () => {
-    // v12: \r is normalized to \n upstream (#3298) — grammars never see it,
-    // so it is not part of this matrix (covered by the normalizeLineEncoding tests).
+  // CommonMark: an inline-link LABEL may span lines (only a blank line
+  // breaks it); a bare DESTINATION may not contain line endings; a
+  // multi-line reference label resolves to nothing here and stays plain.
+  // The old grammar kept every one of these plain because its regex rules
+  // were single-line only (#4631-era matrix); micromark implements the
+  // spec instead. U+2028/U+2029 are not line endings to CommonMark at all,
+  // so they ride along inside otherwise-valid constructs.
+  // v12: \r is normalized to \n upstream (#3298) — grammars never see it,
+  // so it is not part of this matrix (covered by the normalizeLineEncoding tests).
+  it('follows CommonMark when link components span lines', () => {
+    const linkText = (inner) => `<span class="hljs-string">${inner}</span>`;
+    const linkDest = (inner) => `<span class="hljs-link">${inner}</span>`;
+
     for (const separator of ['\n', '\u2028', '\u2029']) {
-      for (const text of [`[a${separator}b](c)`, `[a](b${separator}c)`, `[a][b${separator}c]`]) {
-        render(text).should.equal(text);
-      }
+      // label may span lines -> real inline link
+      render(`[a${separator}b](c)`).should.equal(
+        `[${linkText(`a${separator}b`)}](${linkDest('c')})`
+      );
+      // unresolved reference label stays plain under every separator
+      render(`[a][b${separator}c]`).should.equal(`[a][b${separator}c]`);
+    }
+
+    // a bare destination cannot contain a line ending
+    render('[a](b\nc)').should.equal('[a](b\nc)');
+    // ...but U+2028/U+2029 are ordinary characters to CommonMark, so the
+    // construct stays valid and scopes as a link
+    for (const separator of ['\u2028', '\u2029']) {
+      render(`[a](b${separator}c)`).should.equal(
+        `[${linkText('a')}](${linkDest(`b${separator}c`)})`
+      );
     }
   });
 }

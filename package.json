@@ -18,7 +18,7 @@
     "Gidi Meir Morris <gidi@gidi.io>",
     "Jan T. Sott <git@idleberg.com>",
     "Li Xuanji <xuanji@gmail.com>",
-    "Marcos Cáceres <marcos@marcosc.com>",
+    "Marcos C\u00e1ceres <marcos@marcosc.com>",
     "Sang Dang <sang.dang@polku.io>"
   ],
   "bugs": {
@@ -85,6 +85,7 @@
     "http-server": "^14.1.1",
     "jsdom": "^31.0.1",
     "lodash": "^4.17.20",
+    "micromark": "^4.0.3",
     "mocha": "^12.0.3",
     "refa": "^0.12.1",
     "rollup": "^4.0.2",
