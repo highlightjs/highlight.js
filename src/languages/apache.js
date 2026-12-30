@@ -52,7 +52,15 @@ export default function(hljs) {
     begin: /\w+/,
     starts: {
       end: /$/,
-      keywords: { literal: 'all allow deny off on' },
+      keywords: { 
+        literal: [
+          'all',
+          'allow',
+          'deny',
+          'off',
+          'on'
+        ] 
+      },
       contains: [
         {
           scope: "punctuation",
