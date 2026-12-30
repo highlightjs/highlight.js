@@ -46,7 +46,6 @@ export default function(hljs) {
   const HEX_EXPONENT = /([pP][-+]?\d+)?/;
   const NUMBER = {
     scope: 'number',
-    relevance: 0,
     variants: [
       // hexadecimal float with a fraction: 0xA.8, 0xA., 0x.1p-2
       {
