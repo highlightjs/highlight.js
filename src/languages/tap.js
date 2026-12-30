@@ -23,10 +23,14 @@ export default function(hljs) {
     subLanguage: "yaml"
   };
 
-  // The test number, surrounded by spaces.
+  // The test number, surrounded by spaces (the spaces stay plain).
   const TEST_NUMBER = {
-    scope: "number",
-    match: / (\d+) /
+    match: [
+      / /,
+      /\d+/,
+      / /
+    ],
+    scope: [null, null, "number"]
   };
 
   // Testcase status at the start of a line.
