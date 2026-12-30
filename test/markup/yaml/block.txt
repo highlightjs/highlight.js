@@ -62,3 +62,21 @@ anchor-and-tag: &flag !!str |2
 : - !!str |
     # content, not a comment
 next: value
+
+dashes-in-item:
+  - --- |
+    # comment
+dashes-in-key:
+  ? --- >
+    # comment
+  : value
+dashes-indented:
+  --- |
+    # comment
+indented-item:
+  - |
+    # content, not a comment
+--- |
+  # content, not a comment
+--- !!str |
+  # content, not a comment
