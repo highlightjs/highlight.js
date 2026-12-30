@@ -7,4 +7,6 @@ val quoted = """say "hi""""
 val interpolatedQuoted = s"""say "$name""""
 val empty = """"""
 val single = s"Hello $name"
+val dollars = s"""$$name $$$name $${name}"""
+val singleDollars = s"$$name $$$name"
 val x = 1

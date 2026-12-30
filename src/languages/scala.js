@@ -24,6 +24,7 @@ export default function(hljs) {
       }
     ]
   };
+  const ESCAPED_DOLLAR = { match: /\$\$/ };
 
   const STRING = {
     scope: 'string',
@@ -41,7 +42,7 @@ export default function(hljs) {
       {
         begin: '[a-z]+"""',
         end: /"""(?!")/,
-        contains: [ SUBST ]
+        contains: [ ESCAPED_DOLLAR, SUBST ]
       },
       {
         begin: '[a-z]+"',
@@ -49,6 +50,7 @@ export default function(hljs) {
         illegal: '\\n',
         contains: [
           hljs.BACKSLASH_ESCAPE,
+          ESCAPED_DOLLAR,
           SUBST
         ]
       }
