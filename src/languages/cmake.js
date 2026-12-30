@@ -13,8 +13,8 @@ export default function(hljs) {
   // If there is no matching closer, highlight through the end of input.
   const BRACKET = /\[(=*)\[[\s\S]*?(?:\]\1\]|(?![\s\S]))/;
   const LEVELED_BRACKET = /\[(=+)\[[\s\S]*?(?:\]\1\]|(?![\s\S]))/;
-  // Escaped spaces and parentheses are still part of an unquoted argument.
-  const ARG_START = /(?<=^|(?<!\\(?:\\\\)*)[ \t(])/;
+  // A space or parenthesis after an odd backslash run is part of the argument.
+  const ARG_START = /(?<=^|(?<!(?<!\\)\\(?:\\\\)*)[ \t(])/;
 
   return {
     name: 'CMake',
@@ -194,6 +194,8 @@ export default function(hljs) {
         begin: /\$\{/,
         end: /\}/
       },
+      // Consume escaped hashes before comment modes, but leave hashes after pairs.
+      { match: /\\[\\#]/ },
       hljs.COMMENT(/#\[\[/, /]]/),
       {
         scope: 'comment',

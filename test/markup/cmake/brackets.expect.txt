@@ -17,3 +17,8 @@ that ends here: ]=]</span> <span class="hljs-keyword">message</span>(<span class
 <span class="hljs-keyword">endif</span>()
 <span class="hljs-keyword">message</span>(a\ [[literal)
 <span class="hljs-keyword">message</span>(<span class="hljs-string">&quot;still highlighted&quot;</span>)
+<span class="hljs-keyword">message</span>(a\\ <span class="hljs-string">[[bracket argument]]</span>)
+<span class="hljs-keyword">message</span>(foo\#[=[literal)
+<span class="hljs-keyword">message</span>(foo\#[[literal)
+<span class="hljs-keyword">message</span>(foo\\<span class="hljs-comment">#[=[bracket comment]=]</span>)
+<span class="hljs-keyword">message</span>(<span class="hljs-string">&quot;after escaped hashes&quot;</span>)
