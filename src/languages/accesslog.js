@@ -9,73 +9,65 @@
 
 /** @type LanguageFn */
 export default function(hljs) {
-  const regex = hljs.regex;
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods
   const HTTP_VERBS = [
-    "GET",
-    "POST",
-    "HEAD",
-    "PUT",
-    "DELETE",
-    "CONNECT",
-    "OPTIONS",
-    "PATCH",
-    "TRACE"
+    'GET',
+    'POST',
+    'HEAD',
+    'PUT',
+    'DELETE',
+    'CONNECT',
+    'OPTIONS',
+    'PATCH',
+    'TRACE'
   ];
+
   return {
     name: 'Apache Access Log',
+    keywords: HTTP_VERBS,
     contains: [
-      // IP
+      // IP addresses
       {
-        className: 'number',
-        begin: /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d{1,5})?\b/,
+        scope: 'number',
+        match: /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d{1,5})?\b/,
       },
-      // Other numbers
+      // Other numeric values (status codes, byte counts)
       {
-        className: 'number',
-        begin: /\b\d+\b/,
+        scope: 'number',
+        match: /\b\d+\b/,
       },
-      // Requests
+      // Request lines: "GET /path HTTP/1.1"
       {
-        className: 'string',
-        begin: regex.concat(/"/, regex.either(...HTTP_VERBS)),
-        end: /"/,
-        keywords: HTTP_VERBS,
-        illegal: /\n/,
-        contains: [
-          {
-            begin: /HTTP\/[12]\.\d'/,
-          }
-        ]
-      },
-      // Dates
-      {
-        className: 'string',
-        // dates must have a certain length, this prevents matching
-        // simple array accesses a[123] and [] and other common patterns
-        // found in other languages
-        begin: /\[\d[^\]\n]{8,}\]/,
-        illegal: /\n/,
-      },
-      {
-        className: 'string',
-        begin: /\[/,
-        end: /\]/,
-        illegal: /\n/,
-      },
-      // User agent
-      {
-        className: 'string',
-        begin: /"Mozilla\/\d\.\d \(/,
-        end: /"/,
-        illegal: /\n/,
-      },
-      // Strings
-      {
-        className: 'string',
+        scope: 'string',
         begin: /"/,
         end: /"/,
-        illegal: /\n/,
+        contains: [
+          // Protocol version markers within requests
+          { begin: /HTTP\/[12]\.\d'/ }
+        ]
+      },
+      // Date/time stamps in brackets
+      {
+        scope: 'string',
+        match: /\[\d[^\]\n]{8,}\]/,
+      },
+      // Generic bracketed content
+      {
+        scope: 'string',
+        begin: /\[/,
+        end: /\]/,
+      },
+      // User agent strings starting with Mozilla/
+      {
+        scope: 'string',
+        begin: /"Mozilla\/\d\.\d \(/,
+        end: /"/,
+      },
+      // Fallback: any remaining quoted strings
+      {
+        scope: 'string',
+        begin: /"/,
+        end: /"/,
       }
     ]
   };
