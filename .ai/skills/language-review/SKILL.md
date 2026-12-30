@@ -236,6 +236,19 @@ const COMMENT = hljs.COMMENT(
   /[^\[\]\.,\+\-<> \n]/,
   /(?=[\[\]\.,\+\-<> \n]|$)/
 );
+- **Multi-match `match` arrays pair with `scope: [array]`**: When a mode uses
+  an array `match: [ ... ]` to capture several pieces with different scopes,
+  write the scoping as a positional `scope` array indexed by piece number
+  (1-based, `null` for pieces that stay unscoped) — not `beginScope` and not
+  a numeric-keyed object. The compiler's `scopeSugar` remaps `scope` into
+  `beginScope` for array `match`es.
+
+```javascript
+// ❌ Avoid: beginScope object for a match array
+{ match: [/\(/, /.*?\//, /\)$/], beginScope: { 2: "string" } }
+
+// ✅ Prefer: scope array, indexed by piece number
+{ match: [/\(/, /.*?\//, /\)$/], scope: [null, null, "string"] }
 ```
 
 - **Multi-match `match` arrays pair with numeric-keyed `beginScope`**: When a
