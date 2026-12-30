@@ -250,3 +250,12 @@ historical noise alone over drive-by whitespace diffs.
 PRs should **not** modify `CHANGES.md`. Maintainers update `CHANGES.md` at
 release time (see `MAINTAINERS_GUIDE.md`). When reviewing PRs that touch
 `CHANGES.md`, revert or ask to remove the `CHANGES.md` diff before merging.
+
+### No trailing commas; double quotes
+
+Do not write trailing commas after the last entry of an array or object
+literal (enforced as a warning via `comma-dangle: never` in the grammar
+eslint block). Use double quotes for string literals (enforced as a
+warning via `quotes: double` in the grammar eslint block). Apply on
+touch: when rewriting a grammar file, normalize its string literals to
+double quotes and drop any trailing commas.

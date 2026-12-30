@@ -58,7 +58,11 @@ let overrides = [
       "no-useless-escape": "off",
       "no-empty": "off",
       "no-cond-assign": "off",
-      "no-misleading-character-class": "off"
+      "no-misleading-character-class": "off",
+      // Style warnings only (gradual migration alongside grammar refreshes):
+      // prefer double quotes and no trailing commas.
+      quotes: ["warn", "double"],
+      "comma-dangle": ["warn", "never"]
     }
   },
   {

@@ -139,6 +139,12 @@ Now that naming is fixed, migrate remaining deprecations:
   the `|N` part, so the weight is dead code in source. Whenever you touch
   a keyword list, strip every `|N` suffix and keep the bare word. Never
   reintroduce weights in new or rewritten keyword lists.
+- **No trailing commas; double quotes.** Do not write a trailing comma
+  after the last entry of an array or object literal, and use double
+  quotes for string literals. Both are enforced as warnings in the grammar
+  eslint block (`comma-dangle: never`, `quotes: double`); apply on touch
+  when rewriting a grammar file, including normalizing pre-existing
+  single-quoted literals.
 - Any other AGENTS.md violations found during audit
 
 ### 5. Ruthless Simplification Pass
