@@ -20,13 +20,21 @@ namespace MyApplication
 
         SomeClass()
         {
-            // Add some integers
-            m_arr.insertLast(1.0f);
-            m_arr.insertLast(1.75f);
-            m_arr.insertLast(3.14159f);
-            uint x = 0x7fff0000;
-            int y = 9001;
-            uint z = 0b10101010;
+            // Integer literal variations (all bases)
+            uint decimalInt = 42;
+            uint octalInt = 0o777;      // Octal: digits 0-7 only
+            uint binaryInt = 0b10101010; // Binary: 0 or 1 only
+            uint hexInt = 0xFFA5C3;     // Hexadecimal with mixed case
+            
+            // Float variations (with/without fraction/exponent)
+            float simpleFloat = 3.14;
+            float trailingDot = 5.;       // Leading integer part required before dot
+            float exponentForm = 1e-5;   // Exponential notation
+            float fullPrecision = 2.71828f;
+            
+            // Edge cases: invalid forms that shouldn't match
+            double leadingDotInvalid = .5e-2;   // Should NOT be fully highlighted
+            double negativeSign = -42;          // Negative sign handled separately
         }
 
         int get_Thing() property { return m_thing; }
