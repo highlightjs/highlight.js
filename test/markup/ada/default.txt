@@ -12,15 +12,13 @@ package body Sqlite.Simple is
       
       UnsignedBased: constant Unsigned_Long_Long_Integer := 16#ABCD#; -- Mixed case hex digits
       
-      -- Separator-aware literals(review HIGH-2fix:validAdaunderscores like1_000_000)
-      LargeInt: constant Integer := 1_000_000;          --Underscore-separated decimalinteger  
-      BasedWithFraction: constant Float := 16#F.F#;     --Based-literal withfractionseparators
-      ExpWithSeparator: constant Float := 1e5;       --Exponentialnotation(separator-aware exp portion)
-      
-      -- Sol's specificseparator probe requests(from re-review ses_d381a30e1ffeAwk5O6t4noZBED):
-      SepInFraction: constant Float := 1.2_3;           --Underscore in fractional part
-      SepInBasedMantissa: constant Float := 16#F_A.F_F#E+1_0; --Multiple underscoresinbased literal
-      SepInExpOnly: constant Float := 1e_5_3;        --Separators only in exponentportion
+      -- Separator-aware literals (valid Ada underscores, ARM 2.4.1/2.4.2)
+      LargeInt: constant Integer := 1_000_000;          --Underscore-separated decimal integer
+      BasedWithFraction: constant Float := 16#F.F#;     --Based literal with fraction
+      ExpWithSeparator: constant Float := 1e5;          --Exponential notation
+      SepInFraction: constant Float := 1.2_3;           --Underscore in the fractional part
+      SepInBasedMantissa: constant Float := 16#F_A.F_F#E+1_0; --Separators throughout a based literal
+      SepInExp: constant Float := 1e5_3;                --Separators inside the exponent numeral
 
       Foo : int := int'Size;
       Bar : int := long'Size;

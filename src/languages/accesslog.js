@@ -5,20 +5,21 @@
  Website: https://httpd.apache.org/docs/2.4/logs.html#accesslog
  Category: web, logs
  Audit: 2020
- */
+*/
 
 /** @type LanguageFn */
 export default function(hljs) {
+  const regex = hljs.regex;
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods
   const HTTP_VERBS = [
-    "GET",
-    "POST",
-    "HEAD",
-    "PUT",
-    "DELETE",
     "CONNECT",
+    "DELETE",
+    "GET",
+    "HEAD",
     "OPTIONS",
     "PATCH",
+    "POST",
+    "PUT",
     "TRACE"
   ];
 
@@ -34,14 +35,17 @@ export default function(hljs) {
     match: /\b\d+\b/,
   };
 
-  // Request lines: "GET /path HTTP/1.1" — scoped as string with nested keyword detection for methods
+  // Request line: a quote immediately followed by an HTTP method. The method
+  // is part of the begin match so the mode's keywords give it keyword scope
+  // (same as base); the rest of the field stays plain string text. Only
+  // request-looking quotes enter this mode, so referrer/user-agent fields
+  // fall through to QUOTED_STRING. No nested modes: a # inside a URL must
+  // not start a comment that swallows later quoted fields.
   const REQUEST_LINE = {
     scope: "string",
-    begin: /"/,
+    begin: regex.concat(/"/, regex.either(...HTTP_VERBS)),
     end: /"/,
-    contains: [
-      hljs.inherit(hljs.modes.HASH_COMMENT, {})  // Allow inline comments within quoted fields if needed
-    ]
+    keywords: HTTP_VERBS,
   };
 
   // Date/time stamps in brackets like [10/Oct/2000:13:55:36 -0700]
@@ -57,6 +61,13 @@ export default function(hljs) {
     end: /\]/,
   };
 
+  // All other quoted fields (referrer, user agent, "-") stay plain strings
+  const QUOTED_STRING = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
+  };
+
   return {
     name: "Apache Access Log",
     keywords: HTTP_VERBS,
@@ -65,7 +76,8 @@ export default function(hljs) {
       NUMBER,
       REQUEST_LINE,
       TIMESTAMP,
-      BRACKETED_CONTENT
+      BRACKETED_CONTENT,
+      QUOTED_STRING
     ]
   };
 }

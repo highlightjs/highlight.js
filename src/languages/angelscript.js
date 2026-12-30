@@ -9,8 +9,9 @@ Website: https://www.angelcode.com/angelscript/
 export default function(hljs) {
   const regex = hljs.regex;
   
-  // Built-in primitive types split per-line for readability (>7 alternatives warrants regex.either)
-  // Sorted alphabetically (no semantic groupings needed → alphabetical order applies)
+  // Type-scoped names: SDK primitive types plus host add-on types
+  // (array, dictionary, ref) which are not part of the core language but
+  // appear constantly in real scripts. Sorted alphabetically.
   const BUILT_IN_TYPES = [
     "array",
     "auto", 
@@ -59,10 +60,11 @@ export default function(hljs) {
   // Reserved keywords that can't be usedas identifiers + context-sensitive keywords dependingon position
   const KEYWORDS = [
     "abstract",      // Context-sensitive(officialSDK list)
+    "and",           // Reserved logical operator(SDK LOGICOP table + EBNF)
     "auto",          // Reserved(officialSDK list)  
     "bool",          // Reserved(officialSDK list)
     "break",         // Reserved(officialSDK list)
-    "case",          // Reserved(officialSDK list)—restoredper SolM3 finding
+    "case",          // Reserved(officialSDK list)
     "cast",          // Reserved(officialSDK list)
     "catch",         // Reserved(officialSDK list)
     "class",         // Reserved(officialSDK list)—was missing,now added
@@ -103,7 +105,7 @@ export default function(hljs) {
     "out",           // Reserved(officialSDK list)
     "override",      // Context-sensitive(officialSDK list)
     "private",       // Reserved(officialSDK list)
-    "property",      // Context-sensitive(officialSDK list)—restoredper SolM3 finding
+    "property",      // Context-sensitive(officialSDK list)
     "protected",     // Reserved(officialSDK list)
     "return",        // Reserved(officialSDK list)
     "set",           // Context-sensitive(officialSDK list)
@@ -123,9 +125,11 @@ export default function(hljs) {
     "void",          // Reserved(officialSDK list)
     "while",         // Reserved(officialSDK list)
     "xor"            // Reserved(officialSDK list)
-    // REMOVED perSol's SDKaudit: package,sealed,public,inline,internal,literal,new,sizeof,static,string,struct,template,throw,union,unsigned,var,volatile,with(and,export)—not inofficialreserved/context lists
-    // NOTE: array/dictionary/ref are HOST ADD-ONS not corelanguage primitives—theyshoulduseBUILT_IN_TYPE scopeinsteadofKEYWORDS(already handledvia BUILT_IN_TYPES array)
   ];
+  // Names outside the SDK reserved/context-sensitive tables (package, sealed,
+  // public, ...) stay plain identifiers. Follow-ups, documented in PR #4902:
+  // contextual handling of delete; inheritance-name styling contained in
+  // class/interface declarations.
 
   // Single-quoted strings 'foo' with escape sequence support
   const STRING_SINGLE_QUOTED = {
@@ -166,14 +170,14 @@ export default function(hljs) {
     }
   };
 
-  // Class declaration supporting optional inheritance lists via contains block
+  // Class declaration: scopes the keyword and the declared name.
   const CLASS_DECLARATION = {
     match: [/\b(class)\b/, /\s+/, /[a-zA-Z0-9_]+/],
     beginScope: {
       1: "keyword",       // "class" stays highlighted as hljs-keyword  
       3: "title.class"    // actual name gets scoped as hljs-title.class
     },
-    contains: []  // No nested modes needed—inheritance handled separately if required
+    contains: []
   };
 
   // Literals null/true/false(D fix:trailing word bound ary to preventmid-token matches like "nullableThing")
@@ -182,30 +186,22 @@ export default function(hljs) {
     match: /\b(null|true|false)\b/
   };
 
-  // Numeric literal variants(review A/B/C/D fixes:separator-aware,leading-dot support,'0d'/ '0D' prefix,word boundaries)
-  // ReDoS fix(Dec 30 2026): use \d(?:\d|'\d)* pattern—allows consecutive digits WITH optional separators between them,
-  // avoiding nested quantifiers while supporting validAngelScript syntax like 123'456'789
-  
-  // Base-specific number patterns with proper word boundaries(D fix:\b anchorto preventmid-token matches)
+  // Digit runs may use ' as a thousands separator (e.g. 123'456'789);
+  // \d(?:\d|'\d)* keeps separator handling single-pass (no nested quantifiers).
   const HEX_NUMBER = /\b0[xX][0-9A-Fa-f](?:[0-9A-Fa-f]|'[0-9A-Fa-f])*/;
   const BINARY_NUMBER = /\b0[bB][01](?:[01]|'[01])*/;
   const OCTAL_NUMBER = /\b0[oO][0-7](?:[0-7]|'[0-7])*/;
-  const PREFIXED_DECIMAL = /\b0[dD]\d(?:\d|'\d)*/;  // C fix:'0d'/'0D' decimal prefix
-  
-  // Decimal integer(base-10 no prefix)(A fix:separator-awarevia \d(?:\d|'\d)*)
+  const PREFIXED_DECIMAL = /\b0[dD]\d(?:\d|'\d)*/;  // '0d'/'0D' decimal prefix
   const DECIMAL_INTEGER = /\b\d(?:\d|'\d)*/;
-  
-  // Float with optional fraction/separators(B fix:leading-dot support via explicit|alternatives)(A fix:separator-aware)
-  // Two alternatives: (1) integer-with-optional-fraction, (2) leading-dot-float—both mustmatchat leastone digit
-  // NOTE:Wrapped in group so exponent applies to BOTH alternatives(not just second one)
-  const FLOAT_WITH_FRACTION = /(?:\b\d(?:\d|'\d)*(?:\.\d(?:\d|'\d)*)?f?|\.\d(?:\d|'\d)*f?)/;
-  
-  // Exponent form:e/E signfollowedby separator-aware digits(A fix:separators insidemantissa allowedtoo)
+
+  // The SDK tokenizer consumes a trailing dot without requiring any
+  // fractional digit (as_tokenizer.cpp), so the fraction allows zero-or-more
+  // digits: "5." and "1.e-5" highlight whole, matching base behavior.
+  // Second alternative covers leading-dot floats like ".5e-2".
+  const FLOAT_WITH_FRACTION = String.raw`(?:\b\d(?:\d|'\d)*(?:\.(?:\d(?:\d|'\d)*)?)?f?|\.\d(?:\d|'\d)*f?)`;
   const EXPONENT_FORM = /[eE][-+]?\d(?:\d|'\d)*f?/;
-  
-  // Compose decimal pattern with .source property access(template literals per skill guideline #8)
-  // DECIMAL_LITERAL combines float-withfraction + optional exponent(Covering B fix:leading-dot forms included)
-  const DECIMAL_LITERAL = new RegExp(`${FLOAT_WITH_FRACTION.source}(?:${EXPONENT_FORM.source})?`);
+
+  const DECIMAL_LITERAL = `${FLOAT_WITH_FRACTION}(?:${EXPONENT_FORM.source})?`;
 
   const NUMBER = {
     scope: "number",

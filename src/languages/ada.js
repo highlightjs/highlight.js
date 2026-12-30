@@ -19,30 +19,28 @@ Description: Ada is a general-purpose programming language that has great suppor
 
 /** @type LanguageFn */
 export default function(hljs) {
-  // Numeric literal patterns composed using regex helpers per AGENTS.md guidance
-  // Separator-awaredigit classper review HIGH-2fix(RM-strict /\d(?:_?\d)*/ rejects invalidformslike 1__2,42_)
-  
-  // Decimal integer portion: digitspossiblyseparatedbyunderscores(separator-awareforvalidAda literals like1_000_000)
+  // Digit runs may be separated by single underscores (ARM 2.4.1/2.4.2);
+  // \d(?:_?\d)* rejects invalid forms like 1__2 or trailing 42_.
   const INTEGER_RE = /\d(?:_?\d)*/;
-  
-  // Exponent form:e/E sign followedby separator-aware digits(HIGH-2fix:validAdaunderscores like1e_5_3)
+
+  // Exponent numeral must start with a digit (ARM 2.4.2), separators allowed
+  // within it, e.g. 1e5_3
   const EXPONENT_RE = /[eE][-+]?\d(?:_?\d)*/;
-  
-  // Build decimal patternwithclean group structure(review LOW: removedvestigialgroup)
-  const DECIMAL_RE = new RegExp(`${INTEGER_RE.source}(?:\\.\\d(?:_?\\d)*)?(?:${EXPONENT_RE.source})?`);
-  
-  // Based-integer portion for non-decimal formats (matches word characters)
+
+  // Decimal literal: integer part, optional fraction, optional exponent
+  const DECIMAL_RE = `${INTEGER_RE.source}(?:\\.\\d(?:_?\\d)*)?(?:${EXPONENT_RE.source})?`;
+
+  // Based-integer mantissa/fraction allow word characters (permissive:
+  // rejecting invalid digits here is not the grammar's job)
   const BASED_INTEGER_RE = /[\w]+/;
-  
-  // Build based-literal pattern manually without string fragments mixing into concat()
   const BASED_FRACTION_PART = "(?:\\.([\\w]+))?";
   const BASED_EXPONENT_PART = `(?:${EXPONENT_RE.source})?`;
-  
+
   // Complete based-literal: base_number#value[.fraction][#exponent]
-  const BASED_RE = new RegExp(`(?:${INTEGER_RE.source}#${BASED_INTEGER_RE.source}${BASED_FRACTION_PART}#${BASED_EXPONENT_PART})`);
-  
-  // Full numeric matcher supporting both decimal and based formats(no 'g' flag—core discardsit per mode_compiler.js)
-  const NUMBER_RE = new RegExp(`\\b(${BASED_RE.source}|${DECIMAL_RE.source})`);
+  const BASED_RE = `(?:${INTEGER_RE.source}#${BASED_INTEGER_RE.source}${BASED_FRACTION_PART}#${BASED_EXPONENT_PART})`;
+
+  // Full numeric matcher supporting both decimal and based formats
+  const NUMBER_RE = `\\b(${BASED_RE}|${DECIMAL_RE})`;
 
   // Identifier regex
   const ID_REGEX = '[A-Za-z](_?[A-Za-z0-9.])*';

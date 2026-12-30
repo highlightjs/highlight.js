@@ -157,7 +157,7 @@ Parameters for the function are:
   )
 
 Modes Namespace (v12+)
----------------------
+----------------------
 
 Starting from v12.x, Highlight.js provides a cleaner ``hljs.modes`` namespace for better code organization.
 The namespace currently exposes a small set of the most commonly reused helpers under shorter names;

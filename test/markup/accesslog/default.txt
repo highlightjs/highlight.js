@@ -3,3 +3,4 @@
 192.168.2.20 - - [28/Jul/2006:10:27:10 -0300] "GET /cgi-bin/try/ HTTP/1.0" 200 3395
 127.0.0.90 - - [13/Sep/2006:07:00:53 -0700] "PROPFIND /svn/some_url/Extranet/branches/SOW-101 HTTP/1.1" 401 587
 66.249.78.17 – – [13/Jul/2015:07:18:58 -0400] "GET /robots.txt HTTP/1.1" 200 0 "-" "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+203.0.113.7 - - [30/Dec/2026:12:00:00 +0000] "GET /search?q=x#frag HTTP/1.1" 200 512 "https://ref.example/a/b#HTTP/1.10" "Mozilla/5.0 (agent) HTTP/2"

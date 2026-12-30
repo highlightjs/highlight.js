@@ -12,15 +12,13 @@
       
       UnsignedBased: <span class="hljs-keyword">constant</span> Unsigned_Long_Long_Integer := <span class="hljs-number">16#ABCD#</span>; <span class="hljs-comment">-- Mixed case hex digits</span>
       
-      <span class="hljs-comment">-- Separator-aware literals(review HIGH-2fix:validAdaunderscores like1_000_000)</span>
-      LargeInt: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">1_000_000</span>;          <span class="hljs-comment">--Underscore-separated decimalinteger  </span>
-      BasedWithFraction: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">16#F.F#</span>;     <span class="hljs-comment">--Based-literal withfractionseparators</span>
-      ExpWithSeparator: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1e5</span>;       <span class="hljs-comment">--Exponentialnotation(separator-aware exp portion)</span>
-      
-      <span class="hljs-comment">-- Sol&#x27;s specificseparator probe requests(from re-review ses_d381a30e1ffeAwk5O6t4noZBED):</span>
-      SepInFraction: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1.2_3</span>;           <span class="hljs-comment">--Underscore in fractional part</span>
-      SepInBasedMantissa: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">16#F_A.F_F#E+1_0</span>; <span class="hljs-comment">--Multiple underscoresinbased literal</span>
-      SepInExpOnly: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1</span>e_5_3;        <span class="hljs-comment">--Separators only in exponentportion</span>
+      <span class="hljs-comment">-- Separator-aware literals (valid Ada underscores, ARM 2.4.1/2.4.2)</span>
+      LargeInt: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">1_000_000</span>;          <span class="hljs-comment">--Underscore-separated decimal integer</span>
+      BasedWithFraction: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">16#F.F#</span>;     <span class="hljs-comment">--Based literal with fraction</span>
+      ExpWithSeparator: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1e5</span>;          <span class="hljs-comment">--Exponential notation</span>
+      SepInFraction: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1.2_3</span>;           <span class="hljs-comment">--Underscore in the fractional part</span>
+      SepInBasedMantissa: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">16#F_A.F_F#E+1_0</span>; <span class="hljs-comment">--Separators throughout a based literal</span>
+      SepInExp: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1e5_3</span>;                <span class="hljs-comment">--Separators inside the exponent numeral</span>
 
       Foo : <span class="hljs-type">int</span> := int<span class="hljs-symbol">&#x27;Size</span>;
       Bar : <span class="hljs-type">int</span> := long<span class="hljs-symbol">&#x27;Size</span>;
