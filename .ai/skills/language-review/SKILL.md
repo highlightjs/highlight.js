@@ -61,6 +61,8 @@ return {
 
 Why this matters: Makes the grammar readable at a glance—the structure becomes obvious without parsing regex patterns inline. Every future edit benefits from clarity here.
 
+**Keyword lists**: Unless there are intervening comments doing semantic grouping, keywords should be sorted alphabetically for easier maintenance and diff review. The original order in many grammars reflects author preference or historical development—not intentional organization. When you touch a grammar's KEYWORDS array during refresh work, sort it unless clear groupings exist that serve purpose beyond ordering convenience.
+
 ### 3. Remove `_MODE` Suffixes
 Once constants are lifted, rename them following our naming convention:
 - Local mode constants → plain noun (`REQUEST_LINE` not `REQUEST_LINE_MODE`)
