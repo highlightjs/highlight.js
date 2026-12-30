@@ -10,31 +10,31 @@ Audit: 2020
 
 /** @type LanguageFn */
 export default function(hljs) {
-  // Numeric reference patterns(like $1, %2)—per skill guideline #2(liftmodes to named constants)
+  // Matches numeric references with $ or % prefix(e.g., $1, %2 for CGI variables)
   const NUMBER_REF = {
     scope: "number",
     begin: /[$%]\d+/
   };
   
-  // Plain decimal integers(per skill guideline #2)
+  // Matches standalone decimal integers(e.g., port numbers, status codes)
   const NUMBER = {
     scope: "number",
     begin: /\b\d+/
   };
   
-  // IP addresses with optional port(per skill guideline #2)
+  // Matches IPv4 addresses with optional port(e.g., 192.168.1.1:8080)
   const IP_ADDRESS = {
     scope: "number",
     begin: /\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d{1,5})?/
   };
   
-  // Port numbers after colons(per skill guideline #2)
+  // Matches colon-prefixed port numbers(e.g., :80, :443)
   const PORT_NUMBER = {
     scope: "number",
     begin: /:\d{1,5}/
   };
   
-  // Section header block(<VirtualHost>...</VirtualHost>)extracted per skill guideline #2
+  // Matches section headers like <VirtualHost>, <Directory>, </VirtualHost>
   const SECTION = {
     scope: "section",
     begin: /<\/?/,
@@ -42,17 +42,17 @@ export default function(hljs) {
     contains: [
       IP_ADDRESS,
       PORT_NUMBER,
-      hljs.inherit(hljs.modes.QUOTE_STRING)  // Per skillguideline #3: use hljs.modes.*namespace
+      hljs.inherit(hljs.modes.QUOTE_STRING)
     ]
   };
   
-  // Attribute mode with nested content(extracted per skill guideline #2)
+  // Matches configuration directives(attribute name followed by values until end-of-line)
   const ATTRIBUTE = {
     scope: "attribute",
     begin: /\w+/,
     starts: {
       end: /$/,
-      keywords: { literal: 'all allow deny off on' },  // Alphabetical order per skillconvention(no semantic grouping needed)
+      keywords: { literal: 'all allow deny off on' },
       contains: [
         {
           scope: "punctuation",
@@ -74,7 +74,7 @@ export default function(hljs) {
         },
         IP_ADDRESS,
         NUMBER,
-        hljs.modes.QUOTE_STRING  // Per skillguideline #3: use hljs.modes.*namespace
+        hljs.modes.QUOTE_STRING
       ]
     }
   };
@@ -84,11 +84,9 @@ export default function(hljs) {
     aliases: [ 'apacheconf' ],
     case_insensitive: true,
     contains: [
-      hljs.modes.HASH_COMMENT,  // Per skill guideline #3: use hljs.modes.*namespace(notlegacy HASH_COMMENT_MODE)
+      hljs.modes.HASH_COMMENT,
       SECTION,
       ATTRIBUTE
     ]
-    // Removedillegal ruleperourskill guideline #5(ruthless simplification):v12 ignoresillegal matches entirely;
-    // originalpattern servedrelevance detection only(now eliminatedin v12+)—pure overhead cognitive loadwithout functional benefit
   };
 }
