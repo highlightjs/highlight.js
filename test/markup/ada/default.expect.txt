@@ -1,5 +1,17 @@
 <span class="hljs-keyword">package</span> <span class="hljs-keyword">body</span> <span class="hljs-title">Sqlite.Simple </span><span class="hljs-keyword">is</span>
 
+      <span class="hljs-comment">-- Numeric literal variations demonstrating Ada&#x27;s rich syntax support</span>
+      DecInt: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">42</span>;           <span class="hljs-comment">-- Decimal integers</span>
+      HexLiteral: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">16#FF#</span>;   <span class="hljs-comment">-- Hexadecimal based literals</span>
+      BinLiteral: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">2#101010#</span>;<span class="hljs-comment">-- Binary based literals  </span>
+      OctLiteral: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">8#777#</span>;   <span class="hljs-comment">-- Octal based literals</span>
+      
+      FloatValue: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">3.14159</span>;     <span class="hljs-comment">-- Simple floats with fraction</span>
+      ExpForm: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1e-5</span>;         <span class="hljs-comment">-- Exponential notation without explicit sign</span>
+      PositiveExp: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">2.5E+10</span>;   <span class="hljs-comment">-- Positive exponent marker</span>
+      
+      UnsignedBased: <span class="hljs-keyword">constant</span> Unsigned_Long_Long_Integer := <span class="hljs-number">16#ABCD#</span>; <span class="hljs-comment">-- Mixed case hex digits</span>
+
       Foo : <span class="hljs-type">int</span> := int<span class="hljs-symbol">&#x27;Size</span>;
       Bar : <span class="hljs-type">int</span> := long<span class="hljs-symbol">&#x27;Size</span>;
 

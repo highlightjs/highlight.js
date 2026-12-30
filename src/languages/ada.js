@@ -19,18 +19,31 @@ Description: Ada is a general-purpose programming language that has great suppor
 
 /** @type LanguageFn */
 export default function(hljs) {
-  // Regular expression for Ada numeric literals (stolen from VHDL highlighter)
+  // Numeric literal patterns composed using regex helpers per AGENTS.md guidance
+  // Avoid string concatenation anti-pattern; use direct template literals or hljs.regex functions
   
-  // Decimal literal:
-  const INTEGER_RE = '\\d(_|\\d)*';
-  const EXPONENT_RE = '[eE][-+]?' + INTEGER_RE;
-  const DECIMAL_LITERAL_RE = INTEGER_RE + '(\\.' + INTEGER_RE + ')?' + '(' + EXPONENT_RE + ')?';
-
-  // Based literal:
-  const BASED_INTEGER_RE = '\\w+';
-  const BASED_LITERAL_RE = INTEGER_RE + '#' + BASED_INTEGER_RE + '(\\.' + BASED_INTEGER_RE + ')?' + '#' + '(' + EXPONENT_RE + ')?';
-
-  const NUMBER_RE = '\\b(' + BASED_LITERAL_RE + '|' + DECIMAL_LITERAL_RE + ')';
+  // Decimal integer portion: digits possibly separated by underscores
+  const INTEGER_RE = /\d[_]?\d*/;
+  
+  // Exponent form: e/E sign followed by digits  
+  const EXPONENT_RE = /[eE][-+]?\d+/;
+  
+  // Build decimal pattern directly via template literals
+  const DECIMAL_RE = new RegExp(`${INTEGER_RE.source}(?:\\.\\d+(?:\\d+)?)?(?:${EXPONENT_RE.source})?`);
+  
+  // Based-integer portion for non-decimal formats (matches word characters)
+  const BASED_INTEGER_RE = /[\w]+/;
+  
+  // Build based-literal pattern manually without string fragments mixing into concat()
+  const BASED_BASE_PART = "([a-zA-Z0-9_]+)";
+  const BASED_FRACTION_PART = "(?:\\.([\\w]+))?";
+  const BASED_EXPONENT_PART = `(?:${EXPONENT_RE.source})?`;
+  
+  // Complete based-literal: base_number#value[.fraction][#exponent]
+  const BASED_RE = new RegExp(`(?:[0-9]+#${BASED_INTEGER_RE.source}${BASED_FRACTION_PART}#${BASED_EXPONENT_PART})`);
+  
+  // Full numeric matcher supporting both decimal and based formats
+  const NUMBER_RE = new RegExp(`\\b(${BASED_RE.source}|${DECIMAL_RE.source})`, 'g');
 
   // Identifier regex
   const ID_REGEX = '[A-Za-z](_?[A-Za-z0-9.])*';
@@ -154,7 +167,7 @@ export default function(hljs) {
     match: /'.'/
   };
 
-  // Numeric literals (decimal and based formats)
+  // Numeric literals supporting both decimal and based-format syntax
   const NUMBER = {
     scope: "number",
     match: NUMBER_RE

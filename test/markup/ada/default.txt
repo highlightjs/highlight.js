@@ -1,5 +1,17 @@
 package body Sqlite.Simple is
 
+      -- Numeric literal variations demonstrating Ada's rich syntax support
+      DecInt: constant Integer := 42;           -- Decimal integers
+      HexLiteral: constant Integer := 16#FF#;   -- Hexadecimal based literals
+      BinLiteral: constant Integer := 2#101010#;-- Binary based literals  
+      OctLiteral: constant Integer := 8#777#;   -- Octal based literals
+      
+      FloatValue: constant Float := 3.14159;     -- Simple floats with fraction
+      ExpForm: constant Float := 1e-5;         -- Exponential notation without explicit sign
+      PositiveExp: constant Float := 2.5E+10;   -- Positive exponent marker
+      
+      UnsignedBased: constant Unsigned_Long_Long_Integer := 16#ABCD#; -- Mixed case hex digits
+
       Foo : int := int'Size;
       Bar : int := long'Size;
 
