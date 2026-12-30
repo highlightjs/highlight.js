@@ -137,7 +137,8 @@ export default function(hljs) {
   // Function declaration with parameters and optional return type annotation
   const FUNCTION_DECLARATION = {
     beginKeywords: "function",
-    end: /[ \t]*([{;])|\n/,  // End at opening brace, semicolon, or newline (no trailing space)
+    end: /[{;]/,
+    excludeEnd: true,
     contains: [
       hljs.inherit(hljs.modes.TITLE, { scope: "title.function" }),
       PARAMS,
