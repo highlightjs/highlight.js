@@ -742,7 +742,12 @@ const HighlightJS = function() {
     const language = (currentLang && aliases[currentLang]) || resultLang;
 
     element.classList.add("hljs");
-    element.classList.add(`language-${language}`);
+    const langName = language || resultLang;
+    if (langName) {
+      element.classList.add(`language-${langName}`);
+    } else {
+      element.classList.add("language-plaintext");
+    }
   }
 
   /**
