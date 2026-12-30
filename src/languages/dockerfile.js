@@ -1,7 +1,6 @@
 /*
 Language: Dockerfile
 Requires: bash.js
-Author: Alexis Hénaut <alexis@henaut.net>
 Description: language definition for Dockerfile files
 Website: https://docs.docker.com/engine/reference/builder/
 Category: config
@@ -10,33 +9,39 @@ Category: config
 /** @type LanguageFn */
 export default function(hljs) {
   const KEYWORDS = [
-    "from",
-    "maintainer",
-    "expose",
-    "env",
-    "arg",
-    "user",
-    "onbuild",
-    "stopsignal"
+    'from',
+    'maintainer',
+    'expose',
+    'env',
+    'arg',
+    'user',
+    'onbuild',
+    'stopsignal'
   ];
+
+  // Instructions whose argument is a shell command, highlighted as bash
+  // (subLanguage) up to the end of the logical line. The trailing backslash
+  // continues the command onto the next line, so `end` is a non-backslash
+  // end-of-line.
+  const BASH_COMMAND = {
+    beginKeywords: 'run cmd entrypoint volume add copy workdir label healthcheck shell',
+    starts: {
+      end: /[^\\]$/,
+      subLanguage: 'bash'
+    }
+  };
+
   return {
     name: 'Dockerfile',
     aliases: [ 'docker' ],
     case_insensitive: true,
     keywords: KEYWORDS,
     contains: [
-      hljs.HASH_COMMENT_MODE,
-      hljs.APOS_STRING_MODE,
-      hljs.QUOTE_STRING_MODE,
-      hljs.NUMBER_MODE,
-      {
-        beginKeywords: 'run cmd entrypoint volume add copy workdir label healthcheck shell',
-        starts: {
-          end: /[^\\]$/,
-          subLanguage: 'bash'
-        }
-      }
-    ],
-    illegal: '</'
+      hljs.modes.HASH_COMMENT,
+      hljs.modes.APOS_STRING,
+      hljs.modes.QUOTE_STRING,
+      hljs.modes.NUMBER,
+      BASH_COMMAND
+    ]
   };
 }
