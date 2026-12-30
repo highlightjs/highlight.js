@@ -7,10 +7,34 @@ Website: https://www.angelcode.com/angelscript/
 
 /** @type LanguageFn */
 export default function(hljs) {
-  // Built-in primitive types with optional generic template parameters
+  const regex = hljs.regex;
+  
+  // Built-in primitive types split per-line for readability (>7 alternatives warrants regex.either)
+  const BUILT_IN_TYPES = [
+    "void",
+    "bool",
+    "int8",
+    "int16",
+    "int32",
+    "int64", 
+    "int",
+    "uint8",
+    "uint16",
+    "uint32",
+    "uint64",
+    "uint",
+    "string",
+    "ref",
+    "array",
+    "double",
+    "float",
+    "auto",
+    "dictionary"
+  ];
+
   const BUILT_IN_TYPE = {
     scope: "type",
-    begin: /\b(void|bool|int8|int16|int32|int64|int|uint8|uint16|uint32|uint64|uint|string|ref|array|double|float|auto|dictionary)/
+    match: regex.concat(/\b/, regex.either(...BUILT_IN_TYPES), /(?![a-zA-Z0-9_])/)
   };
 
   // Object handles like Foo@ indicating reference semantics
@@ -36,7 +60,7 @@ export default function(hljs) {
     "break",
     "continue",
     "while",
-    "do",          // Fixed: stripped "|0" weight suffix (vestigial from auto-detection era)
+    "do",
     "return",
     "if",
     "else",
@@ -49,19 +73,19 @@ export default function(hljs) {
     "and",
     "xor",
     "not",
-    "get",         // Fixed: stripped "|0" weight suffix
-    "inout",       // Fixed: duplicate removed, single instance kept
+    "get",
+    "inout",
     "out",
     "override",
-    "set",         // Fixed: stripped "|0" weight suffix
+    "set",
     "private",
     "public",
     "const",
-    "default",     // Fixed: stripped "|0" weight suffix
+    "default",
     "final",
     "shared",
     "external",
-    "mixin",       // Fixed: stripped "|10" weight suffix
+    "mixin",
     "enum",
     "typedef",
     "funcdef",
@@ -70,7 +94,7 @@ export default function(hljs) {
     "import",
     "from",
     "interface",
-    "abstract",    // Fixed: stripped "|0" weight suffix
+    "abstract",
     "try",
     "catch",
     "protected",
