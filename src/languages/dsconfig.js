@@ -28,7 +28,7 @@ export default function(hljs) {
   };
 
   // The leading `dsconfig` command word.
-  const DSConfig_COMMAND = {
+  const DSCONFIG_COMMAND = {
     scope: "keyword",
     match: /^dsconfig(?=\s)/
   };
@@ -51,7 +51,7 @@ export default function(hljs) {
     name: "dsconfig",
     keywords: ["dsconfig"],
     contains: [
-      DSConfig_COMMAND,
+      DSCONFIG_COMMAND,
       VERB,
       FLAG,
       QUOTED_PROPERTY,
