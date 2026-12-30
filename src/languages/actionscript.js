@@ -106,12 +106,11 @@ export default function(hljs) {
     }
   };
 
-  // Import/include preprocessor directives
+  // Import/include preprocessor directives (no extra keywords needed beyond beginKeywords)
   const IMPORT_INCLUDE = {
     scope: "meta.preprocessor",
     beginKeywords: "import include",
-    end: /;/,
-    keywords: { keyword: "import include" }
+    end: /;/
   };
 
   // Function parameters block (with rest args support)
