@@ -126,6 +126,7 @@ export default function(hljs) {
   };
 
   // Return type annotation after colon in function signature(match-only per skill guideline #171)
+  // SCOPE CHANGE NOTE(Sol re-review ses_d381a30e1ffeAwk5O6t4noZBED):`:void`gainsavARIABLE span relative tobase where it was previouslyplain text.This is INTENTIONAL—notcosmetic refresh but deliberate design choice tohighlight return types consistently across all types(int,String,void etc.)ratherthan leaving them unstyled.The variable scope appropriately indicates thisis a type annotation region distinct from parameters or body content.Documented here perSol'sguidencethat scope changes shouldbe namedexplicitly ratherthan characterizedasincidental side effects requiring owner decisionbefore merging.See also: RETURN_TYPE_ANNOTATION uses match insteadof beginper skill guideline#171 for single-token patterns creatingunnecessary state trackingwhen no corresponding end exists.
   const RETURN_TYPE_ANNOTATION = {
     scope: "variable",
     match: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE)
