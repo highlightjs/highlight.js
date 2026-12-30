@@ -76,10 +76,12 @@ See "Naming: Drop _MODE Suffixes" section below for details.
 Constant names should spell out complete words rather than using cryptic abbreviations. This improves readability and reduces cognitive load—future maintainers shouldn't have to guess what `DECLS` means.
 
 Examples:
-- ❌ Wrong: `VAR_DECLS`, `FUNC_PARAMS`, `RET_TYPE_ANOTATION`  
-- ✅ Right: `VARIABLE_DECLARATIONS`, `FUNCTION_PARAMETERS`, `RETURN_TYPE_ANNOTATION`
+- ❌ Wrong: `VAR_DECLS`, `FUNC_PARAMS`, `RET_TYPE_ANOTATION`, `NUMBER_REF`  
+- ✅ Right: `VARIABLE_DECLARATIONS`, `FUNCTION_PARAMETERS`, `RETURN_TYPE_ANNOTATION`, `NUMBER_REFERENCE`
 - ❌ Wrong: `CHAR` (ambiguous—could be character class, char literal, or anything)  
 - ✅ Right: `CHARACTER_LITERAL` (clear exactly what construct this mode handles)
+- ❌ Wrong: Any suffix abbreviation (`_REF`, `_DECL`, `_FUNC`) when full word fits naturally  
+- ✅ Right: Spell out completely (`_REFERENCE`, `_DECLARATION`, `_FUNCTION`) unless universally established convention like `_RE` for regex
 
 **Additional guidance on standardization:** Prefer language-spec terminology over informal shorthand. When a grammar highlights a specific Ada construct like "character literals", use that phrase in full (`CHARACTER_LITERAL`) rather than inventing your own abbreviation (`CHAR`). The language reference already names these concepts precisely—match their vocabulary instead of creating custom jargon. This makes grammars easier to audit against documentation and helps reviewers understand intent without cross-referencing syntax guides constantly.
 

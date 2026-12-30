@@ -11,7 +11,7 @@ Audit: 2020
 /** @type LanguageFn */
 export default function(hljs) {
   // Matches numeric references with $ or % prefix(e.g., $1, %2 for CGI variables)
-  const NUMBER_REF = {
+  const NUMBER_REFERENCE = {
     scope: "number",
     begin: /[$%]\d+/
   };
@@ -69,7 +69,7 @@ export default function(hljs) {
           end: /\}/,
           contains: [
             'self',
-            NUMBER_REF
+            NUMBER_REFERENCE
           ]
         },
         IP_ADDRESS,
