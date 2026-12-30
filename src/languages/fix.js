@@ -22,6 +22,7 @@ export default function(hljs) {
     ],
     beginScope: {
       1: 'attr',
+      2: 'punctuation',
       3: 'string'
     }
   };
