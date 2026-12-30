@@ -8,7 +8,7 @@
     <span class="hljs-comment">/*
      * This ia a test class.
      */</span>
-    <span class="hljs-keyword">class</span> <span class="hljs-title class_">SomeClass</span> : IInterface
+    <span class="hljs-keyword">class</span> <span class="hljs-title class_">SomeClass</span> : <span class="hljs-title class_">IInterface</span>
     {
         <span class="hljs-type">array&lt;<span class="hljs-type">float</span>&gt;</span> m_arr;
 
@@ -37,8 +37,8 @@
             <span class="hljs-type">double</span> negativeSign = -<span class="hljs-number">42</span>;          <span class="hljs-comment">// Negative sign handled separately</span>
         }
 
-        <span class="hljs-type">int</span> get_Thing() property { <span class="hljs-keyword">return</span> m_thing; }
-        <span class="hljs-type">void</span> set_Thing(<span class="hljs-type">int</span> x) property { m_thing = x; }
+        <span class="hljs-type">int</span> get_Thing() <span class="hljs-keyword">property</span> { <span class="hljs-keyword">return</span> m_thing; }
+        <span class="hljs-type">void</span> set_Thing(<span class="hljs-type">int</span> x) <span class="hljs-keyword">property</span> { m_thing = x; }
 <span class="hljs-string">
         [Hook x=1 y=2]</span>
         <span class="hljs-type">void</span> DoSomething()

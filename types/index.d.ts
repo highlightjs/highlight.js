@@ -101,7 +101,7 @@ declare module 'highlight.js' {
         // v12.x namespace API for cleaner organization(F-1 fixper ABNFreview ses_d383f594cffeFl7XPOjQv1hgWO)
         // Old *_MODE constants remain available during transition period but new code should use hljs.modes.*
         modes: {
-            readonly COMMENT: Mode
+            readonly COMMENT: (begin: string | RegExp, end: string | RegExp, modeOpts?: Mode | {}) => Mode
             readonly NUMBER: Mode
             readonly APOS_STRING: Mode
             readonly QUOTE_STRING: Mode

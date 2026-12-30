@@ -14,8 +14,8 @@ export default function(hljs) {
   const IDENT_FUNC_RETURN_TYPE_RE = /([*]|[a-zA-Z_$][a-zA-Z0-9_$]*)/;
 
   const AS3_REST_ARG = {
-    match: [/\.\.\./, /[a-zA-Z_$][a-zA-Z0-9_$]*/],
-    beginScope: { 1: "punctuation" }
+    match: [/\.\.\./, /\s*/, /[a-zA-Z_$][a-zA-Z0-9_$]*/],
+    beginScope: { 1: "punctuation", 2: null }  // Preserve punctuation scope on ellipsis; allow optional space after
   };
 
   const KEYWORDS = [

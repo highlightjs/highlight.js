@@ -29,7 +29,7 @@ export default function(hljs) {
   const EXPONENT_RE = /[eE][-+]?\d(?:_?\d)*/;
   
   // Build decimal patternwithclean group structure(review LOW: removedvestigialgroup)
-  const DECIMAL_RE = new RegExp(`${INTEGER_RE.source}(?:\\.\\d+)?(?:${EXPONENT_RE.source})?`);
+  const DECIMAL_RE = new RegExp(`${INTEGER_RE.source}(?:\\.\\d(?:_?\\d)*)?(?:${EXPONENT_RE.source})?`);
   
   // Based-integer portion for non-decimal formats (matches word characters)
   const BASED_INTEGER_RE = /[\w]+/;
@@ -40,7 +40,7 @@ export default function(hljs) {
   const BASED_EXPONENT_PART = `(?:${EXPONENT_RE.source})?`;
   
   // Complete based-literal: base_number#value[.fraction][#exponent]
-  const BASED_RE = new RegExp(`(?:[0-9]+#${BASED_INTEGER_RE.source}${BASED_FRACTION_PART}#${BASED_EXPONENT_PART})`);
+  const BASED_RE = new RegExp(`(?:${INTEGER_RE.source}#${BASED_INTEGER_RE.source}${BASED_FRACTION_PART}#${BASED_EXPONENT_PART})`);
   
   // Full numeric matcher supporting both decimal and based formats(no 'g' flag—core discardsit per mode_compiler.js)
   const NUMBER_RE = new RegExp(`\\b(${BASED_RE.source}|${DECIMAL_RE.source})`);
@@ -96,6 +96,7 @@ export default function(hljs) {
     "declare",
     "delay",
     "delta",
+    "digits",        // Restored per Sol H4 finding—was silently dropped during sort commit c7190ebd
     "do",
     "else",
     "elsif",

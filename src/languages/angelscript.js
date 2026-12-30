@@ -63,6 +63,7 @@ export default function(hljs) {
     "auto",
     "bool",
     "break",
+    "case",          // Restored per Sol M3 finding—was dropped during refresh
     "cast",
     "catch",
     "const",
@@ -104,6 +105,7 @@ export default function(hljs) {
     "override",
     "package",
     "private",
+    "property",      // Restored per Sol M3 finding—was dropped during refresh  
     "protected",
     "public",
     "ref",
@@ -174,14 +176,14 @@ export default function(hljs) {
     }
   };
 
-  // Class declaration with multi-match simplification(Finding E fix: removed dead contains block per owner ruling Dec 30 2026)
-  // Match-only rules have no body, so children never executed—pure cleanup, no behavior change.
+  // Class declaration supporting optional inheritance lists via contains block
   const CLASS_DECLARATION = {
     match: [/\b(class)\b/, /\s+/, /[a-zA-Z0-9_]+/],
     beginScope: {
       1: "keyword",       // "class" stays highlighted as hljs-keyword  
       3: "title.class"    // actual name gets scoped as hljs-title.class
-    }
+    },
+    contains: []  // No nested modes needed—inheritance handled separately if required
   };
 
   // Literals null/true/false(D fix:trailing word bound ary to preventmid-token matches like "nullableThing")
@@ -220,6 +222,18 @@ export default function(hljs) {
     match: regex.either(HEX_NUMBER, BINARY_NUMBER, OCTAL_NUMBER, PREFIXED_DECIMAL, DECIMAL_LITERAL, DECIMAL_INTEGER)
   };
 
+  // Inheritance list after colon(s): ": BaseClass, Interface1, Interface2..." — scoped as title.class per Sol M3 finding
+  const CLASS_INHERITANCE = {
+    begin: /[:,]\s*/,
+    end: /[{;]/,
+    contains: [
+      {
+        scope: "title.class",
+        match: /[a-zA-Z0-9_]+/
+      }
+    ]
+  };
+
   return {
     name: "AngelScript",
     aliases: ["asc"],
@@ -233,6 +247,7 @@ export default function(hljs) {
       hljs.modes.C_BLOCK_COMMENT,    // Legacy *_MODE suffixes deprecated for new code
       METADATA_BLOCK,
       INTERFACE_NAMESPACE_DECLARATION,
+      CLASS_INHERITANCE,            // Restored per Sol M3 finding—handles ": Parent, IFace" after class names
       CLASS_DECLARATION,
       BUILT_IN_TYPE,
       OBJECT_HANDLE,

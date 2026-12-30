@@ -32,6 +32,14 @@ export default function(hljs) {
 
   const COMMENT = hljs.COMMENT(/;/, /$/);
 
+  // Prose values in <...> per RFC 5234 §4—prevents operator/punctuation scoping inside these regions
+  const PROSE_VALUE = {
+    scope: "meta",
+    begin: /</,
+    end: />/,
+    contains: []  // No nested modes—prose is plain text per spec
+  };
+
   const TERMINAL_BINARY = {
     scope: "symbol",
     match: /%b[0-1]+(-[0-1]+|(\.[0-1]+)+)?/
@@ -70,7 +78,8 @@ export default function(hljs) {
 
   const RULE_DECLARATION = {
     scope: "attribute",
-    match: regex.concat(IDENT, /(?=\s*=)/)
+    // Anchored rule names only—not any identifier followed by =; prevents false positives inside <...> prose
+    match: regex.concat(/(?<=^|\s)/, IDENT, /(?=\s*=)/)
   };
 
   const ASSIGNMENT = {
@@ -85,6 +94,7 @@ export default function(hljs) {
       ASSIGNMENT,
       RULE_DECLARATION,
       COMMENT,
+      PROSE_VALUE,       // Protects <...> prose from operator/punctuation scoping per RFC 5234 §4
       TERMINAL_BINARY,
       TERMINAL_DECIMAL,
       TERMINAL_HEXADECIMAL,
