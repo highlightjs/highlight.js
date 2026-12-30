@@ -16,7 +16,7 @@ export default function(hljs) {
   const IDENT_FUNC_RETURN_TYPE_RE = /([*]|[a-zA-Z_$][a-zA-Z0-9_$]*)/;
 
   const AS3_REST_ARG_MODE = {
-    className: 'rest_arg',
+    scope: "rest_arg",
     match: regex.concat(/[.]{3}\s*/, IDENT_RE)
   };
 
@@ -87,29 +87,29 @@ export default function(hljs) {
       literal: LITERALS
     },
     contains: [
-      hljs.APOS_STRING_MODE,
-      hljs.QUOTE_STRING_MODE,
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE,
-      hljs.C_NUMBER_MODE,
+      hljs.modes.APOS_STRING,
+      hljs.modes.QUOTE_STRING,
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      hljs.modes.C_NUMBER,
       {
         match: [
           /\bpackage/,
           /\s+/,
           PKG_NAME_RE
         ],
-        className: {
+        beginScope: {
           1: "keyword",
           3: "title.class"
         }
       },
       {
         match: [
-          /\b(?:class|interface|extends|implements)/,
+          /(?:\bclass|\binterface|extends|implements)/,
           /\s+/,
           IDENT_RE
         ],
-        className: {
+        beginScope: {
           1: "keyword",
           3: "title.class"
         }
@@ -124,26 +124,27 @@ export default function(hljs) {
         beginKeywords: 'function',
         end: /[{;]/,
         excludeEnd: true,
-        illegal: /\S/,
         contains: [
-          hljs.inherit(hljs.TITLE_MODE, { className: "title.function" }),
+          hljs.inherit(hljs.TITLE_MODE, { scope: "title.function" }),
           {
-            className: 'params',
+            scope: "params",
             begin: /\(/,
             end: /\)/,
             contains: [
-              hljs.APOS_STRING_MODE,
-              hljs.QUOTE_STRING_MODE,
-              hljs.C_LINE_COMMENT_MODE,
-              hljs.C_BLOCK_COMMENT_MODE,
+              hljs.modes.APOS_STRING,
+              hljs.modes.QUOTE_STRING,
+              hljs.modes.C_LINE_COMMENT,
+              hljs.modes.C_BLOCK_COMMENT,
               AS3_REST_ARG_MODE
             ]
           },
-          { begin: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE) }
+          {
+            scope: "variable",
+            begin: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE)
+          }
         ]
       },
       hljs.METHOD_GUARD
-    ],
-    illegal: /#/
+    ]
   };
 }
