@@ -244,9 +244,18 @@ export default function(hljs) {
     beginKeywords: 'defimpl defmodule defprotocol defrecord',
     end: /\bdo\b|$|;/
   });
+  // ?a, ?", ?#, ?\n, ?\x41, ?\u{1F600}; the lookbehind skips the `?` that ends
+  // a name, as in `valid?("x")`
   const CHAR_LITERAL = {
     scope: 'string',
-    match: /\?'/,
+    match: regex.concat(
+      /(?<![\w?!])\?/,
+      regex.either(
+        /\\[xu](\{[\da-fA-F]{1,6}\}|[\da-fA-F]{1,4})/,
+        /\\\S/,
+        /[^\s\\][\uDC00-\uDFFF]?/ // may be a surrogate pair
+      )
+    )
   };
   const ELIXIR_DEFAULT_CONTAINS = [
     CHAR_LITERAL,
