@@ -125,10 +125,10 @@ export default function(hljs) {
     ]
   };
 
-  // Return type annotation after colon in function signature
+  // Return type annotation after colon in function signature(match-only per skill guideline #171)
   const RETURN_TYPE_ANNOTATION = {
     scope: "variable",
-    begin: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE)
+    match: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE)
   };
 
   // Function declaration with parameters and optional return type annotation
