@@ -15,7 +15,7 @@ export default function(hljs) {
   );
   const IDENT_FUNC_RETURN_TYPE_RE = /([*]|[a-zA-Z_$][a-zA-Z0-9_$]*)/;
 
-  const AS3_REST_ARG_MODE = {
+  const AS3_REST_ARG = {
     scope: "rest_arg",
     match: regex.concat(/[.]{3}\s*/, IDENT_RE)
   };
@@ -125,7 +125,7 @@ export default function(hljs) {
         end: /[{;]/,
         excludeEnd: true,
         contains: [
-          hljs.inherit(hljs.TITLE_MODE, { scope: "title.function" }),
+          hljs.inherit(hljs.modes.TITLE, { scope: "title.function" }),
           {
             scope: "params",
             begin: /\(/,
@@ -135,7 +135,7 @@ export default function(hljs) {
               hljs.modes.QUOTE_STRING,
               hljs.modes.C_LINE_COMMENT,
               hljs.modes.C_BLOCK_COMMENT,
-              AS3_REST_ARG_MODE
+              AS3_REST_ARG
             ]
           },
           {

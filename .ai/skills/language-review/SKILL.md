@@ -101,7 +101,7 @@ Note: Sort alphabetically for easier diffing/maintenance. Include both lowercase
 ### Mode Structure
 ```javascript
 const IDENT_RE = /[\p{L}_][\p{L}\p{Nd}_]*/u;
-const STRING_MODE = {
+const STRING = {
   scope: 'string',
   begin: '"',
   end: '"'
@@ -117,7 +117,7 @@ export default function(hljs) {
     keywords: KEYWORDS,
     contains: [
       COMMENT,
-      STRING_MODE,
+      STRING,
       FUNCTION,
       METHOD_CALL,
       NUMBER,
@@ -128,6 +128,28 @@ export default function(hljs) {
 ```
 
 Define all reusable components as constants at module level. The exported function returns only the structure—no inline definitions cluttering the return block.
+
+### Naming: Drop `_MODE` Suffixes
+
+Mode constants get plain noun names. The type of thing they are comes from context (`contains`, `hljs.modes.*`), not from a suffix tacked onto every identifier.
+
+```javascript
+// avoid: suffix is noise, and repeats on every reference
+const STRING_MODE = { ... };
+const TITLE_MODE = { ... };
+const REQUEST_LINE_MODE = { ... };
+
+// prefer: short, reads like the construct itself
+const STRING = { ... };
+const TITLE = { ... };
+const REQUEST_LINE = { ... };
+```
+
+Rules:
+
+- Local grammar constants: no `_MODE` suffix (`AS3_REST_ARG`, not `AS3_REST_ARG_MODE`). Regex fragments keep their own `_RE` suffix since they aren't modes.
+- Built-in references: use the new `hljs.modes.*` namespace, which already has suffix-free entries (`hljs.modes.TITLE`, `hljs.modes.NUMBER`). Legacy `hljs.TITLE_MODE` etc. still resolve but are deprecated for new code.
+- When touching a file that still uses `_MODE` names, rename the declarations there—don't leave mixed styles inside one grammar.
 
 ### Prefer Destructuring Over concat()
 Instead of building arrays manually:
