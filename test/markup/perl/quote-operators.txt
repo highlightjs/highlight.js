@@ -22,3 +22,4 @@ my $sq2 = q[k l];
 my $sr = qr(k l);
 my $t = exec qq(a b);
 my $x = $ok && q(yes);
+my $y = $ok&&q(yes);

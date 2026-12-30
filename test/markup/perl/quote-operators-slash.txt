@@ -14,6 +14,7 @@ say qq/'$class' does not inherit from Catalyst/;
 # Also right after other punctuation, and with a space before the delimiter
 my @s = split(qw/ a b /, $line);
 my $t = q /spaced delimiter/;
+my $u = $ok&&q/yes/;
 
 # An escaped "/" or backslash does not end the string
 my $a = q/a\/b/;

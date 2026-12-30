@@ -22,3 +22,4 @@
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$sr</span> = <span class="hljs-regexp">qr(k l)</span>;
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$t</span> = <span class="hljs-keyword">exec</span> <span class="hljs-string">qq(a b)</span>;
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$x</span> = <span class="hljs-variable">$ok</span> &amp;&amp; <span class="hljs-string">q(yes)</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$y</span> = <span class="hljs-variable">$ok</span>&amp;&amp;<span class="hljs-string">q(yes)</span>;

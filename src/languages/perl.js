@@ -357,9 +357,9 @@ export default function(hljs) {
     );
   };
   // After ->, :: or &, q is the name of a sub or a method, not a quote-like
-  // operator: $obj->q($x), Foo::q(...) and &q(...) are calls. Whitespace may
-  // follow ->, but not ::.
-  const NOT_A_QUOTE_OP = '(?<!->\\s*|::|&)';
+  // operator: $obj->q($x), Foo::q(...) and &q(...) are calls. Do not
+  // mistake the final & of && for a subroutine sigil.
+  const NOT_A_QUOTE_OP = '(?<!->\\s*|::|(?<!&)&)';
   const PERL_DEFAULT_CONTAINS = [
     VAR,
     hljs.HASH_COMMENT_MODE,

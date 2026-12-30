@@ -14,6 +14,7 @@
 <span class="hljs-comment"># Also right after other punctuation, and with a space before the delimiter</span>
 <span class="hljs-keyword">my</span> <span class="hljs-variable">@s</span> = <span class="hljs-keyword">split</span>(<span class="hljs-string">qw/ a b /</span>, <span class="hljs-variable">$line</span>);
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$t</span> = <span class="hljs-string">q /spaced delimiter/</span>;
+<span class="hljs-keyword">my</span> <span class="hljs-variable">$u</span> = <span class="hljs-variable">$ok</span>&amp;&amp;<span class="hljs-string">q/yes/</span>;
 
 <span class="hljs-comment"># An escaped &quot;/&quot; or backslash does not end the string</span>
 <span class="hljs-keyword">my</span> <span class="hljs-variable">$a</span> = <span class="hljs-string">q/a\/b/</span>;
