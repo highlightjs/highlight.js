@@ -44,3 +44,7 @@ g = {if: 1}
 h = :if / 2
 puts "#{foo.in / 2}"
 x = 3 / 4
+j = foo. in / 2
+k = foo&.
+  then / 2
+l = Foo:: or / 2

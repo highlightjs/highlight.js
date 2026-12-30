@@ -5,4 +5,3 @@
 <span class="hljs-meta prompt_">&gt;&gt;</span> a <span class="hljs-keyword">and</span>
 <span class="hljs-meta prompt_">&gt;&gt;</span> b
 =&gt; <span class="hljs-literal">false</span>
-

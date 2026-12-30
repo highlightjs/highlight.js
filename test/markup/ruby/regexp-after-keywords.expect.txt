@@ -44,4 +44,7 @@ g = {<span class="hljs-symbol">if:</span> <span class="hljs-number">1</span>}
 h = <span class="hljs-symbol">:if</span> / <span class="hljs-number">2</span>
 puts <span class="hljs-string">&quot;<span class="hljs-subst">#{foo.<span class="hljs-keyword">in</span> / <span class="hljs-number">2</span>}</span>&quot;</span>
 x = <span class="hljs-number">3</span> / <span class="hljs-number">4</span>
-
+j = foo. <span class="hljs-keyword">in</span> / <span class="hljs-number">2</span>
+k = foo&amp;.
+  <span class="hljs-keyword">then</span> / <span class="hljs-number">2</span>
+l = <span class="hljs-title class_">Foo</span>:: <span class="hljs-keyword">or</span> / <span class="hljs-number">2</span>
