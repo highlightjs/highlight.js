@@ -31,7 +31,7 @@ export default function(hljs) {
       /.*?/,
       /\)$/
     ],
-    beginScope: {
+    scope: {
       2: "string"
     }
   };
