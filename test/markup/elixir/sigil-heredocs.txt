@@ -30,5 +30,11 @@ defmodule Demo.Button do
   literal ''' and #{no}
   '''
 
+  def continuation, do: {~s"""
+  text\
+  """, ~r'''
+  word\
+  '''x, :ok}
+
   def single, do: {~H"<br>", ~s'', ~r"", :ok}
 end

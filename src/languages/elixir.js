@@ -76,6 +76,11 @@ export default function(hljs) {
     match: ESCAPES_RE,
     scope: "char.escape",
   };
+  // Leave the newline available to the heredoc closing matcher.
+  const HEREDOC_ESCAPE = {
+    match: /\\(?:[^\n]|(?=\n))/,
+    scope: "char.escape",
+  };
   const SIGIL_DELIMITERS = '[/|([{<"\']';
   const DOUBLE_QUOTED_HEREDOC_END = /\n[ \t]*"""/;
   const SINGLE_QUOTED_HEREDOC_END = /\n[ \t]*'''/;
@@ -136,7 +141,7 @@ export default function(hljs) {
     contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
       { contains: [
         escapeSigilEnd(x),
-        BACKSLASH_ESCAPE,
+        x.escapeEnd ? HEREDOC_ESCAPE : BACKSLASH_ESCAPE,
         SUBST
       ] }
     ))
@@ -160,7 +165,7 @@ export default function(hljs) {
             end: regex.concat(x.end, /[uismxfU]{0,7}/),
             contains: [
               escapeSigilEnd(x),
-              BACKSLASH_ESCAPE,
+              x.escapeEnd ? HEREDOC_ESCAPE : BACKSLASH_ESCAPE,
               SUBST
             ]
           }

@@ -30,5 +30,11 @@
   literal &#x27;&#x27;&#x27; and #{no}
   &#x27;&#x27;&#x27;</span>
 
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">continuation</span></span>, <span class="hljs-symbol">do:</span> {<span class="hljs-string">~s&quot;&quot;&quot;
+  text<span class="hljs-char escape_">\</span>
+  &quot;&quot;&quot;</span>, <span class="hljs-regex">~r&#x27;&#x27;&#x27;
+  word<span class="hljs-char escape_">\</span>
+  &#x27;&#x27;&#x27;x</span>, <span class="hljs-symbol">:ok</span>}
+
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">single</span></span>, <span class="hljs-symbol">do:</span> {<span class="hljs-string">~H&quot;&lt;br&gt;&quot;</span>, <span class="hljs-string">~s&#x27;&#x27;</span>, <span class="hljs-regex">~r&quot;&quot;</span>, <span class="hljs-symbol">:ok</span>}
 <span class="hljs-keyword">end</span>
