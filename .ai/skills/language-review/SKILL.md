@@ -27,6 +27,75 @@ When reviewing or updating any grammar, grade it on:
 - No duplicate logic across variants—factor shared helpers instead
 - Scope aliases preferred over custom CSS class names unless explicitly documented elsewhere
 
+---
+
+## Grammar Refresh Checklist (Follow Step-by-Step)
+
+When reviewing or updating any grammar, work through these steps systematically:
+
+### 1. Audit Current State
+- Read existing grammar carefully before changing anything
+- Identify which constructs it highlights vs what's unstyled (use real examples from the spec/docs)
+- Check fixture pairs exist and cover both valid AND invalid syntax shapes
+- Note any deprecated patterns you spot (`className`, `_MODE` suffixes, legacy `illegal` rules)
+
+### 2. Lift Modes to Named Constants
+**This must be done first.** Before modernizing anything else, pull every inline mode object out into a named constant at module level:
+
+```javascript
+// ❌ Wrong: inline objects cluttering return block
+return {
+  contains: [
+    { scope: "string", begin: /"/, end: /"/ },     // anonymous!
+    { match: /\d+/, scope: "number" }               // anonymous!
+  ]
+};
+
+// ✅ Right: all modes lifted to top-level constants
+const STRING = { scope: "string", begin: /"/, end: /"/ };
+const NUMBER = { match: /\d+/, scope: "number" };
+return {
+  contains: [STRING, NUMBER]  // clean reference list
+};
+```
+
+Why this matters: Makes the grammar readable at a glance—the structure becomes obvious without parsing regex patterns inline. Every future edit benefits from clarity here.
+
+### 3. Remove `_MODE` Suffixes
+Once constants are lifted, rename them following our naming convention:
+- Local mode constants → plain noun (`REQUEST_LINE` not `REQUEST_LINE_MODE`)
+- Built-in references → use new `hljs.modes.*` namespace (`TITLE`, `QUOTE_STRING`, etc.)
+- Keep `_RE` on regex fragments since those aren't modes themselves
+
+See "Naming: Drop _MODE Suffixes" section below for details.
+
+### 4. Convert Deprecated Features
+Now that naming is fixed, migrate remaining deprecations:
+- `className` → `scope`/`beginScope` (object sugar compiles automatically)
+- Legacy keyword formats → direct arrays
+- Any other AGENTS.md violations found during audit
+
+### 5. Ruthless Simplification Pass
+Understand the history of each mode:
+- If it was created solely for relevance scoring/auto-detection → DELETE IT NOW (v12 ignores these entirely)
+- If historical reason involves actual syntax distinction → keep but document why in comment above it
+- When unclear, check git blame/log for original intent; make informed decision rather than preserving by default
+
+Ask: **"Would removing this change output?"** If no, delete regardless of age.
+
+### 6. Fixtures & Validation
+After code changes, ensure test coverage:
+- Create/update fixture pair files in `test/markup/<lang>/default.txt` + `.expect.txt`
+- Cover major syntax categories plus edge cases identified during audit
+- Run filtered build/test cycle: `node tools/build_esm.js --no-minify <lang>` then `ONLY_LANGUAGES=<lang> npm run test-markup`
+- Full suite sanity check: `npm test`
+
+Only proceed once tests pass cleanly. Then lint gate: `npm run lint-languages` ensures syntax floor compliance.
+
+Each step builds on previous ones—you can't skip straight to #5 if modes are still inline (#2), or rename symbols mid-stream (#3) before extraction finishes. Sequential discipline keeps diffs reviewable and mental overhead manageable.
+
+---
+
 ## What to Avoid
 
 ### Deprecated Features
