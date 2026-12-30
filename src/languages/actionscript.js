@@ -72,6 +72,7 @@ export default function(hljs) {
     "while",
     "with"
   ];
+
   const LITERALS = [
     "true",
     "false",
@@ -133,9 +134,21 @@ export default function(hljs) {
     begin: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE)
   };
 
+  // Function declaration with parameters and optional return type annotation
+  const FUNCTION_DECLARATION = {
+    beginKeywords: "function",
+    end: /[{;]/,
+    excludeEnd: true,
+    contains: [
+      hljs.inherit(hljs.modes.TITLE, { scope: "title.function" }),
+      PARAMS,
+      RETURN_TYPE_ANNOTATION
+    ]
+  };
+
   return {
-    name: 'ActionScript',
-    aliases: ['as'],
+    name: "ActionScript",
+    aliases: ["as"],
     keywords: {
       keyword: KEYWORDS,
       literal: LITERALS
@@ -149,16 +162,7 @@ export default function(hljs) {
       PACKAGE_DECLARATION,
       CLASS_DECLARATION,
       IMPORT_INCLUDE,
-      {
-        beginKeywords: 'function',
-        end: /[{;]/,
-        excludeEnd: true,
-        contains: [
-          hljs.inherit(hljs.modes.TITLE, { scope: "title.function" }),
-          PARAMS,
-          RETURN_TYPE_ANNOTATION
-        ]
-      },
+      FUNCTION_DECLARATION,
       hljs.METHOD_GUARD
     ]
   };
