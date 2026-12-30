@@ -1,0 +1,11 @@
+if [[ $url =~ ^((https?)://[^/]+) ]]; then
+  echo "${BASH_REMATCH[1]}"
+fi
+
+[[ $name =~ ((foo)|bar) ]] || echo missing
+[[ ( $v =~ ^((v)?[0-9.]+)(-|$) ) ]] && echo version
+[[ $cmd =~ ^(echo|printf)$ ]] && echo matched
+[[ $ip =~ ^(([0-9]+\.){3}[0-9]+)$ && $ip != 0.0.0.0 ]]
+[[ $n =~ $((1 << 3)) ]] && echo ok
+(( mask = 1 << 4 ))
+[[ $mask -eq 16 ]] && echo "$mask"

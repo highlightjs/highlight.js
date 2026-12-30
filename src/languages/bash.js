@@ -111,6 +111,16 @@ export default function(hljs) {
   const ESCAPED_APOS = {
     match: /\\'/
   };
+  // In [[ ... =~ pattern ]], (( can open nested groups. Consume the
+  // unquoted pattern as one word, leaving expansions like $((...)) alone.
+  const REGEX_TEST = {
+    match: regex.concat(
+      /(?<!\S)=~[ \t]+(?![#<>&|;])/,
+      // A $ anchor can also end an alternative or a group, as in (-|$).
+      /(?:\\.|\$(?=[|)\]\s])|[^\s\\'"`$])+/,
+      /(?=\s+(?:\]\]|\)|&&|\|\|))/
+    )
+  };
   const ARITHMETIC = {
     begin: /\$?\(\(/,
     end: /\)\)/,
@@ -443,6 +453,7 @@ export default function(hljs) {
       KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang
       FUNCTION,
+      REGEX_TEST,
       ARITHMETIC,
       COMMENT,
       COMPARISON,
