@@ -234,7 +234,7 @@ export default function(hljs) {
     contains: [
       COMMENTS,
       STRING,
-      CHAR,
+      CHARACTER_LITERAL,
       NUMBER,
       ATTRIBUTE,
       PACKAGE_DECLARATION,
