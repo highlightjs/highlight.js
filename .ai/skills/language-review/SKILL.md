@@ -151,6 +151,31 @@ Example from accesslog: The `USER_AGENT` mode was only needed once for relevance
 { match: /\w+/, scope: "keyword" }
 ```
 
+- **Prefer multi-match over `begin`/`excludeBegin`/`end` when capturing different scopes per piece**: When you have a pattern like "keyword, then whitespace, then identifier" where each part needs distinct highlighting, replace begin/end combos + exclusion flags with array-based multi-match syntax per AGENTS.md "Prefer multi-match for keyword + following token". This eliminates verbose exclusion logic while making intent obvious from single declaration. Example from Ada TYPE_DECLARATION showing before→after simplification where three separate scope requirements were captured cleanly via indexed pieces rather than complex boundary management. Retroactive application during refresh: look for any grammar using begin/end solely to grab content between two different scope regions—these are almost always simpler written as match arrays with object sugar (`scope: { 1: "…", 3: "…" }`).
+
+```javascript
+// ❌ Complex: begins with exclusion dance just to capture middle region
+const BEFORE = {
+  scope: "type",
+  begin: /\b(sub)?type\s+/,   // captures "subtype"/"type" keyword but excludes it...
+  end: /\s+/,                 // stops at whitespace after name
+  keywords: 'type',           // re-highlights as keyword? confusing!
+  excludeBegin: true          // wait—we're excluding what we matched?? why?!
+};
+
+// ✅ Simple: direct multi-match scoping each piece independently
+const AFTER = {
+  match: [/\b(sub)?type\b/, /\s+/, /[A-Za-z_]\w*/],
+  beginScope: {
+    1: "keyword",     // "type" or "subtype" stays highlighted as hljs-keyword
+    3: "type"         // actual type name gets hljs-type scope
+  }
+};
+// No exclude flags needed—each piece scoped exactly once, nowhere else!
+```
+
+This pattern applies across ALL grammars whenever encountering begin+excludeBegin/end with differing scope requirements on boundaries versus interior content. Check for this in every grammar refresh audit step #2 lift phase.
+
 ### Regex Anti-Patterns
 - Duplicate rules across lowercase/upcase sigils—factor into shared helper modes
 - Global mutable state within closures that break isolation between invocations
