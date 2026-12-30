@@ -1,0 +1,40 @@
+defmodule Demo.Button do
+  def render(assigns) do
+    ~H"""
+    <button class="btn" title={@title}>it's {@label}</button>
+    <!-- Literal """ stays inside the template -->
+    """
+  end
+
+  def query(id), do: ~s"""
+  select "name" from users where id = #{id} and note = \"""
+  """
+
+  def words, do: ~w'''
+  don't stop ''' mid-line
+  '''a
+
+  def pattern, do: ~r"""
+  "(\w+)" # a quoted word
+  """x
+
+  def raw, do: ~R'''
+  '#{no}'
+  '''iu
+
+  def raw_string, do: ~S"""
+  literal """ and #{no}
+  """
+
+  def raw_single_quotes, do: ~S'''
+  literal ''' and #{no}
+  '''
+
+  def continuation, do: {~s"""
+  text\
+  """, ~r'''
+  word\
+  '''x, :ok}
+
+  def single, do: {~H"<br>", ~s'', ~r"", :ok}
+end
