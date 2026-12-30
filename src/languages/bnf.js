@@ -8,7 +8,7 @@ Category: syntax
 export default function(hljs) {
   // A rule name on the left-hand side of a definition, e.g. `<syntax>`.
   const ATTRIBUTE = {
-    scope: 'attribute',
+    scope: "attribute",
     match: /<[a-z][a-z-]*>/
   };
 
@@ -39,7 +39,7 @@ export default function(hljs) {
   };
 
   return {
-    name: 'Backus–Naur Form',
+    name: "Backus–Naur Form",
     contains: [
       ATTRIBUTE,
       RULE_DEFINITION

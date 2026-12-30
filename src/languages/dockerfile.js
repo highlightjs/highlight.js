@@ -24,16 +24,16 @@ export default function(hljs) {
   // continues the command onto the next line, so `end` is a non-backslash
   // end-of-line.
   const BASH_COMMAND = {
-    beginKeywords: 'run cmd entrypoint volume add copy workdir label healthcheck shell',
+    beginKeywords: "run cmd entrypoint volume add copy workdir label healthcheck shell",
     starts: {
       end: /[^\\]$/,
-      subLanguage: 'bash'
+      subLanguage: "bash"
     }
   };
 
   return {
-    name: 'Dockerfile',
-    aliases: [ 'docker' ],
+    name: "Dockerfile",
+    aliases: [ "docker" ],
     case_insensitive: true,
     keywords: KEYWORDS,
     contains: [

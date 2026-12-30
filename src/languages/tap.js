@@ -9,7 +9,7 @@ Website: https://testanything.org
 export default function(hljs) {
   // Version of the format and total amount of test cases.
   const PLAN = {
-    scope: 'meta.processing',
+    scope: "meta.processing",
     variants: [
       { begin: /^TAP version (\d+)$/ },
       { begin: /^1\.\.(\d+)$/ }
@@ -20,18 +20,18 @@ export default function(hljs) {
   const YAML_BLOCK = {
     begin: /---$/,
     end: /\.\.\.$/,
-    subLanguage: 'yaml'
+    subLanguage: "yaml"
   };
 
   // The test number, surrounded by spaces.
   const TEST_NUMBER = {
-    scope: 'number',
+    scope: "number",
     match: / (\d+) /
   };
 
   // Testcase status at the start of a line.
   const TEST_STATUS = {
-    scope: 'symbol',
+    scope: "symbol",
     variants: [
       { begin: /^ok/ },
       { begin: /^not ok/ }
@@ -39,7 +39,7 @@ export default function(hljs) {
   };
 
   return {
-    name: 'Test Anything Protocol',
+    name: "Test Anything Protocol",
     case_insensitive: true,
     contains: [
       hljs.modes.HASH_COMMENT,

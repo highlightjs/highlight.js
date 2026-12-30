@@ -17,7 +17,7 @@ export default function(hljs) {
   const HEADER_ROW = {
     begin: /^\s*(ncalls|tottime|cumtime)/,
     end: /$/,
-    keywords: 'ncalls tottime cumtime filename percall lineno function',
+    keywords: "ncalls tottime cumtime filename percall lineno function",
     contains: [
       { match: /[:()]/, scope: "punctuation" }
     ]
@@ -32,12 +32,12 @@ export default function(hljs) {
       /\)$/
     ],
     beginScope: {
-      2: 'string'
+      2: "string"
     }
   };
 
   return {
-    name: 'Python profiler',
+    name: "Python profiler",
     contains: [
       hljs.modes.C_NUMBER,
       FILENAME,
