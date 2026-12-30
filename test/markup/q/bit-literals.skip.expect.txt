@@ -1,0 +1,1 @@
+flag:<span class="hljs-number">0</span>b mask:<span class="hljs-number">1</span>b
