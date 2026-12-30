@@ -89,6 +89,22 @@ Abbreviations only acceptable when universally clear in context (like `_RE` for 
 
 Apply this retroactively: when you touch an existing grammar with abbreviated constant names (during step #2 lift), expand them to full spelling if they're ambiguous at all. Only leave abbreviation as-is if meaning is immediately obvious from language spec or codebase context (e.g., HTML_TAGS vs tag identifiers within markup contexts).
 
+### Naming Rule: Prefer English Readability Over Abbreviations
+
+Beyond avoiding cryptic abbreviations like `DECLS`, prefer **grammatically correct English phrases** that read naturally rather than noun-heavy compound shorthand. This makes constant names feel like readable text instead of technical jargon requiring parsing.
+
+Examples:
+- ❌ Wrong: `STRING_QUOTE` (sounds like "string quote" which could mean string containing quotes OR quoted string)  
+- ✅ Right: `STRING_QUOTED` (clearly describes what it IS—a string that's been quoted)
+- ❌ Wrong: `CLASS_DECL` (abbreviation + unnatural phrasing)  
+- ✅ Right: `CLASS_DECLARATION` (complete word, natural reading order)
+- ❌ Wrong: `NUMBER_HEX` (noun-first construction feels awkward)  
+- ✅ Right: `HEX_NUMBER` (adjective-noun order reads more naturally in English)
+
+This principle applies especially to modes where scope names already follow descriptive patterns—match their linguistic style rather than inventing different conventions for similar concepts. The goal isn't just clarity through expansion; it's clarity through **natural language fluency**. Future maintainers should be able to scan these constants and understand them instantly without translating technical notation into sentences first.
+
+Co-authored-by: Melissa Geels <melissa@nimble.tools>. Assisted-by: Qwen4 35B-A3B (medium).
+
 ### 4. Convert Deprecated Features
 Now that naming is fixed, migrate remaining deprecations:
 - `className` → `scope`/`beginScope` (object sugar compiles automatically)

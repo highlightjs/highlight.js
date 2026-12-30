@@ -136,7 +136,7 @@ export default function(hljs) {
   ];
 
   // Single-quoted strings 'foo' with escape sequence support
-  const STRING_SINGLE_QUOTE = {
+  const STRING_QUOTED_SINGLE = {
     scope: "string",
     begin: /'/,
     end: /'/,
@@ -151,7 +151,7 @@ export default function(hljs) {
   };
 
   // Double-quoted strings "foo" with escape sequence support  
-  const STRING_DOUBLE_QUOTE = {
+  const STRING_QUOTED_DOUBLE = {
     scope: "string",
     begin: /"/,
     end: /"/,
@@ -202,9 +202,9 @@ export default function(hljs) {
   };
 
   // Numeric literal variants (split per-type for readability) - FIXED: corrected escaping issues
-  const HEX_NUMBER = /\b0[xX][a-fA-F0-9]+/;
-  const BINARY_NUMBER = /\b0[bB][01]+/;
-  const OCTAL_NUMBER = /\b0[oO][0-7]+/;
+  const HEX_NUMERIC = /\b0[xX][a-fA-F0-9]+/;
+  const BINARY_NUMERIC = /\b0[bB][01]+/;
+  const OCTAL_NUMERIC = /\b0[oO][0-7]+/;
   const DECIMAL_INTEGER = /\b\d+/;
   const FLOAT_WITH_FRACTION = /\d+(\.\d*)?f?/;
   const EXPONENT_FORM = /[eE][-+]?\d+f?/;
@@ -214,7 +214,7 @@ export default function(hljs) {
 
   const NUMBER = {
     scope: "number",
-    match: regex.either(HEX_NUMBER, BINARY_NUMBER, OCTAL_NUMBER, DECIMAL_LITERAL, DECIMAL_INTEGER)
+    match: regex.either(HEX_NUMERIC, BINARY_NUMERIC, OCTAL_NUMERIC, DECIMAL_LITERAL, DECIMAL_INTEGER)
   };
 
   return {
@@ -223,9 +223,9 @@ export default function(hljs) {
     keywords: KEYWORDS,
     // Removed obsolete top-level illegal rule—it served relevance detection purposes now eliminated in v12+
     contains: [
-      STRING_SINGLE_QUOTE,
+      STRING_QUOTED_SINGLE,
       HEREDOC_STRING,
-      STRING_DOUBLE_QUOTE,
+      STRING_QUOTED_DOUBLE,
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
       METADATA_BLOCK,
