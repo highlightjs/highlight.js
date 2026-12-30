@@ -16,7 +16,7 @@
         <span class="hljs-type">array&lt;<span class="hljs-type">array&lt;<span class="hljs-symbol">SomeClass@</span>&gt;</span>&gt;</span> m_subChildren; <span class="hljs-comment">// Nested templates</span>
 
         <span class="hljs-type">int</span> m_thing;
-        <span class="hljs-type">uint64</span> m_thing<span class="hljs-number">2</span>;
+        <span class="hljs-type">uint64</span> m_thing2;
 
         SomeClass()
         {
@@ -33,7 +33,7 @@
             <span class="hljs-type">float</span> fullPrecision = <span class="hljs-number">2.71828f</span>;
             
             <span class="hljs-comment">// Edge cases: invalid forms that shouldn&#x27;t match</span>
-            <span class="hljs-type">double</span> leadingDotInvalid = .<span class="hljs-number">5e-2</span>;   <span class="hljs-comment">// Should NOT be fully highlighted</span>
+            <span class="hljs-type">double</span> leadingDotInvalid = <span class="hljs-number">.5e-2</span>;   <span class="hljs-comment">// Should NOT be fully highlighted</span>
             <span class="hljs-type">double</span> negativeSign = -<span class="hljs-number">42</span>;          <span class="hljs-comment">// Negative sign handled separately</span>
         }
 
