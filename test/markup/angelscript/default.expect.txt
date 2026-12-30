@@ -29,8 +29,8 @@
             <span class="hljs-type">uint</span> z = <span class="hljs-number">0b10101010</span>;
         }
 
-        <span class="hljs-type">int</span> get_Thing() <span class="hljs-keyword">property</span> { <span class="hljs-keyword">return</span> m_thing; }
-        <span class="hljs-type">void</span> set_Thing(<span class="hljs-type">int</span> x) <span class="hljs-keyword">property</span> { m_thing = x; }
+        <span class="hljs-type">int</span> get_Thing() property { <span class="hljs-keyword">return</span> m_thing; }
+        <span class="hljs-type">void</span> set_Thing(<span class="hljs-type">int</span> x) property { m_thing = x; }
 <span class="hljs-string">
         [Hook x=1 y=2]</span>
         <span class="hljs-type">void</span> DoSomething()
