@@ -128,7 +128,7 @@ export default function(hljs) {
                 ]
               },
               {
-                className: 'number',
+                scope: 'number',
                 // octal, hexadecimal, decimal and a lone zero
                 match: regex.either(
                   /\b0[0-7_]+/,
