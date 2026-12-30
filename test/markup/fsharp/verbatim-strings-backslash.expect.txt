@@ -1,0 +1,4 @@
+<span class="hljs-keyword">let</span> dir <span class="hljs-operator">=</span> <span class="hljs-string">@&quot;C:\temp\&quot;</span>
+<span class="hljs-keyword">let</span> share <span class="hljs-operator">=</span> <span class="hljs-string">$@&quot;\\<span class="hljs-subst">{host}</span>\share\&quot;</span>
+<span class="hljs-keyword">let</span> path <span class="hljs-operator">=</span> <span class="hljs-string">$@&quot;C:\<span class="hljs-subst">{host}</span>\share\&quot;</span>
+<span class="hljs-keyword">let</span> x <span class="hljs-operator">=</span> <span class="hljs-number">1</span>
