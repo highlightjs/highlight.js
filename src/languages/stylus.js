@@ -28,6 +28,7 @@ export default function(hljs) {
     hljs.QUOTE_STRING_MODE,
     modes.CSS_NUMBER_MODE,
     hljs.C_BLOCK_COMMENT_MODE,
+    hljs.C_LINE_COMMENT_MODE,
     modes.IMPORTANT,
     modes.URL_FUNCTION,
     modes.FUNCTION_DISPATCH,
@@ -78,18 +79,35 @@ export default function(hljs) {
     begin: regex.concat(sigil, regex.either(...names))
   });
 
-  // A line-start class or ID whose line has a compact combinator and a `{`.
-  // Native `>` / `+` stay outside this mode (`if a>1`, `opts.width+1px`).
   const COMPACT_SELECTOR = {
-    begin: regex.concat(
-      /^[ \t]*[.#]/,
-      // No star before the lookahead: a starred ident here overlaps the scan
-      // and the ReDoS check flags it. The name is matched again in contains.
-      /(?=[A-Za-z_\\-][^>\n+~{]*[>+~][^{\n]*{)/
-    ),
+    variants: [
+      {
+        // Keep the existing braced path for class- and ID-led chains.
+        begin: regex.concat(
+          /^[ \t]*[.#]/,
+          /(?=[A-Za-z_\\-][^>\n+~{]*[>+~][^{\n]*{)/
+        )
+      },
+      {
+        // Without a brace, require a leading class next to the combinator
+        // and a body on the next, more deeply indented line.
+        begin: concat(
+          /^([ \t]*)\./,
+          lookahead(concat(
+            SELECTOR_IDENT_RE,
+            // \1 names the indent capture in the complete begin expression.
+            '[>+~][ \\t]*(?=[.#*:_A-Za-z\\\\]|\\[)[^{};\\n]*\\n\\1[ \\t]+\\S'
+          ))
+        )
+      }
+    ],
     returnBegin: true,
-    end: /(?={)/,
+    // Quoted attribute values and comments may themselves contain a brace.
+    // End on the header line even when such a brace wasn't a block opener.
+    end: /(?={)|$/,
     contains: [
+      hljs.C_LINE_COMMENT_MODE,
+      hljs.C_BLOCK_COMMENT_MODE,
       SELECTOR(/\./, 'selector-class'),
       SELECTOR(/#/, 'selector-id'),
       {
@@ -198,16 +216,36 @@ export default function(hljs) {
       modes.ATTRIBUTE_SELECTOR_MODE,
 
       {
-        className: "keyword",
-        begin: /@media/,
+        // The first query may start on the next line; only scope the keyword.
+        begin: [
+          /@media\b/,
+          /(?:[ \t]*\n)?/
+        ],
+        beginScope: { 1: 'keyword' },
         starts: {
-          end: /[{;}]/,
+          // An indented body need not have an opening brace.
+          end: /[{;}\n]/,
           keywords: {
             $pattern: /[a-z-]+/,
             keyword: AT_MODIFIERS,
-            attribute: css.MEDIA_FEATURES.join(" ")
+            attribute: css.MEDIA_FEATURES
           },
-          contains: [ modes.CSS_NUMBER_MODE ]
+          contains: [
+            // Stylus joins a query across these line breaks before parsing.
+            {
+              match: /[,(:\\][ \t]*\n|\n(?=[ \t]*[,)])/,
+              skip: true
+            },
+            {
+              // Comments may follow a continuation marker before the newline.
+              begin: /[,(:](?=[ \t]*\/[*/])/,
+              end: /\n|(?=[^ \t])/,
+              contains: [ hljs.C_BLOCK_COMMENT_MODE, hljs.C_LINE_COMMENT_MODE ]
+            },
+            hljs.C_BLOCK_COMMENT_MODE,
+            hljs.C_LINE_COMMENT_MODE,
+            modes.CSS_NUMBER_MODE
+          ]
         }
       },
 
@@ -244,10 +282,7 @@ export default function(hljs) {
         begin: /@(?:(?:-(?:o|moz|ms|webkit)-)?keyframes\b|layer(?=[\s;{]|\/\*|$))/,
         starts: {
           end: /[{;\n]/,
-          // the name alone is not a useful signal -- keep the prelude at
-          // relevance 0 so the at-rule scores once (the keyword), matching the
-          // other at-rules and not skewing auto-detection
-          relevance: 0,
+          // The name alone is not a useful signal; keep the prelude unscoped.
           contains: [
             hljs.C_LINE_COMMENT_MODE,
             hljs.C_BLOCK_COMMENT_MODE,
@@ -271,7 +306,7 @@ export default function(hljs) {
       },
 
       // In braced descriptor blocks a semicolon terminates a declaration.
-      // Outside them it remains illegal for Stylus auto-detection.
+      // Outside them it remains invalid Stylus syntax.
       {
         begin: either(
           concat(/@view-transition/, block),
@@ -312,6 +347,8 @@ export default function(hljs) {
 
       // dimension
       modes.CSS_NUMBER_MODE,
+      // After the number, so that `.5em` stays one and only `.5column` gets here.
+      SELECTOR(/\.\d+/, 'selector-class', LOOKAHEAD_TAG_END),
 
       // functions
       //  - only from beginning of line + whitespace
@@ -342,9 +379,10 @@ export default function(hljs) {
       },
 
       // Custom property declarations have a value, unlike bare references.
+      // In Stylus, a function-valued declaration can omit the colon.
       {
         scope: 'attr',
-        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:)/),
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:|[ \t]+[\w-]+\()/),
         starts: {
           end: /;|$|(?=})/,
           contains: [
@@ -364,7 +402,7 @@ export default function(hljs) {
         begin: '\\b(' + css.ATTRIBUTES.join('|') + ')\\b',
         starts: {
           // value container
-          end: /;|$/,
+          end: /;|$|(?=})/,
           contains: PROPERTY_VALUE_MODES,
           illegal: /\./
         }

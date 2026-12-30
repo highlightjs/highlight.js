@@ -1,0 +1,8 @@
+<span class="hljs-keyword">if</span> [ <span class="hljs-variable">$count</span> <span class="hljs-operator">-eq</span> 5 ]; <span class="hljs-keyword">then</span>
+  <span class="hljs-built_in">echo</span> equal
+<span class="hljs-keyword">fi</span>
+<span class="hljs-keyword">if</span> [ <span class="hljs-variable">$x</span> <span class="hljs-operator">-ne</span> 0 ]; <span class="hljs-keyword">then</span>
+  <span class="hljs-built_in">echo</span> notzero
+<span class="hljs-keyword">fi</span>
+apt-get update
+git commit <span class="hljs-attr">-m</span> msg <span class="hljs-attr">--allow-empty</span>

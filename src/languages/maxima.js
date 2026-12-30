@@ -385,7 +385,6 @@ export default function(hljs) {
       hljs.QUOTE_STRING_MODE,
       {
         className: 'number',
-        relevance: 0,
         variants: [
           {
             // float number w/ exponent
@@ -394,7 +393,6 @@ export default function(hljs) {
           {
             // bigfloat number
             begin: '\\b(\\d+|\\d+\\.|\\.\\d+|\\d+\\.\\d+)[Bb][-+]?\\d+\\b',
-            relevance: 10
           },
           {
             // float number w/out exponent

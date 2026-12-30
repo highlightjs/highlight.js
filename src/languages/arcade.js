@@ -306,7 +306,6 @@ export default function(hljs) {
       { begin: '\\b(0[oO][0-7]+)' },
       { begin: hljs.C_NUMBER_RE }
     ],
-    relevance: 0
   };
   const SUBST = {
     className: 'subst',
@@ -328,8 +327,7 @@ export default function(hljs) {
     hljs.APOS_STRING_MODE,
     hljs.QUOTE_STRING_MODE,
     TEMPLATE_STRING,
-    NUMBER,
-    hljs.REGEXP_MODE
+    NUMBER
   ];
   const PARAMS_CONTAINS = SUBST.contains.concat([
     hljs.C_BLOCK_COMMENT_MODE,
@@ -350,54 +348,12 @@ export default function(hljs) {
       NUMBER,
       { // object attr container
         begin: /[{,]\s*/,
-        relevance: 0,
         contains: [
           {
-            begin: IDENT_RE + '\\s*:',
-            returnBegin: true,
-            relevance: 0,
-            contains: [
-              {
-                className: 'attr',
-                begin: IDENT_RE,
-                relevance: 0
-              }
-            ]
+            scope: "attr",
+            begin: IDENT_RE + '(?=\\s*:)'
           }
         ]
-      },
-      { // "value" container
-        begin: '(' + hljs.RE_STARTERS_RE + '|\\b(return)\\b)\\s*',
-        keywords: 'return',
-        contains: [
-          hljs.C_LINE_COMMENT_MODE,
-          hljs.C_BLOCK_COMMENT_MODE,
-          hljs.REGEXP_MODE,
-          {
-            className: 'function',
-            begin: '(\\(.*?\\)|' + IDENT_RE + ')\\s*=>',
-            returnBegin: true,
-            end: '\\s*=>',
-            contains: [
-              {
-                className: 'params',
-                variants: [
-                  { begin: IDENT_RE },
-                  { begin: /\(\s*\)/ },
-                  {
-                    begin: /\(/,
-                    end: /\)/,
-                    excludeBegin: true,
-                    excludeEnd: true,
-                    keywords: KEYWORDS,
-                    contains: PARAMS_CONTAINS
-                  }
-                ]
-              }
-            ]
-          }
-        ],
-        relevance: 0
       },
       {
         beginKeywords: 'function',
@@ -418,8 +374,7 @@ export default function(hljs) {
           }
         ],
         illegal: /\[|%/
-      },
-      { begin: /\$[(.]/ }
+      }
     ],
     illegal: /#(?!!)/
   };

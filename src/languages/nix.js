@@ -1,5 +1,6 @@
 /*
 Language: Nix
+Requires: markdown.js
 Author: Domen Kožar <domen@dev.si>
 Description: Nix functional language
 Website: http://nixos.org/nix
@@ -173,7 +174,6 @@ export default function(hljs) {
       "warn",
       "zipAttrsWith",
     ].map(b => `builtins\\.${b}`)),
-    relevance: 10,
   };
 
   const IDENTIFIER_REGEX = '[A-Za-z_][A-Za-z0-9_\'-]*';
@@ -214,7 +214,6 @@ export default function(hljs) {
   const OPERATOR = {
     scope: 'operator',
     match: regex.concat(OPERATOR_WITHOUT_MINUS_REGEX, /(?!-)/),
-    relevance: 0,
   };
 
   // '-' is being handled by itself to ensure we are able to tell the difference
@@ -222,7 +221,6 @@ export default function(hljs) {
   const NUMBER = {
     scope: 'number',
     match: new RegExp(`${hljs.NUMBER_RE}(?!-)`),
-    relevance: 0,
   };
   const MINUS_OPERATOR = {
     variants: [
@@ -255,7 +253,6 @@ export default function(hljs) {
         },
       },
     ],
-    relevance: 0,
   };
 
   const ATTRS = {
@@ -268,7 +265,6 @@ export default function(hljs) {
       )
     ],
     scope: { 2: 'attr' },
-    relevance: 0.2,
   };
 
   const NORMAL_ESCAPED_DOLLAR = {
@@ -332,15 +328,14 @@ export default function(hljs) {
       /\*\//,
       {
         subLanguage: 'markdown',
-        relevance: 0
       }
     ),
+    ATTRS,
     BUILTINS,
     STRING,
     LOOKUP_PATH,
     PATH,
     FUNCTION_PARAMS,
-    ATTRS,
     MINUS_OPERATOR,
     OPERATOR,
   ];
@@ -351,7 +346,6 @@ export default function(hljs) {
     {
       scope: 'meta.prompt',
       match: /^nix-repl>(?=\s)/,
-      relevance: 10,
     },
     {
       scope: 'meta',

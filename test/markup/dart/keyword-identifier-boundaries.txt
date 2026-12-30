@@ -1,0 +1,10 @@
+final _default = 0;
+final _set = <int>{};
+var _in = _set.length;
+var price$new = _default;
+int? _int;
+
+void reset() {
+  if (_in > 0) return;
+  print(_default);
+}

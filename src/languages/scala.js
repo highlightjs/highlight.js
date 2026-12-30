@@ -24,13 +24,14 @@ export default function(hljs) {
       }
     ]
   };
+  const ESCAPED_DOLLAR = { match: /\$\$/ };
 
   const STRING = {
-    className: 'string',
+    scope: 'string',
     variants: [
       {
         begin: '"""',
-        end: '"""'
+        end: /"""(?!")/
       },
       {
         begin: '"',
@@ -39,35 +40,37 @@ export default function(hljs) {
         contains: [ hljs.BACKSLASH_ESCAPE ]
       },
       {
+        begin: '[a-z]+"""',
+        end: /"""(?!")/,
+        contains: [ ESCAPED_DOLLAR, SUBST ]
+      },
+      {
         begin: '[a-z]+"',
         end: '"',
         illegal: '\\n',
         contains: [
           hljs.BACKSLASH_ESCAPE,
+          ESCAPED_DOLLAR,
           SUBST
         ]
-      },
-      {
-        className: 'string',
-        begin: '[a-z]+"""',
-        end: '"""',
-        contains: [ SUBST ],
-        relevance: 10
       }
     ]
+  };
 
+  // unlike quoted code (`'{ ... }`, `'x`), a character has a closing quote
+  const CHARACTER = {
+    scope: 'string',
+    match: /'(?:\\u+[0-9a-fA-F]{4}|\\.|[^\\'\n])'/
   };
 
   const TYPE = {
     className: 'type',
     begin: '\\b[A-Z][A-Za-z0-9_]*',
-    relevance: 0
   };
 
   const NAME = {
     className: 'title',
     begin: /[^0-9\n\t "'(),.`{}\[\]:;][^\n\t "'(),.`{}\[\]:;]+|[^0-9\n\t "'(),.`{}\[\]:;=]/,
-    relevance: 0
   };
 
   const CLASS = {
@@ -80,14 +83,12 @@ export default function(hljs) {
       hljs.C_BLOCK_COMMENT_MODE,
       {
         beginKeywords: 'extends with',
-        relevance: 10
       },
       {
         begin: /\[/,
         end: /\]/,
         excludeBegin: true,
         excludeEnd: true,
-        relevance: 0,
         contains: [ 
           TYPE, 
           hljs.C_LINE_COMMENT_MODE, 
@@ -100,7 +101,6 @@ export default function(hljs) {
         end: /\)/,
         excludeBegin: true,
         excludeEnd: true,
-        relevance: 0,
         contains: [ 
           TYPE, 
           hljs.C_LINE_COMMENT_MODE, 
@@ -140,12 +140,9 @@ export default function(hljs) {
     }
   };
 
-  // TODO: use negative look-behind in future
-  //       /(?<!\.)\binline(?=\s)/
   const INLINE_MODES = [
-    { match: /\.inline\b/ },
     {
-      begin: /\binline(?=\s)/,
+      begin: /(?<!\.)\binline(?=\s)/,
       keywords: 'inline'
     }
   ];
@@ -187,6 +184,27 @@ export default function(hljs) {
     ]
   }
 
+  // integerLiteral and floatingPointLiteral in
+  // https://docs.scala-lang.org/scala3/reference/syntax.html
+  const DECIMAL_DIGITS = '[0-9](_*[0-9])*';
+  const HEX_DIGITS = '[0-9a-fA-F](_*[0-9a-fA-F])*';
+  const EXPONENT = `[eE][+-]?${DECIMAL_DIGITS}`;
+  const NUMBER = {
+    scope: 'number',
+    variants: [
+      // floatingPointLiteral
+      { begin: `-?(\\b${DECIMAL_DIGITS})?\\.${DECIMAL_DIGITS}(${EXPONENT})?[fFdD]?\\b` },
+      { begin: `-?\\b${DECIMAL_DIGITS}(${EXPONENT}[fFdD]?|[fFdD])\\b` },
+      // integerLiteral: hexNumeral, binaryNumeral, decimalNumeral
+      // (the compiler also accepts `_` right after the 0x or 0b prefix)
+      // keep these LAST: the decimal integer form is a prefix of the float
+      // forms above, so reordering would collapse `1.5` to `1`
+      { begin: `-?\\b0[xX]_*${HEX_DIGITS}[lL]?\\b` },
+      { begin: '-?\\b0[bB]_*[01](_*[01])*[lL]?\\b' },
+      { begin: `-?\\b${DECIMAL_DIGITS}[lL]?\\b` }
+    ]
+  };
+
   return {
     name: 'Scala',
     keywords: {
@@ -197,11 +215,12 @@ export default function(hljs) {
       USING_DIRECTIVE,
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
+      CHARACTER,
       STRING,
       TYPE,
       METHOD,
       CLASS,
-      hljs.C_NUMBER_MODE,
+      NUMBER,
       EXTENSION,
       END,
       ...INLINE_MODES,

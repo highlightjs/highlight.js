@@ -1,0 +1,4 @@
+;* escaped char literals must close, next instruction highlights
+ldi r16, '\n'
+ldi r17, '\t'
+clr r18

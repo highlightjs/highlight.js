@@ -1,0 +1,15 @@
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">first</span>[T](<span class="hljs-params">items: <span class="hljs-built_in">list</span>[T], default: T = <span class="hljs-literal">None</span></span>) -&gt; T: ...
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">pair</span>[K: <span class="hljs-built_in">str</span>, V: (<span class="hljs-built_in">int</span>, <span class="hljs-built_in">float</span>) = <span class="hljs-built_in">int</span>, *Ts, **P](<span class="hljs-params">key: K, value: V</span>) -&gt; <span class="hljs-literal">None</span>: ...
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Box</span>[T](<span class="hljs-title class_ inherited__">Base</span>):
+    <span class="hljs-keyword">pass</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Plain</span>[T]:
+    <span class="hljs-keyword">pass</span>
+
+<span class="hljs-keyword">type</span> Point[T] = <span class="hljs-built_in">tuple</span>[T, T]
+<span class="hljs-keyword">type</span> Alias = <span class="hljs-built_in">int</span> | <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-built_in">type</span>(obj) <span class="hljs-keyword">is</span> <span class="hljs-built_in">type</span> <span class="hljs-keyword">and</span> <span class="hljs-built_in">type</span> <span class="hljs-keyword">in</span> kinds:
+    <span class="hljs-keyword">pass</span>
+

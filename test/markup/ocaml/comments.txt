@@ -1,0 +1,8 @@
+(* "*)" *) let a = 1
+(* "(*" *) let b = 2
+(* "\"*)" *) let c = 3
+(* '"' *) let d = 4
+(* don't *) let e = 5
+(* {id|*) |} "|id} *) let f = 6
+(* a (* "b *)" *) c *) let g = 7
+let h = List.fold_left ( * ) 1

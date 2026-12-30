@@ -58,9 +58,9 @@ detection.
 
 ---
 
-#### Upgrading to Version 11
+#### Upgrading to Version 12
 
-As always, major releases do contain breaking changes which may require action from users.  Please read [VERSION_11_UPGRADE.md](https://github.com/highlightjs/highlight.js/blob/main/VERSION_11_UPGRADE.md) for a detailed summary of breaking changes and any actions you may need to take.
+As always, major releases do contain breaking changes which may require action from users.  Please read [VERSION_12_UPGRADE.md](https://github.com/highlightjs/highlight.js/blob/main/VERSION_12_UPGRADE.md) for a detailed summary of breaking changes and any actions you may need to take.
 
 
 #### Support for older versions <!-- omit in toc -->
@@ -76,7 +76,7 @@ The bare minimum for using highlight.js on a web page is linking to the
 library along with one of the themes and calling [`highlightAll`][1]:
 
 ```html
-<link rel="stylesheet" href="/path/to/styles/default.min.css">
+<link rel="stylesheet" href="/path/to/themes/default.min.css">
 <script src="/path/to/highlight.min.js"></script>
 <script>hljs.highlightAll();</script>
 ```
@@ -108,12 +108,12 @@ To skip highlighting of a code block completely, use the `nohighlight` class:
 
 ### Node.js on the Server
 
-The bare minimum to auto-detect the language and highlight some code.
+The bare minimum to highlight some code with a known language.
 
 ```js
 // load the library and ALL languages
 hljs = require('highlight.js');
-html = hljs.highlightAuto('<h1>Hello World!</h1>').value
+html = hljs.highlight('<h1>Hello World!</h1>', {language: 'xml'}).value
 ```
 
 To load only a "common" subset of popular languages:
@@ -122,13 +122,7 @@ To load only a "common" subset of popular languages:
 hljs = require('highlight.js/lib/common');
 ```
 
-To highlight code with a specific language, use `highlight`:
-
-```js
-html = hljs.highlight('<h1>Hello World!</h1>', {language: 'xml'}).value
-```
-
-See [Importing the Library](#importing-the-library) for more examples of `require` vs `import` usage, etc.  For more information about the result object returned by `highlight` or `highlightAuto` refer to the [api docs](https://highlightjs.readthedocs.io/en/latest/api.html).
+See [Importing the Library](#importing-the-library) for more examples of `require` vs `import` usage, etc.  For more information about the result object returned by `highlight` refer to the [api docs](https://highlightjs.readthedocs.io/en/latest/api.html).
 
 
 
@@ -215,7 +209,7 @@ In worker.js:
 ```js
 onmessage = (event) => {
   importScripts('<path>/highlight.min.js');
-  const result = self.hljs.highlightAuto(event.data);
+  const result = self.hljs.highlight(event.data, { language: 'xml' });
   postMessage(result.value);
 };
 ```
@@ -232,7 +226,7 @@ Requiring the top-level library will load all languages:
 ```js
 // require the highlight.js library, including all languages
 const hljs = require('./highlight.js');
-const highlightedCode = hljs.highlightAuto('<span>Hello World!</span>').value
+const highlightedCode = hljs.highlight('<span>Hello World!</span>', {language: 'xml'}).value
 ```
 
 For a smaller footprint, load our common subset of languages (the same set used for our default web build).
@@ -271,7 +265,7 @@ If your build tool processes CSS imports, you can also import the theme directly
 
 ```js
 import hljs from 'highlight.js';
-import 'highlight.js/styles/github.css';
+import 'highlight.js/themes/github.css';
 ```
 
 ### Browser ES6 Modules
@@ -473,9 +467,8 @@ Alternatively, you can build the NPM package from source.
 The [current source code][10] is always available on GitHub.
 
 ```bash
-node tools/build.js -t node
-node tools/build.js -t browser :common
-node tools/build.js -t cdn :common
+npm run build                      # ESM package tree (build/esm) — the npm artifact
+npm run build-cdn                  # isolated CDN tree (build/cdn-assets) + DIGESTS.md
 ```
 
 See our [building documentation][6] for more information.
@@ -485,8 +478,8 @@ See our [building documentation][6] for more information.
 
 Highlight.js works on all modern browsers and currently supported Node.js versions.  You'll need the following software to contribute to the core library:
 
-- Node.js >= 12.x
-- npm >= 6.x
+- Node.js >= 22.x
+- npm >= 10.x
 
 ## License
 
@@ -503,12 +496,12 @@ Further in-depth documentation for the API and other topics is at
 
 A list of the Core Team and contributors can be found in the [CONTRIBUTORS.md][8] file.
 
-[1]: http://highlightjs.readthedocs.io/en/latest/api.html#highlightall
-[2]: http://highlightjs.readthedocs.io/en/latest/css-classes-reference.html
-[3]: http://highlightjs.readthedocs.io/en/latest/api.html#highlightelement
-[4]: http://highlightjs.readthedocs.io/en/latest/api.html#configure
+[1]: https://highlightjs.readthedocs.io/en/latest/api.html#highlightall
+[2]: https://highlightjs.readthedocs.io/en/latest/scope-reference.html
+[3]: https://highlightjs.readthedocs.io/en/latest/api.html#highlightelement
+[4]: https://highlightjs.readthedocs.io/en/latest/api.html#configure
 [5]: https://highlightjs.org/download/
-[6]: http://highlightjs.readthedocs.io/en/latest/building-testing.html
+[6]: https://highlightjs.readthedocs.io/en/latest/building-testing.html
 [7]: https://github.com/highlightjs/highlight.js/blob/main/LICENSE
 [8]: https://github.com/highlightjs/highlight.js/blob/main/CONTRIBUTORS.md
 [9]: https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md

@@ -68,7 +68,7 @@ aliases
 A list of additional names (besides the canonical one given by the filename) that can be used to identify a language in HTML classes and in a call to :ref:`getLanguage <getLanguage>`.
 
 
-classNameAliases
+scopeAliases
 ^^^^^^^^^^^^^^^^
 
 - **type**: object
@@ -78,7 +78,7 @@ A mapping table of any custom scope names your grammar uses and their supported 
 ::
 
   {
-    classNameAliases: {
+    scopeAliases: {
       slot: "variable",
       "message-name": "string"
     },
@@ -93,16 +93,7 @@ A mapping table of any custom scope names your grammar uses and their supported 
 The final HTML output will render slots with a CSS class of ``hljs-variable``.  This feature exists to make it easier for grammar maintainers to think in their own language when maintaining a grammar.
 
 For a list of all supported scope names please see the :doc:`Scopes Reference
-</css-classes-reference>`.
-
-
-disableAutodetect
-^^^^^^^^^^^^^^^^^
-
-- **type**: boolean
-
-Disables autodetection for this language.
-(defaults to false, meaning auto-detect is enabled)
+</scope-reference>`.
 
 
 __emitTokens
@@ -111,8 +102,6 @@ __emitTokens
 .. warning::
 
   **This is currently still private/beta API**, though it's expected to be fairly stable.
-
-  It should land in version 12.0.
 
 Allows grammars to bundle custom parsers - bypassing the default parser and grammar mode definitions.  This should be a function that accepts the raw source code as the first argument and an "Emitter" object as the second.
 
@@ -231,7 +220,7 @@ for one thing like string in single or double quotes.
   }
 
 
-See :doc:`scopes reference</css-classes-reference>` for details on scopes and CSS classes.
+See :doc:`scopes reference</scope-reference>` for details on scopes and CSS classes.
 
 begin
 ^^^^^
@@ -500,20 +489,20 @@ keywords
 
 *Keyword definition comes in three forms.*
 
-A string of space-separated keywords with an optional relevance following a pipe (``|``):
+A string of space-separated keywords:
 
 ::
 
-  'for while if|0 else weird_voodoo|10 ...'
+  'for while if else weird_voodoo ...'
 
-An array of keywords (with optional relevance  following a ``|``):
+An array of keywords:
 
   ::
 
     [
       "for",
       "while",
-      "if|0"
+      "if"
     ]
 
 .. note::
@@ -529,11 +518,10 @@ used to locate them:
 ::
 
   {
-    keyword: [ 'for', 'while', 'if|0' ],
+    keyword: [ 'for', 'while', 'if' ],
     literal: [ 'true', 'false' ],
     $pattern: /\w+/
   }
-
 
 
 For a more detailed explanation see :doc:`Language definition guide </language-guide>`.
@@ -544,11 +532,13 @@ illegal
 
 - **type**: regexp or array
 
-A regular expression or array that defines symbols illegal for the mode. When
-the parser finds an illegal match it may immediately stop parsing the whole
-language altogether (see ``ignoreIllegals``). Smart use of illegal can greatly
-improve auto-detection by quickly ruling out a language (when an illegal match
-is found).
+A regular expression or array that defines symbols illegal for the mode.
+v12 has no ``ignoreIllegals`` setting, and an illegal match does not abort
+highlighting: the matched text is treated as ordinary text in the current
+mode. But ``illegal`` is not inert — it is compiled into the mode's matcher
+alongside the ``end`` and ``contains`` rules, so it can still determine the
+shape of a grammar, for example by serving as an additional end rule that
+bounds the mode's content.
 
 ::
 
@@ -632,10 +622,9 @@ each having all the attributes from the main definition augmented or overridden 
   {
     scope: 'string',
     contains: ['self', hljs.BACKSLASH_ESCAPE],
-    relevance: 0,
     variants: [
       {begin: /"/, end: /"/},
-      {begin: /'/, end: /'/, relevance: 1}
+      {begin: /'/, end: /'/}
     ]
   }
 
@@ -663,7 +652,8 @@ Further info: https://github.com/highlightjs/highlight.js/issues/826
 subLanguage
 ^^^^^^^^^^^
 
-- **type**: string or array
+- **type**: string (``string[]`` is also accepted; the first entry is used —
+  v12 has no language detection to try multiple candidates)
 
 Highlights the entire contents of the mode with another language.
 
@@ -672,11 +662,7 @@ When using this attribute there's no point to define internal parsing rules like
 since the sublanguage already wraps the text in its own ``<span
 class="language-name">`` tag.
 
-The value of the attribute controls which language or languages will be used for highlighting:
-
-* language name: explicit highlighting with the specified language
-* empty array: auto detection with all the languages available
-* array of language names: auto detection constrained to the specified set
+The value of the attribute controls which language will be used for highlighting.
 
 
 skip

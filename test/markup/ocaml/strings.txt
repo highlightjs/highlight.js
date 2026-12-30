@@ -1,0 +1,8 @@
+let a = {|raw "x" \d|} ^ "b"
+let b = {id|a |} (* b
+it's |id} ^ "c"
+let c = {%sql|it's|} and d = {%%a.b id|"|id}
+let e = { r with x = 1 }
+let f = [| 1; 2 |]
+let d1 = {a1|digit id|a1}
+let d2 = {foo'|text|foo'}

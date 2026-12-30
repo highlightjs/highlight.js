@@ -14,7 +14,7 @@ export default function(hljs) {
   const VENDOR_PREFIX = { begin: /-(webkit|moz|ms|o)-(?=[a-z])/ };
   const AT_MODIFIERS = "and or not only";
   const AT_PROPERTY_RE = /@-?\w[\w]*(-\w+)*/; // @-webkit-keyframes
-  const IDENT_RE = css.SELECTOR_IDENT_RE('[a-zA-Z-]', '[a-zA-Z0-9_-]');
+  const IDENT_RE = css.SELECTOR_IDENT_RE('[a-zA-Z0-9-]', '[a-zA-Z0-9_-]');
   const STRINGS = [
     hljs.APOS_STRING_MODE,
     hljs.QUOTE_STRING_MODE
@@ -25,7 +25,7 @@ export default function(hljs) {
     case_insensitive: true,
     illegal: /[=|'\$]/,
     keywords: { keyframePosition: "from to" },
-    classNameAliases: {
+    scopeAliases: {
       // for visual continuity with `tag {}` and because we
       // don't have a great class for this?
       keyframePosition: "selector-tag" },
@@ -39,12 +39,10 @@ export default function(hljs) {
       {
         className: 'selector-id',
         begin: '#' + css.SELECTOR_IDENT_RE('[A-Za-z0-9_-]', '[A-Za-z0-9_-]'),
-        relevance: 0
       },
       {
         className: 'selector-class',
         begin: '\\.' + IDENT_RE,
-        relevance: 0
       },
       modes.ATTRIBUTE_SELECTOR_MODE,
       {
