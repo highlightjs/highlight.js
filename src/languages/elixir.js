@@ -78,6 +78,15 @@ export default function(hljs) {
   };
   const SIGIL_DELIMITERS = '[/|([{<"\']';
   const SIGIL_DELIMITER_MODES = [
+    // heredocs come first, or `"` and `'` would match their opening quotes
+    {
+      begin: /"""/,
+      end: /"""/
+    },
+    {
+      begin: /'''/,
+      end: /'''/
+    },
     {
       begin: /"/,
       end: /"/
