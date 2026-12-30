@@ -80,28 +80,38 @@ export default function(hljs) {
   return {
     name: 'AppleScript',
     aliases: [ 'osascript' ],
+    case_insensitive: true,
     keywords: {
-      keyword:
-        'about above after against and around as at back before beginning '
-        + 'behind below beneath beside between but by considering '
-        + 'contain contains continue copy div does eighth else end equal '
-        + 'equals error every exit fifth first for fourth from front '
-        + 'get given global if ignoring in into is it its last local me '
-        + 'middle mod my ninth not of on onto or over prop property put ref '
-        + 'reference repeat returning script second set seventh since '
-        + 'sixth some tell tenth that the|0 then third through thru '
-        + 'timeout times to transaction try until where while whose with '
-        + 'without',
-      literal:
-        'AppleScript false linefeed return pi quote result space tab true',
-      built_in:
-        'alias application boolean class constant date file integer list '
-        + 'number real record string text '
-        + 'activate beep count delay launch log offset read round '
-        + 'run say summarize write '
-        + 'character characters contents day frontmost id item length '
-        + 'month name|0 paragraph paragraphs rest reverse running time version '
-        + 'weekday word words year'
+      keyword: [
+        'about', 'above', 'after', 'against', 'and', 'around', 'as', 'at',
+        'back', 'before', 'beginning', 'behind', 'below', 'beneath',
+        'beside', 'between', 'but', 'by', 'considering', 'contain',
+        'contains', 'continue', 'copy', 'div', 'does', 'eighth', 'else',
+        'end', 'equal', 'equals', 'error', 'every', 'exit', 'fifth',
+        'first', 'for', 'fourth', 'from', 'front', 'get', 'given',
+        'global', 'if', 'ignoring', 'in', 'into', 'is', 'it', 'its',
+        'last', 'local', 'me', 'middle', 'mod', 'my', 'ninth', 'not',
+        'of', 'on', 'onto', 'or', 'over', 'prop', 'property', 'put',
+        'ref', 'reference', 'repeat', 'return', 'returning', 'script',
+        'second', 'set', 'seventh', 'since', 'sixth', 'some', 'tell',
+        'tenth', 'that', 'the', 'then', 'third', 'through', 'thru',
+        'timeout', 'times', 'to', 'transaction', 'try', 'until', 'use',
+        'where', 'while', 'whose', 'with', 'without'
+      ],
+      literal: [
+        'AppleScript', 'false', 'linefeed', 'pi', 'quote', 'result',
+        'space', 'tab', 'true'
+      ],
+      built_in: [
+        'activate', 'alias', 'application', 'beep', 'boolean', 'character',
+        'characters', 'class', 'constant', 'contents', 'count', 'date',
+        'day', 'delay', 'file', 'frontmost', 'id', 'integer', 'item',
+        'launch', 'length', 'list', 'log', 'month', 'name', 'number',
+        'offset', 'paragraph', 'paragraphs', 'read', 'real', 'record',
+        'rest', 'reverse', 'round', 'run', 'running', 'say', 'string',
+        'summarize', 'text', 'time', 'version', 'weekday', 'word',
+        'words', 'write', 'year'
+      ]
     },
     contains: [
       STRING,
@@ -113,10 +123,6 @@ export default function(hljs) {
           regex.either(...BUILT_IN_PATTERNS),
           /\b/
         )
-      },
-      {
-        scope: "built_in",
-        match: /^\s*return\b/
       },
       {
         scope: "literal",

@@ -8,7 +8,7 @@
 
 <span class="hljs-comment">(* comment <span class="hljs-comment">(*nested comment*)</span> *)</span>
 <span class="hljs-keyword">on</span> do_something(s, y)
-<span class="hljs-built_in">    return</span> {s + <span class="hljs-literal">pi</span>, y <span class="hljs-keyword">mod</span> <span class="hljs-number">4</span>}
+    <span class="hljs-keyword">return</span> {s + <span class="hljs-literal">pi</span>, y <span class="hljs-keyword">mod</span> <span class="hljs-number">4</span>}
 <span class="hljs-keyword">end</span> do_something
 
 <span class="hljs-built_in">do shell script</span> <span class="hljs-string">&quot;/bin/echo &#x27;hello&#x27;&quot;</span>
