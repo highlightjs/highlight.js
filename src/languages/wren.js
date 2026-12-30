@@ -228,7 +228,7 @@ export default function(hljs) {
       "\\b)",
       /[a-zA-Z_]\w*(?:[?!]|\b)/
     ),
-    className: "variable"
+    scope: "variable"
   };
 
   // TODO: reconsider this in the future
