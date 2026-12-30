@@ -10,26 +10,27 @@ export default function(hljs) {
   const regex = hljs.regex;
   
   // Built-in primitive types split per-line for readability (>7 alternatives warrants regex.either)
+  // Sorted alphabetically (no semantic groupings needed → alphabetical order applies)
   const BUILT_IN_TYPES = [
-    "void",
-    "bool", 
-    "int8",
-    "int16",
-    "int32", 
-    "int64",
+    "array",
+    "auto", 
+    "bool",
+    "dictionary",
+    "double",
+    "float",
     "int",
-    "uint8",
+    "int16",
+    "int32",
+    "int64",
+    "int8",
+    "ref",
+    "string",
+    "uint",
     "uint16",
     "uint32",
     "uint64",
-    "uint",
-    "string",
-    "ref",
-    "array",
-    "double",
-    "float",
-    "auto",
-    "dictionary"
+    "uint8",
+    "void"
   ];
 
   const BUILT_IN_TYPE = {
