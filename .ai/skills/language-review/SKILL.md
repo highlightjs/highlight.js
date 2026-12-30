@@ -314,6 +314,22 @@ keywords: {
 
 Note: Sort alphabetically for easier diffing/maintenance. Include both lowercase AND uppercase form when case-insensitive matching matters (e.g., JS keywords vs HTML tag names).
 
+**Avoid double nesting when `keyword` is the only key.** `compileKeywords`
+accepts a bare array and defaults it to the `keyword` scope
+(`src/lib/compile_keywords.js`), so a single-key object adds nothing:
+
+```javascript
+// ❌ Avoid: redundant nesting — the array alone compiles to scope "keyword"
+keywords: { keyword: [ 'and', 'or', 'not' ] }
+
+// ✅ Prefer: bare array (or bare KEYWORDS constant)
+keywords: [ 'and', 'or', 'not' ]
+```
+
+Keep the object form only when there are two or more keys (`$pattern`,
+`literal`, `built_in`, `type`, …). Apply on touch: any grammar whose
+`keywords:` object has `keyword` as its sole key gets collapsed.
+
 ### Mode Structure
 ```javascript
 const IDENT_RE = /[\p{L}_][\p{L}\p{Nd}_]*/u;
