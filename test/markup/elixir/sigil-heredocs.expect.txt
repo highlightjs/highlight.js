@@ -2,6 +2,7 @@
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">render</span></span>(assigns) <span class="hljs-keyword">do</span>
     <span class="hljs-string">~H&quot;&quot;&quot;
     &lt;button class=&quot;btn&quot; title={@title}&gt;it&#x27;s {@label}&lt;/button&gt;
+    &lt;!-- Literal &quot;&quot;&quot; stays inside the template --&gt;
     &quot;&quot;&quot;</span>
   <span class="hljs-keyword">end</span>
 
@@ -10,7 +11,7 @@
   &quot;&quot;&quot;</span>
 
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">words</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-string">~w&#x27;&#x27;&#x27;
-  don&#x27;t stop
+  don&#x27;t stop &#x27;&#x27;&#x27; mid-line
   &#x27;&#x27;&#x27;</span>a
 
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">pattern</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-regex">~r&quot;&quot;&quot;

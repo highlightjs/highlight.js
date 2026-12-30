@@ -2,6 +2,7 @@ defmodule Demo.Button do
   def render(assigns) do
     ~H"""
     <button class="btn" title={@title}>it's {@label}</button>
+    <!-- Literal """ stays inside the template -->
     """
   end
 
@@ -10,7 +11,7 @@ defmodule Demo.Button do
   """
 
   def words, do: ~w'''
-  don't stop
+  don't stop ''' mid-line
   '''a
 
   def pattern, do: ~r"""

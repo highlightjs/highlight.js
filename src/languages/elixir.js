@@ -81,11 +81,13 @@ export default function(hljs) {
     // heredocs come first, or `"` and `'` would match their opening quotes
     {
       begin: /"""/,
-      end: /"""/
+      end: /(?<=^[ \t]*)"""/,
+      escapeEnd: /"""/
     },
     {
       begin: /'''/,
-      end: /'''/
+      end: /(?<=^[ \t]*)'''/,
+      escapeEnd: /'''/
     },
     {
       begin: /"/,
@@ -120,10 +122,10 @@ export default function(hljs) {
       end: />/
     }
   ];
-  const escapeSigilEnd = (end) => {
+  const escapeSigilEnd = ({ end, escapeEnd = end }) => {
     return {
       scope: "char.escape",
-      begin: regex.concat(/\\/, end),
+      begin: regex.concat(/\\/, escapeEnd),
     };
   };
   const LOWERCASE_SIGIL = {
@@ -131,7 +133,7 @@ export default function(hljs) {
     begin: '~[a-z]' + '(?=' + SIGIL_DELIMITERS + ')',
     contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
       { contains: [
-        escapeSigilEnd(x.end),
+        escapeSigilEnd(x),
         BACKSLASH_ESCAPE,
         SUBST
       ] }
@@ -142,7 +144,7 @@ export default function(hljs) {
     className: 'string',
     begin: '~[A-Z]' + '(?=' + SIGIL_DELIMITERS + ')',
     contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
-      { contains: [ escapeSigilEnd(x.end) ] }
+      { contains: [ escapeSigilEnd(x) ] }
     ))
   };
 
@@ -155,7 +157,7 @@ export default function(hljs) {
           {
             end: regex.concat(x.end, /[uismxfU]{0,7}/),
             contains: [
-              escapeSigilEnd(x.end),
+              escapeSigilEnd(x),
               BACKSLASH_ESCAPE,
               SUBST
             ]
@@ -167,7 +169,7 @@ export default function(hljs) {
         contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
           {
             end: regex.concat(x.end, /[uismxfU]{0,7}/),
-            contains: [ escapeSigilEnd(x.end) ]
+            contains: [ escapeSigilEnd(x) ]
           })
         )
       }
