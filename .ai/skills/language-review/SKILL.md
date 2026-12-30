@@ -96,6 +96,8 @@ Examples:
 - ✅ Right: `CHARACTER_LITERAL` (clear exactly what construct this mode handles)
 - ❌ Wrong: Any suffix abbreviation (`_REF`, `_DECL`, `_FUNC`) when full word fits naturally  
 - ✅ Right: Spell out completely (`_REFERENCE`, `_DECLARATION`, `_FUNCTION`) unless universally established convention like `_RE` for regex
+- ❌ Wrong: `CALL_ARGS` (plural abbreviation for the argument list)  
+- ✅ Right: `CALL_ARGUMENTS` (spell out `ARGUMENTS` in full, even for a short name)
 
 **Additional guidance on standardization:** Prefer language-spec terminology over informal shorthand. When a grammar highlights a specific Ada construct like "character literals", use that phrase in full (`CHARACTER_LITERAL`) rather than inventing your own abbreviation (`CHAR`). The language reference already names these concepts precisely—match their vocabulary instead of creating custom jargon. This makes grammars easier to audit against documentation and helps reviewers understand intent without cross-referencing syntax guides constantly.
 
