@@ -16,8 +16,8 @@ export default function(hljs) {
   const IDENT_FUNC_RETURN_TYPE_RE = /([*]|[a-zA-Z_$][a-zA-Z0-9_$]*)/;
 
   const AS3_REST_ARG = {
-    scope: "params",
-    match: regex.concat(/[.]{3}\s*/, IDENT_RE)
+    match: [/\.\.\./, /[a-zA-Z_$][a-zA-Z0-9_$]*/],
+    beginScope: { 1: "punctuation" }
   };
 
   const KEYWORDS = [
@@ -124,8 +124,7 @@ export default function(hljs) {
       hljs.modes.QUOTE_STRING,
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
-      // Rest arg: ... is punctuation, args stays unscoped inside param context
-      { match: [/.../, /[a-zA-Z_$][a-zA-Z0-9_$]*/], beginScope: { 1: "punctuation" } }
+      AS3_REST_ARG  // Rest arg pattern (...args) with punctuation scope for ...
     ]
   };
 
