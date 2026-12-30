@@ -35,7 +35,6 @@ export default function(hljs) {
   const BASED_INTEGER_RE = /[\w]+/;
   
   // Build based-literal pattern manually without string fragments mixing into concat()
-  const BASED_BASE_PART = "([a-zA-Z0-9_]+)";
   const BASED_FRACTION_PART = "(?:\\.([\\w]+))?";
   const BASED_EXPONENT_PART = `(?:${EXPONENT_RE.source})?`;
   
