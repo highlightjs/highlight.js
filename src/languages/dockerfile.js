@@ -9,14 +9,14 @@ Category: config
 /** @type LanguageFn */
 export default function(hljs) {
   const KEYWORDS = [
-    'from',
-    'maintainer',
-    'expose',
-    'env',
-    'arg',
-    'user',
-    'onbuild',
-    'stopsignal'
+    "from",
+    "maintainer",
+    "expose",
+    "env",
+    "arg",
+    "user",
+    "onbuild",
+    "stopsignal",
   ];
 
   // Instructions whose argument is a shell command, highlighted as bash

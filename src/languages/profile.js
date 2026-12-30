@@ -19,7 +19,7 @@ export default function(hljs) {
     end: /$/,
     keywords: 'ncalls tottime cumtime filename percall lineno function',
     contains: [
-      { match: /[:()]/, scope: 'punctuation' }
+      { match: /[:()]/, scope: "punctuation" }
     ]
   };
 

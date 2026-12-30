@@ -19,14 +19,14 @@ export default function(hljs) {
 
   // The alternation operator `|`.
   const OPERATOR = {
-    scope: 'operator',
+    scope: "operator",
     match: /\|/
   };
 
   // The right-hand side of a `::=` definition, running to end of line.
   const RULE_DEFINITION = {
     begin: /::=/,
-    beginScope: 'operator',
+    beginScope: "operator",
     end: /$/,
     contains: [
       TAG,
