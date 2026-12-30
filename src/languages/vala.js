@@ -97,7 +97,7 @@ export default function(hljs) {
         "stdout",
         "stdin",
         "stderr",
-        "var",
+        "var"
       ],
       built_in: [
         "DBus",
@@ -106,12 +106,12 @@ export default function(hljs) {
         "Gee",
         "Object",
         "Gtk",
-        "Posix",
+        "Posix"
       ],
       literal: [
         "false",
         "true",
-        "null",
+        "null"
       ]
     },
     contains: [

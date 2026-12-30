@@ -12,12 +12,12 @@ export default function(hljs) {
   // An attribute name: a quoted string immediately before a colon.
   const ATTRIBUTE = {
     scope: "attr",
-    begin: /(("(\\.|[^\\"\n])*")|('(\\.|[^\\'\n])*'))(?=\s*:)/,
+    begin: /(("(\\.|[^\\"\n])*")|('(\\.|[^\\'\n])*'))(?=\s*:)/
   };
 
   const PUNCTUATION = {
     match: /[{}[\],:]/,
-    scope: "punctuation",
+    scope: "punctuation"
   };
 
   const LITERALS = [
@@ -30,14 +30,14 @@ export default function(hljs) {
   // wrapping `literal` scope around the inner keyword.
   const LITERAL = {
     scope: "literal",
-    beginKeywords: LITERALS.join(" "),
+    beginKeywords: LITERALS.join(" ")
   };
 
   return {
     name: "JSON",
     aliases: ["jsonc", "json5"],
     keywords: {
-      literal: LITERALS,
+      literal: LITERALS
     },
     contains: [
       ATTRIBUTE,
