@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE note [
+  <!-- the attribute list [optional] isn't checked -->
+  <!ELEMENT note (to, body)>
+  <!-- <!ELEMENT cc (#PCDATA)> -->
+  <!ENTITY copy "a > b ]">
+]>
+<!-- the note's body -->
+<note><to>Ana</to></note>
