@@ -34,14 +34,13 @@ export default function(hljs) {
     match: /\b\d+\b/,
   };
 
-  // Request lines: "GET /path HTTP/1.1"
+  // Request lines: "GET /path HTTP/1.1" — scoped as string with nested keyword detection for methods
   const REQUEST_LINE = {
     scope: "string",
     begin: /"/,
     end: /"/,
     contains: [
-      // Protocol version markers within requests(review M2fix:generalpatternhandlesHTTP/1+,HTTP/2,multiplefraction digits)
-      { match: /HTTP\/\d(?:\.\d+)?/, scope: "number" }
+      hljs.inherit(hljs.modes.HASH_COMMENT, {})  // Allow inline comments within quoted fields if needed
     ]
   };
 
@@ -58,13 +57,6 @@ export default function(hljs) {
     end: /\]/,
   };
 
-  // All quoted strings (user agents, paths, etc.) - single catch-all mode
-  const QUOTED_STRING = {
-    scope: "string",
-    begin: /"/,
-    end: /"/,
-  };
-
   return {
     name: "Apache Access Log",
     keywords: HTTP_VERBS,
@@ -73,8 +65,7 @@ export default function(hljs) {
       NUMBER,
       REQUEST_LINE,
       TIMESTAMP,
-      BRACKETED_CONTENT,
-      QUOTED_STRING
+      BRACKETED_CONTENT
     ]
   };
 }

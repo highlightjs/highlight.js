@@ -222,18 +222,6 @@ export default function(hljs) {
     match: regex.either(HEX_NUMBER, BINARY_NUMBER, OCTAL_NUMBER, PREFIXED_DECIMAL, DECIMAL_LITERAL, DECIMAL_INTEGER)
   };
 
-  // Inheritance list after colon(s): ": BaseClass, Interface1, Interface2..." — scoped as title.class per Sol M3 finding
-  const CLASS_INHERITANCE = {
-    begin: /[:,]\s*/,
-    end: /[{;]/,
-    contains: [
-      {
-        scope: "title.class",
-        match: /[a-zA-Z0-9_]+/
-      }
-    ]
-  };
-
   return {
     name: "AngelScript",
     aliases: ["asc"],
@@ -247,7 +235,6 @@ export default function(hljs) {
       hljs.modes.C_BLOCK_COMMENT,    // Legacy *_MODE suffixes deprecated for new code
       METADATA_BLOCK,
       INTERFACE_NAMESPACE_DECLARATION,
-      CLASS_INHERITANCE,            // Restored per Sol M3 finding—handles ": Parent, IFace" after class names
       CLASS_DECLARATION,
       BUILT_IN_TYPE,
       OBJECT_HANDLE,
