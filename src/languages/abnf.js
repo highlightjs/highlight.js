@@ -80,7 +80,6 @@ export default function(hljs) {
 
   return {
     name: 'Augmented Backus-Naur Form',
-    illegal: /[!@#$^&',?+~`|:]/,
     keywords: KEYWORDS,
     contains: [
       ASSIGNMENT,
@@ -93,8 +92,8 @@ export default function(hljs) {
       REPETITION,
       ALTERNATION,
       GROUPING,
-      hljs.QUOTE_STRING_MODE,
-      hljs.NUMBER_MODE
+      hljs.modes.QUOTE_STRING,  // New v12.x API example
+      hljs.NUMBER_MODE           // Old API still supported during transition
     ]
   };
 }
