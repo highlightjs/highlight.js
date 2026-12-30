@@ -138,6 +138,9 @@ export default function(hljs) {
   const FUNCTION_DECLARATION = {
     beginKeywords: "function",
     end: /[{;]/,
+    // Need excludeEnd because hljs can't cleanly stop at brace/semicolon while preserving 
+    // return type annotations that may contain semicolons within object literals. Without 
+    // exclusion, parsing breaks on complex defaults like `{param:int={x:1}}`.
     excludeEnd: true,
     contains: [
       hljs.inherit(hljs.modes.TITLE, { scope: "title.function" }),

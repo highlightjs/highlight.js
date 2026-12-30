@@ -106,6 +106,7 @@ Each step builds on previous ones—you can't skip straight to #5 if modes are s
 ### Over-Engineering
 - Building full parser engines—we much prefer simple pattern matching if it gets the job done
 - Using `returnEnd`/`starts` excessively—these add complexity and should be considered last resort
+- **Using `excludeEnd: true` without explanation**: If you must use `excludeEnd`, ALWAYS add an inline comment explaining WHY the simpler end pattern doesn't work. Document what breaks (semicolons? newlines? nested objects?) so future maintainers understand this isn't just arbitrary verbosity. The regex engine can't always stop cleanly at natural boundaries—when exclusion is genuinely needed, document why rather than leaving cryptic flags unexplained.
 - Using `on:begin` callbacks when look-behind suffices (prefer pure regex per AGENTS.md guidance)
 - String concatenation inside grammars (`"\\d+" + "|[a-z]+"`)—use template literals `${'['}...${']'}` instead
 
