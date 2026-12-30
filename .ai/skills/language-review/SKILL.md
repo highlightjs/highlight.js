@@ -224,6 +224,19 @@ const COMMENT = hljs.COMMENT(
   /[^\[\]\.,\+\-<> \n]/,
   /(?=[\[\]\.,\+\-<> \n]|$)/
 );
+- **Multi-match `match` arrays pair with numeric-keyed `beginScope`**: When a
+  mode uses an array `match: [ ... ]` to capture several pieces with different
+  scopes, write the scoping as a numeric-keyed `beginScope` object keyed by
+  piece number (1-based) — e.g. `beginScope: { 1: "attr" }`. Never use a
+  positional `scope` array: slot 0 is dead, so piece k lives at literal index
+  k and the leading `null` entries invite off-by-one mistakes.
+
+```javascript
+// ❌ Avoid: positional scope array (piece k lives at literal index k)
+{ match: [/\(/, /.*?/, /\)$/], scope: [null, null, "string"] }
+
+// ✅ Prefer: numeric-keyed beginScope, one entry per scoped piece
+{ match: [/\(/, /.*?/, /\)$/], beginScope: { 2: "string" } }
 ```
 
 - **Multi-Match Recognition Checklist**: When you see ANY of these patterns during grammar audit, they're candidates for multi-match simplification:
