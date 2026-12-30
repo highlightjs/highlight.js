@@ -40,7 +40,24 @@ export default function(hljs) {
     }
   };
   const INTERFACE = {
-    beginKeywords: 'interface',
+    variants: [
+      {
+        begin: [
+          /(?<![\w$.])interface/,
+          /\s+/,
+          IDENT_RE
+        ],
+        beginScope: {
+          1: "keyword",
+          3: "title.class"
+        }
+      },
+      // Preserve header parsing when a comment separates the keyword and name.
+      {
+        begin: /(?<![\w$.])interface(?=\s*\/[/*])/,
+        beginScope: 'keyword'
+      }
+    ],
     end: /\{/,
     excludeEnd: true,
     keywords: {
