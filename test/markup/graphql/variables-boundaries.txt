@@ -1,0 +1,12 @@
+query Boundaries($id: ID!, $ids: [ID!] = [$id], $last: Int
+) {
+  nodes(ids: [$id], first: $last	after: $id
+  )
+  node(id:$id, name:$last)
+}
+
+# not variables
+$ $123
+
+# a variable at the end of the input
+{ node(id: "1") } $id
