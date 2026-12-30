@@ -16,14 +16,13 @@ export default function(hljs) {
   // via scopeAliases below, so the emitted classes stay standard.
   const COMMENT = hljs.COMMENT(
     /[^\[\]\.,\+\-<> \n]/,
-    /[\[\]\.,\+\-<> \n]/,
+    /(?=[\[\]\.,\+\-<> \n]|$)/,
     {
       contains: [
         {
           match: /[ ]+[^\[\]\.,\+\-<> \n]/
         }
       ],
-      returnEnd: true
     }
   );
 
