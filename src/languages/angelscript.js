@@ -191,29 +191,25 @@ export default function(hljs) {
   };
 
   // Numeric literal variants(review A/B/C/D fixes:separator-aware,leading-dot support,'0d'/ '0D' prefix,word boundaries)
-  
-  // Separator-aware digit class for hex/binary/octal/decimal bases(A fix:valid AngelScript uses 'as digitseparatorlike 123'456'789)
-  const HEX_DIGITS = /(?:'?[0-9A-Fa-f])+/;
-  const BINARY_DIGITS = /(?:'?[01])+/;
-  const OCTAL_DIGITS = /(?:'?[0-7])+/;
-  const DECIMAL_DIGITS = /(?:'?\d)+/;
+  // ReDoS fix(Dec 30 2026): use \d(?:\d|'\d)* pattern—allows consecutive digits WITH optional separators between them,
+  // avoiding nested quantifiers while supporting validAngelScript syntax like 123'456'789
   
   // Base-specific number patterns with proper word boundaries(D fix:\b anchorto preventmid-token matches)
-  const HEX_NUMBER = /\b0[xX](?:'?[0-9A-Fa-f])+/;
-  const BINARY_NUMBER = /\b0[bB](?:'?[01])+/;
-  const OCTAL_NUMBER = /\b0[oO](?:'?[0-7])+/;
-  const PREFIXED_DECIMAL = /\b0[dD](?:'?\d)+(?!['\.])/;  // C fix:'0d'/'0D' decimal prefix
+  const HEX_NUMBER = /\b0[xX][0-9A-Fa-f](?:[0-9A-Fa-f]|'[0-9A-Fa-f])*/;
+  const BINARY_NUMBER = /\b0[bB][01](?:[01]|'[01])*/;
+  const OCTAL_NUMBER = /\b0[oO][0-7](?:[0-7]|'[0-7])*/;
+  const PREFIXED_DECIMAL = /\b0[dD]\d(?:\d|'\d)*/;  // C fix:'0d'/'0D' decimal prefix
   
-  // Decimal integer(base-10 no prefix)(A fix:separator-awarevia(?:'?\d)+)
-  const DECIMAL_INTEGER = /\b(?:'?\d)+(?!['\.])/;
+  // Decimal integer(base-10 no prefix)(A fix:separator-awarevia \d(?:\d|'\d)*)
+  const DECIMAL_INTEGER = /\b\d(?:\d|'\d)*/;
   
   // Float with optional fraction/separators(B fix:leading-dot support via explicit|alternatives)(A fix:separator-aware)
   // Two alternatives: (1) integer-with-optional-fraction, (2) leading-dot-float—both mustmatchat leastone digit
   // NOTE:Wrapped in group so exponent applies to BOTH alternatives(not just second one)
-  const FLOAT_WITH_FRACTION = /(?:\b(?:'?\d)+(?:\.(?:'?\d+)*)?f?|\.(?:'?\d+)+f?)/;
+  const FLOAT_WITH_FRACTION = /(?:\b\d(?:\d|'\d)*(?:\.\d(?:\d|'\d)*)?f?|\.\d(?:\d|'\d)*f?)/;
   
   // Exponent form:e/E signfollowedby separator-aware digits(A fix:separators insidemantissa allowedtoo)
-  const EXPONENT_FORM = /[eE][-+]?(?:'?\d)+f?/;
+  const EXPONENT_FORM = /[eE][-+]?\d(?:\d|'\d)*f?/;
   
   // Compose decimal pattern with .source property access(template literals per skill guideline #8)
   // DECIMAL_LITERAL combines float-withfraction + optional exponent(Covering B fix:leading-dot forms included)
