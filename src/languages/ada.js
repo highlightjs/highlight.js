@@ -150,7 +150,7 @@ export default function(hljs) {
   };
 
   // Character literals '' containing exactly one char
-  const CHAR = {
+  const CHARACTER_LITERAL = {
     scope: "string",
     match: /'.'/
   };
