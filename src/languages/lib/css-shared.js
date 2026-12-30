@@ -53,17 +53,20 @@ const CSS_LENGTH_UNITS = [
   'lvw', 'lvh', 'lvi', 'lvb',
   'dvw', 'dvh', 'dvi', 'dvb',
   'cqw', 'cqh', 'cqi', 'cqb',
-  'rem', 'dpi', 'kHz',
+  'rcap', 'cap',
+  'rem', 'rex', 'rch', 'ric', 'rlh',
+  'dpi', 'kHz',
   'deg', 'rad',
-  'em', 'ex', 'ch',
+  'em', 'ex', 'ch', 'ic', 'lh', 'fr',
   'vw', 'vh', 'vi', 'vb',
   'cm', 'mm', 'in', 'pt', 'pc', 'px',
   'Hz', 'ms',
-  '%', 's'
+  '%', 's', 'Q'
 ];
 
 export const MODES = (hljs) => {
   const regex = hljs.regex;
+  const CSS_UNIT = regex.optional(regex.either(...CSS_LENGTH_UNITS));
 
   return {
     IMPORTANT: {
@@ -119,9 +122,16 @@ export const MODES = (hljs) => {
     },
     CSS_NUMBER_MODE: {
       scope: 'number',
-      begin: regex.concat(
-        hljs.NUMBER_RE,
-        regex.optional(regex.either(...CSS_LENGTH_UNITS))
+      begin: regex.either(
+        regex.concat(hljs.NUMBER_RE, CSS_UNIT),
+        // Numbers may drop the leading zero (`.5em`), but not right after a word
+        // character (`a.5`), in a Stylus range (`1..5`), or when a name goes on
+        // after the digits (`.5column`).
+        regex.concat(
+          /(?<![\w.])\.\d+(?:[eE][-+]?\d+)?/,
+          CSS_UNIT,
+          /(?!\d|-*[a-zA-Z_])/
+        )
       )
     },
     // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.

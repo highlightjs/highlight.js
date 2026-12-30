@@ -17,6 +17,7 @@ import yamlAnchorLookback from './yaml-anchor-lookback.mjs';
 import oxygeneRawStringBacktracking from './oxygene-raw-string-backtracking.mjs';
 import redos4529Backtracking from './redos-4529-backtracking.mjs';
 import yamlKeyBacktracking from './yaml-key-backtracking.mjs';
+import cssNumberBacktracking from './css-number-backtracking.mjs';
 
 describe('hljs', function() {
   describe('look-ahead end matchers', lookAheadEndMatchers.bind(this));
@@ -38,4 +39,5 @@ describe('hljs', function() {
   describe('Oxygene raw string backtracking', oxygeneRawStringBacktracking.bind(this));
   describe('redos #4529 backtracking', redos4529Backtracking.bind(this));
   describe('yaml key backtracking', yamlKeyBacktracking.bind(this));
+  describe('css number backtracking', cssNumberBacktracking.bind(this));
 });

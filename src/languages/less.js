@@ -60,7 +60,7 @@ export default function(hljs) {
     hljs.C_BLOCK_COMMENT_MODE,
     STRING_MODE("'"),
     STRING_MODE('"'),
-    modes.CSS_NUMBER_MODE, // fixme: it does not include dot for numbers like .5em :(
+    modes.CSS_NUMBER_MODE,
     modes.URL_FUNCTION,
     modes.UNICODE_RANGE,
     modes.HEXCOLOR,

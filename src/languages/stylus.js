@@ -347,6 +347,8 @@ export default function(hljs) {
 
       // dimension
       modes.CSS_NUMBER_MODE,
+      // After the number, so that `.5em` stays one and only `.5column` gets here.
+      SELECTOR(/\.\d+/, 'selector-class', LOOKAHEAD_TAG_END),
 
       // functions
       //  - only from beginning of line + whitespace
