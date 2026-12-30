@@ -12,11 +12,11 @@ export default function(hljs) {
   // Built-in primitive types split per-line for readability (>7 alternatives warrants regex.either)
   const BUILT_IN_TYPES = [
     "void",
-    "bool",
+    "bool", 
     "int8",
     "int16",
-    "int32",
-    "int64", 
+    "int32", 
+    "int64",
     "int",
     "uint8",
     "uint16",
@@ -56,7 +56,7 @@ export default function(hljs) {
 
   const KEYWORDS = [
     "for",
-    "in",
+    "in", 
     "break",
     "continue",
     "while",
