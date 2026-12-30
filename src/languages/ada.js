@@ -215,15 +215,13 @@ export default function(hljs) {
     ]
   };
 
-  // Type declarations (subtypes use same pattern)
+  // Type declarations (subtypes use same pattern) - simplified via multi-match per AGENTS.md guidance
   const TYPE_DECLARATION = {
-    scope: "type",
-    begin: /\b(sub)?type\s+/,
-    end: /\s+/,
-    keywords: 'type',
-    // Need excludeBegin: preserves 'type/subtype' keyword visibility while scoping just the new name 
-    // after whitespace—the keyword itself should remain scoped as hljs-keyword via global KEYWORDS match
-    excludeBegin: true
+    match: [/\b(sub)?type\b/, /\s+/, /[A-Za-z_]\w*/],
+    beginScope: {
+      1: "keyword",     // "type" or "subtype" keyword stays highlighted
+      3: "type"         // the actual type name gets scoped as hljs-type
+    }
   };
 
   return {
