@@ -7,13 +7,16 @@ Website: https://testanything.org
 
 /** @type LanguageFn */
 export default function(hljs) {
-  // Version of the format and total amount of test cases.
+  // The version header, e.g. `TAP version 13`.
+  const VERSION = {
+    scope: "meta.processing",
+    begin: /^TAP version (\d+)$/
+  };
+
+  // The test plan, e.g. `1..9`: the total number of tests to follow.
   const PLAN = {
     scope: "meta.processing",
-    variants: [
-      { begin: /^TAP version (\d+)$/ },
-      { begin: /^1\.\.(\d+)$/ }
-    ]
+    begin: /^1\.\.(\d+)$/
   };
 
   // YAML block (indented diagnostic data between `---` and `...`).
@@ -44,6 +47,7 @@ export default function(hljs) {
     case_insensitive: true,
     contains: [
       hljs.modes.HASH_COMMENT,
+      VERSION,
       PLAN,
       YAML_BLOCK,
       TEST_NUMBER,
