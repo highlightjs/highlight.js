@@ -49,17 +49,22 @@ jobs:
             var issue_number = Number(fs.readFileSync('./size_report/pull_req_nr'));
             var size_report = String(fs.readFileSync('./size_report/report.md'));
             // Update the previous size-report comment instead of posting a
-            // new one on every push.
+            // new one on every push — but only if it was created/updated
+            // within the last 10 minutes; after that, start a fresh one.
             var comments = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issue_number,
             });
-            var existing = comments.find(c =>
-              c.user && c.user.type === 'Bot' &&
-              typeof c.body === 'string' && c.body.startsWith('# Build Size Report')
-            );
-            if (existing) {
+            var existing = comments
+              .filter(c =>
+                c.user && c.user.type === 'Bot' &&
+                typeof c.body === 'string' && c.body.startsWith('# Build Size Report')
+              )
+              .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0];
+            var isRecent = existing &&
+              (Date.now() - Date.parse(existing.updated_at)) <= 10 * 60 * 1000;
+            if (isRecent) {
               await github.rest.issues.updateComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
