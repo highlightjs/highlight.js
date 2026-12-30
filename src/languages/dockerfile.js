@@ -16,7 +16,7 @@ export default function(hljs) {
     "arg",
     "user",
     "onbuild",
-    "stopsignal",
+    "stopsignal"
   ];
 
   // Instructions whose argument is a shell command, highlighted as bash

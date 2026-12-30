@@ -9,7 +9,7 @@ export default function(hljs) {
   // only the colon boundary matters, so the end is a lookahead.
   const FILENAME = {
     begin: /[a-zA-Z_][\da-zA-Z_]+\.[\da-zA-Z_]{1,3}/,
-    end: /(?=:)/,
+    end: /(?=:)/
   };
 
   // The header row (`ncalls  tottime  filename:lineno(function)`), whose
