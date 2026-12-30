@@ -23,14 +23,11 @@ export default function(hljs) {
     subLanguage: "yaml"
   };
 
-  // The test number, surrounded by spaces (the spaces stay plain).
+  // The test number, surrounded by whitespace. Lookarounds assert the
+  // surrounding whitespace without consuming it, so only the digits scope.
   const TEST_NUMBER = {
-    match: [
-      / /,
-      /\d+/,
-      / /
-    ],
-    scope: [null, null, "number"]
+    scope: "number",
+    match: /(?<!\S)\d+(?=\s)/
   };
 
   // Testcase status at the start of a line.
