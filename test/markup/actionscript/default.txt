@@ -4,7 +4,7 @@ class MyClass extends Foo implements Bar, Baz {
   public function calculate(a: int, b: String): * { return a; }
   
   private function method(...args) {
-    var rest = args[0]; // Test AS3_REST_ARG_MODE
+    var rest = args[0]; // Test AS3_REST_ARG (post-rename per commit 254a6795)
   }
 }
 

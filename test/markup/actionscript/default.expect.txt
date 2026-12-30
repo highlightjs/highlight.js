@@ -4,7 +4,7 @@
   <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">calculate</span><span class="hljs-params">(a: int, b: String)</span><span class="hljs-variable">: *</span> { <span class="hljs-keyword">return</span> a; }
   
   <span class="hljs-keyword">private</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">method</span><span class="hljs-params">(<span class="hljs-punctuation">...</span>args)</span> {
-    <span class="hljs-keyword">var</span> rest = args[<span class="hljs-number">0</span>]; <span class="hljs-comment">// Test AS3_REST_ARG_MODE</span>
+    <span class="hljs-keyword">var</span> rest = args[<span class="hljs-number">0</span>]; <span class="hljs-comment">// Test AS3_REST_ARG (post-rename per commit 254a6795)</span>
   }
 }
 
