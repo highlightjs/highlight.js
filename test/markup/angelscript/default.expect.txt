@@ -21,12 +21,12 @@
         SomeClass()
         {
             <span class="hljs-comment">// Add some integers</span>
-            m_arr.insertLast(<span class="hljs-number">1.0f</span>);
-            m_arr.insertLast(<span class="hljs-number">1.75f</span>);
-            m_arr.insertLast(<span class="hljs-number">3.14159f</span>);
-            <span class="hljs-type">uint</span> x = <span class="hljs-number">0x7fff0000</span>;
-            <span class="hljs-type">int</span> y = <span class="hljs-number">9001</span>;
-            <span class="hljs-type">uint</span> z = <span class="hljs-number">0b10101010</span>;
+            m_arr.insertLast(1.0f);
+            m_arr.insertLast(1.75f);
+            m_arr.insertLast(3.14159f);
+            <span class="hljs-type">uint</span> x = 0x7fff0000;
+            <span class="hljs-type">int</span> y = 9001;
+            <span class="hljs-type">uint</span> z = 0b10101010;
         }
 
         <span class="hljs-type">int</span> get_Thing() property { <span class="hljs-keyword">return</span> m_thing; }
@@ -36,7 +36,7 @@
         <span class="hljs-type">void</span> DoSomething()
         {
             print(<span class="hljs-string">&quot;Something! &quot;</span> + <span class="hljs-string">&#x27;stuff.&#x27;</span>);
-            <span class="hljs-keyword">for</span> (<span class="hljs-type">uint</span> i = <span class="hljs-number">0</span>; i &lt; m_arr.length(); i++) {
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">uint</span> i = 0; i &lt; m_arr.length(); i++) {
                 print(<span class="hljs-string">&quot;  &quot;</span> + i + <span class="hljs-string">&quot;: &quot;</span> + m_arr[i]);
             }
         }
