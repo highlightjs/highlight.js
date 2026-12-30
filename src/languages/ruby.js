@@ -100,12 +100,9 @@ export default function(hljs) {
     begin: '#<',
     end: '>'
   };
+  const LINE_COMMENT = hljs.COMMENT('#', '$', { contains: [ YARDOCTAG ] });
   const COMMENT_MODES = [
-    hljs.COMMENT(
-      '#',
-      '$',
-      { contains: [ YARDOCTAG ] }
-    ),
+    LINE_COMMENT,
     hljs.COMMENT(
       '^=begin',
       '^=end',
@@ -304,6 +301,35 @@ export default function(hljs) {
     }
   ];
 
+  // After these keywords a `/` can only start a regexp literal, never a
+  // division, e.g. `when /^#/`, `if /x/ =~ s`, `return /y/`.
+  const REGEXP_KEYWORDS = [
+    "and",
+    "elsif",
+    "if",
+    "in",
+    "not",
+    "or",
+    "return",
+    "then",
+    "unless",
+    "until",
+    "when",
+    "while"
+  ];
+  const KEYWORD_BEFORE_SLASH = regex.concat(regex.either(...REGEXP_KEYWORDS), /\b\s*(?=\/)/);
+  // Claim the method name from the dispatch operator, before the regexp rule
+  // can see it. Ruby allows comments and escaped newlines after dispatch.
+  const KEYWORD_METHOD = {
+    begin: regex.concat(
+      /(?:(?<!\.)\.(?!\.)|::)/,
+      regex.lookahead(regex.concat(/(?:[ \t\n]|\\\n|#[^\n]*\n)*/, KEYWORD_BEFORE_SLASH))
+    ),
+    end: regex.concat(regex.either(...REGEXP_KEYWORDS), /\b/),
+    endScope: 'keyword',
+    contains: [LINE_COMMENT]
+  };
+
   const REGEXP = {
     scope: 'regexp',
     contains: REGEXP_CONTAINS,
@@ -421,6 +447,7 @@ export default function(hljs) {
     CLASS_REFERENCE,
     METHOD_DEFINITION,
     REGEXP,
+    KEYWORD_METHOD,
     {
       // swallow the scope resolution operator so `::` is not read as a symbol
       begin: '::'
@@ -448,8 +475,13 @@ export default function(hljs) {
     },
     BLOCK_PARAMS,
     { // regexp container
-      begin: '(' + hljs.RE_STARTERS_RE + '|unless)\\s*',
-      keywords: 'unless',
+      begin: regex.either(
+        regex.concat(regex.either(hljs.RE_STARTERS_RE), /\s*/),
+        // Only when a `/` follows, so an IRB prompt on the next line is safe.
+        // Ruby identifiers can also end in non-ASCII characters.
+        regex.concat(/(?<![\w\u0080-\uFFFF])/, KEYWORD_BEFORE_SLASH)
+      ),
+      keywords: { keyword: REGEXP_KEYWORDS },
       contains: [
         {
           scope: 'regexp',
