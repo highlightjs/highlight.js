@@ -159,33 +159,44 @@ Parameters for the function are:
 Modes Namespace (v12+)
 ---------------------
 
-Starting from v12.x, Highlight.js provides a cleaner ``hljs.modes`` namespace for better code organization. This namespace exposes all built-in modes with simplified naming while maintaining full backward compatibility through getters.
+Starting from v12.x, Highlight.js provides a cleaner ``hljs.modes`` namespace for better code organization.
+The namespace currently exposes a small set of the most commonly reused helpers under shorter names;
+it does not yet cover every mode in the flat API. The available entries are ``COMMENT``, ``NUMBER``,
+``APOS_STRING``, ``QUOTE_STRING``, ``BACKSLASH_ESCAPE``, ``C_LINE_COMMENT``, ``C_BLOCK_COMMENT``,
+``HASH_COMMENT``, ``TITLE``, ``UNDERSCORE_TITLE``, ``METHOD_GUARD``, ``REGEXP`` and ``C_NUMBER``.
+For anything else, use the corresponding entry in the flat API.
 
 **New API:**
-```javascript
-contains: [
-  hljs.modes.NUMBER,         // Clean name without _MODE suffix
-  hljs.modes.QUOTE_STRING,   
-  hljs.modes.C_LINE_COMMENT, 
-  hljs.modes.BACKSLASH_ESCAPE,
-  // ... etc.
-]
-```
+
+::
+
+  contains: [
+    hljs.modes.NUMBER,          // clean name without _MODE suffix
+    hljs.modes.QUOTE_STRING,
+    hljs.modes.C_LINE_COMMENT,
+    hljs.modes.BACKSLASH_ESCAPE,
+  ]
+
+``hljs.modes.COMMENT`` is a factory, matching the flat ``hljs.COMMENT(begin, end, extra)`` call form.
 
 **Backward Compatibility:**
-All old APIs continue to work during the transition period:
-```javascript
-contains: [
-  hljs.NUMBER_MODE,          // Still available
-  hljs.QUOTE_STRING_MODE,    
-  hljs.C_LINE_COMMENT_MODE,  
-  // Same objects referenced via getters
-]
-```
 
-Both forms reference identical mode definitions—no performance difference or behavioral changes. The new namespace simply provides clearer naming where context makes suffixes redundant (e.g., `.NUMBER` not `.NUMBER_MODE`).
+The old APIs continue to work during the transition period:
 
-Grammar migration is gradual; existing grammars need no immediate updates. New grammars may adopt either style based on preference or project standards.
+::
+
+  contains: [
+    hljs.NUMBER_MODE,           // still available
+    hljs.QUOTE_STRING_MODE,
+    hljs.C_LINE_COMMENT_MODE,
+  ]
+
+Both forms reference identical mode definitions, with no performance difference or behavioral change.
+The new namespace just drops the redundant ``_MODE`` suffix where context makes it unnecessary
+(``.NUMBER`` rather than ``.NUMBER_MODE``).
+
+Migration is gradual; existing grammars need no immediate updates. Prefer the ``hljs.modes.*`` form
+when touching code that already references one of the listed helpers.
 
 
 Markup generation
