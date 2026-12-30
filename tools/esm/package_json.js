@@ -27,11 +27,6 @@ function generateExports() {
       default: './highlight.js'
     },
     './package.json': './package.json',
-    './highlight.js': {
-      types: './types/index.d.ts',
-      import: './highlight.js',
-      default: './highlight.js'
-    },
     './all': {
       types: './types/index.d.ts',
       import: './all.js',

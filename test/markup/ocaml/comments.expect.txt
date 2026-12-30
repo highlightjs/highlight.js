@@ -1,0 +1,8 @@
+<span class="hljs-comment">(* &quot;*)&quot; *)</span> <span class="hljs-keyword">let</span> a = <span class="hljs-number">1</span>
+<span class="hljs-comment">(* &quot;(*&quot; *)</span> <span class="hljs-keyword">let</span> b = <span class="hljs-number">2</span>
+<span class="hljs-comment">(* &quot;\&quot;*)&quot; *)</span> <span class="hljs-keyword">let</span> c = <span class="hljs-number">3</span>
+<span class="hljs-comment">(* &#x27;&quot;&#x27; *)</span> <span class="hljs-keyword">let</span> d = <span class="hljs-number">4</span>
+<span class="hljs-comment">(* don&#x27;t *)</span> <span class="hljs-keyword">let</span> e = <span class="hljs-number">5</span>
+<span class="hljs-comment">(* {id|*) |} &quot;|id} *)</span> <span class="hljs-keyword">let</span> f = <span class="hljs-number">6</span>
+<span class="hljs-comment">(* a <span class="hljs-comment">(* &quot;b *)&quot; *)</span> c *)</span> <span class="hljs-keyword">let</span> g = <span class="hljs-number">7</span>
+<span class="hljs-keyword">let</span> h = <span class="hljs-type">List</span>.fold_left ( * ) <span class="hljs-number">1</span>

@@ -114,6 +114,18 @@ await hljs.loadLanguage('python');
 hljs.highlight(code, { language: 'python' });
 ```
 
+#### Canonical package entries
+
+The npm export map is deliberately small. These are the supported specifiers:
+
+- `highlight.js`: the core only. Default-exported `hljs` instance plus the named `hljs` and `HighlightJS` exports.
+- `highlight.js/all`, also spelled `highlight.js/all.js`: the eager bundle that pre-registers every built-in grammar.
+- `highlight.js/languages/<id>`, with the `.js` suffix optional: one grammar, lazily loadable.
+- `highlight.js/languages.json`: the grammar manifest.
+- `highlight.js/themes/*` and `highlight.js/types/*`: theme CSS and declaration files.
+
+One spelling pair was dropped during v12 development: there is no `highlight.js/highlight.js` filename-twin of the core entry. It resolved at runtime but had no matching type declaration, so TypeScript rejected it while Node accepted it (#4750). The bare specifier already covers the same module. The `all` spelling pair is kept because both forms are declared and mirror real file-path usage. A guard test (`test/api/exportsManifest.mjs`) snapshots the export-map key set so undeclared entries cannot creep back in silently.
+
 #### CDN and browser builds
 
 The ESM build (`tools/build_esm.js`) uses the same tree for npm and `@highlightjs/cdn-assets`: `highlight.js` / `highlight.min.js` (ESM core), `languages/<id>.js` / `languages/<id>.min.js`, and `themes/`. There is no separate `es/` directory. The CDN package has no export map, so load files by URL.
@@ -414,6 +426,27 @@ const html = hljs.highlight(code, { language: 'ruby' }).value.replace(/\n/g, '\r
 ```
 
 Reference: [#3298](https://github.com/highlightjs/highlight.js/issues/3298), [#4686](https://github.com/highlightjs/highlight.js/issues/4686)
+
+#### Mixed-case language names now fail loudly at registration
+
+The registry stores language identifiers lowercase-only, and every lookup already normalizes its query (`getLanguage('PyThon')` resolves today). A mixed-case `registerLanguage()` call used to store the grammar under a spelling no lookup could ever reach: listed by `listLanguages()` yet unhighlightable by any name (#4827). Rather than patching normalization across every path, the write side now enforces the invariant: `registerLanguage()`, `registerAliases()` (the `languageName` option and each alias) and `unregisterLanguage()` throw a `TypeError` on any name containing an uppercase character (Unicode-aware). Lookups stay case-insensitive; only registration is strict.
+
+Before (silently broken):
+
+```js
+hljs.registerLanguage('MyLang', myGrammar);        // stored, never findable
+hljs.highlight(code, { language: 'mylang' });      // no such language
+```
+
+After (v12):
+
+```js
+hljs.registerLanguage('mylang', myGrammar);        // canonical: works everywhere
+```
+
+Migration: lowercase the identifier you register under. Nothing could have depended on the mixed-case spelling — those registrations were unreachable by design of the lookup normalization. Third-party grammars registering their own names and aliases inherit the rule.
+
+Reference: [#4827](https://github.com/highlightjs/highlight.js/issues/4827)
 
 
 ### Language Files

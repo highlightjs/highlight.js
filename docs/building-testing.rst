@@ -77,7 +77,7 @@ After you are satisfied with the result, rebuild the full tree (``npm run build`
 and make sure the whole suite passes with your grammar included (``npm test``).
 Auto-detection is deprecated in v12; markup expectations are the gate.
 
-Testing is done using `Mocha <http://mochajs.org/>`_ and the
+Testing is done using `Mocha <https://mochajs.org/>`_ and the
 files are found in the ``test/`` directory. You can use the node build to
 run the tests from the command line with ``npm test`` after building_. (Using
 ``npm run build_and_test`` you can build and then test with one command.)

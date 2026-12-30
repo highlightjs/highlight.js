@@ -11,6 +11,7 @@
 import { visitRegExpAST } from 'regexpp';
 import { JS, Words, NFA, CharSet, isDisjointWith, getIntersectionWords } from 'refa';
 import { underAStar, firstOf } from './analysis.js';
+import { analyse } from 'scslre';
 
 export function createCaches() {
   return { exp: {}, poly: {} };
@@ -351,5 +352,72 @@ export function checkPolynomialBacktracking({ ast, pattern, rulePath, cache }) {
   });
 
   cache[patternStr] = false;
+  return messages;
+}
+
+// scslre: single-character super-linear analysis
+// (https://github.com/RunDevelopment/scslre). Complements the heuristics above:
+// in the 2026-12-29 bake-off it caught three real quadratic patterns (python
+// integer literals, ruby heredoc guard, sas datalines) that stayed invisible to
+// the NFA-based checks. See #4879.
+//
+// Scope notes:
+// - scslre only proves attack strings that repeat a SINGLE character, so a clean
+//   report is not a proof of linearity for multi-character tuples.
+// - Move-type reports (the matching algorithm rescanning across input suffixes,
+//   the #4529 family) are deliberately excluded from the gate: unanchored begins
+//   are house style and would flag ~270 rules by design. They are audit-list
+//   material, handled by targeted anchoring work like #4864 instead.
+
+// Patterns scslre flags that we could NOT reproduce under attack during the
+// bake-off. Keyed by exact pattern source. Remove the entry once someone
+// reproduces a working payload or scslre improves.
+const SCSLRE_ALLOWLIST = new Map([
+  // yaml block-scalar header rule: Trade/exponential reported (pick=" "), but
+  // three attack shapes (indent-blank runaway, backref-failing closers,
+  // spaces-only lines) stayed linear to 32 KB. See #4879.
+  ['[\\|>]([1-9][+-]?|[+-][1-9]?)?(?:[ \\t]+#[^\\n]*|[ \\t]*)\\n(?:[ ]*\\n)*( +)[^ ][^\\n]*\\n(?:(?:[ ]*\\n)*\\2[^\\n]+\\n?)*',
+    'unreproduced in the 2026-12-29 bake-off (#4879)']
+]);
+
+/**
+ * @param {{ pattern: RegExp|string, rulePath: string }} ctx
+ * @returns {string[]} findings (full messages)
+ */
+export function checkScslre({ pattern, rulePath }) {
+  const messages = [];
+  const re = pattern instanceof RegExp ? pattern : new RegExp(pattern);
+
+  if (SCSLRE_ALLOWLIST.has(re.source)) {
+    return messages;
+  }
+
+  let result;
+  try {
+    result = analyse({ source: re.source, flags: re.flags }, {
+      reportTypes: { Trade: true, Self: true, Move: false }
+    });
+  } catch (err) {
+    // scslre throws SyntaxError for literals it cannot parse; the upstream
+    // parseRegex gate already owns syntax validity, so stay silent there.
+    // Anything else is an internal invariant failure inside scslre: let it
+    // surface loudly instead of failing open as a silent pass (Neon review,
+    // 2026-12-29).
+    if (err instanceof SyntaxError) {
+      return messages;
+    }
+    throw err;
+  }
+
+  for (const report of result.reports) {
+    const degree = report.exponential ? 'exponential' : 'polynomial';
+    const how = report.type === 'Self'
+      ? 'a quantifier trading characters with itself across the iterations of its parent quantifier'
+      : 'overlapping quantifiers trading characters between each other';
+    messages.push(`${rulePath}: scslre reports ${degree} super-linear backtracking (${report.type}).`
+      + `\n\nRepeating the character ${JSON.stringify(report.character.pick)} can force ${how}.`
+      + `\n\nTo fix this, anchor the pattern, bound the quantifiers involved, or rewrite the overlapping sections so one repeated character cannot be distributed between them in multiple ways.`
+      + `\n\nFull pattern:\n${re}`);
+  }
   return messages;
 }

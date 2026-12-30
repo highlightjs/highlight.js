@@ -8,6 +8,7 @@ import highlight from './highlight.mjs'
 import ident from './ident.mjs'
 import number from './number.mjs'
 import registerAlias from './registerAlias.mjs'
+import registerLanguage from './registerLanguage.mjs'
 import unregisterLanguage from './unregisterLanguage.mjs'
 import starters from './starters.mjs'
 import underscoreIdent from './underscoreIdent.mjs'
@@ -16,6 +17,7 @@ import normalizeLineEncoding from './normalizeLineEncoding.mjs'
 import newInstance from './newInstance.mjs'
 import loadLanguage from './loadLanguage.mjs'
 import aliasMapGuard from './aliasMapGuard.mjs'
+import exportsManifest from './exportsManifest.mjs'
 
 describe('api', function() {
   beginKeywords.apply(this);
@@ -26,6 +28,7 @@ describe('api', function() {
   ident.apply(this);
   number.apply(this);
   registerAlias.apply(this);
+  registerLanguage.apply(this);
   unregisterLanguage.apply(this);
   starters.apply(this);
   underscoreIdent.apply(this);
@@ -34,4 +37,5 @@ describe('api', function() {
   newInstance.apply(this);
   loadLanguage.apply(this);
   aliasMapGuard.apply(this);
+  exportsManifest.apply(this);
 });

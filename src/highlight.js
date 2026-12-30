@@ -132,6 +132,8 @@ const HighlightJS = function() {
     if (grammarModules[key]) return grammarModules[key].id;
     if (GRAMMAR_ALIASES[key]) return GRAMMAR_ALIASES[key];
     if (aliases[key]) return aliases[key];
+    // A manually registered grammar need not have a module or aliases.
+    if (languages[key]) return key;
   }
 
   /**
@@ -829,12 +831,29 @@ const HighlightJS = function() {
   }
 
   /**
+   * v12 registry invariant: identifiers are strictly lowercase. A mixed-case
+   * name registers under one spelling while every lookup normalizes to another
+   * (#4827); half-working silently is worse than failing at the door, so the
+   * write side rejects uppercase outright. Reads stay case-insensitive.
+   *
+   * @param {string} name - identifier being written to the registry
+   * @param {string} what - human-readable kind, for the error message
+   */
+  function assertCanonicalName(name, what) {
+    const text = typeof name === 'string' ? name : String(name);
+    if (/\p{Lu}/u.test(text)) {
+      throw new TypeError(`${what} must be lowercase; got ${JSON.stringify(text)} (v12 registry invariant)`);
+    }
+  }
+
+  /**
    * Register a language grammar module
    *
    * @param {string} languageName
    * @param {LanguageFn} languageDefinition
    */
   function registerLanguage(languageName, languageDefinition) {
+    assertCanonicalName(languageName, 'language name');
     let lang = null;
     try {
       lang = languageDefinition(hljs);
@@ -864,6 +883,7 @@ const HighlightJS = function() {
    * @param {string} languageName
    */
   function unregisterLanguage(languageName) {
+    assertCanonicalName(languageName, 'language name');
     delete languages[languageName];
     for (const alias of Object.keys(aliases)) {
       if (aliases[alias] === languageName) {
@@ -902,10 +922,21 @@ const HighlightJS = function() {
     if (!languageName) {
       throw new Error('registerAliases requires { languageName }');
     }
+    assertCanonicalName(languageName, 'languageName option');
     if (typeof aliasList === 'string') {
       aliasList = [aliasList];
     }
     if (!aliasList) aliasList = [];
+
+    // Validate every alias before mutating any registry state, so a rejected
+    // (e.g. mixed-case or non-string) alias late in the list cannot leave
+    // partial state behind (atomicity).
+    aliasList.forEach((alias) => {
+      if (typeof alias !== 'string') {
+        throw new TypeError(`alias must be a string; got ${typeof alias} ${JSON.stringify(alias)} (v12 registry invariant)`);
+      }
+      assertCanonicalName(alias, 'alias');
+    });
 
     rememberGrammarModule(languageName, languageName, url);
     aliasList.forEach((alias) => {

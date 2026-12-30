@@ -1,0 +1,6 @@
+<span class="hljs-keyword">var</span> <span class="hljs-variable">index</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+<span class="hljs-keyword">var</span> <span class="hljs-variable">format</span> <span class="hljs-operator">=</span> <span class="hljs-variable">isEmpty</span> <span class="hljs-operator">||</span> <span class="hljs-variable">nullable</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-variable">item</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">items</span>) {
+  <span class="hljs-keyword">if</span> (<span class="hljs-variable">item</span> <span class="hljs-operator">is</span> <span class="hljs-title class_">Num</span>) <span class="hljs-variable">index</span> <span class="hljs-operator">=</span> <span class="hljs-variable">index</span> <span class="hljs-operator">+</span> <span class="hljs-variable">item</span>
+}
+<span class="hljs-keyword">var</span> <span class="hljs-variable">instance</span> <span class="hljs-operator">=</span> <span class="hljs-variable language_">this</span>

@@ -303,6 +303,13 @@ export default function(hljs) {
     SUBST,
     VAR
   ];
+  // Quote-like operators with a paired delimiter count nested pairs, so
+  // q{hello {nested} world} only ends at the final closing brace.
+  const NESTED_PAIR = (open, close) => ({
+    begin: open,
+    end: close,
+    contains: [ "self", ...STRING_CONTAINS ]
+  });
   const REGEX_DELIMS = [
     /!/,
     /\//,
@@ -349,6 +356,10 @@ export default function(hljs) {
       REGEX_MODIFIERS
     );
   };
+  // After ->, :: or &, q is the name of a sub or a method, not a quote-like
+  // operator: $obj->q($x), Foo::q(...) and &q(...) are calls. Do not
+  // mistake the final & of && for a subroutine sigil.
+  const NOT_A_QUOTE_OP = '(?<!->\\s*|::|(?<!&)&)';
   const PERL_DEFAULT_CONTAINS = [
     VAR,
     hljs.HASH_COMMENT_MODE,
@@ -359,33 +370,41 @@ export default function(hljs) {
     ),
     METHOD,
     {
-      className: 'string',
+      scope: 'string',
       contains: STRING_CONTAINS,
       variants: [
         // the operators are whole words: uniq(...) is a function call
         {
-          begin: '\\bq[qwxr]?\\s*\\(',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*\\(',
           end: '\\)',
+          contains: [ NESTED_PAIR(/\(/, /\)/), ...STRING_CONTAINS ]
         },
         {
-          begin: '\\bq[qwxr]?\\s*\\[',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*\\[',
           end: '\\]',
+          contains: [ NESTED_PAIR(/\[/, /\]/), ...STRING_CONTAINS ]
         },
         {
-          begin: '\\bq[qwxr]?\\s*\\{',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*\\{',
           end: '\\}',
+          contains: [ NESTED_PAIR(/\{/, /\}/), ...STRING_CONTAINS ]
         },
         {
-          begin: '\\bq[qwxr]?\\s*\\|',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*\\|',
           end: '\\|',
         },
         {
-          begin: '\\bq[qwxr]?\\s*<',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*<',
           end: '>',
+          contains: [ NESTED_PAIR(/</, />/), ...STRING_CONTAINS ]
         },
         {
           begin: 'qw\\s+q',
           end: 'q',
+        },
+        {
+          begin: NOT_A_QUOTE_OP + '\\bq[qwx]?\\s*\\/',
+          end: '\\/'
         },
         {
           begin: '\'',

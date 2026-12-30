@@ -246,7 +246,7 @@ export default function(hljs) {
 
   // Same leading `\b` as cpp.js. IDENT_RE cannot start with `_`, so without
   // it `__attribute__(` is read as a function named `attribute__`.
-  const FUNCTION_TITLE = regex.optional(NAMESPACE_RE) + '\\b' + hljs.IDENT_RE + '\\s*\\(';
+  const FUNCTION_TITLE = '\\b' + regex.optional(NAMESPACE_RE) + hljs.IDENT_RE + '\\s*\\(';
   // Bounded on purpose: an unbounded quantifier here consumes an arbitrarily
   // long run of words, and when no function title follows it the engine retries
   // the title at every token boundary of that run - quadratic in the size of
@@ -284,6 +284,8 @@ export default function(hljs) {
     "_Alignas",
     "_Alignof",
     "_Atomic",
+    "_Countof",
+    "_Defer",
     "_Generic",
     "_Noreturn",
     "_Static_assert",
@@ -291,6 +293,8 @@ export default function(hljs) {
     // aliases
     "alignas",
     "alignof",
+    "countof",
+    "defer",
     "noreturn",
     "static_assert",
     "thread_local",
@@ -504,7 +508,7 @@ export default function(hljs) {
         end: /\)/
       },
       {
-        beginKeywords: 'new throw return else',
+        beginKeywords: 'new throw return else _Defer defer',
         end: /;/
       }
     ],
@@ -520,7 +524,11 @@ export default function(hljs) {
   };
 
   const FUNCTION_DECLARATION = {
-    begin: '(' + FUNCTION_TYPE_RE + '[\\*&\\s]+){1,' + MAX_FUNCTION_TYPE_TOKENS + '}' + FUNCTION_TITLE,
+    // The leading `\b` anchors this begin at a word boundary. Without it the
+    // engine retries the type/title match at every character of a long bare
+    // identifier run (which has no function title after it), re-scanning the
+    // remainder each time - quadratic in the size of the document. See #4362.
+    begin: '\\b(' + FUNCTION_TYPE_RE + '[\\*&\\s]+){1,' + MAX_FUNCTION_TYPE_TOKENS + '}' + FUNCTION_TITLE,
     returnBegin: true,
     end: /[{;=]/,
     excludeEnd: true,
@@ -587,7 +595,7 @@ export default function(hljs) {
       [
         ...PREPROCESSORS,
         {
-          begin: hljs.IDENT_RE + '::',
+          begin: '\\b' + hljs.IDENT_RE + '::',
           keywords: KEYWORDS
         },
         {

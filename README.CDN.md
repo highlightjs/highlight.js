@@ -37,7 +37,7 @@ The official site for the library is at <https://highlightjs.org/>.
 The Github project may be found at: <https://github.com/highlightjs/highlight.js>
 
 Further in-depth documentation for the API and other topics is at
-<http://highlightjs.readthedocs.io/>.
+<https://highlightjs.readthedocs.io/>.
 
 A list of the Core Team and contributors can be found in the [CONTRIBUTORS.md][8] file.
 
