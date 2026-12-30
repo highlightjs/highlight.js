@@ -22,5 +22,13 @@ defmodule Demo.Button do
   '#{no}'
   '''iu
 
+  def raw_string, do: ~S"""
+  literal """ and #{no}
+  """
+
+  def raw_single_quotes, do: ~S'''
+  literal ''' and #{no}
+  '''
+
   def single, do: {~H"<br>", ~s'', ~r"", :ok}
 end

@@ -22,5 +22,13 @@
   &#x27;#{no}&#x27;
   &#x27;&#x27;&#x27;iu</span>
 
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">raw_string</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-string">~S&quot;&quot;&quot;
+  literal &quot;&quot;&quot; and #{no}
+  &quot;&quot;&quot;</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">raw_single_quotes</span></span>, <span class="hljs-symbol">do:</span> <span class="hljs-string">~S&#x27;&#x27;&#x27;
+  literal &#x27;&#x27;&#x27; and #{no}
+  &#x27;&#x27;&#x27;</span>
+
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">single</span></span>, <span class="hljs-symbol">do:</span> {<span class="hljs-string">~H&quot;&lt;br&gt;&quot;</span>, <span class="hljs-string">~s&#x27;&#x27;</span>, <span class="hljs-regex">~r&quot;&quot;</span>, <span class="hljs-symbol">:ok</span>}
 <span class="hljs-keyword">end</span>

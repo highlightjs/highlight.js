@@ -77,16 +77,18 @@ export default function(hljs) {
     scope: "char.escape",
   };
   const SIGIL_DELIMITERS = '[/|([{<"\']';
+  const DOUBLE_QUOTED_HEREDOC_END = /\n[ \t]*"""/;
+  const SINGLE_QUOTED_HEREDOC_END = /\n[ \t]*'''/;
   const SIGIL_DELIMITER_MODES = [
     // heredocs come first, or `"` and `'` would match their opening quotes
     {
       begin: /"""/,
-      end: /(?<=^[ \t]*)"""/,
+      end: DOUBLE_QUOTED_HEREDOC_END,
       escapeEnd: /"""/
     },
     {
       begin: /'''/,
-      end: /(?<=^[ \t]*)'''/,
+      end: SINGLE_QUOTED_HEREDOC_END,
       escapeEnd: /'''/
     },
     {
@@ -193,7 +195,7 @@ export default function(hljs) {
       },
       {
         begin: /~S"""/,
-        end: /"""/,
+        end: DOUBLE_QUOTED_HEREDOC_END,
         contains: [] // override default
       },
       {
@@ -203,7 +205,7 @@ export default function(hljs) {
       },
       {
         begin: /~S'''/,
-        end: /'''/,
+        end: SINGLE_QUOTED_HEREDOC_END,
         contains: [] // override default
       },
       {
