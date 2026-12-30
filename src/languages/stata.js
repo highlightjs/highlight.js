@@ -5,6 +5,9 @@ Website: https://en.wikipedia.org/wiki/Stata
 Category: scientific
 */
 
+// The builtin command list below is sourced from
+// https://bugs.kde.org/show_bug.cgi?id=135646.
+
 /** @type LanguageFn */
 export default function(hljs) {
   const regex = hljs.regex;

@@ -14,12 +14,12 @@ export default function(hljs) {
     match: /^[ ]*[a-zA-Z]+([\s_-]+[a-zA-Z]+)*/
   };
 
-  // A special sequence delimited by `?`, e.g. `?digit?`. `[^?]*` stops
-  // at the first closing `?` so two special sequences on one line stay
-  // separate.
+  // A special sequence delimited by `?`, e.g. `?digit?`. `[^?\n]+` stops
+  // at the first closing `?` and never crosses a line, so two special
+  // sequences on one line stay separate.
   const SPECIAL_SEQUENCE = {
     scope: "meta",
-    match: /\?[^?]+\?/
+    match: /\?[^?\n]+\?/
   };
 
   // A terminal: single-quoted, double-quoted, or backtick-quoted text.
