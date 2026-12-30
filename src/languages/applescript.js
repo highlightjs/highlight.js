@@ -9,20 +9,19 @@ Audit: 2020
 /** @type LanguageFn */
 export default function(hljs) {
   const regex = hljs.regex;
-  const STRING = hljs.inherit(
-    hljs.QUOTE_STRING_MODE, { illegal: null });
+  const STRING = hljs.inherit(hljs.modes.QUOTE_STRING, { illegal: null });
   const PARAMS = {
-    className: 'params',
+    scope: "params",
     begin: /\(/,
     end: /\)/,
     contains: [
       'self',
-      hljs.C_NUMBER_MODE,
+      hljs.modes.C_NUMBER,
       STRING
     ]
   };
-  const COMMENT_MODE_1 = hljs.COMMENT(/--/, /$/);
-  const COMMENT_MODE_2 = hljs.COMMENT(
+  const COMMENT_MODE_1 = hljs.modes.COMMENT(/--/, /$/);
+  const COMMENT_MODE_2 = hljs.modes.COMMENT(
     /\(\*/,
     /\*\)/,
     { contains: [
@@ -33,7 +32,7 @@ export default function(hljs) {
   const COMMENTS = [
     COMMENT_MODE_1,
     COMMENT_MODE_2,
-    hljs.HASH_COMMENT_MODE
+    hljs.modes.HASH_COMMENT
   ];
 
   const KEYWORD_PATTERNS = [
@@ -106,27 +105,26 @@ export default function(hljs) {
     },
     contains: [
       STRING,
-      hljs.C_NUMBER_MODE,
+      hljs.modes.C_NUMBER,
       {
-        className: 'built_in',
-        begin: regex.concat(
+        scope: "built_in",
+        match: regex.concat(
           /\b/,
           regex.either(...BUILT_IN_PATTERNS),
           /\b/
         )
       },
       {
-        className: 'built_in',
-        begin: /^\s*return\b/
+        scope: "built_in",
+        match: /^\s*return\b/
       },
       {
-        className: 'literal',
-        begin:
-          /\b(text item delimiters|current application|missing value)\b/
+        scope: "literal",
+        match: /\b(text item delimiters|current application|missing value)\b/
       },
       {
-        className: 'keyword',
-        begin: regex.concat(
+        scope: "keyword",
+        match: regex.concat(
           /\b/,
           regex.either(...KEYWORD_PATTERNS),
           /\b/
@@ -136,12 +134,11 @@ export default function(hljs) {
         beginKeywords: 'on',
         illegal: /[${=;\n]/,
         contains: [
-          hljs.UNDERSCORE_TITLE_MODE,
+          hljs.modes.UNDERSCORE_TITLE,
           PARAMS
         ]
       },
       ...COMMENTS
-    ],
-    illegal: /\/\/|->|=>|\[\[/
+    ]
   };
 }
