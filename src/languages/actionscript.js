@@ -9,10 +9,8 @@ Audit: 2020
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[a-zA-Z_$][a-zA-Z0-9_$]*/;
-  const PKG_NAME_RE = regex.concat(
-    IDENT_RE,
-    regex.concat("(\\.", IDENT_RE, ")*")
-  );
+  // Package name matcher with dotted identifiers (com.example.ClassName)
+  const PKG_NAME_RE = regex.concat(IDENT_RE, new RegExp(`(?:\\.${IDENT_RE.source})*`));
   const IDENT_FUNC_RETURN_TYPE_RE = /([*]|[a-zA-Z_$][a-zA-Z0-9_$]*)/;
 
   const AS3_REST_ARG = {
