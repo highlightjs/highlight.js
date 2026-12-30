@@ -8,7 +8,7 @@
     <span class="hljs-comment">/*
      * This ia a test class.
      */</span>
-    <span class="hljs-keyword">class</span> <span class="hljs-title class_">SomeClass</span> : <span class="hljs-title class_">IInterface</span>
+    <span class="hljs-keyword">class</span> <span class="hljs-title class_">SomeClass</span> : IInterface
     {
         <span class="hljs-type">array&lt;<span class="hljs-type">float</span>&gt;</span> m_arr;
 
