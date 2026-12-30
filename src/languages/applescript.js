@@ -101,7 +101,7 @@ export default function(hljs) {
   // (error-handling clause, not a handler) keyword-scoped.
   const HANDLER_DECLARATION = {
     match: [
-      /\bon\b/,
+      /\bon/,
       /\s+/,
       regex.concat(
         regex.negativeLookahead(/error\b/),
