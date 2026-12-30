@@ -44,16 +44,16 @@ export default function(hljs) {
     match: /[a-zA-Z0-9_]+@/
   };
 
-  // Generic type parameters in angle brackets <T>
-  const GENERIC_MODE = {
+  // Generic type parameter matcher: captures content between angle brackets
+  const GENERIC = {
     begin: /</,
     end: />/,
     contains: [BUILT_IN_TYPE, OBJECT_HANDLE]
   };
 
-  // Link built-in types and object handles to generic mode support
-  BUILT_IN_TYPE.contains = [GENERIC_MODE];
-  OBJECT_HANDLE.contains = [GENERIC_MODE];
+  // Enable nested generics through bidirectional references
+  BUILT_IN_TYPE.contains = [GENERIC];
+  OBJECT_HANDLE.contains = [GENERIC];
 
   // Keywords sorted alphabetically (per skill: no grouping comments needed → alphabetical order)
   const KEYWORDS = [
