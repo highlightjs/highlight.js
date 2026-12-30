@@ -215,6 +215,7 @@ export default function(hljs) {
               KOTLIN_NESTED_COMMENT,
               ANNOTATION_USE_SITE,
               ANNOTATION,
+              QUOTED_IDENT_MODE,
               STRING,
               hljs.C_NUMBER_MODE
             ]

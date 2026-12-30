@@ -2,3 +2,6 @@
 fun `returns 404 when the user (id = 1) is missing`() {
     `when`(service.find(1)).thenReturn(null)
 }
+
+val `when` = 1
+fun example(value: Int = `when`) = value
