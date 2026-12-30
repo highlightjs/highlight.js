@@ -243,14 +243,16 @@ const COMMENT = hljs.COMMENT(
   write the scoping as a positional `scope` array indexed by piece number
   (1-based, `null` for pieces that stay unscoped) — not `beginScope` and not
   a numeric-keyed object. The compiler's `scopeSugar` remaps `scope` into
-  `beginScope` for array `match`es.
+  `beginScope` for array `match`es. Note: the array's first element is
+  never read (slot 0 is dead), so piece k's scope lives at literal index
+  k — write `[null, null, "string"]`, never `[null, "string", ...]`.
 
 ```javascript
 // ❌ Avoid: beginScope object for a match array
-{ match: [/\(/, /.*?\//, /\)$/], beginScope: { 2: "string" } }
+{ match: [/\(/, /.*?/, /\)$/], beginScope: { 2: "string" } }
 
 // ✅ Prefer: scope array, indexed by piece number
-{ match: [/\(/, /.*?\//, /\)$/], scope: [null, null, "string"] }
+{ match: [/\(/, /.*?/, /\)$/], scope: [null, null, "string"] }
 ```
 
 - **Multi-match `match` arrays pair with numeric-keyed `beginScope`**: When a
