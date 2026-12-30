@@ -201,20 +201,20 @@ export default function(hljs) {
     match: /\b(null|true|false)/
   };
 
-  // Numeric literal variants (split per-type for readability) - FIXED: corrected escaping issues
-  const HEX_NUMERIC = /\b0[xX][a-fA-F0-9]+/;
-  const BINARY_NUMERIC = /\b0[bB][01]+/;
-  const OCTAL_NUMERIC = /\b0[oO][0-7]+/;
+  // Numeric literal variants split per type (readability > complexity budget)
+  const HEX_NUMBER = /\b0[xX][a-fA-F0-9]+/;
+  const BINARY_NUMBER = /\b0[bB][01]+/;
+  const OCTAL_NUMBER = /\b0[oO][0-7]+/;
   const DECIMAL_INTEGER = /\b\d+/;
-  const FLOAT_WITH_FRACTION = /\d+(\.\d*)?f?/;
+  const FLOAT_WITH_FRACTION = /\d+(?:\.\d*)?f?/;
   const EXPONENT_FORM = /[eE][-+]?\d+f?/;
   
-  // Decimal with optional exponent or fraction + integer parts - composed via template literals per skill guideline
+  // Compose decimal pattern using template literals with .source property access
   const DECIMAL_LITERAL = new RegExp(`${FLOAT_WITH_FRACTION.source}(?:${EXPONENT_FORM.source})?`);
 
   const NUMBER = {
     scope: "number",
-    match: regex.either(HEX_NUMERIC, BINARY_NUMERIC, OCTAL_NUMERIC, DECIMAL_LITERAL, DECIMAL_INTEGER)
+    match: regex.either(HEX_NUMBER, BINARY_NUMBER, OCTAL_NUMBER, DECIMAL_LITERAL, DECIMAL_INTEGER)
   };
 
   return {
@@ -226,8 +226,8 @@ export default function(hljs) {
       STRING_SINGLE_QUOTED,
       HEREDOC_STRING,
       STRING_DOUBLE_QUOTED,
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE,
+      hljs.modes.C_LINE_COMMENT,     // Applied new modes namespace per skill guideline
+      hljs.modes.C_BLOCK_COMMENT,    // Legacy *_MODE suffixes deprecated for new code
       METADATA_BLOCK,
       INTERFACE_NAMESPACE_DECLARATION,
       CLASS_DECLARATION,

@@ -40,8 +40,8 @@ export default function(hljs) {
     begin: /"/,
     end: /"/,
     contains: [
-      // Protocol version markers within requests
-      { match: /HTTP\/[12]\.\d'/ }
+      // Protocol version markers within requests (HTTP/1.1, HTTP/2)
+      { match: /HTTP\/[12](?:\.\d)?/, scope: "number" }
     ]
   };
 
