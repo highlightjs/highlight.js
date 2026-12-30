@@ -281,9 +281,11 @@ export default function(hljs) {
   function typeRe(depth) {
     const ARRAY = '(?:\\[\\])?';
     if (depth === 0) return hljs.IDENT_RE + ARRAY;
+    return '(?:' + hljs.IDENT_RE + '(?:' + typeArgsRe(depth) + ')?|' + tupleRe(depth) + ')' + ARRAY;
+  }
+  function typeArgsRe(depth) {
     const item = typeRe(depth - 1);
-    const typeArgs = '<\\s*' + item + '(?:\\s*,\\s*' + item + ')*\\s*>';
-    return '(?:' + hljs.IDENT_RE + '(?:' + typeArgs + ')?|' + tupleRe(depth) + ')' + ARRAY;
+    return '<\\s*' + item + '(?:\\s*,\\s*' + item + ')*\\s*>';
   }
   // `(int, string)` or `(int Id, string Name)`: two or more items, each with
   // an optional name
@@ -294,6 +296,21 @@ export default function(hljs) {
   // `Task<ActionResult<IEnumerable<Product>>>` is three levels
   const TYPE_DEPTH = 3;
   const TYPE_RE = typeRe(TYPE_DEPTH);
+  // Explicit interface names can include both namespace and generic qualifiers.
+  const INTERFACE_QUALIFIER = '(?:' + hljs.IDENT_RE
+    + '(?:\\s*' + typeArgsRe(TYPE_DEPTH) + ')?\\s*\\.\\s*)';
+  const METHOD_NAME = hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(';
+  const EXPLICIT_METHOD = hljs.regex.concat(
+    /(?=[a-zA-Z_(])/,
+    /(?<=^[ \t]*|[{};][ \t]*)/,
+    '(?:' + hljs.regex.either(...new Set(FUNCTION_MODIFIERS)) + '\\s+){0,9}',
+    // At the start of a continued query or statement these words are not types.
+    /(?!\b(?:in|from|where|select|join|let|orderby|group|into|on|equals|by|return|yield|throw|await|new|else|case|ref)\b)/,
+    TYPE_RE,
+    /\s+/,
+    INTERFACE_QUALIFIER + '+',
+    METHOD_NAME
+  );
   // The parentheses of a tuple in the return type, so that they are not taken
   // for the parameter list. A tuple type is followed by `>`, `,`, `)` or `[`
   // (nested in a type) or by the method name, which the parameter list never is.
@@ -307,7 +324,7 @@ export default function(hljs) {
     contains: [ 'self' ]
   };
   const TUPLE_TYPE = {
-    begin: '(?=' + tupleRe(TYPE_DEPTH) + '\\s*(?:[>,)\\[]|' + hljs.IDENT_RE + '\\s*[<(]))\\(',
+    begin: '(?=' + tupleRe(TYPE_DEPTH) + '\\s*(?:[>,)\\[]|' + INTERFACE_QUALIFIER + '*' + hljs.IDENT_RE + '\\s*[<(]))\\(',
     end: /\)/,
     keywords: KEYWORDS,
     contains: [ TUPLE_PARENS ]
@@ -419,7 +436,10 @@ export default function(hljs) {
         // Up to 10 words (modifiers and the return type) in front of the name,
         // so a long run of words is not rescanned from every position of it.
         // The match starts at a word or at the `(` of a tuple return type.
-        begin: '(?:\\b(?:' + hljs.IDENT_RE + '\\s+){0,9}|(?=\\())' + TYPE_RE + '\\s+' + hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
+        begin: hljs.regex.either(
+          '(?:\\b(?:' + hljs.IDENT_RE + '\\s+){0,9}|(?=\\())' + TYPE_RE + '\\s+' + METHOD_NAME,
+          EXPLICIT_METHOD
+        ),
         returnBegin: true,
         end: /\s*[{;=]/,
         excludeEnd: true,
@@ -430,7 +450,7 @@ export default function(hljs) {
             beginKeywords: FUNCTION_MODIFIERS.join(" "),
           },
           {
-            begin: hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',
+            begin: METHOD_NAME,
             returnBegin: true,
             contains: [
               hljs.TITLE_MODE,

@@ -1,0 +1,12 @@
+void IFoo<T>.Bar<U>() { }
+void IFoo.Bar<U>(U item) { }
+T MyNamespace.IFoo<T>.Get<U>(U item) => default;
+(int, string) IFoo.Get() => default;
+var result = helper.Echo<int>(1);
+yield return helper.Next();
+foreach (var item in items.Where(x => x.Active)) { Log(item); }
+foreach (var x in xs.ToList()) Process(x);
+var q = from x in items.Select(f)
+        where helper.Test(x)
+        select helper.Map(x);
+return ref arr.Get();
