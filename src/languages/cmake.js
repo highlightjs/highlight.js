@@ -8,11 +8,13 @@ Category: build-system
 
 /** @type LanguageFn */
 export default function(hljs) {
+  const regex = hljs.regex;
   // `[`, any number of `=` and `[` are closed only by the same number of `=`.
-  // An unclosed bracket runs to the end of the input.
-  const OPENING_BRACKET = '\\[=*\\[';
-  const BRACKET = '\\[(=*)\\[[\\s\\S]*?\\]\\1\\]';
-  const LEVELED_BRACKET = '\\[(=+)\\[[\\s\\S]*?\\]\\1\\]';
+  // If there is no matching closer, highlight through the end of input.
+  const BRACKET = /\[(=*)\[[\s\S]*?(?:\]\1\]|(?![\s\S]))/;
+  const LEVELED_BRACKET = /\[(=+)\[[\s\S]*?(?:\]\1\]|(?![\s\S]))/;
+  // Escaped spaces and parentheses are still part of an unquoted argument.
+  const ARG_START = /(?<=^|(?<!\\(?:\\\\)*)[ \t(])/;
 
   return {
     name: 'CMake',
@@ -62,23 +64,13 @@ export default function(hljs) {
       hljs.COMMENT(/#\[\[/, /]]/),
       {
         scope: 'comment',
-        match: '#' + LEVELED_BRACKET
-      },
-      {
-        scope: 'comment',
-        begin: '#' + OPENING_BRACKET,
-        end: hljs.MATCH_NOTHING_RE
+        match: regex.concat(/#/, LEVELED_BRACKET)
       },
       hljs.HASH_COMMENT_MODE,
       hljs.QUOTE_STRING_MODE,
       {
         scope: 'string',
-        match: BRACKET
-      },
-      {
-        scope: 'string',
-        begin: OPENING_BRACKET,
-        end: hljs.MATCH_NOTHING_RE
+        match: regex.concat(ARG_START, BRACKET)
       },
       {
         scope: 'number',

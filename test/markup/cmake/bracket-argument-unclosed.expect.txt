@@ -1,0 +1,3 @@
+<span class="hljs-keyword">message</span>(<span class="hljs-string">[==[not closed by ]=]
+message(&quot;still inside the bracket argument&quot;)
+</span>
