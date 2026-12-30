@@ -73,5 +73,10 @@ export default function() {
       let res = hljs.highlight("A.class = self", { language: "array-test" });
       res.value.should.equal('A.class = self');
     });
+
+    it('should ignore a trailing . with an array', () => {
+      let res = hljs.highlight("class.config = true", { language: "array-test" });
+      res.value.should.equal('class.config = true');
+    });
   });
 }
