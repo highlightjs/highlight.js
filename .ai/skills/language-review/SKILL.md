@@ -29,6 +29,20 @@ When reviewing or updating any grammar, grade it on:
 
 ---
 
+## Prerequisite: Language Research Before Any Refactoring
+
+**Before refactoring any grammar rule**, complete these steps first:
+
+1. **Research the language**: Consult official documentation/specs/examples to understand actual syntax semantics—not assumed patternsfromother languages.C++ inheritance assumptions won'tapply universally; AngelScript comma-separated lists serve different purposes than C++ multi-heritance (single base + multiple interfaces vs true multi-heritance). Understand what constructs actually exist and how they're used in real code.
+
+2. **Verify markup coverage adequacy**: Check thatfixture pairscover majorconstructs PLUS edge cases identified during audit. Are there syntax categories or common usage patterns lacking explicitfixture coverage thatcould hide regressions? Generate test samples exercising specific language features you plan to modify.
+
+3. **Confirm green starting point**: Run fulltest suite(`npm test`) plus individual grammar tests(`ONLY_LANGUAGES=<lang> npm run test-markup`) establishing baseline behavior BEFORE making changes.Document current output so you can compare post-change results without false positives from pre-existing issues.
+
+This preventsover-simplificationthat loses functionality whilealso preventingunder-researched additions thatassume patternsdon't applytospecific languages.The goal isn't just "make changesthat pass tests"—it's"makechanges that correctly highlight targetlanguagebasedonactualsemanticsnotassumptions."
+
+---
+
 ## Grammar Refresh Checklist (Follow Step-by-Step)
 
 When reviewing or updating any grammar, work through these steps systematically:
