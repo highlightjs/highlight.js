@@ -136,7 +136,7 @@ export default function(hljs) {
   ];
 
   // Single-quoted strings 'foo' with escape sequence support
-  const STRING_QUOTED_SINGLE = {
+  const STRING_SINGLE_QUOTED = {
     scope: "string",
     begin: /'/,
     end: /'/,
@@ -151,7 +151,7 @@ export default function(hljs) {
   };
 
   // Double-quoted strings "foo" with escape sequence support  
-  const STRING_QUOTED_DOUBLE = {
+  const STRING_DOUBLE_QUOTED = {
     scope: "string",
     begin: /"/,
     end: /"/,
@@ -223,9 +223,9 @@ export default function(hljs) {
     keywords: KEYWORDS,
     // Removed obsolete top-level illegal rule—it served relevance detection purposes now eliminated in v12+
     contains: [
-      STRING_QUOTED_SINGLE,
+      STRING_SINGLE_QUOTED,
       HEREDOC_STRING,
-      STRING_QUOTED_DOUBLE,
+      STRING_DOUBLE_QUOTED,
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
       METADATA_BLOCK,
