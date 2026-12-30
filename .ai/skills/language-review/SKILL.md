@@ -43,9 +43,12 @@ When reviewing or updating any grammar, grade it on:
 ### Ruthless Simplification
 **Don't create modes just because they existed in old codebases or for historical reasons.** If a mode produces the same highlighting as a more general one, remove it. Modern highlight.js doesn't care about relevance scoring or auto-detection heuristics like v11 did—so patterns broken out specifically for those purposes are now pure overhead.
 
-Ask yourself: **"Would this mode produce different output than an existing mode?"** If no → delete it. Every unnecessary mode adds cognitive load, maintenance burden, and potential bugs without benefit.
+Ask yourself: **"What was this mode originally created for? Does that reason still apply?"** 
+- If the answer is "relevance scoring/auto-detection"—delete immediately (v12 ignores these entirely)
+- If the answer involves real syntax distinctions—keep or adapt accordingly  
+- If unclear—check git blame/history and make an informed decision rather than preserving things by default
 
-Example from accesslog: The `USER_AGENT` mode was only needed once for relevance scoring. Since v12 ignores relevance entirely, quoted strings starting with "Mozilla/" get identical treatment under the catch-all `QUOTED_STRING` mode anyway. So USER_AGENT is redundant cruft we can ruthlessly eliminate.
+Example from accesslog: The `USER_AGENT` mode was only needed once for relevance scoring. Since v12 ignores relevance entirely, quoted strings starting with "Mozilla/" get identical treatment under the catch-all `QUOTED_STRING` mode anyway. So USER_AGENT is redundant cruft we can ruthlessly eliminate—but we understood its history first before deciding.
 
 ### Mode Declaration Best Practices
 - **Use `match` over `begin` for single-token patterns**: If a mode has only a beginning with no corresponding `end`, use `{ match: /pattern/, scope: "..." }` instead of `{ begin: /pattern/, scope: "..." }`. The latter creates unnecessary state tracking for what is essentially a one-shot match. This reduces cognitive overhead and aligns with how highlight.js optimizes simple pattern matching.
