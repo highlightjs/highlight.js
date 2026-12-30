@@ -133,6 +133,12 @@ Now that naming is fixed, migrate remaining deprecations:
   `returnEnd`/`excludeEnd` purely to leave a boundary character for the next
   mode, convert it to a lookahead `end` and prove the fixture still passes
   byte-for-byte. (See Mode Declaration Best Practices for the before/after.)
+- **Strip legacy relevance weights in keyword lists.** A token like
+  `jms-queue|20` or `d|0` encodes v11 relevance scoring (`word|N`).
+  v12 removed relevance entirely and `compileKeywords` silently discards
+  the `|N` part, so the weight is dead code in source. Whenever you touch
+  a keyword list, strip every `|N` suffix and keep the bare word. Never
+  reintroduce weights in new or rewritten keyword lists.
 - Any other AGENTS.md violations found during audit
 
 ### 5. Ruthless Simplification Pass
