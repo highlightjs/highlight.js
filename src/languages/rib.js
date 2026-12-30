@@ -113,7 +113,7 @@ export default function(hljs) {
 
   return {
     name: 'RenderMan RIB',
-    keywords: { keyword: KEYWORDS },
+    keywords: KEYWORDS,
     contains: [
       hljs.modes.HASH_COMMENT,
       hljs.modes.C_NUMBER,
