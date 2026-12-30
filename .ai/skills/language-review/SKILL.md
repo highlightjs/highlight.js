@@ -219,17 +219,21 @@ This pattern applies across ALL grammars whenever encountering begin+excludeBegi
 - Global mutable state within closures that break isolation between invocations
 - Unbounded quantifiers on critical paths (`.*?` followed by more `.*?`) causing quadratic blowup
 - ASCII-only boundaries (\b) mixed with Unicode identifiers without proper lookahead guards
-- **String fragments mixed into `regex.concat()` calls**: When composing regex patterns using hljs.regex helpers, avoid mixing string fragments (like `'('`, `'?:'`, `')?'`) with actual regex literals. Prefer template literals or explicit RegExp construction for all components—this improves readability through consistent syntax rather than having some parts as strings and others as regex objects. Example from AngelScript NUMBER mode where original pattern had `'(?:'`, `'?'` strings mixed in; refactored version uses `.source` property access within template literal instead.
+- **Using `new RegExp(...)` constructor**: We almost never want to use RegExp constructors. Prefer template literals and hljs.regex helpers directly—they're more readable, maintainable, and align with repo AGENTS.md Building-patterns section which prefers template strings or hljs.regex.concat(...) over RegExp construction. Only use RegExp when dynamic pattern building is truly necessary (rare in grammar work).
 
 ```javascript
-// ❌ Wrong: inconsistent mix of strings and regex literals
-const DECIMAL = regex.concat(FLOAT_PATTERN, '(?:', EXPONENT_PATTERN, ')?');
-
-// ✅ Better: uniform approach via .source composition OR all-template strings
+// ❌ Avoid: RegExp constructor adds unnecessary complexity
 const DECIMAL = new RegExp(`${FLOAT_PATTERN.source}(?:${EXPONENT_PATTERN.source})?`);
+
+// ✅ Prefer: template literals with hljs.regex helpers directly  
+const DECIMAL = regex.concat(FLOAT_PATTERN, /(?:/, EXPONENT_PATTERN, /)?/);
+// OR pure template string if patterns are simple enough:
+const DECIMAL = `${FLOAT_PATTERN}(?:${EXPONENT_PATTERN})?`;
 ```
 
-This applies retroactively during refresh work—any time you see string fragments used alongside regex components in helper calls, convert them to a single consistent pattern style (preferably template literals or pure regex composition).
+**Owner ruling (Dec 30, 2026):** Repo policy governs—AGENTS.md Building-patterns section takes precedence over any external "kill rule" references. Rework recent commits (ADA d13a600a, AngelScript NUMBER rework) toward plain string/template patterns rather than RegExp constructors where possible. This also erases stray 'g' flag objections mentioned in reviews.
+
+This applies retroactively during refresh work—any time you see RegExp constructor usage for static pattern composition, convert to template literals or hljs.regex helper calls.
 
 ### Legacy Features to Avoid
 - **`illegal` rules**: These are legacy from auto-detection days (pre-v12). In v12+, illegal matches are always ignored (never thrown), so they're purely decorative. Remove them whenever possible unless there's a specific reason to keep defensive documentation. They add cognitive load without functional benefit in modern Highlight.js.

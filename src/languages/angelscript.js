@@ -174,25 +174,14 @@ export default function(hljs) {
     }
   };
 
-  // Class declaration possibly inheriting from base classes via : BaseList - simplified via multi-match per skill guideline
+  // Class declaration with multi-match simplification(Finding E fix: removed dead contains block per owner ruling Dec 30 2026)
+  // Match-only rules have no body, so children never executed—pure cleanup, no behavior change.
   const CLASS_DECLARATION = {
     match: [/\b(class)\b/, /\s+/, /[a-zA-Z0-9_]+/],
     beginScope: {
       1: "keyword",       // "class" stays highlighted as hljs-keyword  
       3: "title.class"    // actual name gets scoped as hljs-title.class
-    },
-    contains: [
-      {
-        // Inheritance list after colon(s): ": BaseClass, Interface1, Interface2..."
-        begin: /[:,]\s*/,
-        contains: [
-          {
-            scope: "title.class",
-            match: /[a-zA-Z0-9_]+/
-          }
-        ]
-      }
-    ]
+    }
   };
 
   // Literals null/true/false(D fix:trailing word bound ary to preventmid-token matches like "nullableThing")
