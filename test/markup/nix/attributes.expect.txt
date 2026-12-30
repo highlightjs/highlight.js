@@ -4,3 +4,8 @@
 <span class="hljs-attr">x</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
 <span class="hljs-keyword">in</span>
 x <span class="hljs-operator">==</span> <span class="hljs-number">1</span>
+
+{
+<span class="hljs-attr">builtins</span> <span class="hljs-operator">=</span> { <span class="hljs-attr">first</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>; <span class="hljs-attr">second</span> <span class="hljs-operator">=</span> <span class="hljs-number">2</span>; };
+  <span class="hljs-attr">example.value</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">builtins.toString</span> <span class="hljs-number">3</span>;
+}

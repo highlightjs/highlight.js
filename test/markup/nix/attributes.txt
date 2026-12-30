@@ -4,3 +4,8 @@ let
 x = 1;
 in
 x == 1
+
+{
+builtins = { first = 1; second = 2; };
+  example.value = builtins.toString 3;
+}
