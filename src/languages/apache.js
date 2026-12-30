@@ -13,25 +13,25 @@ export default function(hljs) {
   // Matches numeric references with $ or % prefix(e.g., $1, %2 for CGI variables)
   const NUMBER_REFERENCE = {
     scope: "number",
-    begin: /[$%]\d+/
+    match: /[$%]\d+/
   };
   
   // Matches standalone decimal integers(e.g., port numbers, status codes)
   const NUMBER = {
     scope: "number",
-    begin: /\b\d+/
+    match: /\b\d+/
   };
   
   // Matches IPv4 addresses with optional port(e.g., 192.168.1.1:8080)
   const IP_ADDRESS = {
     scope: "number",
-    begin: /\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d{1,5})?/
+    match: /\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d{1,5})?/
   };
   
   // Matches colon-prefixed port numbers(e.g., :80, :443)
   const PORT_NUMBER = {
     scope: "number",
-    begin: /:\d{1,5}/
+    match: /:\d{1,5}/
   };
   
   // Matches section headers like <VirtualHost>, <Directory>, </VirtualHost>
