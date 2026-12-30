@@ -79,9 +79,10 @@ Now that naming is fixed, migrate remaining deprecations:
 Understand the history of each mode:
 - If it was created solely for relevance scoring/auto-detection → DELETE IT NOW (v12 ignores these entirely)
 - If historical reason involves actual syntax distinction → keep but document why in comment above it
+- **Check for `keywords`/`beginKeywords` overlap**: When both properties exist and `beginKeywords` already provides identical scope assignment, remove extraneous `keywords` property unless explicitly needed (extending beyond base set, complex features). Per docs/mode-reference.rst, `beginKeywords` handles simple keyword lists automatically—additional keywords only required when needing more than what's provided there. Example from ActionScript IMPORT_INCLUDE where `keywords: { keyword: "import include" }` was removed as redundant since `beginKeywords` alone produces same hljs-keyword spans.
 - When unclear, check git blame/log for original intent; make informed decision rather than preserving by default
 
-Ask: **"Would removing this change output?"** If no, delete regardless of age.
+Ask: **"Would removing this change output?"** If no, delete regardless of age—but first understand whether removal breaks functionality before assuming simplicity equals better code.
 
 ### 6. Fixtures & Validation
 After code changes, ensure test coverage:
