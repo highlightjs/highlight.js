@@ -124,6 +124,15 @@ Now that naming is fixed, migrate remaining deprecations:
 - `className` → `scope`/`beginScope` (object sugar compiles automatically)
 - Legacy keyword formats → direct arrays
 - **String-based patterns → regex literals**: When you encounter string patterns like `'\\s+:'` or `'(is|$)'`, convert them to regex literals `/\s+:/` or `/(is|$)/` whenever easily possible. This improves readability (regex syntax visible at glance without escape-string parsing overhead), enables better tooling support for pattern validation/editing, and aligns with modern JavaScript conventions where regex literals are preferred over constructor-style patterns. Exceptions remain valid when building dynamic patterns via concatenation (`regex.concat(...)`)—but static literal strings should always become `/.../`. Retroactive application during refresh: if touching existing code with string-based begin/end/match fields and the pattern is simple enough to convert cleanly, do so as part of cleanup work.
+- **Prefer lookahead boundaries over `returnEnd` / `excludeEnd`**: When a mode's
+  `end` must stop *before* a delimiter without consuming it, write the `end`
+  as a lookahead — `end: /(?=DELIMITER|$)/` — instead of matching the
+  delimiter and flagging it back with `returnEnd: true` / `excludeEnd: true`.
+  Lookahead states the boundary directly; the exclusion flags make intent
+  harder to read and are a last resort. When you touch a mode that uses
+  `returnEnd`/`excludeEnd` purely to leave a boundary character for the next
+  mode, convert it to a lookahead `end` and prove the fixture still passes
+  byte-for-byte. (See Mode Declaration Best Practices for the before/after.)
 - Any other AGENTS.md violations found during audit
 
 ### 5. Ruthless Simplification Pass
@@ -167,7 +176,7 @@ Each step builds on previous ones—you can't skip straight to #5 if modes are s
 
 ### Over-Engineering
 - Building full parser engines—we much prefer simple pattern matching if it gets the job done
-- Using `returnEnd`/`starts` excessively—these add complexity and should be considered last resort
+- Using `returnEnd`/`starts` excessively—these add complexity and should be considered last resort. **Default to a lookahead `end` (`end: /(?=BOUNDARY|$)/`) whenever a mode must stop before a boundary character instead of consuming it**; only reach for `returnEnd`/`excludeEnd` when a lookahead genuinely cannot express the boundary, and document why with an inline comment.
 - **Using `excludeEnd: true` without explanation**: If you must use `excludeEnd`, ALWAYS add an inline comment explaining WHY the simpler end pattern doesn't work. Document what breaks (semicolons? newlines? nested objects?) so future maintainers understand this isn't just arbitrary verbosity. The regex engine can't always stop cleanly at natural boundaries—when exclusion is genuinely needed, document why rather than leaving cryptic flags unexplained.
 - Using `on:begin` callbacks when look-behind suffices (prefer pure regex per AGENTS.md guidance)
 - String concatenation inside grammars (`"\\d+" + "|[a-z]+"`)—use template literals `${'['}...${']'}` instead
@@ -191,6 +200,30 @@ Example from accesslog: The `USER_AGENT` mode was only needed once for relevance
 
 // ✅ Prefer: match-only mode (cleaner intent)  
 { match: /\w+/, scope: "keyword" }
+```
+
+- **Prefer lookahead `end` over `returnEnd` / `excludeEnd`**: When a mode
+  should stop *before* a boundary character (a command char, a delimiter, a
+  newline) so the next mode can claim it, express that boundary as a
+  lookahead `end` — do not match the boundary and then give it back with
+  `returnEnd: true` or `excludeEnd: true`. The lookahead is the pure-regex
+  form of the rule; the exclusion flags are a last resort for cases where a
+  lookahead genuinely cannot express the boundary, and then they need an
+  inline comment explaining why.
+
+```javascript
+// ❌ Avoid: consumes the terminator, then returns it with a flag
+const COMMENT = hljs.COMMENT(
+  /[^\[\]\.,\+\-<> \n]/,
+  /[\[\]\.,\+\-<> \n]/,
+  { returnEnd: true }
+);
+
+// ✅ Prefer: end only looks at the boundary; nothing is consumed
+const COMMENT = hljs.COMMENT(
+  /[^\[\]\.,\+\-<> \n]/,
+  /(?=[\[\]\.,\+\-<> \n]|$)/
+);
 ```
 
 - **Multi-Match Recognition Checklist**: When you see ANY of these patterns during grammar audit, they're candidates for multi-match simplification:
