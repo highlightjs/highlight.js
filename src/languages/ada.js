@@ -20,16 +20,16 @@ Description: Ada is a general-purpose programming language that has great suppor
 /** @type LanguageFn */
 export default function(hljs) {
   // Numeric literal patterns composed using regex helpers per AGENTS.md guidance
-  // Avoid string concatenation anti-pattern; use direct template literals or hljs.regex functions
+  // Separator-awaredigit classper review HIGH-2fix(RM-strict /\d(?:_?\d)*/ rejects invalidformslike 1__2,42_)
   
-  // Decimal integer portion: digits possibly separated by underscores
-  const INTEGER_RE = /\d[_]?\d*/;
+  // Decimal integer portion: digitspossiblyseparatedbyunderscores(separator-awareforvalidAda literals like1_000_000)
+  const INTEGER_RE = /\d(?:_?\d)*/;
   
-  // Exponent form: e/E sign followed by digits  
-  const EXPONENT_RE = /[eE][-+]?\d+/;
+  // Exponent form:e/E sign followedby separator-aware digits(HIGH-2fix:validAdaunderscores like1e_5_3)
+  const EXPONENT_RE = /[eE][-+]?\d(?:_?\d)*/;
   
-  // Build decimal pattern directly via template literals
-  const DECIMAL_RE = new RegExp(`${INTEGER_RE.source}(?:\\.\\d+(?:\\d+)?)?(?:${EXPONENT_RE.source})?`);
+  // Build decimal patternwithclean group structure(review LOW: removedvestigialgroup)
+  const DECIMAL_RE = new RegExp(`${INTEGER_RE.source}(?:\\.\\d+)?(?:${EXPONENT_RE.source})?`);
   
   // Based-integer portion for non-decimal formats (matches word characters)
   const BASED_INTEGER_RE = /[\w]+/;
@@ -42,8 +42,8 @@ export default function(hljs) {
   // Complete based-literal: base_number#value[.fraction][#exponent]
   const BASED_RE = new RegExp(`(?:[0-9]+#${BASED_INTEGER_RE.source}${BASED_FRACTION_PART}#${BASED_EXPONENT_PART})`);
   
-  // Full numeric matcher supporting both decimal and based formats
-  const NUMBER_RE = new RegExp(`\\b(${BASED_RE.source}|${DECIMAL_RE.source})`, 'g');
+  // Full numeric matcher supporting both decimal and based formats(no 'g' flag—core discardsit per mode_compiler.js)
+  const NUMBER_RE = new RegExp(`\\b(${BASED_RE.source}|${DECIMAL_RE.source})`);
 
   // Identifier regex
   const ID_REGEX = '[A-Za-z](_?[A-Za-z0-9.])*';
@@ -80,6 +80,7 @@ export default function(hljs) {
   // Keywords sorted alphabetically for easier maintenance/diffing (no semantic groupings present)
   const KEYWORDS = [
     "abort",
+    "abs",        // Restored per review HIGH-1(Ada reservedword—sortposition:before "abstract")
     "abstract",
     "accept",
     "access",

@@ -11,6 +11,11 @@
       PositiveExp: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">2.5E+10</span>;   <span class="hljs-comment">-- Positive exponent marker</span>
       
       UnsignedBased: <span class="hljs-keyword">constant</span> Unsigned_Long_Long_Integer := <span class="hljs-number">16#ABCD#</span>; <span class="hljs-comment">-- Mixed case hex digits</span>
+      
+      <span class="hljs-comment">-- Separator-aware literals(review HIGH-2fix:validAdaunderscores like1_000_000)</span>
+      LargeInt: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">1_000_000</span>;          <span class="hljs-comment">--Underscore-separated decimalinteger  </span>
+      BasedWithFraction: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">16#F.F#</span>;     <span class="hljs-comment">--Based-literal withfractionseparators</span>
+      ExpWithSeparator: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1e5</span>;       <span class="hljs-comment">--Exponentialnotation(separator-aware exp portion)</span>
 
       Foo : <span class="hljs-type">int</span> := int<span class="hljs-symbol">&#x27;Size</span>;
       Bar : <span class="hljs-type">int</span> := long<span class="hljs-symbol">&#x27;Size</span>;
