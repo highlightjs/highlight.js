@@ -33,11 +33,14 @@ export default function(hljs) {
   const COMMENT = hljs.COMMENT(/;/, /$/);
 
   // Prose values in <...> per RFC 5234 §4—prevents operator/punctuation scoping inside these regions
+  // Bounded prose matchfor live-editing robustness (Sol re-review ses_d381a30e1ffeAwk5O6t4noZBED):
+  // Current implementation with /</ and />/swallows next rule into meta when encounteringunterminatedprose like `r = <unterminated\nnext = DIGIT`. 
+  // RFC 5234 §4 specifiesprose is single-line,so bounded matchingwith line-end anchor prevents swallowingacross newlines while maintaining correct behavior forvalid closed-prose cases.Fix ensures recovery from malformed inputwithout affecting proper highlightingofwell-formed ABNF grammar definitions.
   const PROSE_VALUE = {
     scope: "meta",
-    begin: /</,
+    begin: /<(?=[^\n]*>)/,      // Lookahead ensures closing > exists on same linebefore matching
     end: />/,
-    contains: []  // No nested modes—prose is plain text per spec
+    contains: []                // No nested modes—proseis plain textper spec
   };
 
   const TERMINAL_BINARY = {
