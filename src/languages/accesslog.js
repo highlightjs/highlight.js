@@ -58,14 +58,7 @@ export default function(hljs) {
     end: /\]/,
   };
 
-  // User agent strings starting with Mozilla/
-  const USER_AGENT = {
-    scope: "string",
-    begin: /"Mozilla\/\d\.\d \(/,
-    end: /"/,
-  };
-
-  // Fallback: any remaining quoted strings
+  // All quoted strings (user agents, paths, etc.) - single catch-all mode
   const QUOTED_STRING = {
     scope: "string",
     begin: /"/,
@@ -81,7 +74,6 @@ export default function(hljs) {
       REQUEST_LINE,
       TIMESTAMP,
       BRACKETED_CONTENT,
-      USER_AGENT,
       QUOTED_STRING
     ]
   };

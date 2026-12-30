@@ -40,6 +40,13 @@ When reviewing or updating any grammar, grade it on:
 - Using `on:begin` callbacks when look-behind suffices (prefer pure regex per AGENTS.md guidance)
 - String concatenation inside grammars (`"\\d+" + "|[a-z]+"`)—use template literals `${'['}...${']'}` instead
 
+### Ruthless Simplification
+**Don't create modes just because they existed in old codebases or for historical reasons.** If a mode produces the same highlighting as a more general one, remove it. Modern highlight.js doesn't care about relevance scoring or auto-detection heuristics like v11 did—so patterns broken out specifically for those purposes are now pure overhead.
+
+Ask yourself: **"Would this mode produce different output than an existing mode?"** If no → delete it. Every unnecessary mode adds cognitive load, maintenance burden, and potential bugs without benefit.
+
+Example from accesslog: The `USER_AGENT` mode was only needed once for relevance scoring. Since v12 ignores relevance entirely, quoted strings starting with "Mozilla/" get identical treatment under the catch-all `QUOTED_STRING` mode anyway. So USER_AGENT is redundant cruft we can ruthlessly eliminate.
+
 ### Mode Declaration Best Practices
 - **Use `match` over `begin` for single-token patterns**: If a mode has only a beginning with no corresponding `end`, use `{ match: /pattern/, scope: "..." }` instead of `{ begin: /pattern/, scope: "..." }`. The latter creates unnecessary state tracking for what is essentially a one-shot match. This reduces cognitive overhead and aligns with how highlight.js optimizes simple pattern matching.
 
