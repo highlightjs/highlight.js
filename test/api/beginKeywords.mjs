@@ -19,15 +19,25 @@ let grammarWithFollowupRule = function() {
   }
 }
 
+let grammarWithArray = function() {
+  return {
+    contains: [
+      { beginKeywords: ["class", "interface"] }
+    ]
+  }
+}
+
 export default function() {
   describe('beginKeywords', () => {
     before( () => {
       hljs.registerLanguage("test", grammar);
       hljs.registerLanguage("has-followup", grammarWithFollowupRule);
+      hljs.registerLanguage("array-test", grammarWithArray);
     });
     after( () => {
       hljs.unregisterLanguage("test");
       hljs.unregisterLanguage("has-followup");
+      hljs.unregisterLanguage("array-test");
     })
 
     it("should allow subsequence matches to still succeed", () => {
@@ -52,6 +62,16 @@ export default function() {
       let content = "I have a class yes I do.";
       let res = hljs.highlight(content, { language: "test" });
       res.value.should.equal('I have a <span class="hljs-keyword">class</span> yes I do.');
+    });
+
+    it('should accept an array of keywords', () => {
+      let res = hljs.highlight("class A { } interface B { }", { language: "array-test" });
+      res.value.should.equal('<span class="hljs-keyword">class</span> A { } <span class="hljs-keyword">interface</span> B { }');
+    });
+
+    it('should ignore a preceeding . with an array', () => {
+      let res = hljs.highlight("A.class = self", { language: "array-test" });
+      res.value.should.equal('A.class = self');
     });
   });
 }
