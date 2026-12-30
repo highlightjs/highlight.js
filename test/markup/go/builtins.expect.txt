@@ -1,6 +1,6 @@
 <span class="hljs-keyword">package</span> main
 
-<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> {
 	s := []<span class="hljs-type">int</span>{<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>}
 	<span class="hljs-built_in">clear</span>(s)
 	lo := <span class="hljs-built_in">min</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>)

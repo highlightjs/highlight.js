@@ -1,0 +1,14 @@
+<span class="hljs-string">&quot;&quot;&quot;
+The height, in inches (5&#x27;11&quot; is 71).
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">type</span> User <span class="hljs-punctuation">{</span>
+  <span class="hljs-string">&quot;A one-line description&quot;</span>
+  <span class="hljs-symbol">name</span><span class="hljs-punctuation">:</span> String
+  <span class="hljs-string">&quot;&quot;&quot;
+  An escaped <span class="hljs-char escape_">\&quot;&quot;&quot;</span> does not end the block string
+  &quot;&quot;&quot;</span>
+  height<span class="hljs-punctuation">(</span><span class="hljs-symbol">unit</span><span class="hljs-punctuation">:</span> String <span class="hljs-punctuation">=</span> <span class="hljs-string">&quot;inch&quot;</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">:</span> Float
+<span class="hljs-punctuation">}</span>
+
+<span class="hljs-string">&quot;&quot;&quot;Single line block string&quot;&quot;&quot;</span>
+<span class="hljs-keyword">scalar</span> Date

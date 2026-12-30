@@ -1,1 +1,1 @@
-<span class="hljs-meta">#macro</span> <span class="hljs-variable constant_">EXAMPLE</span> a + b
+<span class="hljs-meta preprocessor_">#macro</span> <span class="hljs-variable constant_">EXAMPLE</span> a + b

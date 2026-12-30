@@ -10,31 +10,32 @@ export default function(hljs) {
     contains: [
       hljs.C_NUMBER_MODE,
       {
-        begin: '[a-zA-Z_][\\da-zA-Z_]+\\.[\\da-zA-Z_]{1,3}',
+        begin: /[a-zA-Z_][\da-zA-Z_]+\.[\da-zA-Z_]{1,3}/,
         end: ':',
         excludeEnd: true
       },
       {
-        begin: '(ncalls|tottime|cumtime)',
+        begin: /^\s*(ncalls|tottime|cumtime)/,
         end: '$',
-        keywords: 'ncalls tottime|10 cumtime|10 filename',
-        relevance: 10
+        keywords: 'ncalls tottime cumtime filename percall lineno function',
+        contains: [
+          { match: /[:()]/, scope: "punctuation" }
+        ]
       },
       {
-        begin: 'function calls',
-        end: '$',
-        contains: [ hljs.C_NUMBER_MODE ],
-        relevance: 10
+        match: /function calls(?=\s)/,
       },
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,
       {
-        className: 'string',
-        begin: '\\(',
-        end: '\\)$',
-        excludeBegin: true,
-        excludeEnd: true,
-        relevance: 0
+        match: [
+          /\(/,
+          /.*?/,
+          /\)$/
+        ],
+        scope: {
+          2: "string"
+        },
       }
     ]
   };

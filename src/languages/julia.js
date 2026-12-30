@@ -346,7 +346,6 @@ export default function(hljs) {
     //  * decimal literal (e.g. 9876543210, 100_000_000)
     //  * floating pointe literal (e.g. 1.2, 1.2f, .2, 1., 1.2e10, 1.2e-10)
     begin: /(\b0x[\d_]*(\.[\d_]*)?|0x\.\d[\d_]*)p[-+]?\d+|\b0[box][a-fA-F0-9][a-fA-F0-9_]*|(\b\d[\d_]*(\.[\d_]*)?|\.\d[\d_]*)([eEfF][-+]?\d+)?/,
-    relevance: 0
   };
 
   const CHAR = {
@@ -378,7 +377,6 @@ export default function(hljs) {
       {
         begin: /\w*"""/,
         end: /"""\w*/,
-        relevance: 10
       },
       {
         begin: /\w*"/,
@@ -399,7 +397,7 @@ export default function(hljs) {
   };
 
   const MACROCALL = {
-    className: 'meta',
+    scope: 'meta.annotation',
     begin: '@' + VARIABLE_NAME_RE
   };
 
@@ -409,7 +407,6 @@ export default function(hljs) {
       {
         begin: '#=',
         end: '=#',
-        relevance: 10
       },
       {
         begin: '#',
@@ -431,8 +428,7 @@ export default function(hljs) {
       className: 'keyword',
       begin:
         '\\b(((abstract|primitive)\\s+)type|(mutable\\s+)?struct)\\b'
-    },
-    { begin: /<:/ } // relevance booster
+    }
   ];
   INTERPOLATION.contains = DEFAULT.contains;
 

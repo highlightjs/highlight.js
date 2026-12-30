@@ -517,7 +517,6 @@ export default function(hljs) {
           { begin: /\B(('([bhodBHOD]))[0-9xzXZa-fA-F_]+)/ },
           { // decimal
             begin: /\b[0-9][0-9_]*/,
-            relevance: 0
           }
         ]
       },
@@ -528,7 +527,6 @@ export default function(hljs) {
           { begin: '#\\((?!parameter).+\\)' },
           {
             begin: '\\.\\w+',
-            relevance: 0
           }
         ]
       },
@@ -537,7 +535,7 @@ export default function(hljs) {
         match: regex.concat(/`/, regex.either(...BUILT_IN_CONSTANTS)),
       },
       {
-        scope: 'meta',
+        scope: 'meta.preprocessor',
         begin: regex.concat(/`/, regex.either(...DIRECTIVES)),
         end: /$|\/\/|\/\*/,
         returnEnd: true,

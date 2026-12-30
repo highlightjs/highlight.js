@@ -26,10 +26,9 @@ export const SHEBANG = (opts = {}) => {
       /\b.*/);
   }
   return inherit({
-    scope: 'meta',
+    scope: 'meta.shebang',
     begin: beginShebang,
     end: /$/,
-    relevance: 0,
     /** @type {ModeCallback} */
     "on:begin": (m, resp) => {
       if (m.index !== 0) resp.ignoreMatch();
@@ -39,7 +38,7 @@ export const SHEBANG = (opts = {}) => {
 
 // Common modes
 export const BACKSLASH_ESCAPE = {
-  begin: '\\\\[\\s\\S]', relevance: 0
+  begin: '\\\\[\\s\\S]'
 };
 export const APOS_STRING_MODE = {
   scope: 'string',
@@ -78,57 +77,8 @@ export const COMMENT = function(begin, end, modeOptions = {}) {
   );
   mode.contains.push({
     scope: 'doctag',
-    // hack to avoid the space from being included. the space is necessary to
-    // match here to prevent the plain text rule below from gobbling up doctags
-    begin: '[ ]*(?=(TODO|FIXME|NOTE|BUG|OPTIMIZE|HACK|XXX):)',
-    end: /(TODO|FIXME|NOTE|BUG|OPTIMIZE|HACK|XXX):/,
-    excludeBegin: true,
-    relevance: 0
+    match: /(TODO|FIXME|NOTE|BUG|OPTIMIZE|HACK|XXX):/
   });
-  const ENGLISH_WORD = regex.either(
-    // list of common 1 and 2 letter words in English
-    "I",
-    "a",
-    "is",
-    "so",
-    "us",
-    "to",
-    "at",
-    "if",
-    "in",
-    "it",
-    "on",
-    // note: this is not an exhaustive list of contractions, just popular ones
-    /[A-Za-z]+['](d|ve|re|ll|t|s|n)/, // contractions - can't we'd they're let's, etc
-    /[A-Za-z]+[-][a-z]+/, // `no-way`, etc.
-    /[A-Za-z][a-z]{2,}/ // allow capitalized words at beginning of sentences
-  );
-  // looking like plain text, more likely to be a comment
-  mode.contains.push(
-    {
-      // TODO: how to include ", (, ) without breaking grammars that use these for
-      // comment delimiters?
-      // begin: /[ ]+([()"]?([A-Za-z'-]{3,}|is|a|I|so|us|[tT][oO]|at|if|in|it|on)[.]?[()":]?([.][ ]|[ ]|\))){3}/
-      // ---
-
-      // this tries to find sequences of 3 english words in a row (without any
-      // "programming" type syntax) this gives us a strong signal that we've
-      // TRULY found a comment - vs perhaps scanning with the wrong language.
-      // It's possible to find something that LOOKS like the start of the
-      // comment - but then if there is no readable text - good chance it is a
-      // false match and not a comment.
-      //
-      // for a visual example please see:
-      // https://github.com/highlightjs/highlight.js/issues/2827
-
-      begin: regex.concat(
-        /[ ]+/, // necessary to prevent us gobbling up doctags like /* @author Bob Mcgill */
-        '(',
-        ENGLISH_WORD,
-        /[.]?[:]?([.][ ]|[ ])/,
-        '){3}') // look for 3 words in a row
-    }
-  );
   return mode;
 };
 export const C_LINE_COMMENT_MODE = COMMENT('//', '$');
@@ -136,18 +86,15 @@ export const C_BLOCK_COMMENT_MODE = COMMENT('/\\*', '\\*/');
 export const HASH_COMMENT_MODE = COMMENT('#', '$');
 export const NUMBER_MODE = {
   scope: 'number',
-  begin: NUMBER_RE,
-  relevance: 0
+  begin: NUMBER_RE
 };
 export const C_NUMBER_MODE = {
   scope: 'number',
-  begin: C_NUMBER_RE,
-  relevance: 0
+  begin: C_NUMBER_RE
 };
 export const BINARY_NUMBER_MODE = {
   scope: 'number',
-  begin: BINARY_NUMBER_RE,
-  relevance: 0
+  begin: BINARY_NUMBER_RE
 };
 export const REGEXP_MODE = {
   scope: "regexp",
@@ -158,25 +105,21 @@ export const REGEXP_MODE = {
     {
       begin: /\[/,
       end: /\]/,
-      relevance: 0,
       contains: [BACKSLASH_ESCAPE]
     }
   ]
 };
 export const TITLE_MODE = {
   scope: 'title',
-  begin: IDENT_RE,
-  relevance: 0
+  begin: IDENT_RE
 };
 export const UNDERSCORE_TITLE_MODE = {
   scope: 'title',
-  begin: UNDERSCORE_IDENT_RE,
-  relevance: 0
+  begin: UNDERSCORE_IDENT_RE
 };
 export const METHOD_GUARD = {
   // excludes method names from keyword processing
-  begin: '\\.\\s*' + UNDERSCORE_IDENT_RE,
-  relevance: 0
+  begin: '\\.\\s*' + UNDERSCORE_IDENT_RE
 };
 
 /**

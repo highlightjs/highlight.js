@@ -53,17 +53,20 @@ const CSS_LENGTH_UNITS = [
   'lvw', 'lvh', 'lvi', 'lvb',
   'dvw', 'dvh', 'dvi', 'dvb',
   'cqw', 'cqh', 'cqi', 'cqb',
-  'rem', 'dpi', 'kHz',
+  'rcap', 'cap',
+  'rem', 'rex', 'rch', 'ric', 'rlh',
+  'dpi', 'kHz',
   'deg', 'rad',
-  'em', 'ex', 'ch',
+  'em', 'ex', 'ch', 'ic', 'lh', 'fr',
   'vw', 'vh', 'vi', 'vb',
   'cm', 'mm', 'in', 'pt', 'pc', 'px',
   'Hz', 'ms',
-  '%', 's'
+  '%', 's', 'Q'
 ];
 
 export const MODES = (hljs) => {
   const regex = hljs.regex;
+  const CSS_UNIT = regex.optional(regex.either(...CSS_LENGTH_UNITS));
 
   return {
     IMPORTANT: {
@@ -119,18 +122,23 @@ export const MODES = (hljs) => {
     },
     CSS_NUMBER_MODE: {
       scope: 'number',
-      begin: regex.concat(
-        hljs.NUMBER_RE,
-        regex.optional(regex.either(...CSS_LENGTH_UNITS))
+      begin: regex.either(
+        regex.concat(hljs.NUMBER_RE, CSS_UNIT),
+        // Numbers may drop the leading zero (`.5em`), but not right after a word
+        // character (`a.5`), in a Stylus range (`1..5`), or when a name goes on
+        // after the digits (`.5column`).
+        regex.concat(
+          /(?<![\w.])\.\d+(?:[eE][-+]?\d+)?/,
+          CSS_UNIT,
+          /(?!\d|-*[a-zA-Z_])/
+        )
       )
     },
     // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
     // preserve-3d / --gray-500 start at a letter; --3d starts at '--', before
-    // the number rule can match the digit. Forward scan only: no lookbehind
-    // (v11) and no callback. relevance 0 so idents do not affect autodetection.
+    // the number rule can match the digit.
     CSS_IDENTIFIER: {
       match: /[a-zA-Z_][a-zA-Z0-9_-]*|--[0-9][a-zA-Z0-9_-]*/,
-      relevance: 0
     },
     CSS_VARIABLE: {
       // A dashed identifier can start with another hyphen or a digit after '--'.
@@ -315,7 +323,8 @@ export const TAGS = [
 // Root and limit selectors live in the @scope prelude, not in a declaration.
 export const SCOPE_AT_RULE = (hljs, modes, {
   lineComments = false,
-  selectorInterpolation
+  selectorInterpolation,
+  scssInterpolation = false
 } = {}) => {
   const regex = hljs.regex;
   const comments = lineComments
@@ -323,29 +332,60 @@ export const SCOPE_AT_RULE = (hljs, modes, {
     : [ hljs.C_BLOCK_COMMENT_MODE ];
   const ident = SELECTOR_IDENT_RE('[a-zA-Z_-]', '[a-zA-Z0-9_-]');
   const id = SELECTOR_IDENT_RE('[a-zA-Z0-9_-]', '[a-zA-Z0-9_-]');
+  const selectorTokens = [
+    ...comments,
+    modes.ATTRIBUTE_SELECTOR_MODE,
+    ...(selectorInterpolation ? [selectorInterpolation] : []),
+    { match: regex.concat(/\./, ident), scope: 'selector-class' },
+    { match: regex.concat(/#/, id), scope: 'selector-id' },
+    {
+      match: regex.concat(/::?/, '(?:' + PSEUDO_SELECTORS.join('|') + ')', /(?![\w-])/),
+      scope: 'selector-pseudo'
+    }
+  ];
+  // Functional pseudos can have non-selector arguments (e.g. :lang(tr)).
+  const nestedParens = {
+    begin: /\(/,
+    end: /\)/,
+    contains: [ ...selectorTokens, 'self' ]
+  };
+  const typeIdent = SELECTOR_IDENT_RE('[a-zA-Z_\\u0080-\\uffff-]', '[a-zA-Z0-9_\\u0080-\\uffff-]');
+  /** @type {import("highlight.js").Mode} */
   const selectorGroup = {
     begin: /\(/,
     end: /\)/,
-    contains: [
-      ...comments,
-      modes.ATTRIBUTE_SELECTOR_MODE,
-      ...(selectorInterpolation ? [selectorInterpolation] : []),
-      { match: regex.concat(/\./, ident), scope: 'selector-class' },
-      { match: regex.concat(/#/, id), scope: 'selector-id' },
-      {
-        match: regex.concat(/::?/, '(?:' + PSEUDO_SELECTORS.join('|') + ')', /(?![\w-])/),
-        scope: 'selector-pseudo'
-      },
-      'self'
-    ]
+    keywords: {
+      // Include a namespace separator in the token so its prefix stays plain.
+      $pattern: regex.concat(typeIdent, regex.optional(/\|(?!\|)/)),
+      'selector-tag': TAGS
+    },
+    contains: [ ...selectorTokens, nestedParens ]
   };
+  if (scssInterpolation) {
+    // Keep dynamic selector groups on the original path. Quoted text and
+    // comments may contain parentheses or a literal interpolation opener.
+    const markers = /\\[\s\S]|\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\r\n]*|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|#\{|[(){};]/g;
+    selectorGroup['on:begin'] = (match, response) => {
+      markers.lastIndex = match.index + match[0].length;
+      let depth = 1;
+      let marker;
+      while ((marker = markers.exec(match.input))) {
+        const token = marker[0];
+        if (token === '#{' || token === '{' || token === '}' || token === ';') break;
+        if (token === '(') depth++;
+        if (token === ')' && --depth === 0) return;
+      }
+      // An interpolated or incomplete group keeps its previous markup.
+      response.ignoreMatch();
+    };
+  }
   return {
     // Less may use this name for a variable, a ruleset call, or a map lookup.
     begin: /@scope(?!\s*(?::|\[|\(\s*\)))(?=[\s({]|\/\*|$)/,
     beginScope: 'keyword',
     end: /(?=[{};])/,
     keywords: { $pattern: /[a-z-]+/, keyword: 'to' },
-    contains: [ ...comments, selectorGroup ]
+    contains: [ ...comments, selectorGroup, ...(scssInterpolation ? [nestedParens] : []) ]
   };
 };
 

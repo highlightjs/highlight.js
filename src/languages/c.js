@@ -101,14 +101,20 @@ export default function(hljs) {
   };
 
   const NUMBERS = {
-    className: 'number',
+    scope: 'number',
     variants: [
-      { match: /\b(0b[01']+)/ },  
+      {
+        match: regex.concat(
+          /-?\b0[bB][01]/,
+          // A line splice on either side of a separator must not start a character literal.
+          /(?:(?:\\\n)?(?:'(?:\\\n)?)?[01])*/,
+          /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
+        )
+      },
       { match: /(-?)\b([\d']+(\.[\d']*)?|\.[\d']+)((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F|b|B)/ },  
       { match: /(-?)\b(0[xX][a-fA-F0-9]+(?:'[a-fA-F0-9]+)*(?:\.[a-fA-F0-9]*(?:'[a-fA-F0-9]*)*)?(?:[pP][-+]?[0-9]+)?((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F)?)/ },  
       { match: /(-?)\b\d+(?:'\d+)*(?:\.\d*(?:'\d*)*)?(?:[eE][-+]?\d+)?/ }  
   ],
-    relevance: 0
   };  
 
   const CONTINUED_PREPROCESSOR_NUMBER = {
@@ -116,14 +122,28 @@ export default function(hljs) {
     begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)+/
   };
 
+  // Keep numbers in the surrounding directive scope and consume digit
+  // separators before STRINGS can interpret them as character quotes.
+  const PP_DIGIT_SEQUENCE = (digit) => regex.concat(
+    digit,
+    regex.anyNumberOfTimes(regex.concat(/(?:\\\n)?(?:'(?:\\\n)?)?/, digit))
+  );
   const UNHIGHLIGHTED_PREPROCESSOR_NUMBER = {
-    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)*/
+    begin: regex.concat(
+      /[+-]?\b/,
+      regex.either(
+        regex.concat(/0[xX]/, PP_DIGIT_SEQUENCE(/[0-9a-fA-F]/)),
+        regex.concat(/0[bB]/, PP_DIGIT_SEQUENCE(/[01]/)),
+        // Decimal and octal share the digit matcher: this is not validation.
+        PP_DIGIT_SEQUENCE(/[0-9]/)
+      ),
+      /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
+    )
   };
 
   const PREPROCESSOR_CONTAINS = [
     {
       begin: /\\\n/,
-      relevance: 0
     },
     hljs.inherit(STRINGS, { className: 'string' }),
     C_LINE_COMMENT_MODE,
@@ -146,7 +166,7 @@ export default function(hljs) {
   // which would otherwise leave an unbalanced `"` and break highlighting for
   // the rest of the file. See issue #3505.
   const PREPROCESSOR_INCLUDE = {
-    scope: 'meta',
+    scope: 'meta.preprocessor',
     begin: /#\s*include\b/,
     end: /$/,
     keywords: { keyword: 'include' },
@@ -166,7 +186,7 @@ export default function(hljs) {
   };
 
   const PREPROCESSOR = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     end: /$/,
     keywords: { keyword:
         'if else elif endif define undef warning error line '
@@ -197,7 +217,10 @@ export default function(hljs) {
   const PREPROCESSOR_EMBED = {
     scope: 'meta',
     end: /$/,
-    contains: PREPROCESSOR_CONTAINS,
+    contains: [
+      UNHIGHLIGHTED_PREPROCESSOR_NUMBER,
+      ...PREPROCESSOR_CONTAINS
+    ],
     variants: [
       {
         begin: [/#[ \t]*/, /embed\b/, PP_WS, PP_ANGLE_RESOURCE],
@@ -219,12 +242,11 @@ export default function(hljs) {
   const TITLE_MODE = {
     className: 'title',
     begin: regex.optional(NAMESPACE_RE) + hljs.IDENT_RE,
-    relevance: 0
   };
 
   // Same leading `\b` as cpp.js. IDENT_RE cannot start with `_`, so without
   // it `__attribute__(` is read as a function named `attribute__`.
-  const FUNCTION_TITLE = regex.optional(NAMESPACE_RE) + '\\b' + hljs.IDENT_RE + '\\s*\\(';
+  const FUNCTION_TITLE = '\\b' + regex.optional(NAMESPACE_RE) + hljs.IDENT_RE + '\\s*\\(';
   // Bounded on purpose: an unbounded quantifier here consumes an arbitrarily
   // long run of words, and when no function title follows it the engine retries
   // the title at every token boundary of that run - quadratic in the size of
@@ -262,6 +284,8 @@ export default function(hljs) {
     "_Alignas",
     "_Alignof",
     "_Atomic",
+    "_Countof",
+    "_Defer",
     "_Generic",
     "_Noreturn",
     "_Static_assert",
@@ -269,6 +293,8 @@ export default function(hljs) {
     // aliases
     "alignas",
     "alignof",
+    "countof",
+    "defer",
     "noreturn",
     "static_assert",
     "thread_local",
@@ -303,6 +329,11 @@ export default function(hljs) {
     "_Float32x",
     "_Float64x",
     "_Float128x",
+    // Target-dependent compiler extensions.
+    "__bf16",
+    "__float128",
+    "__ibm128",
+    "__int128",
     // modifiers
     "const",
     "static",
@@ -477,7 +508,7 @@ export default function(hljs) {
         end: /\)/
       },
       {
-        beginKeywords: 'new throw return else',
+        beginKeywords: 'new throw return else _Defer defer',
         end: /;/
       }
     ],
@@ -488,14 +519,16 @@ export default function(hljs) {
         end: /\)/,
         keywords: KEYWORDS,
         contains: EXPRESSION_CONTAINS.concat([ 'self' ]),
-        relevance: 0
       }
     ]),
-    relevance: 0
   };
 
   const FUNCTION_DECLARATION = {
-    begin: '(' + FUNCTION_TYPE_RE + '[\\*&\\s]+){1,' + MAX_FUNCTION_TYPE_TOKENS + '}' + FUNCTION_TITLE,
+    // The leading `\b` anchors this begin at a word boundary. Without it the
+    // engine retries the type/title match at every character of a long bare
+    // identifier run (which has no function title after it), re-scanning the
+    // remainder each time - quadratic in the size of the document. See #4362.
+    begin: '\\b(' + FUNCTION_TYPE_RE + '[\\*&\\s]+){1,' + MAX_FUNCTION_TYPE_TOKENS + '}' + FUNCTION_TITLE,
     returnBegin: true,
     end: /[{;=]/,
     excludeEnd: true,
@@ -505,18 +538,15 @@ export default function(hljs) {
       { // to prevent it from being confused as the function title
         begin: DECLTYPE_AUTO_RE,
         keywords: KEYWORDS,
-        relevance: 0
       },
       {
         begin: FUNCTION_TITLE,
         returnBegin: true,
         contains: [ hljs.inherit(TITLE_MODE, { className: "title.function" }) ],
-        relevance: 0
       },
       // allow for multiple declarations, e.g.:
       // extern void f(int), g(char);
       {
-        relevance: 0,
         match: /,/
       },
       {
@@ -524,7 +554,6 @@ export default function(hljs) {
         begin: /\(/,
         end: /\)/,
         keywords: KEYWORDS,
-        relevance: 0,
         contains: [
           C_LINE_COMMENT_MODE,
           hljs.C_BLOCK_COMMENT_MODE,
@@ -536,7 +565,6 @@ export default function(hljs) {
             begin: /\(/,
             end: /\)/,
             keywords: KEYWORDS,
-            relevance: 0,
             contains: [
               'self',
               C_LINE_COMMENT_MODE,
@@ -559,9 +587,6 @@ export default function(hljs) {
     name: "C",
     aliases: [ 'h' ],
     keywords: KEYWORDS,
-    // Until differentiations are added between `c` and `cpp`, `c` will
-    // not be auto-detected to avoid auto-detect conflicts between C and C++
-    disableAutodetect: true,
     illegal: '</',
     contains: [].concat(
       EXPRESSION_CONTEXT,
@@ -570,16 +595,15 @@ export default function(hljs) {
       [
         ...PREPROCESSORS,
         {
-          begin: hljs.IDENT_RE + '::',
+          begin: '\\b' + hljs.IDENT_RE + '::',
           keywords: KEYWORDS
         },
         {
-          className: 'class',
           beginKeywords: 'enum class struct union',
           end: /[{;:<>=]/,
           contains: [
             { beginKeywords: "final class struct" },
-            hljs.TITLE_MODE
+            hljs.inherit(hljs.TITLE_MODE, { scope: "title.class" })
           ]
         }
       ]),

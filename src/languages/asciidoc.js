@@ -12,7 +12,6 @@ export default function(hljs) {
   const regex = hljs.regex;
   const HORIZONTAL_RULE = {
     begin: '^\'{3,}[ \\t]*$',
-    relevance: 10
   };
   const ESCAPED_FORMATTING = [
     // escaped constrained formatting marks (i.e., \* \_ or \`)
@@ -42,7 +41,6 @@ export default function(hljs) {
         /(\*(?!\*)|\\[^\n]|[^*\n\\])*/,
         /\*\*/
       ),
-      relevance: 0
     },
     // inline constrained strong (single line)
     {
@@ -72,7 +70,6 @@ export default function(hljs) {
         /(_(?!_)|\\[^\n]|[^_\n\\])*/,
         /__/
       ),
-      relevance: 0
     },
     // inline constrained emphasis (single line)
     {
@@ -96,16 +93,13 @@ export default function(hljs) {
       contains: [
         {
           begin: '\\\\\'\\w',
-          relevance: 0
         }
       ],
-      relevance: 0
     }
   ];
   const ADMONITION = {
     className: 'symbol',
     begin: '^(NOTE|TIP|IMPORTANT|WARNING|CAUTION):\\s+',
-    relevance: 10
   };
   const BULLET_LIST = {
     className: 'bullet',
@@ -122,14 +116,12 @@ export default function(hljs) {
         '\\n/{4,}$',
         // can also be done as...
         // '^/{4,}$',
-        // '^/{4,}$',
-        { relevance: 10 }
+        // '^/{4,}$'
       ),
       // line comment
       hljs.COMMENT(
         '^//',
-        '$',
-        { relevance: 0 }
+        '$'
       ),
       // title
       {
@@ -140,12 +132,10 @@ export default function(hljs) {
       {
         begin: '^[=\\*]{4,}\\n',
         end: '\\n^[=\\*]{4,}$',
-        relevance: 10
       },
       // headings
       {
         className: 'section',
-        relevance: 10,
         variants: [
           { begin: '^(={1,6})[ \t].+?([ \t]\\1)?$' },
           { begin: '^[^\\[\\]\\n]+?\\n[=\\-~\\^\\+]{2,}$' }
@@ -153,31 +143,27 @@ export default function(hljs) {
       },
       // document attributes
       {
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: '^:.+?:',
         end: '\\s',
         excludeEnd: true,
-        relevance: 10
       },
       // block attributes
       {
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: '^\\[.+?\\]$',
-        relevance: 0
       },
       // quoteblocks
       {
         className: 'quote',
         begin: '^_{4,}\\n',
         end: '\\n_{4,}$',
-        relevance: 10
       },
       // listing and literal blocks
       {
         className: 'code',
         begin: '^[\\-\\.]{4,}\\n',
         end: '\\n[\\-\\.]{4,}$',
-        relevance: 10
       },
       // passthrough blocks
       {
@@ -188,10 +174,8 @@ export default function(hljs) {
             begin: '<',
             end: '>',
             subLanguage: 'xml',
-            relevance: 0
           }
         ],
-        relevance: 10
       },
 
       BULLET_LIST,
@@ -218,14 +202,12 @@ export default function(hljs) {
       {
         className: 'code',
         begin: '(`.+?`|\\+.+?\\+)',
-        relevance: 0
       },
       // indented literal block
       {
         className: 'code',
         begin: '^[ \\t]',
         end: '$',
-        relevance: 0
       },
       HORIZONTAL_RULE,
       // images and links
@@ -235,13 +217,11 @@ export default function(hljs) {
         contains: [
           {
             begin: '(link|image:?):',
-            relevance: 0
           },
           {
             className: 'link',
             begin: '\\w',
             end: '[^\\[]+',
-            relevance: 0
           },
           {
             className: 'string',
@@ -249,10 +229,8 @@ export default function(hljs) {
             end: '\\]',
             excludeBegin: true,
             excludeEnd: true,
-            relevance: 0
           }
         ],
-        relevance: 10
       }
     ]
   };

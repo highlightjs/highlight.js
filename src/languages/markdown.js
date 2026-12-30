@@ -11,7 +11,6 @@ export default function(hljs) {
     begin: /<\/?[A-Za-z_]/,
     end: '>',
     subLanguage: 'xml',
-    relevance: 0
   };
   // https://spec.commonmark.org/0.31.2/#thematic-breaks
   // three or more `-`, `*` or `_`, all the same character, optionally
@@ -55,7 +54,6 @@ export default function(hljs) {
             end: '(\\n)$'
           }
         ],
-        relevance: 0
       }
     ]
   };
@@ -122,11 +120,10 @@ export default function(hljs) {
   // Variants share mode data. Compiled modes outlive a highlight call, so
   // positions are valid only for the same input and scanned line.
   const linkData = {};
-  function linkVariant(kind, relevance) {
+  function linkVariant(kind) {
     return {
       data: linkData,
       begin: /\[/,
-      relevance,
       'on:begin': (match, response) => {
         const { index } = match;
         const { data } = response;
@@ -144,14 +141,13 @@ export default function(hljs) {
   // Keep the resumed matcher at this position when all variants decline.
   const PLAIN_BRACKET = {
     match: /\[/,
-    relevance: 0
   };
   const LINK = {
     variants: [
-      linkVariant('reference', 0),
-      linkVariant('absolute', 2),
-      linkVariant('relative', 1),
-      linkVariant('any', 0)
+      linkVariant('reference'),
+      linkVariant('absolute'),
+      linkVariant('relative'),
+      linkVariant('any')
     ],
     returnBegin: true,
     contains: [
@@ -159,7 +155,6 @@ export default function(hljs) {
       { match: /\[(?=\])/ },
       {
         className: 'string',
-        relevance: 0,
         begin: '\\[',
         end: '\\]',
         excludeBegin: true,
@@ -167,7 +162,6 @@ export default function(hljs) {
       },
       {
         className: 'link',
-        relevance: 0,
         begin: '\\]\\(',
         end: '\\)',
         excludeBegin: true,
@@ -175,7 +169,6 @@ export default function(hljs) {
       },
       {
         className: 'symbol',
-        relevance: 0,
         begin: '\\]\\[',
         end: '\\]',
         excludeBegin: true,
@@ -208,7 +201,6 @@ export default function(hljs) {
       {
         begin: /_(?![_\s])/,
         end: /_/,
-        relevance: 0
       }
     ]
   };

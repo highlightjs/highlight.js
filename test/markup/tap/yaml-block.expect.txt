@@ -1,4 +1,4 @@
-<span class="hljs-meta">TAP version 13</span>
+<span class="hljs-meta processing_">TAP version 13</span>
 <span class="hljs-symbol">ok</span> - created Board
 <span class="hljs-symbol">ok</span>
 <span class="hljs-symbol">ok</span>
@@ -23,4 +23,4 @@
        <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;        G     R     G        &#x27;</span>
   <span class="hljs-string">...</span></span>
 <span class="hljs-symbol">ok</span> - board has<span class="hljs-number"> 7 </span>tiles + starter tile
-<span class="hljs-meta">1..9</span>
+<span class="hljs-meta processing_">1..9</span>

@@ -15,21 +15,18 @@ export default function(hljs) {
   return {
     name: 'Parser3',
     subLanguage: 'xml',
-    relevance: 0,
     contains: [
       hljs.COMMENT('^#', '$'),
       hljs.COMMENT(
         /\^rem\{/,
         /\}/,
         {
-          relevance: 10,
           contains: [ CURLY_SUBCOMMENT ]
         }
       ),
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '^@(?:BASE|USE|CLASS|OPTIONS)$',
-        relevance: 10
       },
       {
         className: 'title',

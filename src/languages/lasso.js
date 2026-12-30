@@ -40,11 +40,10 @@ export default function(hljs) {
   };
   const HTML_COMMENT = hljs.COMMENT(
     '<!--',
-    '-->',
-    { relevance: 0 }
+    '-->'
   );
   const LASSO_NOPROCESS = {
-    className: 'meta',
+    scope: 'meta.processing',
     begin: '\\[noprocess\\]',
     starts: {
       end: '\\[/noprocess\\]',
@@ -53,7 +52,7 @@ export default function(hljs) {
     }
   };
   const LASSO_START = {
-    className: 'meta',
+    scope: 'meta.processing',
     begin: '\\[/noprocess|' + LASSO_ANGLE_RE
   };
   const LASSO_DATAMEMBER = {
@@ -91,14 +90,12 @@ export default function(hljs) {
       variants: [
         {
           begin: '-(?!infinity)' + LASSO_IDENT_RE,
-          relevance: 0
         },
         { begin: '(\\.\\.\\.)' }
       ]
     },
     {
       begin: /(->|\.)\s*/,
-      relevance: 0,
       contains: [ LASSO_DATAMEMBER ]
     },
     {
@@ -119,29 +116,26 @@ export default function(hljs) {
     keywords: LASSO_KEYWORDS,
     contains: [
       {
-        className: 'meta',
+        scope: 'meta.processing',
         begin: LASSO_CLOSE_RE,
-        relevance: 0,
         starts: { // markup
           end: '\\[|' + LASSO_ANGLE_RE,
           returnEnd: true,
-          relevance: 0,
           contains: [ HTML_COMMENT ]
         }
       },
       LASSO_NOPROCESS,
       LASSO_START,
       {
-        className: 'meta',
+        scope: 'meta.processing',
         begin: '\\[no_square_brackets',
         starts: {
           end: '\\[/no_square_brackets\\]', // not implemented in the language
           keywords: LASSO_KEYWORDS,
           contains: [
             {
-              className: 'meta',
+              scope: 'meta.processing',
               begin: LASSO_CLOSE_RE,
-              relevance: 0,
               starts: {
                 end: '\\[noprocess\\]|' + LASSO_ANGLE_RE,
                 returnEnd: true,
@@ -154,16 +148,10 @@ export default function(hljs) {
         }
       },
       {
-        className: 'meta',
+        scope: 'meta.processing',
         begin: '\\[',
-        relevance: 0
       },
-      {
-        className: 'meta',
-        begin: '^#!',
-        end: 'lasso9$',
-        relevance: 10
-      }
+    hljs.SHEBANG({ binary: 'lasso9' })
     ].concat(LASSO_CODE)
   };
 }

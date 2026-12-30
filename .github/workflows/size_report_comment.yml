@@ -6,6 +6,10 @@ on:
     types:
       - completed
 
+permissions:
+  actions: read # list + download the size report artifact
+  pull-requests: write # comment the report on the PR
+
 jobs:
   comment_report:
     runs-on: ubuntu-latest

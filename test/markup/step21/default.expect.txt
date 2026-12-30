@@ -1,4 +1,4 @@
-<span class="hljs-meta">ISO-10303-21;</span>
+<span class="hljs-meta processing_">ISO-10303-21;</span>
 <span class="hljs-keyword">HEADER</span>;
 FILE_DESCRIPTION((<span class="hljs-string">&#x27;&#x27;</span>),<span class="hljs-string">&#x27;2;1&#x27;</span>);
 FILE_NAME(<span class="hljs-string">&#x27;CUBE_4SQUARE&#x27;</span>,<span class="hljs-string">&#x27;2013-11-29T&#x27;</span>,(<span class="hljs-string">&#x27;acook&#x27;</span>),(<span class="hljs-string">&#x27;&#x27;</span>),
@@ -30,4 +30,4 @@ FILE_SCHEMA((<span class="hljs-string">&#x27;CONFIG_CONTROL_DESIGN&#x27;</span>)
 <span class="hljs-symbol">#20</span>=LINE(<span class="hljs-string">&#x27;&#x27;</span>,<span class="hljs-symbol">#19</span>,<span class="hljs-symbol">#18</span>);
 <span class="hljs-symbol">#21</span>=DIRECTION(<span class="hljs-string">&#x27;&#x27;</span>,(<span class="hljs-number">0.E0</span>,<span class="hljs-number">0.E0</span>,<span class="hljs-number">1.E0</span>));
 <span class="hljs-keyword">ENDSEC</span>;
-<span class="hljs-meta">END-ISO-10303-21;</span>
+<span class="hljs-meta processing_">END-ISO-10303-21;</span>

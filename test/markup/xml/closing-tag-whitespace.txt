@@ -1,0 +1,16 @@
+<p>
+  <a href="#">link</a
+  ><b>bold</b >
+</p
+>
+<i>Content</i>Text
+<x:y></x:y  >
+<script>
+  let a = 1;
+</script
+>
+<p class="after">text</p>
+<style>
+  a { color: red }
+</style >
+<p class="after">text</p>

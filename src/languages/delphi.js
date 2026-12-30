@@ -137,11 +137,11 @@ export default function(hljs) {
   ];
   const COMMENT_MODES = [
     hljs.C_LINE_COMMENT_MODE,
-    hljs.COMMENT(/\{/, /\}/, { relevance: 0 }),
-    hljs.COMMENT(/\(\*/, /\*\)/, { relevance: 10 })
+    hljs.COMMENT(/\{/, /\}/),
+    hljs.COMMENT(/\(\*/, /\*\)/)
   ];
   const DIRECTIVE = {
-    className: 'meta',
+    scope: 'meta.preprocessor',
     variants: [
       {
         begin: /\{\$/,
@@ -161,7 +161,6 @@ export default function(hljs) {
   };
   const NUMBER = {
     className: 'number',
-    relevance: 0,
     // Source: https://www.freepascal.org/docs-html/ref/refse6.html
     variants: [
       {
@@ -173,7 +172,7 @@ export default function(hljs) {
       {
         // Hexadecimal literal with no digits
         match: /\$/,
-        relevance: 0 },
+      },
       {
         // Octal notation, e.g., &42.
         match: /&[0-7][0-7_]*/ },
@@ -183,7 +182,7 @@ export default function(hljs) {
       {
         // Binary literal with no digits
         match: /%/,
-        relevance: 0 }
+      }
     ]
   };
   const CHAR_STRING = {

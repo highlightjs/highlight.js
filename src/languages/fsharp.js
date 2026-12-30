@@ -244,7 +244,6 @@ export default function(hljs) {
       // the type name is a normal identifier (we don't use IDENTIFIER_RE because there cannot be another apostrophe here):
       { match: regex.concat(BEGIN_GENERIC_TYPE_SYMBOL_RE, hljs.UNDERSCORE_IDENT_RE) }
     ],
-    relevance: 0
   };
 
   const makeOperatorMode = function({ includeEqual }) {
@@ -277,7 +276,6 @@ export default function(hljs) {
         /:=/, // Reference cell assignment
         /::?/, // : or ::
         /\$/), // A single $ can be used as an operator
-      relevance: 0
     };
   }
 
@@ -311,7 +309,6 @@ export default function(hljs) {
         regex.either(
           /\n/,
           /=/)),
-      relevance: 0,
       // we need the known types, and we need the type constraint keywords and literals. e.g.: when 'a : null
       keywords: hljs.inherit(ALL_KEYWORDS, { type: KNOWN_TYPES }),
       contains: [
@@ -367,7 +364,7 @@ export default function(hljs) {
       regex.concat(/#/, regex.either(...PREPROCESSOR_KEYWORDS)),
       /\b/
     ],
-    beginScope: { 2: 'meta' },
+    beginScope: { 2: 'meta.preprocessor' },
     end: regex.lookahead(/\s|$/)
   };
 
@@ -400,8 +397,7 @@ export default function(hljs) {
     contains: [
       {
         match: /""/ // escaped "
-      },
-      hljs.BACKSLASH_ESCAPE
+      }
     ]
   };
   // """..."""
@@ -409,7 +405,6 @@ export default function(hljs) {
     scope: 'string',
     begin: /"""/,
     end: /"""/,
-    relevance: 2
   };
   const SUBST = {
     scope: 'subst',
@@ -448,7 +443,6 @@ export default function(hljs) {
       {
         match: /""/
       },
-      hljs.BACKSLASH_ESCAPE,
       SUBST
     ]
   };
@@ -466,7 +460,6 @@ export default function(hljs) {
       },
       SUBST
     ],
-    relevance: 2
   };
   // '.'
   const CHAR_LITERAL = {
@@ -519,7 +512,7 @@ export default function(hljs) {
     ],
     keywords: ALL_KEYWORDS,
     illegal: /\/\*/,
-    classNameAliases: {
+    scopeAliases: {
       'computation-expression': 'keyword'
     },
     contains: [
@@ -531,10 +524,9 @@ export default function(hljs) {
       {
         // e.g. [<Attributes("")>] or [<``module``: MyCustomAttributeThatWorksOnModules>]
         // or [<Sealed; NoEquality; NoComparison; CompiledName("FSharpAsync`1")>]
-        scope: 'meta',
+        scope: 'meta.annotation',
         begin: /\[</,
         end: />\]/,
-        relevance: 2,
         contains: [
           QUOTED_IDENTIFIER,
           // can contain any constant value

@@ -1,0 +1,2 @@
+#[==[not closed by ]=]
+message("still inside the bracket comment")

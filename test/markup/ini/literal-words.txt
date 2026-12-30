@@ -1,0 +1,8 @@
+mode = offline
+status = online
+instrument = piano
+answer = trueish
+style = KOTLIN_OFFICIAL
+enabled = on
+debug = Off
+verbose = yes

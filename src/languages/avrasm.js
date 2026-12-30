@@ -42,8 +42,7 @@ export default function(hljs) {
       hljs.C_BLOCK_COMMENT_MODE,
       hljs.COMMENT(
         ';',
-        '$',
-        { relevance: 0 }
+        '$'
       ),
       hljs.C_NUMBER_MODE, // 0x..., decimal, float
       hljs.BINARY_NUMBER_MODE, // 0b...
@@ -54,16 +53,15 @@ export default function(hljs) {
       hljs.QUOTE_STRING_MODE,
       {
         className: 'string',
-        begin: '\'',
-        end: '[^\\\\]\'',
-        illegal: '[^\\\\][^\']'
+        begin: /'/,
+        end: /[^\\]'/
       },
       {
         className: 'symbol',
         begin: '^[A-Za-z0-9_.$]+:'
       },
       {
-        className: 'meta',
+        scope: 'meta.preprocessor',
         begin: '#',
         end: '$'
       },

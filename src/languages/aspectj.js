@@ -93,6 +93,9 @@ export default function(hljs) {
     "call"
   ];
 
+  const TITLE_CLASS = hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, {scope: "title.class" });
+  const TITLE_FUNCTION = hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, {scope: "title.function" });
+
   return {
     name: 'AspectJ',
     keywords: KEYWORDS,
@@ -102,12 +105,10 @@ export default function(hljs) {
         /\/\*\*/,
         /\*\//,
         {
-          relevance: 0,
           contains: [
             {
               // eat up @'s in emails to prevent them to be recognized as doctags
               begin: /\w+@/,
-              relevance: 0
             },
             {
               className: 'doctag',
@@ -121,14 +122,13 @@ export default function(hljs) {
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,
       {
-        className: 'class',
         beginKeywords: 'aspect',
         end: /[{;=]/,
         excludeEnd: true,
         illegal: /[:;"\[\]]/,
         contains: [
           { beginKeywords: 'extends implements pertypewithin perthis pertarget percflowbelow percflow issingleton' },
-          hljs.UNDERSCORE_TITLE_MODE,
+          TITLE_CLASS,
           {
             begin: /\([^\)]*/,
             end: /[)]+/,
@@ -138,16 +138,14 @@ export default function(hljs) {
         ]
       },
       {
-        className: 'class',
         beginKeywords: 'class interface',
         end: /[{;=]/,
         excludeEnd: true,
-        relevance: 0,
         keywords: 'class interface',
         illegal: /[:"\[\]]/,
         contains: [
           { beginKeywords: 'extends implements' },
-          hljs.UNDERSCORE_TITLE_MODE
+          TITLE_CLASS
         ]
       },
       {
@@ -160,7 +158,7 @@ export default function(hljs) {
           {
             begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /\s*\(/),
             returnBegin: true,
-            contains: [ hljs.UNDERSCORE_TITLE_MODE ]
+            contains: [ TITLE_CLASS ]
           }
         ]
       },
@@ -168,7 +166,6 @@ export default function(hljs) {
         begin: /[:]/,
         returnBegin: true,
         end: /[{;]/,
-        relevance: 0,
         excludeEnd: false,
         keywords: KEYWORDS,
         illegal: /["\[\]]/,
@@ -176,7 +173,6 @@ export default function(hljs) {
           {
             begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /\s*\(/),
             keywords: KEYWORDS.concat(SHORTKEYS),
-            relevance: 0
           },
           hljs.QUOTE_STRING_MODE
         ]
@@ -184,11 +180,9 @@ export default function(hljs) {
       {
         // this prevents 'new Name(...), or throw ...' from being recognized as a function definition
         beginKeywords: 'new throw',
-        relevance: 0
       },
       {
         // the function class is a bit different for AspectJ compared to the Java language
-        className: 'function',
         begin: /\w+ +\w+(\.\w+)?\s*\([^\)]*\)\s*((throws)[\w\s,]+)?[\{;]/,
         returnBegin: true,
         end: /[{;=]/,
@@ -198,14 +192,12 @@ export default function(hljs) {
           {
             begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /\s*\(/),
             returnBegin: true,
-            relevance: 0,
-            contains: [ hljs.UNDERSCORE_TITLE_MODE ]
+            contains: [ TITLE_FUNCTION ]
           },
           {
             className: 'params',
             begin: /\(/,
             end: /\)/,
-            relevance: 0,
             keywords: KEYWORDS,
             contains: [
               hljs.APOS_STRING_MODE,
@@ -221,7 +213,7 @@ export default function(hljs) {
       hljs.C_NUMBER_MODE,
       {
         // annotation is also used in this language
-        className: 'meta',
+        scope: 'meta.annotation',
         begin: /@[A-Za-z]+/
       }
     ]

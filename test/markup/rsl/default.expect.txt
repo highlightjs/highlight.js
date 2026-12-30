@@ -1,4 +1,4 @@
-<span class="hljs-meta">#define TEST_DEFINE 3.14</span>
+<span class="hljs-meta preprocessor_">#define TEST_DEFINE 3.14</span>
 <span class="hljs-comment">/*  plastic surface shader
  *
  *  Pixie is:

@@ -6,7 +6,7 @@
     a: <span class="hljs-type">int32</span>
   <span class="hljs-type">PFoo</span> = <span class="hljs-keyword">ref</span> <span class="hljs-type">TFoo</span>
 
-<span class="hljs-keyword">proc</span> do_stuff314(param_1: <span class="hljs-type">TFoo</span>, par2am: <span class="hljs-keyword">var</span> <span class="hljs-type">PFoo</span>): <span class="hljs-type">PFoo</span> <span class="hljs-meta">{.exportc: &quot;dostuff&quot; .}</span> =
+<span class="hljs-keyword">proc</span> do_stuff314(param_1: <span class="hljs-type">TFoo</span>, par2am: <span class="hljs-keyword">var</span> <span class="hljs-type">PFoo</span>): <span class="hljs-type">PFoo</span> <span class="hljs-meta preprocessor_">{.exportc: &quot;dostuff&quot; .}</span> =
   <span class="hljs-comment"># Regular comment</span>
   <span class="hljs-keyword">discard</span> <span class="hljs-string">&quot;&quot;&quot;
   dfag
