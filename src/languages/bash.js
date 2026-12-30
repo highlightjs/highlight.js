@@ -51,16 +51,6 @@ export default function(hljs) {
   const HERE_STRING = {
     match: /(?<!\\)(?:\\\\)*<<</
   };
-  const HERE_DOC = {
-    begin: /<<-?\s*(?=\w+)/,
-    starts: { contains: [
-      hljs.END_SAME_AS_BEGIN({
-        begin: /(\w+)/,
-        end: /(\w+)/,
-        className: 'string'
-      })
-    ] }
-  };
   const QUOTE_STRING = {
     className: 'string',
     begin: /"/,
@@ -419,26 +409,88 @@ export default function(hljs) {
     scope: { 2: "operator" }
   };
 
+  const BASH_KEYWORDS = {
+    $pattern: /\b[a-z][a-z0-9._-]+\b/,
+    keyword: KEYWORDS,
+    literal: LITERALS,
+    built_in: [
+      ...SHELL_BUILT_INS,
+      ...BASH_BUILT_INS,
+      // Shell modifiers
+      "set",
+      "shopt",
+      ...ZSH_BUILT_INS,
+      ...GNU_CORE_UTILS
+    ]
+  };
+
+  const COMMAND_LINE_MODES = [
+    FUNCTION,
+    ARITHMETIC,
+    COMMENT,
+    COMPARISON,
+    BASH_ARGUMENTS,
+    HERE_STRING,
+    PATH_MODE,
+    QUOTE_STRING,
+    ESCAPED_QUOTE,
+    ANSI_C_STRING,
+    APOS_STRING,
+    ESCAPED_APOS,
+    VAR
+  ];
+
+  // Heredoc with nothing else on the opening line keeps delimiter and body in
+  // one string span; when commands/redirects/comments follow on the same line,
+  // highlight the rest of that command line before entering the heredoc body.
+  let heredocDelimiter = "";
+  const HERE_DOC = {
+    variants: [
+      {
+        begin: /<<-?[ \t]*(?=\w+[ \t]*(?:\n|$))/,
+        starts: {
+          contains: [
+            hljs.END_SAME_AS_BEGIN({
+              begin: /(\w+)/,
+              end: /^[ \t]*(\w+)$/,
+              scope: 'string'
+            })
+          ]
+        }
+      },
+      {
+        begin: [ /<<-?[ \t]*/, /\w+/ ],
+        beginScope: { 2: 'string' },
+        end: /\n/,
+        keywords: BASH_KEYWORDS,
+        contains: [
+          { match: /\\\\/ },
+          { match: /\\\n/ },
+          ...COMMAND_LINE_MODES
+        ],
+        /** @type {import('highlight.js').ModeCallback} */
+        'on:begin': (m) => {
+          heredocDelimiter = m[2];
+        },
+        starts: {
+          scope: 'string',
+          end: /^[ \t]*(\w+)$/,
+          /** @type {import('highlight.js').ModeCallback} */
+          'on:end': (m, resp) => {
+            if (heredocDelimiter !== m[1]) resp.ignoreMatch();
+          }
+        }
+      }
+    ]
+  };
+
   return {
     name: 'Bash',
     aliases: [
       'sh',
       'zsh'
     ],
-    keywords: {
-      $pattern: /\b[a-z][a-z0-9._-]+\b/,
-      keyword: KEYWORDS,
-      literal: LITERALS,
-      built_in: [
-        ...SHELL_BUILT_INS,
-        ...BASH_BUILT_INS,
-        // Shell modifiers
-        "set",
-        "shopt",
-        ...ZSH_BUILT_INS,
-        ...GNU_CORE_UTILS
-      ]
-    },
+    keywords: BASH_KEYWORDS,
     contains: [
       KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang

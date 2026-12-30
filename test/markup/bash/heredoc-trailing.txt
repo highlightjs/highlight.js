@@ -1,0 +1,22 @@
+echo "ok" <<-EOF | cat
+	Hello
+EOF
+
+cat <<EOF | tee -a "$OUT" # write log
+hello EOF inside line
+NOT_EOF
+EOF
+echo done
+
+cat <<-EOF|cat
+EOF
+echo after
+
+cat <<-EOF | \
+  cat
+	continued body
+	EOF
+
+cat <<EOF # comment after delimiter
+body
+EOF

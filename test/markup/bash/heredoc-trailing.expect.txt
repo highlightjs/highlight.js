@@ -1,0 +1,22 @@
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;ok&quot;</span> &lt;&lt;-<span class="hljs-string">EOF</span> | <span class="hljs-built_in">cat</span>
+<span class="hljs-string">	Hello
+EOF</span>
+
+<span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF</span> | <span class="hljs-built_in">tee</span> <span class="hljs-attr">-a</span> <span class="hljs-string">&quot;<span class="hljs-variable">$OUT</span>&quot;</span> <span class="hljs-comment"># write log</span>
+<span class="hljs-string">hello EOF inside line
+NOT_EOF
+EOF</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-keyword">done</span>
+
+<span class="hljs-built_in">cat</span> &lt;&lt;-<span class="hljs-string">EOF</span>|<span class="hljs-built_in">cat</span>
+<span class="hljs-string">EOF</span>
+<span class="hljs-built_in">echo</span> after
+
+<span class="hljs-built_in">cat</span> &lt;&lt;-<span class="hljs-string">EOF</span> | \
+  <span class="hljs-built_in">cat</span>
+<span class="hljs-string">	continued body
+	EOF</span>
+
+<span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF</span> <span class="hljs-comment"># comment after delimiter</span>
+<span class="hljs-string">body
+EOF</span>
