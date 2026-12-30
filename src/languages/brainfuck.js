@@ -11,9 +11,9 @@ export default function(hljs) {
   // already normalized line endings to \n (#3298), so these classes match \n
   // only and never \r.
   //
-  // The pointer moves `>` and `<` are deliberately left unscoped: no
-  // documented highlight.js scope fits them convincingly (see
-  // docs/scope-reference.rst — operator/symbol/meta were each considered).
+  // Scopes use brainfuck-meaningful names (pointer, cell, loop, input,
+  // output) and are aliased back to the approved highlight.js scope list
+  // via scopeAliases below, so the emitted classes stay standard.
   const COMMENT = hljs.COMMENT(
     /[^\[\]\.,\+\-<> \n]/,
     /[\[\]\.,\+\-<> \n]/,
@@ -27,33 +27,53 @@ export default function(hljs) {
     }
   );
 
-  // "[" and "]" wrap a conditional loop.
-  const LOOP_BRACKETS = {
-    scope: 'title',
+  // `>` and `<` move the tape pointer one cell right or left.
+  const POINTER = {
+    scope: 'pointer',
+    match: /[<>]/
+  };
+
+  // Runs of `+` and `-` increment or decrement the current cell.
+  const CELL = {
+    scope: 'cell',
+    match: /[+-]+/
+  };
+
+  // `[` and `]` wrap a loop over the current cell.
+  const LOOP = {
+    scope: 'loop',
     match: /[\[\]]/
   };
 
-  // "." writes the current cell, "," reads one.
-  const INPUT_OUTPUT = {
-    scope: 'string',
-    match: /[.,]/
+  // `,` reads one byte of input into the current cell.
+  const INPUT = {
+    scope: 'input',
+    match: /,/
   };
 
-  // Runs of "+" and "-" adjust the current cell. (">" and "<" are not matched
-  // by any mode and stay unscoped, exactly as in the base grammar.)
-  const LITERAL = {
-    scope: 'literal',
-    match: /[+-]+/
+  // `.` writes the current cell as one byte of output.
+  const OUTPUT = {
+    scope: 'output',
+    match: /\./
   };
 
   return {
     name: 'Brainfuck',
     aliases: [ 'bf' ],
+    scopeAliases: {
+      pointer: 'operator',
+      cell: 'operator',
+      loop: 'title',
+      input: 'string',
+      output: 'string'
+    },
     contains: [
       COMMENT,
-      LOOP_BRACKETS,
-      INPUT_OUTPUT,
-      LITERAL
+      POINTER,
+      CELL,
+      LOOP,
+      INPUT,
+      OUTPUT
     ]
   };
 }
