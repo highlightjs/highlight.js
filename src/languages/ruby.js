@@ -100,12 +100,9 @@ export default function(hljs) {
     begin: '#<',
     end: '>'
   };
+  const LINE_COMMENT = hljs.COMMENT('#', '$', { contains: [ YARDOCTAG ] });
   const COMMENT_MODES = [
-    hljs.COMMENT(
-      '#',
-      '$',
-      { contains: [ YARDOCTAG ] }
-    ),
+    LINE_COMMENT,
     hljs.COMMENT(
       '^=begin',
       '^=end',
@@ -320,6 +317,18 @@ export default function(hljs) {
     "when",
     "while"
   ];
+  const KEYWORD_BEFORE_SLASH = regex.concat(regex.either(...REGEXP_KEYWORDS), /\b\s*(?=\/)/);
+  // Claim the method name from the dispatch operator, before the regexp rule
+  // can see it. Ruby allows comments and escaped newlines after dispatch.
+  const KEYWORD_METHOD = {
+    begin: regex.concat(
+      /(?:(?<!\.)\.(?!\.)|::)/,
+      regex.lookahead(regex.concat(/(?:[ \t\n]|\\\n|#[^\n]*\n)*/, KEYWORD_BEFORE_SLASH))
+    ),
+    end: regex.concat(regex.either(...REGEXP_KEYWORDS), /\b/),
+    endScope: 'keyword',
+    contains: [LINE_COMMENT]
+  };
 
   const REGEXP = {
     scope: 'regexp',
@@ -438,6 +447,7 @@ export default function(hljs) {
     CLASS_REFERENCE,
     METHOD_DEFINITION,
     REGEXP,
+    KEYWORD_METHOD,
     {
       // swallow the scope resolution operator so `::` is not read as a symbol
       begin: '::'
@@ -467,11 +477,9 @@ export default function(hljs) {
     { // regexp container
       begin: regex.either(
         regex.concat(regex.either(hljs.RE_STARTERS_RE), /\s*/),
-        // only when a `/` follows: keeps the newline (and a prompt on the
-        // next line) out of the match; the lookbehind skips method calls
-        // named like keywords, even with whitespace after a dispatch operator.
-        // A range's trailing dots are not a dispatch operator.
-        regex.concat(/\b(?<!(?:(?<!\.)\.|::)\s*)/, regex.either(...REGEXP_KEYWORDS), /\b\s*(?=\/)/)
+        // Only when a `/` follows, so an IRB prompt on the next line is safe.
+        // Ruby identifiers can also end in non-ASCII characters.
+        regex.concat(/(?<![\w\u0080-\uFFFF])/, KEYWORD_BEFORE_SLASH)
       ),
       keywords: { keyword: REGEXP_KEYWORDS },
       contains: [

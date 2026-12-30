@@ -22,7 +22,7 @@ half = total / 2 if total / 2 > 1
 
 next while /^#/ =~ line
 valid = blank or /\w/ =~ text
-invalid = not /\w/ =~ text
+invalid = (not /\w/ =~ text)
 if ready then /go/ =~ cmd end
 
 case input
@@ -48,3 +48,15 @@ j = foo. in / 2
 k = foo&.
   then / 2
 l = Foo:: or / 2
+m = foo. # dispatch continues below
+  then / 2
+n = foo. \
+  then / 2
+平均in = 8
+平均in / 2
+x = 3
+
+# A comment ending in a period.
+unless /^#/ =~ line
+  :ok
+end

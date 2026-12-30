@@ -22,7 +22,7 @@ half = total / <span class="hljs-number">2</span> <span class="hljs-keyword">if<
 
 <span class="hljs-keyword">next</span> <span class="hljs-keyword">while</span> <span class="hljs-regexp">/^#/</span> =~ line
 valid = blank <span class="hljs-keyword">or</span> <span class="hljs-regexp">/\w/</span> =~ text
-invalid = <span class="hljs-keyword">not</span> <span class="hljs-regexp">/\w/</span> =~ text
+invalid = (<span class="hljs-keyword">not</span> <span class="hljs-regexp">/\w/</span> =~ text)
 <span class="hljs-keyword">if</span> ready <span class="hljs-keyword">then</span> <span class="hljs-regexp">/go/</span> =~ cmd <span class="hljs-keyword">end</span>
 
 <span class="hljs-keyword">case</span> input
@@ -48,3 +48,15 @@ j = foo. <span class="hljs-keyword">in</span> / <span class="hljs-number">2</spa
 k = foo&amp;.
   <span class="hljs-keyword">then</span> / <span class="hljs-number">2</span>
 l = <span class="hljs-title class_">Foo</span>:: <span class="hljs-keyword">or</span> / <span class="hljs-number">2</span>
+m = foo. <span class="hljs-comment"># dispatch continues below</span>
+  <span class="hljs-keyword">then</span> / <span class="hljs-number">2</span>
+n = foo. \
+  <span class="hljs-keyword">then</span> / <span class="hljs-number">2</span>
+平均<span class="hljs-keyword">in</span> = <span class="hljs-number">8</span>
+平均<span class="hljs-keyword">in</span> / <span class="hljs-number">2</span>
+x = <span class="hljs-number">3</span>
+
+<span class="hljs-comment"># A comment ending in a period.</span>
+<span class="hljs-keyword">unless</span> <span class="hljs-regexp">/^#/</span> =~ line
+  <span class="hljs-symbol">:ok</span>
+<span class="hljs-keyword">end</span>
