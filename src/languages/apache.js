@@ -52,14 +52,14 @@ export default function(hljs) {
     begin: /\w+/,
     starts: {
       end: /$/,
-      keywords: { 
+      keywords: {
         literal: [
           'all',
           'allow',
           'deny',
           'off',
           'on'
-        ] 
+        ]
       },
       contains: [
         {
