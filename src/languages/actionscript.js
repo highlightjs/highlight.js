@@ -95,7 +95,7 @@ export default function(hljs) {
   // Class/interface/extends/implements declarations
   const CLASS_DECLARATION = {
     match: [
-      /(?:\bclass|\binterface|extends|implements)/,
+      /\b(?:class|interface|extends|implements)/,
       /\s+/,
       IDENT_RE
     ],
