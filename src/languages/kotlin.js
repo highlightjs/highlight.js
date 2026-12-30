@@ -20,7 +20,7 @@ export default function(hljs) {
       'true false null'
   };
   // `any text` can be used as a name, and is not searched for keywords
-  const QUOTED_IDENT = {
+  const QUOTED_IDENT_MODE = {
     match: /`[^`\n]+`/
   };
   const KEYWORDS_WITH_LABEL = {
@@ -170,7 +170,7 @@ export default function(hljs) {
       ),
       hljs.C_LINE_COMMENT_MODE,
       KOTLIN_NESTED_COMMENT,
-      QUOTED_IDENT,
+      QUOTED_IDENT_MODE,
       KEYWORDS_WITH_LABEL,
       LABEL,
       ANNOTATION_USE_SITE,
@@ -187,10 +187,7 @@ export default function(hljs) {
             returnBegin: true,
             contains: [ hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.function" }) ]
           },
-          {
-            scope: 'title.function',
-            match: QUOTED_IDENT.match
-          },
+          hljs.inherit(QUOTED_IDENT_MODE, { scope: 'title.function' }),
           {
             className: 'type',
             begin: /</,
