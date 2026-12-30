@@ -162,6 +162,17 @@ Example from accesslog: The `USER_AGENT` mode was only needed once for relevance
 { match: /\w+/, scope: "keyword" }
 ```
 
+- **Multi-Match Recognition Checklist**: When you see ANY of these patterns during grammar audit, they're candidates for multi-match simplification:
+
+  | Pattern Type | Example From Codebase | Simplifies To |
+  |--------------|----------------------|---------------|
+  | `beginKeywords` + nested contains | AngelScript INTERFACE_NAMESPACE_DECLARATION | Match array with indexed scopes |
+  | `begin` + `excludeBegin` + `end` | Ada TYPE_DECLARATION | Match array with indexed scopes |
+  | `beginKeywords` + inheritance handling | AngelScript CLASS_DECLARATION | Match array + contained sub-mode |
+  | Any keyword followed by identifier/name needing distinct scope | Function/procedure declarations, type aliases, enum members | Same—multi-match handles all cases uniformly |
+
+  **Recognition rule**: If a construct matches "some_keyword, optional_whitespace, some_identifier_or_name" where each piece needs different highlighting, it's almost certainly simpler written as multi-match regardless of whether original used `begin`, `beginKeywords`, exclusion flags, or complex nesting. Check EVERY declaration-like structure in your target grammar—not just obvious cases like TYPE_DECLARATION but also CLASS_DECLARATION, INTERFACE_DECLARATION, NAMESPACE_DECLARATION, FUNCTION_HEADER, ENUM_MEMBER, etc.
+
 - **Prefer multi-match over `begin`/`excludeBegin`/`end` when capturing different scopes per piece**: When you have a pattern like "keyword, then whitespace, then identifier" where each part needs distinct highlighting, replace begin/end combos + exclusion flags with array-based multi-match syntax per AGENTS.md "Prefer multi-match for keyword + following token". This eliminates verbose exclusion logic while making intent obvious from single declaration. Example from Ada TYPE_DECLARATION showing before→after simplification where three separate scope requirements were captured cleanly via indexed pieces rather than complex boundary management. Retroactive application during refresh: look for any grammar using begin/end solely to grab content between two different scope regions—these are almost always simpler written as match arrays with object sugar (`scope: { 1: "…", 3: "…" }`).
 
 ```javascript
