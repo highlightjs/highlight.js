@@ -165,16 +165,13 @@ export default function(hljs) {
     end: /\]/
   };
 
-  // Interface or namespace declaration header ending at opening brace
+  // Interface or namespace declaration header ending at opening brace - simplified via multi-match per skill guideline
   const INTERFACE_NAMESPACE_DECLARATION = {
-    beginKeywords: "interface namespace",
-    end: /\{/,
-    contains: [
-      {
-        scope: "title.class",
-        match: /[a-zA-Z0-9_]+/
-      }
-    ]
+    match: [/\b(interface|namespace)\b/, /\s+/, /[a-zA-Z0-9_]+/],
+    beginScope: {
+      1: "keyword",      // "interface" or "namespace" stays highlighted as hljs-keyword  
+      3: "title.class"   // actual name gets scoped as hljs-title.class
+    }
   };
 
   // Class declaration possibly inheriting from base classes via : BaseList
