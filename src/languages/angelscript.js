@@ -201,16 +201,16 @@ export default function(hljs) {
     match: /\b(null|true|false)/
   };
 
-  // Numeric literal variants (split per-type for readability)
-  const HEX_NUMBER = /\\b0[xX][a-fA-F0-9]+/;
-  const BINARY_NUMBER = /\\b0[bB][01]+/;
-  const OCTAL_NUMBER = /\\b0[oO][0-7]+/;
-  const DECIMAL_INTEGER = /\\b\\d+/;
-  const FLOAT_WITH_FRACTION = /\\d+(\\.\\d*)?f?/;
-  const EXPONENT_FORM = /[eE][-+]?\\d+f?/;
+  // Numeric literal variants (split per-type for readability) - FIXED: corrected escaping issues
+  const HEX_NUMBER = /\b0[xX][a-fA-F0-9]+/;
+  const BINARY_NUMBER = /\b0[bB][01]+/;
+  const OCTAL_NUMBER = /\b0[oO][0-7]+/;
+  const DECIMAL_INTEGER = /\b\d+/;
+  const FLOAT_WITH_FRACTION = /\d+(\.\d*)?f?/;
+  const EXPONENT_FORM = /[eE][-+]?\d+f?/;
   
-  // Decimal with optional exponent or fraction + integer parts
-  const DECIMAL_LITERAL = regex.concat(FLOAT_WITH_FRACTION, '(?:', EXPONENT_FORM, ')?');
+  // Decimal with optional exponent or fraction + integer parts - composed via template literals per skill guideline
+  const DECIMAL_LITERAL = new RegExp(`${FLOAT_WITH_FRACTION.source}(?:${EXPONENT_FORM.source})?`);
 
   const NUMBER = {
     scope: "number",
