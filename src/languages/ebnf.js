@@ -19,7 +19,7 @@ export default function(hljs) {
   // separate.
   const SPECIAL_SEQUENCE = {
     scope: "meta",
-    match: /\?[^?]*\?/
+    match: /\?[^?]+\?/
   };
 
   // A terminal: single-quoted, double-quoted, or backtick-quoted text.
