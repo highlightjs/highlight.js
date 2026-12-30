@@ -43,8 +43,8 @@ export default function(hljs) {
 
   // Variable declarations of the form Foo : Bar := Baz; where only Bar is highlighted
   const VARIABLE_DECLARATIONS = {
-    begin: /\\s+:\\s+/,
-    end: /\\s*(:=|;|\\)|=>|$)/,
+    begin: /\s+:\s+/,
+    end: /\s*(:=|;|\)|=>|$)/,
     contains: [
       {
         // Workaround to avoid highlighting named loops and declare blocks
@@ -170,7 +170,7 @@ export default function(hljs) {
   // Package definition (possibly generic/private), scoped as title until 'is' or newline
   const PACKAGE_DECLARATION = {
     scope: "title",
-    begin: /(\\bwith\\s+)?(\\bprivate\\s+)?\\bpackage\\s+(\\bbody\\s+)?/,
+    begin: /(\bwith\s+)?(\bprivate\s+)?\bpackage\s+(\bbody\s+)?/,
     end: /(is|$)/,
     keywords: 'package body',
     // Need both exclusions: begin captures leading optional words, 
@@ -181,8 +181,8 @@ export default function(hljs) {
 
   // Function/procedure declaration/definition (possibly overriding/generic)
   const FUNCTION_DECLARATION = {
-    begin: /(\\b(with|overriding)\\s+)?\\b(function|procedure)\\s+/,
-    end: /(\\bis|\\bwith|\\brenames|\\)\\s*;)/,
+    begin: /(\b(with|overriding)\s+)?\b(function|procedure)\s+/,
+    end: /(\bis|\bwith|\brenames|\)\s*;)/,
     keywords: 'overriding function procedure with is renames return',
     // Need returnBegin: re-match 'function' keyword so title mode matches only once per occurrence
     returnBegin: true,
@@ -191,8 +191,10 @@ export default function(hljs) {
       {
         // Name of function/procedure (excluded boundaries preserve clean scope)
         scope: "title",
-        begin: /(\\bwith\\s+)?\\b(function|procedure)\\s+/,
-        end: /(\\(|\\s+|$)/,
+        begin: /(\bwith\s+)?\b(function|procedure)\s+/,
+        end: /(\(|\s+|$)/,
+        // Need both exclusions: begin captures leading optional words ("with"), 
+        // end stops before parenthesis/whitespace that starts parameters—not part of title name itself
         excludeBegin: true,
         excludeEnd: true
       },
@@ -200,9 +202,11 @@ export default function(hljs) {
       {
         // Return type annotation after 'return' keyword
         scope: "type",
-        begin: /\\breturn\\s+/,
-        end: /(\\s+|;|$)/,
+        begin: /\breturn\s+/,
+        end: /(\s+|;|$)/,
         keywords: 'return',
+        // Need both exclusions: begin captures only leading whitespace/keyword without 
+        // matching actual return type name; end stops before space/semicolon/newline—not part of type itself
         excludeBegin: true,
         excludeEnd: true,
         // Ends parent context since return type completes function signature parsing
@@ -214,10 +218,11 @@ export default function(hljs) {
   // Type declarations (subtypes use same pattern)
   const TYPE_DECLARATION = {
     scope: "type",
-    begin: /\\b(sub)?type\\s+/,
-    end: /\\s+/,
+    begin: /\b(sub)?type\s+/,
+    end: /\s+/,
     keywords: 'type',
-    // ExcludeBegin preserves 'type/subtype' keyword visibility while scoping just the new name
+    // Need excludeBegin: preserves 'type/subtype' keyword visibility while scoping just the new name 
+    // after whitespace—the keyword itself should remain scoped as hljs-keyword via global KEYWORDS match
     excludeBegin: true
   };
 
