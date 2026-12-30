@@ -156,6 +156,37 @@ Parameters for the function are:
     extra       // optional object with extra attributes to override defaults
   )
 
+Modes Namespace (v12+)
+---------------------
+
+Starting from v12.x, Highlight.js provides a cleaner ``hljs.modes`` namespace for better code organization. This namespace exposes all built-in modes with simplified naming while maintaining full backward compatibility through getters.
+
+**New API:**
+```javascript
+contains: [
+  hljs.modes.NUMBER,         // Clean name without _MODE suffix
+  hljs.modes.QUOTE_STRING,   
+  hljs.modes.C_LINE_COMMENT, 
+  hljs.modes.BACKSLASH_ESCAPE,
+  // ... etc.
+]
+```
+
+**Backward Compatibility:**
+All old APIs continue to work during the transition period:
+```javascript
+contains: [
+  hljs.NUMBER_MODE,          // Still available
+  hljs.QUOTE_STRING_MODE,    
+  hljs.C_LINE_COMMENT_MODE,  
+  // Same objects referenced via getters
+]
+```
+
+Both forms reference identical mode definitions—no performance difference or behavioral changes. The new namespace simply provides clearer naming where context makes suffixes redundant (e.g., `.NUMBER` not `.NUMBER_MODE`).
+
+Grammar migration is gradual; existing grammars need no immediate updates. New grammars may adopt either style based on preference or project standards.
+
 
 Markup generation
 -----------------
