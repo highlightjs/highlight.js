@@ -35,7 +35,7 @@ When reviewing or updating any grammar, grade it on:
 
 1. **Research the language**: Consult official documentation/specs/examples to understand actual syntax semantics—not assumed patterns from other languages.C++ inheritance assumptions won't apply universally; AngelScript comma-separated lists serve different purposes than C++ multiple inheritance (single base plus multiple interfaces vs true multiple inheritance). Understand what constructs actually exist and how they're used in real code.
 
-2. **Verify markup coverage adequacy**: Check that fixture pairs cover major constructs PLUS edge cases identified during audit. Are there syntax categories or common usage patterns lacking explicit fixture coverage thatcould hide regressions? Generate test samples exercising specific language features you plan to modify.
+2. **Verify markup coverage adequacy**: Check that fixture pairs cover major constructs PLUS edge cases identified during audit. Are there syntax categories or common usage patterns lacking explicit fixture coverage that could hide regressions? Generate test samples exercising specific language features you plan to modify. **Don't merely report a coverage gap—fill it.** If a construct your refresh touches has no fixture pair, author real `<name>.txt` + `<name>.expect.txt` files (valid shape; add `.skip`-marked edge cases where meaningful) rather than deferring to a note. See §6 Fixtures & Validation for the workflow and harness mechanics.
 
 3. **Confirm green starting point**: Run full test suite(`npm test`) plus individual grammar tests(`ONLY_LANGUAGES=<lang> npm run test-markup`) establishing baseline behavior BEFORE making changes.Document current output so you can compare post-change results without false positives from pre-existing issues.
 
@@ -139,6 +139,7 @@ Ask: **"Would removing this change output?"** If no, delete regardless of age—
 After code changes, ensure test coverage:
 - Create/update fixture pair files in `test/markup/<lang>/default.txt` + `.expect.txt`
 - Cover major syntax categories plus edge cases identified during audit
+- **Fill every gap you find.** A mode with zero fixture coverage (e.g. a block mode no sample exercises) is not "verified by inspection"—author a real pair that exercises it. If you cannot yet confirm a valid input shape, mark it `.skip` (see harness below) and say so; do NOT leave it silently uncovered.
 - Run filtered build/test cycle: `node tools/build_esm.js --no-minify <lang>` then `ONLY_LANGUAGES=<lang> npm run test-markup`
 - Full suite sanity check: `npm test`
 
@@ -359,6 +360,8 @@ Every grammar update must include:
 
 If you touch keywords, verify identity preservation before/after conversion (same set, same order).
 
+For concrete mechanics on running, generating, and comparing markup fixtures (the harness flow, `.expect.txt` golden-output semantics, build coupling, the `.skip` convention), read **`LEARNINGS.md`** in this skill directory. It is the accumulated how-to; don't rederive it from source each time.
+
 ## Performance Guidelines
 
 - Check scslre super-linear backtracking detection after adding new modes
@@ -399,6 +402,22 @@ Maintain understanding notes in `.brain/grammars/<language>.md` capturing:
 - Open questions deferred to future cleanup
 
 Keep these updated alongside any grammar edits so context persists across sessions.
+
+## Learnings Log (grow the process)
+
+Alongside per-language notes, this skill keeps a running **`LEARNINGS.md`** in its own
+directory for durable facts about *doing* the work: harness quirks, tooling gotchas,
+verification traps, anything that cost a rederive.
+
+- **Read `LEARNINGS.md` before starting** any grammar—it carries the accumulated
+  how-to so you don't rediscover it.
+- **Append to it whenever you learn something useful** and lasting about this process,
+  in the same turn you discover it. One dated `## <title>` entry per learning, concrete
+  (commands, paths, exact failure modes). Never delete; supersede with a newer dated note
+  if one turns out wrong, so the history of how we learned survives.
+- Split of concerns: `SKILL.md` = the stable standard/criteria; `LEARNINGS.md` = the
+  growing experience; `.brain/grammars/<lang>.md` = per-grammar state. Keep them separate
+  so the standard doesn't bloat and lessons aren't lost.
 
 ---
 
