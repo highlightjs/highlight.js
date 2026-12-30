@@ -79,9 +79,63 @@ export default function(hljs) {
     "undefined"
   ];
 
+  // Package declaration: keyword + package path with dotted identifiers
+  const PACKAGE_DECLARATION = {
+    match: [
+      /\bpackage/,
+      /\s+/,
+      PKG_NAME_RE
+    ],
+    beginScope: {
+      1: "keyword",
+      3: "title.class"
+    }
+  };
+
+  // Class/interface/extends/implements declarations
+  const CLASS_DECLARATION = {
+    match: [
+      /(?:\bclass|\binterface|extends|implements)/,
+      /\s+/,
+      IDENT_RE
+    ],
+    beginScope: {
+      1: "keyword",
+      3: "title.class"
+    }
+  };
+
+  // Import/include preprocessor directives
+  const IMPORT_INCLUDE = {
+    scope: "meta.preprocessor",
+    beginKeywords: "import include",
+    end: /;/,
+    keywords: { keyword: "import include" }
+  };
+
+  // Function parameters block (with rest args support)
+  const PARAMS = {
+    scope: "params",
+    begin: /\(/,
+    end: /\)/,
+    contains: [
+      hljs.modes.APOS_STRING,
+      hljs.modes.QUOTE_STRING,
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      AS3_REST_ARG
+    ]
+  };
+
+  // Return type annotation after colon in function signature
+  const RETURN_TYPE_ANNOTATION = {
+    scope: "variable",
+    begin: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE)
+  };
+
   return {
     name: 'ActionScript',
-    aliases: [ 'as' ],
+    aliases: ['as'],
     keywords: {
       keyword: KEYWORDS,
       literal: LITERALS
@@ -92,56 +146,17 @@ export default function(hljs) {
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
       hljs.modes.C_NUMBER,
-      {
-        match: [
-          /\bpackage/,
-          /\s+/,
-          PKG_NAME_RE
-        ],
-        beginScope: {
-          1: "keyword",
-          3: "title.class"
-        }
-      },
-      {
-        match: [
-          /(?:\bclass|\binterface|extends|implements)/,
-          /\s+/,
-          IDENT_RE
-        ],
-        beginScope: {
-          1: "keyword",
-          3: "title.class"
-        }
-      },
-      {
-        scope: 'meta.preprocessor',
-        beginKeywords: 'import include',
-        end: /;/,
-        keywords: { keyword: 'import include' }
-      },
+      PACKAGE_DECLARATION,
+      CLASS_DECLARATION,
+      IMPORT_INCLUDE,
       {
         beginKeywords: 'function',
         end: /[{;]/,
         excludeEnd: true,
         contains: [
           hljs.inherit(hljs.modes.TITLE, { scope: "title.function" }),
-          {
-            scope: "params",
-            begin: /\(/,
-            end: /\)/,
-            contains: [
-              hljs.modes.APOS_STRING,
-              hljs.modes.QUOTE_STRING,
-              hljs.modes.C_LINE_COMMENT,
-              hljs.modes.C_BLOCK_COMMENT,
-              AS3_REST_ARG
-            ]
-          },
-          {
-            scope: "variable",
-            begin: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE)
-          }
+          PARAMS,
+          RETURN_TYPE_ANNOTATION
         ]
       },
       hljs.METHOD_GUARD
