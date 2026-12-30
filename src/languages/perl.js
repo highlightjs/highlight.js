@@ -303,6 +303,13 @@ export default function(hljs) {
     SUBST,
     VAR
   ];
+  // Quote-like operators with a paired delimiter count nested pairs, so
+  // q{hello {nested} world} only ends at the final closing brace.
+  const NESTED_PAIR = (open, close) => ({
+    begin: open,
+    end: close,
+    contains: [ "self", ...STRING_CONTAINS ]
+  });
   const REGEX_DELIMS = [
     /!/,
     /\//,
@@ -312,6 +319,10 @@ export default function(hljs) {
     /"/, // valid but infrequent and weird
     /#/ // valid but infrequent and weird
   ];
+  // an escaped character, or any character but a backslash: the lazy quantifier
+  // stops at the first unescaped closing delimiter, so neither the delimiter
+  // itself nor a `/` inside the pattern needs to be excluded here
+  const REGEX_BODY = /(?:\\.|[^\\])*?/;
   /**
    * @param {string|RegExp} prefix
    * @param {string|RegExp} open
@@ -324,9 +335,9 @@ export default function(hljs) {
     return regex.concat(
       regex.concat("(?:", prefix, ")"),
       open,
-      /(?:\\.|[^\\\/])*?/,
+      REGEX_BODY,
       middle,
-      /(?:\\.|[^\\\/])*?/,
+      REGEX_BODY,
       close,
       REGEX_MODIFIERS
     );
@@ -340,11 +351,15 @@ export default function(hljs) {
     return regex.concat(
       regex.concat("(?:", prefix, ")"),
       open,
-      /(?:\\.|[^\\\/])*?/,
+      REGEX_BODY,
       close,
       REGEX_MODIFIERS
     );
   };
+  // After ->, :: or &, q is the name of a sub or a method, not a quote-like
+  // operator: $obj->q($x), Foo::q(...) and &q(...) are calls. Do not
+  // mistake the final & of && for a subroutine sigil.
+  const NOT_A_QUOTE_OP = '(?<!->\\s*|::|(?<!&)&)';
   const PERL_DEFAULT_CONTAINS = [
     VAR,
     hljs.HASH_COMMENT_MODE,
@@ -355,32 +370,41 @@ export default function(hljs) {
     ),
     METHOD,
     {
-      className: 'string',
+      scope: 'string',
       contains: STRING_CONTAINS,
       variants: [
+        // the operators are whole words: uniq(...) is a function call
         {
-          begin: 'q[qwxr]?\\s*\\(',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*\\(',
           end: '\\)',
+          contains: [ NESTED_PAIR(/\(/, /\)/), ...STRING_CONTAINS ]
         },
         {
-          begin: 'q[qwxr]?\\s*\\[',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*\\[',
           end: '\\]',
+          contains: [ NESTED_PAIR(/\[/, /\]/), ...STRING_CONTAINS ]
         },
         {
-          begin: 'q[qwxr]?\\s*\\{',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*\\{',
           end: '\\}',
+          contains: [ NESTED_PAIR(/\{/, /\}/), ...STRING_CONTAINS ]
         },
         {
-          begin: 'q[qwxr]?\\s*\\|',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*\\|',
           end: '\\|',
         },
         {
-          begin: 'q[qwxr]?\\s*<',
+          begin: NOT_A_QUOTE_OP + '\\bq[qwxr]?\\s*<',
           end: '>',
+          contains: [ NESTED_PAIR(/</, />/), ...STRING_CONTAINS ]
         },
         {
           begin: 'qw\\s+q',
           end: 'q',
+        },
+        {
+          begin: NOT_A_QUOTE_OP + '\\bq[qwx]?\\s*\\/',
+          end: '\\/'
         },
         {
           begin: '\'',

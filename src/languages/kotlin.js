@@ -19,6 +19,10 @@ export default function(hljs) {
     literal:
       'true false null'
   };
+  // `any text` can be used as a name, and is not searched for keywords
+  const QUOTED_IDENT_MODE = {
+    match: /`[^`\n]+`/
+  };
   const KEYWORDS_WITH_LABEL = {
     className: 'keyword',
     begin: /\b(break|continue|return|this)\b/,
@@ -124,7 +128,7 @@ export default function(hljs) {
   };
   const KOTLIN_NESTED_COMMENT = hljs.COMMENT(
     '/\\*', '\\*/',
-    { contains: [ hljs.C_BLOCK_COMMENT_MODE ] }
+    { contains: [ 'self' ] }
   );
   const KOTLIN_PAREN_TYPE = { variants: [
     {
@@ -156,8 +160,9 @@ export default function(hljs) {
         '\\*/',
         {
           contains: [
+            KOTLIN_NESTED_COMMENT,
             {
-              className: 'doctag',
+              scope: 'doctag',
               begin: '@[A-Za-z]+'
             }
           ]
@@ -165,6 +170,7 @@ export default function(hljs) {
       ),
       hljs.C_LINE_COMMENT_MODE,
       KOTLIN_NESTED_COMMENT,
+      QUOTED_IDENT_MODE,
       KEYWORDS_WITH_LABEL,
       LABEL,
       ANNOTATION_USE_SITE,
@@ -181,6 +187,7 @@ export default function(hljs) {
             returnBegin: true,
             contains: [ hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.function" }) ]
           },
+          hljs.inherit(QUOTED_IDENT_MODE, { scope: 'title.function' }),
           {
             className: 'type',
             begin: /</,
@@ -208,6 +215,7 @@ export default function(hljs) {
               KOTLIN_NESTED_COMMENT,
               ANNOTATION_USE_SITE,
               ANNOTATION,
+              QUOTED_IDENT_MODE,
               STRING,
               hljs.C_NUMBER_MODE
             ]

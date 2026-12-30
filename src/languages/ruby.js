@@ -129,10 +129,6 @@ export default function(hljs) {
     ],
     variants: [
       {
-        begin: /'/,
-        end: /'/
-      },
-      {
         begin: /"/,
         end: /"/
       },
@@ -141,35 +137,35 @@ export default function(hljs) {
         end: /`/
       },
       {
-        begin: /%[qQwWx]?\(/,
+        begin: /%[QWx]?\(/,
         end: /\)/
       },
       {
-        begin: /%[qQwWx]?\[/,
+        begin: /%[QWx]?\[/,
         end: /\]/
       },
       {
-        begin: /%[qQwWx]?\{/,
+        begin: /%[QWx]?\{/,
         end: /\}/
       },
       {
-        begin: /%[qQwWx]?</,
+        begin: /%[QWx]?</,
         end: />/
       },
       {
-        begin: /%[qQwWx]?\//,
+        begin: /%[QWx]?\//,
         end: /\//
       },
       {
-        begin: /%[qQwWx]?%/,
+        begin: /%[QWx]?%/,
         end: /%/
       },
       {
-        begin: /%[qQwWx]?-/,
+        begin: /%[QWx]?-/,
         end: /-/
       },
       {
-        begin: /%[qQwWx]?\|/,
+        begin: /%[QWx]?\|/,
         end: /\|/
       },
       // in the following expressions, \B in the beginning suppresses recognition of ?-sequences
@@ -186,7 +182,9 @@ export default function(hljs) {
         // positive (auto-detect, etc.)
         begin: regex.concat(
           /<<[-~]?'?/,
-          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?\s*\1\b/)
+          // `[ \t]*` not `\s*`: \s would span newlines and trade with the lazy
+          // line-star, going quadratic on runs of blank lines (#4879).
+          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?[ \t]*\1\b/)
         ),
         contains: [
           hljs.END_SAME_AS_BEGIN({
@@ -198,6 +196,70 @@ export default function(hljs) {
             ]
           })
         ]
+      }
+    ]
+  };
+
+  // %q/%w do not interpolate, but Ruby percent literals with () [] {} bodies
+  // NEST: a `#{...}` sequence inside such a body is literal text, and its
+  // closer must not end the percent literal early. Consume it exactly the way
+  // SUBST did — paired braces, NO scope — so each variant's end pattern never
+  // sees that closer. Ordinary nested braces (%q{foo {bar} baz}) remain a
+  // pre-existing limitation; this is deliberately not a general balancer.
+  const PERCENT_LITERAL_BRACES = { begin: /#\{/, end: /\}/ };
+  const QW_CONTAINS = [ hljs.BACKSLASH_ESCAPE, PERCENT_LITERAL_BRACES ];
+
+  // Single-quoted strings and %q/%w percent literals do not interpolate `#{}`
+  // and only recognize \\ and the quote/delimiter escapes.
+  const SINGLE_QUOTED_STRING = {
+    scope: 'string',
+    variants: [
+      {
+        begin: /'/,
+        end: /'/,
+        contains: [
+          { begin: /\\['\\]/ }
+        ]
+      },
+      {
+        begin: /%[qw]\(/,
+        end: /\)/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\[/,
+        end: /\]/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\{/,
+        end: /\}/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]</,
+        end: />/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\//,
+        end: /\//,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]%/,
+        end: /%/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]-/,
+        end: /-/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\|/,
+        end: /\|/,
+        contains: QW_CONTAINS
       }
     ]
   };
@@ -367,6 +429,7 @@ export default function(hljs) {
   };
 
   const RUBY_DEFAULT_CONTAINS = [
+    SINGLE_QUOTED_STRING,
     STRING,
     CLASS_DEFINITION,
     INCLUDE_EXTEND,
@@ -388,6 +451,7 @@ export default function(hljs) {
       className: 'symbol',
       begin: ':(?!\\s)',
       contains: [
+        SINGLE_QUOTED_STRING,
         STRING,
         { begin: RUBY_METHOD_RE }
       ],
@@ -412,7 +476,16 @@ export default function(hljs) {
       contains: [
         {
           scope: 'regexp',
-          contains: REGEXP_CONTAINS,
+          // Unlike %r{...}, a slash-delimited regexp need not balance braces.
+          contains: [
+            hljs.BACKSLASH_ESCAPE,
+            SUBST,
+            {
+              begin: /\[/,
+              end: /\]/,
+              contains: [ hljs.BACKSLASH_ESCAPE, SUBST ]
+            }
+          ],
           illegal: /\n/,
           variants: [
             {

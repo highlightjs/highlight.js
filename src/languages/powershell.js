@@ -91,6 +91,24 @@ export default function(hljs) {
     begin: /\$(null|true|false)\b/
   };
 
+  // https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_numeric_literals
+  const HEXADECIMAL = /0x[\da-f]+/;
+  const BINARY = /0b[01]+/;
+  const DECIMAL = /\d+(\.\d*)?(e[+-]?\d+)?/;
+  // a type suffix (`100L`, `1.5d`) comes before a multiplier (`100MB`, `100Lgb`)
+  const TYPE_SUFFIX = /(u?[ysl]|[und])?/;
+  const MULTIPLIER = /([kmgtp]b)?/;
+  const NUMBER = {
+    scope: 'number',
+    match: hljs.regex.concat(
+      /\b/,
+      hljs.regex.either(HEXADECIMAL, BINARY, DECIMAL),
+      TYPE_SUFFIX,
+      MULTIPLIER,
+      /\b/
+    ),
+  };
+
   const QUOTE_STRING = {
     className: "string",
     variants: [
@@ -287,7 +305,7 @@ export default function(hljs) {
     PS_METHODS,
     PS_COMMENT,
     BACKTICK_ESCAPE,
-    hljs.NUMBER_MODE,
+    NUMBER,
     QUOTE_STRING,
     APOS_STRING,
     // PS_NEW_OBJECT_TYPE,

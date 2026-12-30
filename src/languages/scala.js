@@ -57,6 +57,12 @@ export default function(hljs) {
 
   };
 
+  // unlike quoted code (`'{ ... }`, `'x`), a character has a closing quote
+  const CHARACTER = {
+    scope: 'string',
+    match: /'(?:\\u+[0-9a-fA-F]{4}|\\.|[^\\'\n])'/
+  };
+
   const TYPE = {
     className: 'type',
     begin: '\\b[A-Z][A-Za-z0-9_]*',
@@ -178,6 +184,27 @@ export default function(hljs) {
     ]
   }
 
+  // integerLiteral and floatingPointLiteral in
+  // https://docs.scala-lang.org/scala3/reference/syntax.html
+  const DECIMAL_DIGITS = '[0-9](_*[0-9])*';
+  const HEX_DIGITS = '[0-9a-fA-F](_*[0-9a-fA-F])*';
+  const EXPONENT = `[eE][+-]?${DECIMAL_DIGITS}`;
+  const NUMBER = {
+    scope: 'number',
+    variants: [
+      // floatingPointLiteral
+      { begin: `-?(\\b${DECIMAL_DIGITS})?\\.${DECIMAL_DIGITS}(${EXPONENT})?[fFdD]?\\b` },
+      { begin: `-?\\b${DECIMAL_DIGITS}(${EXPONENT}[fFdD]?|[fFdD])\\b` },
+      // integerLiteral: hexNumeral, binaryNumeral, decimalNumeral
+      // (the compiler also accepts `_` right after the 0x or 0b prefix)
+      // keep these LAST: the decimal integer form is a prefix of the float
+      // forms above, so reordering would collapse `1.5` to `1`
+      { begin: `-?\\b0[xX]_*${HEX_DIGITS}[lL]?\\b` },
+      { begin: '-?\\b0[bB]_*[01](_*[01])*[lL]?\\b' },
+      { begin: `-?\\b${DECIMAL_DIGITS}[lL]?\\b` }
+    ]
+  };
+
   return {
     name: 'Scala',
     keywords: {
@@ -188,11 +215,12 @@ export default function(hljs) {
       USING_DIRECTIVE,
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
+      CHARACTER,
       STRING,
       TYPE,
       METHOD,
       CLASS,
-      hljs.C_NUMBER_MODE,
+      NUMBER,
       EXTENSION,
       END,
       ...INLINE_MODES,

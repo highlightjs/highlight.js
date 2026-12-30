@@ -174,8 +174,7 @@ export default function(hljs) {
         match: [
           IDENT_RE,
           /\s+/,
-          /<-/,
-          /\s+/
+          /<-(?=\s)/
         ]
       },
 

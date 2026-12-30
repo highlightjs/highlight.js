@@ -8,7 +8,8 @@ import {
   createCaches,
   checkOctalEscapes,
   checkExponentialBacktracking,
-  checkPolynomialBacktracking
+  checkPolynomialBacktracking,
+  checkScslre
 } from './lib/detection.js';
 
 // Shared with tools/scan_regex.mjs — one detection implementation for both
@@ -68,6 +69,14 @@ function testLanguage(languageName) {
     it('should not cause polynomial backtracking', function () {
       forEachPattern(rules, ({ pattern, ast, rulePath, reportError }) => {
         for (const message of checkPolynomialBacktracking({ pattern, ast, rulePath, cache: caches.poly })) {
+          reportError(message);
+        }
+      });
+    });
+
+    it('should not cause super-linear backtracking (scslre)', function () {
+      forEachPattern(rules, ({ pattern, rulePath, reportError }) => {
+        for (const message of checkScslre({ pattern, rulePath })) {
           reportError(message);
         }
       });

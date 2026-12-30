@@ -60,7 +60,7 @@ export default function(hljs) {
     hljs.C_BLOCK_COMMENT_MODE,
     STRING_MODE("'"),
     STRING_MODE('"'),
-    modes.CSS_NUMBER_MODE, // fixme: it does not include dot for numbers like .5em :(
+    modes.CSS_NUMBER_MODE,
     modes.URL_FUNCTION,
     modes.UNICODE_RANGE,
     modes.HEXCOLOR,
@@ -163,17 +163,23 @@ export default function(hljs) {
     begin: concat(
       "@",
       either(
-        "import",
-        "media",
-        "charset",
-        "font-face",
-        concat(/(-[a-z]+-)?/, "keyframes"),
-        "supports",
-        "document",
+        concat(
+          either(
+            "import",
+            "media",
+            "charset",
+            "font-face",
+            concat(/(-[a-z]+-)?/, "keyframes"),
+            "supports",
+            "document",
+            "viewport",
+            "host"
+          ),
+          negativeLookahead(/[\w-]|\s*(?::|\(\s*\))/)
+        ),
         concat("namespace", negativeLookahead(/[\w-]|\s*[:(]/)),
-        "page",
-        "viewport",
-        "host",
+        // A colon can introduce a pseudo-page, e.g. @page:left.
+        concat("page", negativeLookahead(/[\w-]/)),
         concat("container",
           negativeLookahead(/\s*(?::|\(\s*\))/),
           lookahead(/[\s(]|\/\*|$/)),

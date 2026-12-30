@@ -244,26 +244,38 @@ export default function(hljs) {
     // See https://github.com/highlightjs/highlight.js/issues/3288
     // hljs.REGEXP_MODE
   ];
-  SUBST.contains = SUBST_INTERNALS
-    .concat({
-      // we need to pair up {} inside our subst to prevent
-      // it from ending too early by matching another }
-      begin: /\{/,
-      end: /\}/,
-      keywords: KEYWORDS,
-      contains: [
-        "self",
-        COMMENT,
-        { match: /\+\+|--/, skip: true }, // a slash after a postfix operator is division
-        { // A regexp in value position can itself contain // or /*.
-          begin: regex.concat(VALUE_START_RE, /(?=\/)/),
-          end: /(?=\S)/,
-          keywords: 'return throw case',
-          contains: [COMMENT, hljs.inherit(REGEXP, { endsParent: true })]
-        }
-      ].concat(SUBST_INTERNALS)
-    });
-  const SUBST_AND_COMMENTS = [].concat(COMMENT, SUBST.contains);
+  // comments and regexps can appear anywhere inside `${}`, not just in nested {}
+  const SUBST_CODE = [
+    COMMENT,
+    { match: /\+\+|--/, skip: true }, // a slash after a postfix operator is division
+    { // A regexp in value position can itself contain // or /*.
+      begin: regex.concat(VALUE_START_RE, /(?=\/)/),
+      end: /(?=\S)/,
+      keywords: 'return throw case',
+      contains: [COMMENT, hljs.inherit(REGEXP, { endsParent: true })]
+    }
+  ];
+  const SUBST_BRACES = {
+    // we need to pair up {} inside our subst to prevent
+    // it from ending too early by matching another }
+    begin: /\{/,
+    end: /\}/,
+    keywords: KEYWORDS,
+    contains: ["self"].concat(SUBST_CODE, SUBST_INTERNALS)
+  };
+  // the `{` of `${` is consumed by SUBST itself, so a regexp as the first
+  // token (`${/}/.test(s)}`) is not caught by the value position rule above
+  const SUBST_FIRST_REGEXP = hljs.inherit(REGEXP, {
+    'on:begin': (match, response) => {
+      let i = match.index - 1;
+      while (i >= 0 && /\s/.test(match.input[i])) i--;
+      if (match.input[i] !== "{" || match.input[i - 1] !== "$") response.ignoreMatch();
+    }
+  });
+  // SUBST_BRACES goes first: the value position rule would otherwise take the
+  // `{` of `{ /* c */ }` and leave its `}` to end the substitution
+  SUBST.contains = [SUBST_BRACES].concat(SUBST_CODE, SUBST_FIRST_REGEXP, SUBST_INTERNALS);
+  const SUBST_AND_COMMENTS = [].concat(COMMENT, SUBST_INTERNALS, SUBST_BRACES);
   const PARAMS_CONTAINS = SUBST_AND_COMMENTS.concat([
     // eat recursive parens in sub expressions
     {
@@ -462,6 +474,8 @@ export default function(hljs) {
         label: "shebang",
         binary: "node",
       }),
+      // other runtimes (`bun`, `deno`, `tsx`...); without this the `#` is illegal
+      hljs.SHEBANG(),
       USE_STRICT,
       hljs.APOS_STRING_MODE,
       hljs.QUOTE_STRING_MODE,

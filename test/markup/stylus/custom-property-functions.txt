@@ -1,0 +1,10 @@
+.card
+  --width calc(var(--size) * 2)
+  --space var(
+    --fallback,
+    bottom
+  )
+  bottom 0
+  color red
+
+  --noted calc(var(--size) * 2) // trailing note

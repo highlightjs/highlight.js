@@ -298,8 +298,8 @@ export default function(hljs) {
 
   // WHY: strip `|N` relevance suffixes (e.g. const_cast|10) so `|10` is not
   // compiled as an extra empty/numeric alternative in this lookahead.
-  const FUNCTION_TITLE = regex.optional(NAMESPACE_RE)
-    + `\\b(?!(?:${RESERVED_KEYWORDS.map((k) => k.replace(/\|\d+/, '')).join('|')})\\b)`
+  const FUNCTION_TITLE = '\\b' + regex.optional(NAMESPACE_RE)
+    + `(?!(?:${RESERVED_KEYWORDS.map((k) => k.replace(/\|\d+/, '')).join('|')})\\b)`
     + hljs.IDENT_RE + '\\s*\\(';
 
   // https://en.cppreference.com/w/cpp/keyword
@@ -319,7 +319,16 @@ export default function(hljs) {
     'unsigned',
     'signed',
     'const',
-    'static'
+    'static',
+    // Target-dependent numeric types exposed by compilers.
+    '_Float16',
+    '_Float32',
+    '_Float64',
+    '_Float128',
+    '__bf16',
+    '__float128',
+    '__ibm128',
+    '__int128'
   ];
 
   const LITERALS = [
@@ -437,7 +446,11 @@ export default function(hljs) {
 
   const FUNCTION_DECLARATION = {
     className: 'function',
-    begin: '(' + FUNCTION_TYPE_RE + '[\\*&\\s]+){1,' + MAX_FUNCTION_TYPE_TOKENS + '}' + FUNCTION_TITLE,
+    // The leading `\b` anchors this begin at a word boundary. Without it the
+    // engine retries the type/title match at every character of a long bare
+    // identifier run (which has no function title after it), re-scanning the
+    // remainder each time - quadratic in the size of the document. See #4362.
+    begin: '\\b(' + FUNCTION_TYPE_RE + '[\\*&\\s]+){1,' + MAX_FUNCTION_TYPE_TOKENS + '}' + FUNCTION_TITLE,
     returnBegin: true,
     end: /[{;=]/,
     excludeEnd: true,
@@ -539,7 +552,7 @@ export default function(hljs) {
           scope: { 1: 'built_in' }
         },
         {
-          begin: hljs.IDENT_RE + '::',
+          begin: '\\b' + hljs.IDENT_RE + '::',
           keywords: CPP_KEYWORDS
         },
         {

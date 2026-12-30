@@ -1,0 +1,4 @@
+let dir = @"C:\temp\"
+let share = $@"\\{host}\share\"
+let path = $@"C:\{host}\share\"
+let x = 1
