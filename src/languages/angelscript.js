@@ -174,23 +174,21 @@ export default function(hljs) {
     }
   };
 
-  // Class declaration possibly inheriting from base classes via : BaseList
+  // Class declaration possibly inheriting from base classes via : BaseList - simplified via multi-match per skill guideline
   const CLASS_DECLARATION = {
-    beginKeywords: "class",
-    end: /\{/,
+    match: [/\b(class)\b/, /\s+/, /[a-zA-Z0-9_]+/],
+    beginScope: {
+      1: "keyword",       // "class" stays highlighted as hljs-keyword  
+      3: "title.class"    // actual name gets scoped as hljs-title.class
+    },
     contains: [
       {
-        scope: "title.class",
-        match: /[a-zA-Z0-9_]+/,
+        // Inheritance list after colon(s): ": BaseClass, Interface1, Interface2..."
+        begin: /[:,]\s*/,
         contains: [
           {
-            begin: /[:,]\s*/,
-            contains: [
-              {
-                scope: "title.class",
-                match: /[a-zA-Z0-9_]+/
-              }
-            ]
+            scope: "title.class",
+            match: /[a-zA-Z0-9_]+/
           }
         ]
       }
