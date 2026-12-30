@@ -26,17 +26,22 @@ export default function(hljs) {
   };
 
   const STRING = {
-    className: 'string',
+    scope: 'string',
     variants: [
       {
         begin: '"""',
-        end: '"""'
+        end: /"""(?!")/
       },
       {
         begin: '"',
         end: '"',
         illegal: '\\n',
         contains: [ hljs.BACKSLASH_ESCAPE ]
+      },
+      {
+        begin: '[a-z]+"""',
+        end: /"""(?!")/,
+        contains: [ SUBST ]
       },
       {
         begin: '[a-z]+"',
@@ -46,15 +51,8 @@ export default function(hljs) {
           hljs.BACKSLASH_ESCAPE,
           SUBST
         ]
-      },
-      {
-        className: 'string',
-        begin: '[a-z]+"""',
-        end: '"""',
-        contains: [ SUBST ],
       }
     ]
-
   };
 
   // unlike quoted code (`'{ ... }`, `'x`), a character has a closing quote

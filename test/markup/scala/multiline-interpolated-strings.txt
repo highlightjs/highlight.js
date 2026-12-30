@@ -1,0 +1,10 @@
+val greeting = s"""
+  |Hello, "$name"!
+  |Count: ${items.size}
+  """.stripMargin
+val path = raw"""C:\temp\"""
+val quoted = """say "hi""""
+val interpolatedQuoted = s"""say "$name""""
+val empty = """"""
+val single = s"Hello $name"
+val x = 1
