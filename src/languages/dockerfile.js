@@ -23,7 +23,7 @@ export default function(hljs) {
   // (subLanguage) up to the end of the logical line. The trailing backslash
   // continues the command onto the next line, so `end` is a non-backslash
   // end-of-line.
-  const BASH_COMMAND = {
+  const SHELL_COMMAND = {
     beginKeywords: "run cmd entrypoint volume add copy workdir label healthcheck shell",
     starts: {
       end: /[^\\]$/,
@@ -41,7 +41,7 @@ export default function(hljs) {
       hljs.modes.APOS_STRING,
       hljs.modes.QUOTE_STRING,
       hljs.modes.NUMBER,
-      BASH_COMMAND
+      SHELL_COMMAND
     ]
   };
 }
