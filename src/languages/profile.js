@@ -40,7 +40,6 @@ export default function(hljs) {
       hljs.modes.C_NUMBER,
       FILENAME,
       HEADER_ROW,
-      { match: /function calls(?=\s)/ },
       hljs.modes.APOS_STRING,
       hljs.modes.QUOTE_STRING,
       CALL_ARGS
