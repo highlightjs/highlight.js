@@ -27,12 +27,8 @@ export default function(hljs) {
   // callbacks via the Match object (#4634). No compiled mode is mutated:
   // the body modes below are immutable and decline via ignoreMatch()
   // when the context names another language.
-  function privContext(match) {
-    if (!match._priv_context) match._priv_context = {};
-    return match._priv_context;
-  }
   function markSeen(match) {
-    privContext(match).seen = true;
+    match._priv_context.seen = true;
   }
 
   // Empty values (e.g. "Content-Type:") still run the callback so they
@@ -58,7 +54,7 @@ export default function(hljs) {
   };
 
   function detectContentType(match) {
-    const ctx = privContext(match);
+    const ctx = match._priv_context;
     ctx.seen = true;
     const mediaType = match[4].toLowerCase();
     // IANA structured syntax suffixes: application/json, text/json,
