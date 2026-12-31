@@ -25,15 +25,22 @@ export default function(hljs) {
   // body's language. Compiled modes outlive a highlight() call, so state from
   // a previous input is dropped before it is read or written (markdown.js
   // caches line scans the same way).
-  const context = { input: null, bodyLanguage: null };
+  const context = { input: null, bodyLanguage: null, seen: false };
   function resetStaleContext(match) {
     if (context.input !== match.input) {
       context.input = match.input;
       context.bodyLanguage = null;
+      context.seen = false;
     }
   }
+  function markSeen(match) {
+    resetStaleContext(match);
+    context.seen = true;
+  }
 
-  const MEDIA_TYPE_RE = /[^\s;]+/;
+  // Empty values (e.g. "Content-Type:") still run the callback so they
+  // clear any earlier mapped type.
+  const MEDIA_TYPE_RE = /[^\s;]*/;
   // Same shape as HEADER plus the media type. Header names are
   // case-insensitive (RFC 9110 5.1); langRe only adds the `i` flag for
   // case-insensitive languages, so the name is spelled with character
@@ -54,7 +61,7 @@ export default function(hljs) {
   };
 
   function detectContentType(match) {
-    resetStaleContext(match);
+    markSeen(match);
     const mediaType = match[4].toLowerCase();
     // IANA structured syntax suffixes: application/json, text/json,
     // application/ld+json, application/problem+json, application/vnd.api+json
@@ -76,51 +83,36 @@ export default function(hljs) {
       1: "attribute",
       2: "punctuation"
     },
-    end: /$/
+    end: /$/,
+    "on:begin": markSeen
   };
 
   // The blank line starts the body. Content-Type, if it mapped, picks the
-  // language; otherwise the body stays plain. Three immutable body modes
-  // are tried in order; a mapped mode declines via ignoreMatch() when the
-  // context names a different language, and the plain mode is the fallback.
-  // No compiled mode is mutated, so parked sub-language continuations and
-  // frozen modes are unaffected.
-  //
-  // EXPERIMENTAL. The closure-scoped context shared between modes is a
-  // hack, not a pattern to emulate in other grammars (for now). The engine
-  // has no blessed per-parse context yet; see #4634. If you see a need to
-  // do this in another grammar, file an issue there BEFORE opening a PR.
-  // Chunked continuations that split Content-Type from the blank line lose
-  // the pick until #4634 lands, for the same reason.
-  function makeBody(language) {
-    const mode = {
-      begin: /\n\n/,
-      excludeBegin: true,
-      end: hljs.MATCH_NOTHING_RE,
-      "on:begin": (match, resp) => {
-        resetStaleContext(match);
-        if (context.bodyLanguage !== language) {
-          resp.ignoreMatch();
-        } else {
-          // Body accepted: release the retained input string.
-          context.input = null;
-          context.bodyLanguage = null;
-        }
+  // language; otherwise the body stays plain.
+  const BODY = {
+    begin: /\n\n/,
+    excludeBegin: true,
+    end: hljs.MATCH_NOTHING_RE,
+    // EXPERIMENTAL. Mutating subLanguage from a callback on top of a shared
+    // context object is a hack, not a pattern to emulate in other grammars
+    // (for now). The engine has no blessed per-parse context yet; see #4634.
+    // If you see a need to do this in another grammar, file an issue there
+    // BEFORE opening a PR.
+    "on:begin": (match, resp) => {
+      resetStaleContext(match);
+      if (!context.seen) {
+        // Leading blank lines before any start line or header are not a body.
+        resp.ignoreMatch();
+        return;
       }
-    };
-    if (language !== null) mode.subLanguage = language;
-    return mode;
-  }
-  const BODY_JSON = makeBody("json");
-  const BODY_XML = makeBody("xml");
-  const BODY_PLAIN = makeBody(null);
+      BODY.subLanguage = context.bodyLanguage;
+    }
+  };
 
   const HEADERS_AND_BODY = [
     CONTENT_TYPE,
     HEADER,
-    BODY_JSON,
-    BODY_XML,
-    BODY_PLAIN
+    BODY
   ];
 
   const RESPONSE_VERSION = {
@@ -136,6 +128,7 @@ export default function(hljs) {
   const RESPONSE_LINE = {
     begin: regex.concat("^(?=", VERSION_RE, " \\d{3})"),
     end: /$/,
+    "on:begin": markSeen,
     contains: [
       RESPONSE_VERSION,
       STATUS_CODE
@@ -172,6 +165,7 @@ export default function(hljs) {
   const REQUEST_LINE = {
     begin: regex.concat("(?=^[A-Z]+ (.*?) ", VERSION_RE, "$)"),
     end: /$/,
+    "on:begin": markSeen,
     contains: [
       REQUEST_TARGET,
       REQUEST_VERSION,
@@ -194,9 +188,7 @@ export default function(hljs) {
       // to allow headers and bodies to work even without a preamble
       CONTENT_TYPE,
       hljs.inherit(HEADER),
-      BODY_JSON,
-      BODY_XML,
-      BODY_PLAIN
+      BODY
     ]
   };
 }

@@ -2,8 +2,6 @@ import { hljs } from "../../build/esm/all.js";
 
 export default function() {
   const render = text => hljs.highlight(text, { language: 'http' }).value;
-  const hasJson = html => html.includes('language-json');
-  const hasXml = html => html.includes('language-xml');
 
   it('does not reuse a Content-Type across documents', () => {
     const jsonDoc = 'POST /a HTTP/1.1\nContent-Type: application/json\n\n{"x": 1}';
@@ -22,5 +20,16 @@ export default function() {
   it('lets the last Content-Type win', () => {
     const html = render('GET / HTTP/1.1\nContent-Type: application/json\nContent-Type: text/plain\n\n{"x": 1}');
     html.should.not.match(/language-/);
+  });
+
+  it('lets an empty last Content-Type clear the selection', () => {
+    const html = render('GET / HTTP/1.1\nContent-Type: application/json\nCONTENT-TYPE:\n\n{"x": 1}');
+    html.should.not.match(/language-/);
+  });
+
+  it('does not treat leading blank lines as a body', () => {
+    const html = render('\n\nPOST / HTTP/1.1\nContent-Type: application/json\n\n{"ok": true}');
+    html.should.match(/hljs-keyword/);
+    html.should.match(/language-json/);
   });
 }
