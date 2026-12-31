@@ -180,7 +180,7 @@ export default function(hljs) {
 
   const HEAD_BODY_CONJUNCTION = {
     scope: "built_in",
-    match: hljs.regex.either(/:-\|/, /-->/, /=/)
+    match: hljs.regex.either(/:-\|/, /-->(?!>)/, /=/)
   };
 
   return {
