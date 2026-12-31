@@ -1,0 +1,8 @@
+<span class="hljs-comment">***************</span>
+<span class="hljs-meta">*** 1,5 ****</span>
+<span class="hljs-addition">! before</span>
+  context line
+<span class="hljs-addition">! after</span>
+<span class="hljs-meta">--- 1,5 ----</span>
+  context line
+  another context line

@@ -1,0 +1,8 @@
+***************
+*** 1,5 ****
+! before
+  context line
+! after
+--- 1,5 ----
+  context line
+  another context line
