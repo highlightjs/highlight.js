@@ -59,8 +59,15 @@ export default function(hljs) {
       },
       {
         begin: '\\[',
-        end: '\\][\\.\']*',
+        end: /\](?=[\.' ]*)/,
         contains: COMMON_CONTAINS
+      },
+      // A transpose suffix directly after `]` (e.g. `[1, 2]'` or `[1, 2].'`).
+      // The lookbehind is load-bearing: without it every stray dot or quote
+      // would be tagged as an operator.
+      {
+        scope: 'operator',
+        match: /(?<=\])[\.']+/
       },
       hljs.C_LINE_COMMENT_MODE,
       ...COMMON_CONTAINS
