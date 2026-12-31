@@ -117,7 +117,7 @@ export default function(hljs) {
     scope: "number",
     match: hljs.regex.concat(
       "(?<!`\\n[^\\n]*=[ \\t]*)",
-      "(?<!,[ \\t]*\\n[^\\n]*=[ \\t]*)",
+      "(?<!,[ \\t]*(?:#[^\\n]*)?(?:\\n[ \\t]*(?:#[^\\n]*)?)*\\n[^\\n]*=[ \\t]*)",
       "(?<=^[ \\t]*",
       VARIABLE_NAME,
       "[ \\t]*=[ \\t]*)",

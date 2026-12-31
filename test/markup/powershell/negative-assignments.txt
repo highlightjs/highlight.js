@@ -13,5 +13,10 @@ tool `
   $value=-1
 Write-Output first,
   $value=-1
-Write-Output `
+Write-Output ` 
  $value=-1
+Write-Output first, # note
+  $value=-1
+Write-Output first,
+
+  $value=-1
