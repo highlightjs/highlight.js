@@ -183,7 +183,7 @@ export default function(hljs) {
       RESOURCE,
       COMMAND,
       PROPERTY_SET,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       AGENT,
       NUMBER,
       INFINITY_LITERAL,

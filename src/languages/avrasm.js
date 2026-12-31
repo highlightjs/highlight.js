@@ -340,7 +340,7 @@ export default function(hljs) {
       hljs.modes.C_NUMBER, // 0x..., decimal, float
       hljs.BINARY_NUMBER_MODE, // 0b...
       HEX_OR_OCT_NUMBER,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       CHAR,
       LABEL,
       PREPROCESSOR,

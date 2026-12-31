@@ -76,7 +76,7 @@ export default function(hljs) {
       ]
     },
     contains: [
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       hljs.modes.NUMBER,
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,

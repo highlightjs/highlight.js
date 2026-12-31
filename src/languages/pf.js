@@ -150,7 +150,7 @@ export default function(hljs) {
     contains: [
       hljs.modes.HASH_COMMENT,
       hljs.modes.NUMBER,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       MACRO,
       TABLE
     ]

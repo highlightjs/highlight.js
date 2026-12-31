@@ -334,8 +334,8 @@ export default function(hljs) {
     contains: [
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
-      hljs.modes.APOS_STRING,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       hljs.modes.C_NUMBER,
       LITERAL
     ]
