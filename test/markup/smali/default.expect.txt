@@ -1,20 +1,20 @@
-<span class="hljs-keyword">.class</span> <span class="hljs-keyword">public</span> <span class="hljs-title class_">Lcom/test/Preferences;</span>
+<span class="hljs-keyword">.class</span><span class="hljs-keyword"> public</span> <span class="hljs-title class_">Lcom/test/Preferences;</span>
 <span class="hljs-keyword">.super</span> <span class="hljs-title class_">Landroid/preference/PreferenceActivity;</span>
 <span class="hljs-keyword">.source</span> <span class="hljs-string">&quot;Preferences.java&quot;</span>
 
 
 <span class="hljs-comment"># instance fields</span>
-<span class="hljs-keyword">.field</span> <span class="hljs-keyword">private</span> PACKAGE_NAME:<span class="hljs-title class_">Ljava/lang/String;</span>
+<span class="hljs-keyword">.field</span><span class="hljs-keyword"> private</span> PACKAGE_NAME:<span class="hljs-title class_">Ljava/lang/String;</span>
 
 
 <span class="hljs-comment"># direct methods</span>
-<span class="hljs-keyword">.method</span> <span class="hljs-keyword">public</span> <span class="hljs-keyword">constructor</span> &lt;init&gt;()V
+<span class="hljs-keyword">.method</span><span class="hljs-keyword"> public</span><span class="hljs-keyword"> constructor</span> &lt;init&gt;()V
 <span class="hljs-keyword">    .registers</span> 1
 <span class="hljs-keyword">    .annotation</span> build <span class="hljs-title class_">Landroid/annotation/SuppressLint;</span>
         value = {
             <span class="hljs-string">&quot;InlinedApi&quot;</span>
-        }
-<span class="hljs-keyword">    .end annotation</span>
+        }<span class="hljs-keyword">
+    .end annotation</span>
 
 <span class="hljs-keyword">    .prologue</span>
 <span class="hljs-keyword">    .line</span> 25
@@ -22,10 +22,10 @@
 
    <span class="hljs-built_in"> const-string</span> <span class="hljs-variable">v4</span>, <span class="hljs-string">&quot;ASDF!&quot;</span>
 
-<span class="hljs-keyword">    .line</span> 156
-<span class="hljs-keyword">    .end local</span> <span class="hljs-variable">v0</span>           <span class="hljs-comment">#customOther:Landroid/preference/Preference;</span>
-<span class="hljs-keyword">    .end local</span> <span class="hljs-variable">v1</span>           <span class="hljs-comment">#customRate:Landroid/preference/Preference;</span>
-<span class="hljs-keyword">    .end local</span> <span class="hljs-variable">v2</span>           <span class="hljs-comment">#hideApp:Landroid/preference/Preference;</span>
+<span class="hljs-keyword">    .line</span> 156<span class="hljs-keyword">
+    .end local</span> <span class="hljs-variable">v0</span>           <span class="hljs-comment">#customOther:Landroid/preference/Preference;</span><span class="hljs-keyword">
+    .end local</span> <span class="hljs-variable">v1</span>           <span class="hljs-comment">#customRate:Landroid/preference/Preference;</span><span class="hljs-keyword">
+    .end local</span> <span class="hljs-variable">v2</span>           <span class="hljs-comment">#hideApp:Landroid/preference/Preference;</span>
    <span class="hljs-keyword"> :cond_56</span>
 
 <span class="hljs-keyword">        .line</span> 135
@@ -71,5 +71,5 @@
 
    <span class="hljs-built_in"> if-eq</span> <span class="hljs-variable">v0</span>, <span class="hljs-variable">p1</span>,<span class="hljs-keyword"> :cond_e</span>
 
-   <span class="hljs-built_in"> return-void</span>
-<span class="hljs-keyword">.end method</span>
+   <span class="hljs-built_in"> return-void</span><span class="hljs-keyword">
+.end method</span>

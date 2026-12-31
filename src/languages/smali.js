@@ -79,12 +79,18 @@ export default function(hljs) {
   const KEYWORD = {
     scope: "keyword",
     variants: [
-      // Directive at line start: `.class`, `.method`, or `.end method`.
-      // The trailing name is only allowed after `.end`, so `.class`
-      // does not swallow the following class name.
-      { match: /^[ \t]*\.(?:end[ \t]+[a-zA-Z0-9]+|[a-zA-Z]+)/ },
+      // `.end method` may appear mid-line after method items; this
+      // unanchored form keeps the terminator scoped there.
+      { match: /\s*\.end\s+[a-zA-Z0-9]+/ },
+      // Directive at line start: `.class`, `.method`. The trailing
+      // name is only allowed after `.end`, so `.class` does not
+      // swallow the following class name.
+      { match: /^[ \t]*\.[a-zA-Z]+/ },
       { match: /\s:[a-zA-Z_0-9]*/ },
-      { match: regex.concat(/\b/, regex.either(...KEYWORDS)) }
+      // Access modifiers: whitespace-preceded, and the trailing
+      // lookahead keeps `public` out of member names like
+      // `publicHelper` or `épublic`.
+      { match: regex.concat(/\s/, regex.either(...KEYWORDS), /(?![\w$-])/) }
     ]
   };
 
@@ -117,9 +123,12 @@ export default function(hljs) {
     match: /L[^\(;:\n]*;/
   };
 
+  // Register operands only: preceded by line start, whitespace, `{`,
+  // or a comma, and not followed by a name character — so member
+  // names like `ipv0` or fields like `v0:I` stay plain.
   const REGISTER = {
     scope: "variable",
-    match: /[vp][0-9]+/
+    match: /(?<=^|\s|[{,])[vp][0-9]+(?![\w$:-])/
   };
 
   return {
