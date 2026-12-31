@@ -1,0 +1,4 @@
+<span class="hljs-attribute">x</span> = <span class="hljs-meta">??</span>;
+<span class="hljs-attribute">y</span> = <span class="hljs-meta">??</span>, <span class="hljs-meta">?digit?</span>;
+<span class="hljs-attribute">z</span> = ?unfinished
+next = <span class="hljs-string">&quot;a&quot;</span>;
