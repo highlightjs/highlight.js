@@ -90,18 +90,16 @@ export default function(hljs) {
 
   // Instructions are only matched when bounded by whitespace on both
   // sides, so `add` does not match inside `padding` or `add-int`, and
-  // a suffixed form is not matched twice. High-priority instructions
-  // (invoke, aget, ...) may appear bare or suffixed; low-priority ones
-  // (add, const, ...) appear bare or with a required suffix.
+  // a suffixed form is not matched twice. The suffix group is `*` in
+  // both variants: bare and suffixed forms of either tier are valid.
   const BUILT_IN = {
     scope: "built_in",
     variants: [
-      { match: regex.concat(/\s/, regex.either(...LOW_PRIORITY_INSTRUCTIONS), /(?=\s)/) },
       {
         match: regex.concat(
           /\s/,
           regex.either(...LOW_PRIORITY_INSTRUCTIONS),
-          /((?:-|\/)[a-zA-Z0-9]+)+(?=\s)/
+          /((?:-|\/)[a-zA-Z0-9]+)*(?=\s)/
         )
       },
       {
