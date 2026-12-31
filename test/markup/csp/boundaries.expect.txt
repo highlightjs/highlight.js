@@ -1,0 +1,6 @@
+<span class="hljs-attribute">Content-Security-Policy-Report-Only</span>: <span class="hljs-keyword">default-src</span> <span class="hljs-string">&#x27;none&#x27;</span>; <span class="hljs-keyword">report-to</span> endpoint
+default-src-extra <span class="hljs-string">&#x27;&#x27;</span>; <span class="hljs-keyword">script-src</span> <span class="hljs-string">&#x27;self&#x27;</span>
+<span class="hljs-attribute">Content-Security-Policy
+</span>: <span class="hljs-keyword">img-src</span> https://example.com/
+<span class="hljs-attribute">Content-Security-Policy
+</span>
