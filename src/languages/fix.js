@@ -14,9 +14,11 @@ export default function(hljs) {
   // Multi-match: piece 1 (tag number) is `attr`, piece 2 ("=") is plain,
   // piece 3 (value) is `string`. The value piece stops at a separator or
   // end of input, so no end pattern or exclusion flags are needed.
+  // The tag piece is anchored to the start of input or to a separator,
+  // so an incomplete tag cannot backtrack and rescan the field run.
   const FIELD = {
     match: [
-      /[^\u2401\u0001=]+/,
+      /(?<=^|[\u2401\u0001])[^\u2401\u0001=]+/,
       /=/,
       /[^\u2401\u0001]+/
     ],

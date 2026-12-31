@@ -22,7 +22,7 @@ export default function(hljs) {
         {
           match: /[ ]+[^\[\]\.,\+\-<> \n]/
         }
-      ],
+      ]
     }
   );
 
