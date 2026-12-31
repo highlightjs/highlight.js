@@ -160,7 +160,17 @@ export default function(hljs) {
         // catch middle element of the ternary operator
         // to avoid highlight it as a label, named parameter, or map key
         // (`a?.b`, `a?[0]`, `a ?= b`, `List<?>` and `Map<String, ?>` are not ternaries)
-        begin: /\?(?<![<,]\s*\?)(?![.[=])/,
+        begin: regex.concat(
+          /\?/,
+          // Not a generic wildcard: List<?> / Map<String, ?>
+          /(?<![<,]\s*\?)/,
+          // Not safe navigation: a?.b
+          /(?!\.)/,
+          // Not safe indexing: a?[0]
+          /(?!\[)/,
+          // Not Elvis assignment: a ?= b
+          /(?!=)/
+        ),
         end: /:/,
         keywords: ALL_KEYWORDS,
         contains: [
