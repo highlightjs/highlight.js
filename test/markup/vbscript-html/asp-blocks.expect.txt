@@ -1,0 +1,8 @@
+<span class="language-vbscript">&lt;%@ Language=<span class="hljs-string">&quot;VBScript&quot;</span> %&gt;</span><span class="language-xml">
+</span><span class="language-vbscript">&lt;% <span class="hljs-keyword">Dim</span> label
+   label = <span class="hljs-string">&quot;&quot;</span>
+   <span class="hljs-keyword">If</span> <span class="hljs-built_in">Len</span>(label) = <span class="hljs-number">0</span> <span class="hljs-keyword">Then</span> %&gt;</span><span class="language-xml">
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;</span></span></span><span class="language-vbscript">&lt;%=label%&gt;</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span></span><span class="language-vbscript">&lt;%= <span class="hljs-built_in">Now</span>() %&gt;</span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span><span class="language-vbscript">&lt;% <span class="hljs-keyword">Else</span> %&gt;</span><span class="language-vbscript">&lt;%<span class="hljs-built_in">Response</span>.Write <span class="hljs-string">&quot;Café &lt;% preview&quot;</span>%&gt;</span><span class="language-vbscript">&lt;% <span class="hljs-keyword">End</span> <span class="hljs-keyword">If</span> %&gt;</span><span class="language-xml">
+</span><span class="language-vbscript">&lt;%%&gt;</span><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">hr</span>&gt;</span>
+</span>

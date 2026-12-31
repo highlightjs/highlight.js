@@ -1,0 +1,3 @@
+<p>Stray closer: %></p>
+<% Dim pending
+   pending = "unfinished page"

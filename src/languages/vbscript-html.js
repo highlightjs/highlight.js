@@ -2,21 +2,21 @@
 Language: VBScript in HTML
 Requires: xml.js, vbscript.js
 Author: Ivan Sagalaev <maniac@softwaremaniacs.org>
-Description: "Bridge" language defining fragments of VBScript in HTML within <% .. %>
+Description: Classic ASP with VBScript inside <% ... %> blocks
 Website: https://en.wikipedia.org/wiki/VBScript
 Category: scripting
 */
 
-export default function(hljs) {
+const SCRIPT_BLOCK = {
+  begin: /<%/,
+  end: /%>/,
+  subLanguage: "vbscript"
+};
+
+export default function() {
   return {
-    name: 'VBScript in HTML',
-    subLanguage: 'xml',
-    contains: [
-      {
-        begin: '<%',
-        end: '%>',
-        subLanguage: 'vbscript'
-      }
-    ]
+    name: "VBScript in HTML",
+    subLanguage: "xml",
+    contains: [SCRIPT_BLOCK]
   };
 }
