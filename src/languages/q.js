@@ -20,6 +20,23 @@ export default function(hljs) {
       '`float `double int `timestamp `timespan `datetime `time `boolean `symbol `char `byte `short `long `real `month `date `minute `second `guid'
   };
 
+  // Q numeric atoms can carry a type suffix (`1f`, `42j`, `-7h`). The standard
+  // C_NUMBER mode stopped at the digits, leaving the suffix bare, so match the
+  // suffixed atom whole.
+  const Q_NUMBER = {
+    className: 'number',
+    relevance: 0,
+    begin: /-?(\b0[xX][a-fA-F0-9]+|(\b\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)[bhijefmptdu]?(?![A-Za-z0-9])/
+  };
+
+  // Boolean atoms (`0b`, `1b`) are literal keywords. Keep them ahead of
+  // Q_NUMBER so they highlight as literals rather than a number plus suffix.
+  const Q_BOOLEAN = {
+    className: 'literal',
+    relevance: 0,
+    begin: /\b[01]b\b/
+  };
+
   return {
     name: 'Q',
     aliases: [
@@ -30,7 +47,8 @@ export default function(hljs) {
     contains: [
       hljs.C_LINE_COMMENT_MODE,
       hljs.QUOTE_STRING_MODE,
-      hljs.C_NUMBER_MODE
+      Q_BOOLEAN,
+      Q_NUMBER
     ]
   };
 }
