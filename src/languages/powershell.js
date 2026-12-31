@@ -111,12 +111,13 @@ export default function(hljs) {
   };
   // Limit signed numbers to simple assignments at the start of a line.
   // In command arguments such as `git log -1`, keep the existing flag scope.
-  // A trailing backtick continues the previous command, so the next line is
-  // still an argument, not an assignment.
+  // A trailing backtick or comma continues the previous command, so the
+  // next line is still an argument, not an assignment.
   const NEGATIVE_ASSIGNMENT_NUMBER = {
-    scope: 'number',
+    scope: "number",
     match: hljs.regex.concat(
-      "(?<!`[ \\t]*\\n[^\\n]*=[ \\t]*)",
+      "(?<!`\\n[^\\n]*=[ \\t]*)",
+      "(?<!,[ \\t]*\\n[^\\n]*=[ \\t]*)",
       "(?<=^[ \\t]*",
       VARIABLE_NAME,
       "[ \\t]*=[ \\t]*)",

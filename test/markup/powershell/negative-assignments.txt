@@ -11,3 +11,7 @@ tool --option=-1
 tool $value=-1
 tool `
   $value=-1
+Write-Output first,
+  $value=-1
+Write-Output `
+ $value=-1

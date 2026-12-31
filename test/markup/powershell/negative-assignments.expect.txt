@@ -11,3 +11,7 @@ tool <span class="hljs-literal">--option</span>=<span class="hljs-literal">-1</s
 tool <span class="hljs-variable">$value</span>=<span class="hljs-literal">-1</span>
 tool `
   <span class="hljs-variable">$value</span>=<span class="hljs-literal">-1</span>
+<span class="hljs-built_in">Write-Output</span> first,
+  <span class="hljs-variable">$value</span>=<span class="hljs-literal">-1</span>
+<span class="hljs-built_in">Write-Output</span> `
+ <span class="hljs-variable">$value</span>=<span class="hljs-literal">-1</span>
