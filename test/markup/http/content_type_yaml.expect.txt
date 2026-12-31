@@ -1,0 +1,6 @@
+<span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">:</span> application/yaml
+
+<span class="language-yaml"><span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Tasks</span>
+</span>

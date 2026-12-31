@@ -1,0 +1,5 @@
+<span class="hljs-attribute">:status</span><span class="hljs-punctuation">:</span> <span class="hljs-number">500</span>
+<span class="hljs-attribute">:path</span><span class="hljs-punctuation">:</span> /items/404
+<span class="hljs-attribute">content-type</span><span class="hljs-punctuation">:</span> application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">}</span></span>

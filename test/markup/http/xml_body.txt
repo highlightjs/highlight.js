@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Content-Type: application/xml
+
+<?xml version="1.0"?>
+<!-- tasks -->
+<list>
+  <list id="1">one</list>
+  <list id="2">two</list>
+</list>

@@ -1,0 +1,5 @@
+:status: 500
+:path: /items/404
+content-type: application/json
+
+{"ok": false}

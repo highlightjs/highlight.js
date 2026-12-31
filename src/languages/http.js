@@ -6,30 +6,66 @@ Author: Ivan Sagalaev <maniac@softwaremaniacs.org>
 Category: protocols, web
 Website: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
 
-JSON and XML bodies are highlighted only if those grammars are registered too.
-`loadLanguage('http')` and `highlightElement()` load this grammar alone, so load
-all three before you highlight; without them, bodies are plain text:
+A body is highlighted only if the grammar for its Content-Type is registered too:
+css, graphql, javascript, json, markdown, xml, or yaml. `loadLanguage('http')` and
+`highlightElement()` load this grammar alone, so load the ones that you need before
+you highlight; without them, bodies are plain text, with no error or warning:
 
   await hljs.loadLanguages(['http', 'json', 'xml']);
+
+If a message has a body of another type, load that grammar too. For example, if
+the response to highlight contains YAML:
+
+  await hljs.loadLanguages(['http', 'json', 'xml', 'yaml']);
 */
 
 /** @type LanguageFn */
 export default function(hljs) {
   const regex = hljs.regex;
 
-  const VERSION_RE = /HTTP\/([32]|1\.[01])/;
-  const HEADER_NAME_RE = /[A-Za-z][A-Za-z0-9-]*/;
+  const VERSION_RE = /HTTP\/\d(?:\.\d)?/;
+  const RESPONSE_START = regex.lookahead(regex.concat(/^/, VERSION_RE, / \d{3}/));
+  const REQUEST_START = regex.lookahead(regex.concat(/^[A-Z]+ .*? /, VERSION_RE, /$/));
+  // HTTP/2 and HTTP/3 pseudo-headers (RFC 9113 8.3), as shown by browser
+  // tools and logs, start with a colon, such as ":status: 500".
+  const HEADER_NAME_RE = /(?::[a-z]+|[A-Za-z][A-Za-z0-9-]*)/;
 
-  // A message is headers, a blank line, then a body that runs to the end of
-  // the input. The Content-Type header is the only heuristic that picks the
-  // body's language. Per-parse state lives in `match._priv_context`, the
-  // engine's experimental one-object-per-parse context, shared with
-  // callbacks via the Match object (#4634). No compiled mode is mutated:
-  // the body modes below are immutable and decline via ignoreMatch()
-  // when the context names another language.
+  // A message is a start line, headers, a blank line, then a body that runs to
+  // the end of the input. The Content-Type header is the only heuristic that
+  // picks the body's language. That choice lives in `match._priv_context`, the
+  // engine's experimental per-parse context (#4634). Embedded parses share the
+  // context, so each message starts with a new object.
   /** @param {import('highlight.js/private').EnhancedMatch} match */
-  function markSeen(match) {
-    match._priv_context.seen = true;
+  function startMessage(match) {
+    match._priv_context.http = {};
+  }
+
+  // The most common text bodies. A body of any other type stays plain.
+  const BODY_LANGUAGES = [
+    "css",
+    "graphql",
+    "javascript",
+    "json",
+    "markdown",
+    "xml",
+    "yaml"
+  ];
+  // Media types that do not have the name of their grammar. HTML is not XML,
+  // but the xml grammar renders it.
+  /** @type {Record<string, string>} */
+  const BODY_ALIASES = {
+    html: "xml",
+    jsonl: "json",
+    ndjson: "json"
+  };
+
+  // The structured suffix names the type, or else the subtype does:
+  // application/ld+json, image/svg+xml, text/css, application/x-yaml
+  /** @param {import('highlight.js/private').EnhancedMatch} match */
+  function detectContentType(match) {
+    const type = /[/+](?:x-)?([^/+]+)$/.exec(match[4].toLowerCase());
+    // an empty type clears an earlier one
+    match._priv_context.http.bodyLanguage = type && (BODY_ALIASES[type[1]] || type[1]);
   }
 
   // Empty values (e.g. "Content-Type:") still run the callback so they
@@ -54,22 +90,6 @@ export default function(hljs) {
     "on:begin": detectContentType
   };
 
-  /** @param {import('highlight.js/private').EnhancedMatch} match */
-  function detectContentType(match) {
-    const ctx = match._priv_context;
-    ctx.seen = true;
-    const mediaType = match[4].toLowerCase();
-    // IANA structured syntax suffixes: application/json, text/json,
-    // application/ld+json, application/problem+json, application/vnd.api+json
-    if (/[/+]json$/.test(mediaType)) ctx.bodyLanguage = "json";
-    // text/xml, application/xml, application/atom+xml, image/svg+xml,
-    // application/xhtml+xml. text/html is not XML, but the xml grammar
-    // renders it.
-    else if (/[/+]xml$/.test(mediaType) || mediaType === "text/html") ctx.bodyLanguage = "xml";
-    // An unmapped Content-Type clears any earlier one.
-    else ctx.bodyLanguage = null;
-  }
-
   const HEADER = {
     begin: [
       regex.concat(/^/, HEADER_NAME_RE),
@@ -79,53 +99,57 @@ export default function(hljs) {
       1: "attribute",
       2: "punctuation"
     },
-    end: /$/,
-    "on:begin": markSeen
+    end: /$/
   };
 
-  // The blank line starts the body. Content-Type, if it mapped, picks the
-  // language; otherwise the body stays plain. Three immutable modes are
-  // tried in order; each declines when `_priv_context` names a different
-  // language, and the plain mode is the fallback.
-  /**
-   * @param {string|null} language
-   * @returns {import('highlight.js').Mode}
-   */
-  function makeBody(language) {
-    /** @type {import('highlight.js').Mode} */
-    const mode = {
-      begin: /\n\n/,
-      excludeBegin: true,
-      end: hljs.MATCH_NOTHING_RE,
-      "on:begin": (/** @type {import('highlight.js/private').EnhancedMatch} */ match, /** @type {import('highlight.js').CallbackResponse} */ resp) => {
-        const ctx = match._priv_context;
-        // Leading blank lines before any start line or header are not a body.
-        // The plain fallback also accepts an unset (undefined) selection.
-        if (!ctx || !ctx.seen) {
-          resp.ignoreMatch();
-          return;
-        }
-        // The plain fallback also accepts an unset (undefined) selection.
-        const matches = language === null
-          ? ctx.bodyLanguage === null || ctx.bodyLanguage === undefined
-          : ctx.bodyLanguage === language;
-        if (!matches) resp.ignoreMatch();
-      }
-    };
-    if (language !== null) mode.subLanguage = language;
-    return mode;
-  }
-  const BODY_JSON = makeBody("json");
-  const BODY_XML = makeBody("xml");
-  const BODY_PLAIN = makeBody(null);
+  const PSEUDO_STATUS = {
+    match: [
+      /^:status/,
+      /:/,
+      /[ \t]*/,
+      /\d{3}\b/
+    ],
+    scope: {
+      1: "attribute",
+      2: "punctuation",
+      4: "number"
+    }
+  };
 
-  const HEADERS_AND_BODY = [
-    CONTENT_TYPE,
-    HEADER,
-    BODY_JSON,
-    BODY_XML,
-    BODY_PLAIN
-  ];
+  // The blank line starts the body. Each body mode declines when the context
+  // names another language.
+  /** @param {string} language */
+  const makeBody = (language) => ({
+    begin: /\n\n/,
+    excludeBegin: true,
+    end: hljs.MATCH_NOTHING_RE,
+    subLanguage: language,
+    "on:begin": (
+      /** @type {import('highlight.js/private').EnhancedMatch} */ match,
+      /** @type {import('highlight.js').CallbackResponse} */ response
+    ) => {
+      if (match._priv_context.http.bodyLanguage !== language) response.ignoreMatch();
+    }
+  });
+
+  // The parser enters this mode only from a start line, or from the first header
+  // if there is no start line. The body rules are active only here, so a blank
+  // line above the message cannot start a body. That is why the context does not
+  // need a Boolean to record that a message has started.
+  const HEADERS_AND_BODY = {
+    end: hljs.MATCH_NOTHING_RE,
+    contains: [
+      CONTENT_TYPE,
+      PSEUDO_STATUS,
+      HEADER,
+      ...BODY_LANGUAGES.map(makeBody),
+      // any other body is plain text; this must come last
+      {
+        begin: /\n\n/,
+        end: hljs.MATCH_NOTHING_RE
+      }
+    ]
+  };
 
   const RESPONSE_VERSION = {
     match: VERSION_RE,
@@ -138,17 +162,14 @@ export default function(hljs) {
   };
 
   const RESPONSE_LINE = {
-    begin: regex.concat("^(?=", VERSION_RE, " \\d{3})"),
+    begin: RESPONSE_START,
     end: /$/,
-    "on:begin": markSeen,
+    "on:begin": startMessage,
     contains: [
       RESPONSE_VERSION,
       STATUS_CODE
     ],
-    starts: {
-      end: /\b\B/,
-      contains: HEADERS_AND_BODY
-    }
+    starts: HEADERS_AND_BODY
   };
 
   // The request target sits between two spaces; only the target itself
@@ -175,18 +196,15 @@ export default function(hljs) {
   };
 
   const REQUEST_LINE = {
-    begin: regex.concat("(?=^[A-Z]+ (.*?) ", VERSION_RE, "$)"),
+    begin: REQUEST_START,
     end: /$/,
-    "on:begin": markSeen,
+    "on:begin": startMessage,
     contains: [
       REQUEST_TARGET,
       REQUEST_VERSION,
       REQUEST_METHOD
     ],
-    starts: {
-      end: /\b\B/,
-      contains: HEADERS_AND_BODY
-    }
+    starts: HEADERS_AND_BODY
   };
 
   return {
@@ -197,12 +215,13 @@ export default function(hljs) {
       RESPONSE_LINE,
       // request
       REQUEST_LINE,
-      // to allow headers and bodies to work even without a preamble
-      CONTENT_TYPE,
-      hljs.inherit(HEADER),
-      BODY_JSON,
-      BODY_XML,
-      BODY_PLAIN
+      // to allow headers and bodies to work even without a start line; one
+      // can still follow, for example after a caption such as "Request:"
+      hljs.inherit(HEADERS_AND_BODY, {
+        begin: regex.lookahead(regex.concat(/^/, HEADER_NAME_RE, /:/)),
+        end: regex.either(RESPONSE_START, REQUEST_START),
+        "on:begin": startMessage
+      })
     ]
   };
 }
