@@ -1,65 +1,148 @@
 /*
 Language: SML (Standard ML)
-Author: Edwin Dalorzo <edwin@dalorzo.org>
 Description: SML language definition.
 Website: https://www.smlnj.org
 Origin: ocaml.js
 Category: functional
 */
+
+/** @type LanguageFn */
 export default function(hljs) {
+  // The empty list `[]` and empty tuple `()`.
+  const EMPTY_COLLECTION = {
+    scope: "literal",
+    match: /\[(\|\|)?\]|\(\)/
+  };
+
+  const COMMENT = hljs.COMMENT(/\(\*/, /\*\)/, { contains: [ "self" ] });
+
+  // Delimiters: ( ) [ ]
+  const PUNCTUATION = {
+    scope: "punctuation",
+    match: /[()[\]]/
+  };
+  // A type variable, e.g. `'a`.
+  const TYPE_VARIABLE = {
+    scope: "symbol",
+    match: /'[A-Za-z_](?!\')[\w']*/
+  };
+
+  // A polymorphic variant, e.g. `` `Foo ``.
+  const POLYMORPHIC_VARIANT = {
+    scope: "type",
+    match: /`[A-Z][\w']*/
+  };
+
+  // A module or constructor, e.g. `List`.
+  const CONSTRUCTOR = {
+    scope: "type",
+    match: /\b[A-Z][\w']*/
+  };
+
+  // Identifiers ending in a quote, matched without coloring.
+  const QUOTED_IDENTIFIER = {
+    match: /[a-z_]\w*'[\w']*/
+  };
+
+  const NUMBER = {
+    scope: "number",
+    variants: [
+      { match: /\b0[xX][a-fA-F0-9_]+[Lln]?/ },
+      { match: /\b0[oO][0-7_]+[Lln]?/ },
+      { match: /\b0[bB][01_]+[Lln]?/ },
+      { match: /\b[0-9][0-9_]*([Lln]|(\.[0-9_]*)?([eE][-+]?[0-9_]+)?)?/ }
+    ]
+  };
+
   return {
-    name: 'SML (Standard ML)',
-    aliases: [ 'ml' ],
+    name: "SML (Standard ML)",
+    aliases: [ "ml" ],
     keywords: {
-      $pattern: '[a-z_]\\w*!?',
-      keyword:
-        /* according to Definition of Standard ML 97  */
-        'abstype and andalso as case datatype do else end eqtype '
-        + 'exception fn fun functor handle if in include infix infixr '
-        + 'let local nonfix of op open orelse raise rec sharing sig '
-        + 'signature struct structure then type val with withtype where while',
-      built_in:
-        /* built-in types according to basis library */
-        'array bool char exn int list option order real ref string substring vector unit word',
-      literal:
-        'true false NONE SOME LESS EQUAL GREATER nil'
+      $pattern: /[a-z_]\w*!?/,
+      keyword: [
+        // according to Definition of Standard ML 97
+        "abstype",
+        "and",
+        "andalso",
+        "as",
+        "case",
+        "datatype",
+        "do",
+        "else",
+        "end",
+        "eqtype",
+        "exception",
+        "fn",
+        "fun",
+        "functor",
+        "handle",
+        "if",
+        "in",
+        "include",
+        "infix",
+        "infixr",
+        "let",
+        "local",
+        "nonfix",
+        "of",
+        "op",
+        "open",
+        "orelse",
+        "raise",
+        "rec",
+        "sharing",
+        "sig",
+        "signature",
+        "struct",
+        "structure",
+        "then",
+        "type",
+        "val",
+        "where",
+        "while",
+        "with",
+        "withtype"
+      ],
+      built_in: [
+        // built-in types according to basis library
+        "array",
+        "bool",
+        "char",
+        "exn",
+        "int",
+        "list",
+        "option",
+        "order",
+        "real",
+        "ref",
+        "string",
+        "substring",
+        "unit",
+        "vector",
+        "word"
+      ],
+      literal: [
+        "EQUAL",
+        "false",
+        "GREATER",
+        "LESS",
+        "nil",
+        "NONE",
+        "SOME",
+        "true"
+      ]
     },
-    illegal: /\/\/|>>/,
     contains: [
-      {
-        className: 'literal',
-        begin: /\[(\|\|)?\]|\(\)/,
-      },
-      hljs.COMMENT(
-        '\\(\\*',
-        '\\*\\)',
-        { contains: [ 'self' ] }
-      ),
-      { /* type variable */
-        className: 'symbol',
-        begin: '\'[A-Za-z_](?!\')[\\w\']*'
-        /* the grammar is ambiguous on how 'a'b should be interpreted but not the compiler */
-      },
-      { /* polymorphic variant */
-        className: 'type',
-        begin: '`[A-Z][\\w\']*'
-      },
-      { /* module or constructor */
-        className: 'type',
-        begin: '\\b[A-Z][\\w\']*'
-      },
-      { /* don't color identifiers, but safely catch all identifiers with ' */
-        begin: '[a-z_]\\w*\'[\\w\']*' },
-      hljs.APOS_STRING_MODE,
-      hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null }),
-      {
-        className: 'number',
-        begin:
-          '\\b(0[xX][a-fA-F0-9_]+[Lln]?|'
-          + '0[oO][0-7_]+[Lln]?|'
-          + '0[bB][01_]+[Lln]?|'
-          + '[0-9][0-9_]*([Lln]|(\\.[0-9_]*)?([eE][-+]?[0-9_]+)?)?)'
-      }
+      EMPTY_COLLECTION,
+      COMMENT,
+      PUNCTUATION,
+      TYPE_VARIABLE,
+      POLYMORPHIC_VARIANT,
+      CONSTRUCTOR,
+      QUOTED_IDENTIFIER,
+      hljs.modes.APOS_STRING,
+      hljs.modes.QUOTE_STRING,
+      NUMBER
     ]
   };
 }
