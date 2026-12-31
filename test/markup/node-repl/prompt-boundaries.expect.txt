@@ -1,0 +1,6 @@
+<span class="hljs-meta prompt_">&gt;</span>
+<span class="hljs-meta prompt_">...</span>
+<span class="hljs-meta prompt_">&gt;</span> <span class="language-javascript"> <span class="hljs-number">42</span></span>
+&gt;not a prompt
+...not a continuation
+ &gt; not a prompt
