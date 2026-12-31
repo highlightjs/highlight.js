@@ -10,7 +10,7 @@ export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[a-zA-Z_$][a-zA-Z0-9_$]*/;
   // Package name matcher with dotted identifiers (com.example.ClassName)
-  const PKG_NAME_RE = regex.concat(IDENT_RE, '(?:\\.', IDENT_RE, ')*');
+  const PACKAGE_NAME_RE = regex.concat(IDENT_RE, '(?:\\.', IDENT_RE, ')*');
   const IDENT_FUNC_RETURN_TYPE_RE = /([*]|[a-zA-Z_$][a-zA-Z0-9_$]*)/;
 
   const AS3_REST_ARG = {
@@ -83,7 +83,7 @@ export default function(hljs) {
     match: [
       /\bpackage/,
       /\s+/,
-      PKG_NAME_RE
+      PACKAGE_NAME_RE
     ],
     beginScope: {
       1: "keyword",
