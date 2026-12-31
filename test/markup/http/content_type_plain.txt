@@ -1,0 +1,4 @@
+POST /plain HTTP/1.1
+Content-Type: text/plain
+
+{"looks": "like json but is not"}
