@@ -22,3 +22,4 @@
  <span class="hljs-built_in">--remove</span> <span class="hljs-string">global-aci</span>:<span class="hljs-string">&#x27;(target=&quot;ldap:///cn=alerts&quot;)(targetattr=&quot;*&quot;)(version 3.0; acl &quot;Allow access to the alerts tree by cn=admin,c=us&quot;; allow(all) groupdn=&quot;ldap:///cn=directory administrators,ou=groups,c=us&quot;;)&#x27;</span>
 <span class="hljs-comment"># No continuation</span>
 <span class="hljs-keyword">dsconfig</span> <span class="hljs-built_in">delete-log-publisher</span> <span class="hljs-built_in">--publisher-name</span> <span class="hljs-string">&quot;File-Based Error Logger&quot;</span>
+<span class="hljs-keyword">dsconfig</span> <span class="hljs-built_in">--hostname=server.example.com</span> <span class="hljs-built_in">--set=db-cache-percent:40</span>
