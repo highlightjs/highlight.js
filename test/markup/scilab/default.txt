@@ -16,3 +16,4 @@ x = B /A'
 y = B /A.'
 a = 'He said:''Good''';
 b = "He said:""Very Good""";
+a = "C:\\data"; b = cos(1);

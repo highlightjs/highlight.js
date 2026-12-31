@@ -25,3 +25,4 @@ includeCount = <span class="hljs-number">7</span>;
 <span class="hljs-meta preprocessor_"><span class="hljs-keyword">use</span>
 &lt;other.scad&gt;</span>
 <span class="hljs-keyword">if</span> ($<span class="hljs-keyword">use</span>&lt;<span class="hljs-number">3</span>) <span class="hljs-built_in">cube</span>(<span class="hljs-number">1</span>);
+<span class="hljs-keyword">if</span> (é<span class="hljs-keyword">use</span>&lt;<span class="hljs-number">3</span>) <span class="hljs-built_in">cube</span>(<span class="hljs-number">1</span>); <span class="hljs-built_in">sphere</span>(<span class="hljs-number">2</span>);
