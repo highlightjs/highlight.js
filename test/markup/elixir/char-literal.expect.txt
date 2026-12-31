@@ -1,2 +1,12 @@
 <span class="hljs-keyword">defguardp</span> apostrophe?(c) <span class="hljs-keyword">when</span> c == <span class="hljs-string">?&#x27;</span>
-<span class="hljs-keyword">defguardp</span> upper?(c) <span class="hljs-keyword">when</span> (c &gt;= ?A <span class="hljs-keyword">and</span> c &lt;= ?Z)
+<span class="hljs-keyword">defguardp</span> upper?(c) <span class="hljs-keyword">when</span> (c &gt;= <span class="hljs-string">?A</span> <span class="hljs-keyword">and</span> c &lt;= <span class="hljs-string">?Z</span>)
+
+<span class="hljs-comment"># a quote or a hash does not open a string or a comment</span>
+<span class="hljs-function"><span class="hljs-keyword">defp</span> <span class="hljs-title">quoted</span></span>(<span class="hljs-string">?&quot;</span> &lt;&gt; rest, acc), <span class="hljs-symbol">do:</span> quoted(rest, [<span class="hljs-string">?#</span>, <span class="hljs-string">?~</span>, <span class="hljs-string">?:</span> | acc])
+
+<span class="hljs-comment"># escapes</span>
+[<span class="hljs-string">?\&quot;</span>, <span class="hljs-string">?\\</span>, <span class="hljs-string">?\n</span>, <span class="hljs-string">?\s</span>, <span class="hljs-string">?\x41</span>, <span class="hljs-string">?\u00E9</span>, <span class="hljs-string">?\u{1F600}</span>, <span class="hljs-string">??</span>, <span class="hljs-string">?é</span>, <span class="hljs-string">?😀</span>, <span class="hljs-string">?0</span>]
+
+<span class="hljs-comment"># names that end in a question mark</span>
+<span class="hljs-keyword">if</span> <span class="hljs-title class_">String</span>.valid?(<span class="hljs-string">&quot;abc&quot;</span>) <span class="hljs-keyword">and</span> ascii?(<span class="hljs-string">&#x27;abc&#x27;</span>), <span class="hljs-symbol">do:</span> empty? <span class="hljs-string">&quot;x&quot;</span>
+[<span class="hljs-symbol">open?:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">check:</span> &amp;valid?/<span class="hljs-number">1</span>]

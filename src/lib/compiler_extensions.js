@@ -61,9 +61,14 @@ export function beginKeywords(mode, parent) {
   // or whitespace - this does no harm in any case since our keyword engine
   // doesn't allow spaces in keywords anyways and we still check for the boundary
   // first
-  mode.begin = '\\b(' + mode.beginKeywords.split(' ').join('|') + ')(?!\\.)(?=\\b|\\s)';
+  // `beginKeywords` accepts a space-separated string or an array of
+  // keywords (array form only; a keywords hash is not supported here).
+  const keywordList = Array.isArray(mode.beginKeywords)
+    ? mode.beginKeywords
+    : mode.beginKeywords.split(' ');
+  mode.begin = '\\b(' + keywordList.join('|') + ')(?!\\.)(?=\\b|\\s)';
   mode.__beforeBegin = skipIfHasPrecedingDot;
-  mode.keywords = mode.keywords || mode.beginKeywords;
+  mode.keywords = mode.keywords || keywordList;
   delete mode.beginKeywords;
 }
 

@@ -6,3 +6,6 @@
     <span class="hljs-selector-tag">&amp;</span><span class="hljs-selector-pseudo">:hover</span> {}
     <span class="hljs-attribute">height</span>: <span class="hljs-string">~&quot;@{height}px&quot;</span>;
 }
+
+<span class="hljs-selector-class">.2x</span>() { <span class="hljs-attribute">width</span>: <span class="hljs-number">2px</span>; }
+<span class="hljs-selector-class">.a</span> { <span class="hljs-selector-class">.2x</span>(); }

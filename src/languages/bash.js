@@ -46,6 +46,11 @@ export default function(hljs) {
     hljs.COMMENT(/#/, /$/),
     { begin: /(?<!\S)#/ }
   );
+  // Consume <<< before its last two characters can start a heredoc.
+  // After an odd number of backslashes the first < is literal, leaving <<.
+  const HERE_STRING = {
+    match: /(?<!\\)(?:\\\\)*<<</
+  };
   const HERE_DOC = {
     begin: /<<-?\s*(?=\w+)/,
     starts: { contains: [
@@ -74,6 +79,34 @@ export default function(hljs) {
     className: 'string',
     begin: /'/,
     end: /'/
+  };
+  const ANSI_C_STRING = {
+    scope: 'string',
+    begin: /\$'/,
+    end: /'/,
+    contains: [ hljs.BACKSLASH_ESCAPE ],
+    // Parity invariant: ANSI-C quoting applies when the run of `$` ending at
+    // this match (counting it) minus the run of backslashes before it, mod 2,
+    // is ODD. The even cases are ignored here: `\$'` (escaped dollar leaves a
+    // literal `$`, so the quote opens a plain string) and `$$'` / `$$$$'`
+    // (PID variables swallow the dollars).
+    /** @type {import('highlight.js').ModeCallback} */
+    'on:begin': (match, response) => {
+      let i = match.index - 1;
+      let dollars = 1;
+      while (i >= 0 && match.input[i] === '$') {
+        dollars++;
+        i--;
+      }
+      let backslashes = 0;
+      while (i >= 0 && match.input[i] === '\\') {
+        backslashes++;
+        i--;
+      }
+      if ((dollars - (backslashes % 2)) % 2 === 0) {
+        response.ignoreMatch();
+      }
+    }
   };
   const ESCAPED_APOS = {
     match: /\\'/
@@ -414,10 +447,12 @@ export default function(hljs) {
       COMMENT,
       COMPARISON,
       BASH_ARGUMENTS,
+      HERE_STRING,
       HERE_DOC,
       PATH_MODE,
       QUOTE_STRING,
       ESCAPED_QUOTE,
+      ANSI_C_STRING,
       APOS_STRING,
       ESCAPED_APOS,
       VAR

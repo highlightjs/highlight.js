@@ -12,7 +12,11 @@
 }
 
 /* Comment */
-.hljs-comment,
+.hljs-comment {
+  color: #585858;
+  opacity: var(--hljs-comments-fade, 1);
+}
+
 .hljs-quote {
   color: #696969;
 }

@@ -183,6 +183,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | Mizar                   | mizar                  |         |
 | MKB                     | mkb                    | [highlightjs-mkb](https://github.com/Dereavy/highlightjs-mkb) |
 | MLIR                    | mlir                   | [highlightjs-mlir](https://github.com/highlightjs/highlightjs-mlir) |
+| Modelica                | modelica               | [highlightjs-modelica](https://github.com/commenthol/highlightjs-modelica) |
 | Mojolicious             | mojolicious            |         |
 | Monkey                  | monkey                 |         |
 | MoonBit                 | moonbit, mbt           | [highlightjs-moonbit](https://github.com/Kaida-Amethyst/highlightjs-moonbit)  |
@@ -325,7 +326,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | YAML                    | yml, yaml              |         |
 | ZenScript               | zenscript, zs          |[highlightjs-zenscript](https://github.com/highlightjs/highlightjs-zenscript) |
 | Zephir                  | zephir, zep            |         |
-| Zig                     | zig                    |[highlightjs-zig](https://github.com/fwx5618177/highlightjs-zig) |
+| Zig                     | zig                    |[highlightjs-zig](https://github.com/AshAmetrine/highlightjs-zig) |
 <!-- LANGLIST_END -->
 
 The following languages are included in the "common" subset:

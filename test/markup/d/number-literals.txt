@@ -1,0 +1,4 @@
+enum bin = [0b1010_0101, 0B1100, 0b1010uL];
+enum hex = [0xFF, 0Xdead_beef, 0xFFUL, 0x10Lu];
+enum dec = [1_000_000UL, 42LU, 42Lu, 42uL, 42L, 42u, 42U];
+enum imag = [1.5fi, 1.5Fi, 1.5Li, 42fi, 42Li, 1.5i];

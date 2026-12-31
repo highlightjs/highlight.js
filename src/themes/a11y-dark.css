@@ -17,6 +17,10 @@
   color: #d4d0ab;
 }
 
+.hljs-comment {
+  opacity: var(--hljs-comments-fade, 1);
+}
+
 /* Red */
 .hljs-variable,
 .hljs-template-variable,

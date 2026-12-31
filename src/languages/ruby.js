@@ -100,12 +100,9 @@ export default function(hljs) {
     begin: '#<',
     end: '>'
   };
+  const LINE_COMMENT = hljs.COMMENT('#', '$', { contains: [ YARDOCTAG ] });
   const COMMENT_MODES = [
-    hljs.COMMENT(
-      '#',
-      '$',
-      { contains: [ YARDOCTAG ] }
-    ),
+    LINE_COMMENT,
     hljs.COMMENT(
       '^=begin',
       '^=end',
@@ -129,10 +126,6 @@ export default function(hljs) {
     ],
     variants: [
       {
-        begin: /'/,
-        end: /'/
-      },
-      {
         begin: /"/,
         end: /"/
       },
@@ -141,35 +134,35 @@ export default function(hljs) {
         end: /`/
       },
       {
-        begin: /%[qQwWx]?\(/,
+        begin: /%[QWx]?\(/,
         end: /\)/
       },
       {
-        begin: /%[qQwWx]?\[/,
+        begin: /%[QWx]?\[/,
         end: /\]/
       },
       {
-        begin: /%[qQwWx]?\{/,
+        begin: /%[QWx]?\{/,
         end: /\}/
       },
       {
-        begin: /%[qQwWx]?</,
+        begin: /%[QWx]?</,
         end: />/
       },
       {
-        begin: /%[qQwWx]?\//,
+        begin: /%[QWx]?\//,
         end: /\//
       },
       {
-        begin: /%[qQwWx]?%/,
+        begin: /%[QWx]?%/,
         end: /%/
       },
       {
-        begin: /%[qQwWx]?-/,
+        begin: /%[QWx]?-/,
         end: /-/
       },
       {
-        begin: /%[qQwWx]?\|/,
+        begin: /%[QWx]?\|/,
         end: /\|/
       },
       // in the following expressions, \B in the beginning suppresses recognition of ?-sequences
@@ -186,7 +179,9 @@ export default function(hljs) {
         // positive (auto-detect, etc.)
         begin: regex.concat(
           /<<[-~]?'?/,
-          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?\s*\1\b/)
+          // `[ \t]*` not `\s*`: \s would span newlines and trade with the lazy
+          // line-star, going quadratic on runs of blank lines (#4879).
+          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?[ \t]*\1\b/)
         ),
         contains: [
           hljs.END_SAME_AS_BEGIN({
@@ -198,6 +193,70 @@ export default function(hljs) {
             ]
           })
         ]
+      }
+    ]
+  };
+
+  // %q/%w do not interpolate, but Ruby percent literals with () [] {} bodies
+  // NEST: a `#{...}` sequence inside such a body is literal text, and its
+  // closer must not end the percent literal early. Consume it exactly the way
+  // SUBST did — paired braces, NO scope — so each variant's end pattern never
+  // sees that closer. Ordinary nested braces (%q{foo {bar} baz}) remain a
+  // pre-existing limitation; this is deliberately not a general balancer.
+  const PERCENT_LITERAL_BRACES = { begin: /#\{/, end: /\}/ };
+  const QW_CONTAINS = [ hljs.BACKSLASH_ESCAPE, PERCENT_LITERAL_BRACES ];
+
+  // Single-quoted strings and %q/%w percent literals do not interpolate `#{}`
+  // and only recognize \\ and the quote/delimiter escapes.
+  const SINGLE_QUOTED_STRING = {
+    scope: 'string',
+    variants: [
+      {
+        begin: /'/,
+        end: /'/,
+        contains: [
+          { begin: /\\['\\]/ }
+        ]
+      },
+      {
+        begin: /%[qw]\(/,
+        end: /\)/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\[/,
+        end: /\]/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\{/,
+        end: /\}/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]</,
+        end: />/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\//,
+        end: /\//,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]%/,
+        end: /%/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]-/,
+        end: /-/,
+        contains: QW_CONTAINS
+      },
+      {
+        begin: /%[qw]\|/,
+        end: /\|/,
+        contains: QW_CONTAINS
       }
     ]
   };
@@ -241,6 +300,35 @@ export default function(hljs) {
       contains: [ 'self', hljs.BACKSLASH_ESCAPE, SUBST ]
     }
   ];
+
+  // After these keywords a `/` can only start a regexp literal, never a
+  // division, e.g. `when /^#/`, `if /x/ =~ s`, `return /y/`.
+  const REGEXP_KEYWORDS = [
+    "and",
+    "elsif",
+    "if",
+    "in",
+    "not",
+    "or",
+    "return",
+    "then",
+    "unless",
+    "until",
+    "when",
+    "while"
+  ];
+  const KEYWORD_BEFORE_SLASH = regex.concat(regex.either(...REGEXP_KEYWORDS), /\b\s*(?=\/)/);
+  // Claim the method name from the dispatch operator, before the regexp rule
+  // can see it. Ruby allows comments and escaped newlines after dispatch.
+  const KEYWORD_METHOD = {
+    begin: regex.concat(
+      /(?:(?<!\.)\.(?!\.)|::)/,
+      regex.lookahead(regex.concat(/(?:[ \t\n]|\\\n|#[^\n]*\n)*/, KEYWORD_BEFORE_SLASH))
+    ),
+    end: regex.concat(regex.either(...REGEXP_KEYWORDS), /\b/),
+    endScope: 'keyword',
+    contains: [LINE_COMMENT]
+  };
 
   const REGEXP = {
     scope: 'regexp',
@@ -350,6 +438,7 @@ export default function(hljs) {
   };
 
   const RUBY_DEFAULT_CONTAINS = [
+    SINGLE_QUOTED_STRING,
     STRING,
     CLASS_DEFINITION,
     INCLUDE_EXTEND,
@@ -358,6 +447,7 @@ export default function(hljs) {
     CLASS_REFERENCE,
     METHOD_DEFINITION,
     REGEXP,
+    KEYWORD_METHOD,
     {
       // swallow the scope resolution operator so `::` is not read as a symbol
       begin: '::'
@@ -371,6 +461,7 @@ export default function(hljs) {
       className: 'symbol',
       begin: ':(?!\\s)',
       contains: [
+        SINGLE_QUOTED_STRING,
         STRING,
         { begin: RUBY_METHOD_RE }
       ],
@@ -384,8 +475,13 @@ export default function(hljs) {
     },
     BLOCK_PARAMS,
     { // regexp container
-      begin: '(' + hljs.RE_STARTERS_RE + '|unless)\\s*',
-      keywords: 'unless',
+      begin: regex.either(
+        regex.concat(regex.either(hljs.RE_STARTERS_RE), /\s*/),
+        // Only when a `/` follows, so an IRB prompt on the next line is safe.
+        // Ruby identifiers can also end in non-ASCII characters.
+        regex.concat(/(?<![\w\u0080-\uFFFF])/, KEYWORD_BEFORE_SLASH)
+      ),
+      keywords: { keyword: REGEXP_KEYWORDS },
       contains: [
         {
           scope: 'regexp',

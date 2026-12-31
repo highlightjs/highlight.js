@@ -224,11 +224,11 @@ export default function(hljs) {
   const VARIABLE = {
     match: regex.concat(
       "\\b(?!", // guard
-      ALL_KWS.join("|"),
+      regex.either(...ALL_KWS),
       "\\b)",
       /[a-zA-Z_]\w*(?:[?!]|\b)/
     ),
-    className: "variable"
+    scope: "variable"
   };
 
   // TODO: reconsider this in the future

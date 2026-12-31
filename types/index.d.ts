@@ -274,7 +274,7 @@ declare module 'highlight.js' {
         starts?:Mode
         lexemes?: string | RegExp
         keywords?: string | string[] | Record<string, string | string[] | RegExp>
-        beginKeywords?: string
+        beginKeywords?: string | string[]
         illegal?: string | RegExp | Array<string | RegExp>
         variants?: Mode[]
         cachedVariants?: Mode[]

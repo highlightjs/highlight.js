@@ -132,6 +132,8 @@ const HighlightJS = function() {
     if (grammarModules[key]) return grammarModules[key].id;
     if (GRAMMAR_ALIASES[key]) return GRAMMAR_ALIASES[key];
     if (aliases[key]) return aliases[key];
+    // A manually registered grammar need not have a module or aliases.
+    if (languages[key]) return key;
   }
 
   /**
@@ -740,7 +742,12 @@ const HighlightJS = function() {
     const language = (currentLang && aliases[currentLang]) || resultLang;
 
     element.classList.add("hljs");
-    element.classList.add(`language-${language}`);
+    const langName = language || resultLang;
+    if (langName) {
+      element.classList.add(`language-${langName}`);
+    } else {
+      element.classList.add("language-plaintext");
+    }
   }
 
   /**
@@ -926,9 +933,18 @@ const HighlightJS = function() {
     }
     if (!aliasList) aliasList = [];
 
+    // Validate every alias before mutating any registry state, so a rejected
+    // (e.g. mixed-case or non-string) alias late in the list cannot leave
+    // partial state behind (atomicity).
+    aliasList.forEach((alias) => {
+      if (typeof alias !== 'string') {
+        throw new TypeError(`alias must be a string; got ${typeof alias} ${JSON.stringify(alias)} (v12 registry invariant)`);
+      }
+      assertCanonicalName(alias, 'alias');
+    });
+
     rememberGrammarModule(languageName, languageName, url);
     aliasList.forEach((alias) => {
-      assertCanonicalName(alias, 'alias');
       aliases[alias.toLowerCase()] = languageName;
       rememberGrammarModule(alias, languageName, url);
     });

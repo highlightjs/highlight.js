@@ -1,0 +1,10 @@
+<span class="hljs-meta processing_">&lt;?xml version=<span class="hljs-string">&quot;1.0&quot;</span>?&gt;</span>
+<span class="hljs-meta processing_">&lt;!DOCTYPE <span class="hljs-keyword">note</span> [
+  <span class="hljs-meta processing_">&lt;?probe literal &lt;!-- ] ?&gt;</span>
+  <span class="hljs-comment">&lt;!-- the attribute list [optional] isn&#x27;t checked --&gt;</span>
+  <span class="hljs-meta processing_">&lt;!ELEMENT <span class="hljs-keyword">note</span> (<span class="hljs-keyword">to</span>, <span class="hljs-keyword">body</span>)&gt;</span>
+  <span class="hljs-comment">&lt;!-- &lt;!ELEMENT cc (#PCDATA)&gt; --&gt;</span>
+  <span class="hljs-meta processing_">&lt;!ENTITY <span class="hljs-keyword">copy</span> <span class="hljs-string">&quot;a &gt; b ]&quot;</span>&gt;</span>
+]&gt;</span>
+<span class="hljs-comment">&lt;!-- the note&#x27;s body --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">note</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">to</span>&gt;</span>Ana<span class="hljs-tag">&lt;/<span class="hljs-name">to</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">note</span>&gt;</span>

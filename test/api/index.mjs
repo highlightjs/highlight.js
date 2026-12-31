@@ -18,6 +18,7 @@ import newInstance from './newInstance.mjs'
 import loadLanguage from './loadLanguage.mjs'
 import aliasMapGuard from './aliasMapGuard.mjs'
 import modes from './modes.mjs'
+import exportsManifest from './exportsManifest.mjs'
 
 describe('api', function() {
   beginKeywords.apply(this);
@@ -38,4 +39,5 @@ describe('api', function() {
   loadLanguage.apply(this);
   aliasMapGuard.apply(this);
   modes.apply(this);
+  exportsManifest.apply(this);
 });

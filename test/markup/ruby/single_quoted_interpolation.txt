@@ -1,0 +1,13 @@
+single = 'no #{interpolation} here'
+double = "yes #{interpolation} here"
+escaped = 'it\'s a \n literal'
+percent_q = %q(no #{interpolation})
+percent_Q = %Q(yes #{interpolation})
+percent_w = %w[a #{b} c]
+percent_W = %W[a #{b} c]
+nested = "outer #{ 'inner #{x}' } end"
+trailing = 'a\\' # comment
+percent_w_brace = %w{a #{b} c}
+brace_end_guard = x = %w{a #{b} end}
+paren_body = %q(foo #{bar(1)} baz)
+square_body = %w[a #{arr[0]} b]

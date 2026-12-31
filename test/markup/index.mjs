@@ -8,6 +8,8 @@ import path from 'path';
 import * as utility from '../utility.js';
 import { hljs } from "../../build/esm/all.js";
 
+import './yaml-empty-block-scalars.mjs';
+
 hljs.debugMode();
 
 function testLanguage(language) {

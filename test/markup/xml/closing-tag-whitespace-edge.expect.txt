@@ -1,0 +1,3 @@
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>tab<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>	&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">ns:tag</span>&gt;</span>namespace<span class="hljs-tag">&lt;/<span class="hljs-name">ns:tag</span> &gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>not a closing tag&lt;/ p&gt;

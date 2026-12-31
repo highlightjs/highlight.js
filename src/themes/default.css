@@ -47,7 +47,8 @@ code.hljs {
 .hljs-params {}
 
 .hljs-comment {
-  color: #696f6f;
+  color: #4f5353;
+  opacity: var(--hljs-comments-fade, 1);
 }
 .hljs-tag,
 .hljs-punctuation {
