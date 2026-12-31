@@ -306,7 +306,7 @@ const HighlightJS = function() {
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
     * @returns {HighlightResult} - result of the highlight operation
    */
-  function _highlight(languageName, codeToHighlight, continuation, privContext) {
+  function _highlight(languageName, codeToHighlight, continuation, inheritedContext) {
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
@@ -662,7 +662,7 @@ const HighlightJS = function() {
     // EXPERIMENTAL MVP: one `_priv_context` per top-level parse, shared
     // with callbacks via the Match object (`match._priv_context`) and
     // inherited by sub-language parses. See #4634.
-    const _priv_context = privContext || {};
+    const _priv_context = inheritedContext || {};
     let result = '';
     /** @type {CompiledMode[]} */
     const modeStack = continuation ? continuation.slice() : [md];
