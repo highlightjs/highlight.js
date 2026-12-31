@@ -19,8 +19,10 @@ export default function(hljs) {
     "stopsignal"
   ];
 
-  // Instructions whose argument is a shell command, highlighted as bash
-  // (subLanguage) up to the end of the logical line. The trailing backslash
+  // Instructions whose arguments are delegated to bash highlighting
+  // (subLanguage) up to the end of the logical line — a heuristic: only
+  // some of these (RUN, CMD, ENTRYPOINT) actually take shell commands.
+  // The trailing backslash
   // continues the command onto the next line, so `end` is a non-backslash
   // end-of-line.
   const SHELL_COMMAND = {

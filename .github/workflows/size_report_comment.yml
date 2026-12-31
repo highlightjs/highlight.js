@@ -10,12 +10,19 @@ permissions:
   actions: read # list + download the size report artifact
   pull-requests: write # comment the report on the PR
 
+# Serialize comment writes per PR so an older report cannot replace a
+# newer one when two runs finish out of order.
+concurrency:
+  group: size-report-comment-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.id }}
+  cancel-in-progress: false
+
 jobs:
   comment_report:
     runs-on: ubuntu-latest
     if: >
       github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.conclusion == 'success'
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.pull_requests.length > 0
     steps:
       - name: "Download size report artifact"
         uses: actions/github-script@v9
@@ -46,7 +53,10 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             var fs = require('fs');
-            var issue_number = Number(fs.readFileSync('./size_report/pull_req_nr'));
+            // The PR number comes from the trusted workflow_run event
+            // metadata, not from the artifact (which is built from
+            // PR-controlled code).
+            var issue_number = Number(context.payload.workflow_run.pull_requests[0].number);
             var size_report = String(fs.readFileSync('./size_report/report.md'));
             // Update the previous size-report comment instead of posting a
             // new one on every push — but only if it was created/updated
@@ -58,7 +68,7 @@ jobs:
             });
             var existing = comments
               .filter(c =>
-                c.user && c.user.type === 'Bot' &&
+                c.user && c.user.login === 'github-actions[bot]' &&
                 typeof c.body === 'string' && c.body.startsWith('# Build Size Report')
               )
               .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0];

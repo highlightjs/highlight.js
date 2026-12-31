@@ -39,8 +39,9 @@ let overrides = [
   },
   {
     // Grammars: parse + basic sanity only (legacy .eslintrc.lang.js intent).
-    // No errors are enforced here — style rules below are warnings only, to
-    // allow gradual migration alongside grammar refreshes.
+    // No style errors are enforced here — style rules below are warnings
+    // only, to allow gradual migration alongside grammar refreshes. Parse
+    // and import sanity errors still apply.
     // ecmaVersion 2018 allows unicode property escapes used by some grammars.
     files: ["src/languages/**/*.js"],
     languageOptions: {

@@ -10,13 +10,13 @@ export default function(hljs) {
   // The version header, e.g. `TAP version 13`.
   const VERSION = {
     scope: "meta.processing",
-    begin: /^TAP version (\d+)$/
+    match: /^TAP version \d+$/
   };
 
   // The test plan, e.g. `1..9`: the total number of tests to follow.
   const PLAN = {
     scope: "meta.processing",
-    begin: /^1\.\.(\d+)$/
+    match: /^1\.\.\d+$/
   };
 
   // YAML block (indented diagnostic data between `---` and `...`).
@@ -30,15 +30,15 @@ export default function(hljs) {
   // surrounding whitespace without consuming it, so only the digits scope.
   const TEST_NUMBER = {
     scope: "number",
-    match: /(?<!\S)\d+(?=\s)/
+    match: /(?<=[ \t])\d+(?=\s|$)/
   };
 
   // Testcase status at the start of a line.
   const TEST_STATUS = {
     scope: "symbol",
     variants: [
-      { begin: /^ok/ },
-      { begin: /^not ok/ }
+      { match: /^ok/ },
+      { match: /^not ok/ }
     ]
   };
 

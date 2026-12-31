@@ -17,7 +17,15 @@ export default function(hljs) {
   const HEADER_ROW = {
     begin: /^\s*(ncalls|tottime|cumtime)/,
     end: /$/,
-    keywords: "ncalls tottime cumtime filename percall lineno function",
+    keywords: [
+      "cumtime",
+      "filename",
+      "function",
+      "lineno",
+      "ncalls",
+      "percall",
+      "tottime"
+    ],
     contains: [
       { match: /[:()]/, scope: "punctuation" }
     ]
@@ -25,10 +33,10 @@ export default function(hljs) {
 
   // A parenthesized function name, e.g. `(__cmp__)`: only the inner name
   // is a string; the parentheses stay plain.
-  const CALL_ARGUMENTS = {
+  const FUNCTION_NAME = {
     match: [
       /\(/,
-      /.*?/,
+      /[^\(\n]*/,
       /\)$/
     ],
     beginScope: {
@@ -42,9 +50,9 @@ export default function(hljs) {
       hljs.modes.C_NUMBER,
       FILENAME,
       HEADER_ROW,
-      hljs.modes.APOS_STRING,
-      hljs.modes.QUOTE_STRING,
-      CALL_ARGUMENTS
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
+      FUNCTION_NAME
     ]
   };
 }
