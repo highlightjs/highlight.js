@@ -22,11 +22,11 @@ export default function(hljs) {
 
   // A message is headers, a blank line, then a body that runs to the end of
   // the input. The Content-Type header is the only heuristic that picks the
-  // body's language. Compiled modes outlive a highlight() call, so the
-  // context drops state whose input is not the current parse (markdown.js
+  // body's language. Compiled modes outlive a highlight() call, so state from
+  // a previous input is dropped before it is read or written (markdown.js
   // caches line scans the same way).
   const context = { input: null, bodyLanguage: null };
-  function freshContext(match) {
+  function resetStaleContext(match) {
     if (context.input !== match.input) {
       context.input = match.input;
       context.bodyLanguage = null;
@@ -47,13 +47,15 @@ export default function(hljs) {
       1: "attribute",
       2: "punctuation"
     },
-    "on:begin": (match) => {
-      freshContext(match);
-      const mediaType = match[3].toLowerCase();
-      if (/(?:^|[/+])json$/.test(mediaType)) context.bodyLanguage = "json";
-      else if (/(?:^|[/+])xml$/.test(mediaType) || mediaType === "text/html") context.bodyLanguage = "xml";
-    }
+    "on:begin": detectContentType
   };
+
+  function detectContentType(match) {
+    resetStaleContext(match);
+    const mediaType = match[3].toLowerCase();
+    if (/(?:^|[/+])json$/.test(mediaType)) context.bodyLanguage = "json";
+    else if (/(?:^|[/+])xml$/.test(mediaType) || mediaType === "text/html") context.bodyLanguage = "xml";
+  }
 
   const HEADER = {
     begin: [
@@ -74,7 +76,7 @@ export default function(hljs) {
     excludeBegin: true,
     end: hljs.MATCH_NOTHING_RE,
     "on:begin": (match) => {
-      freshContext(match);
+      resetStaleContext(match);
       BODY.subLanguage = context.bodyLanguage;
     }
   };
