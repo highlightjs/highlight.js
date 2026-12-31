@@ -37,3 +37,6 @@
 <span class="hljs-keyword">end</span> Sqlite.Simple;
 
 <span class="hljs-keyword">type</span> <span class="hljs-type">Δοκιμή</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">range</span> <span class="hljs-number">0</span> .. <span class="hljs-number">10</span>;
+
+<span class="hljs-keyword">subtype</span> <span class="hljs-type">A‿B</span> <span class="hljs-keyword">is</span> Integer;
+<span class="hljs-keyword">type</span> <span class="hljs-type">ᵮ_Name</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">range</span> <span class="hljs-number">0</span> .. <span class="hljs-number">10</span>;

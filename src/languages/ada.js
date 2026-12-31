@@ -227,7 +227,7 @@ export default function(hljs) {
   // Type declarations (subtypes use same pattern) - simplified via multi-match per AGENTS.md guidance
   const TYPE_DECLARATION = {
     // Ada 2022 §2.3 permits Unicode letters and combining marks in identifiers.
-    match: [/\b(sub)?type\b/, /\s+/, /[\p{L}_][\p{L}\p{M}\p{N}_]*/u],
+    match: [/\b(sub)?type\b/, /\s+/, /[\p{L}\p{Nl}_][\p{L}\p{M}\p{N}\p{Nl}\p{Pc}]*/u],
     beginScope: {
       1: "keyword",
       3: "type"
