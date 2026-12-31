@@ -26,3 +26,4 @@ use
 <other.scad>
 if ($use<3) cube(1);
 if (éuse<3) cube(1); sphere(2);
+if (éuse<3) cube(1); sphere(2);

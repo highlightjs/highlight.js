@@ -31,7 +31,7 @@ export default function(hljs) {
       "include",
       "use"
     ],
-    begin: /(?<![\p{L}\p{N}_$])(?:include|use)[ \t\n]*</u,
+    begin: /(?<![\p{XID_Continue}$])(?:include|use)[ \t\n]*</u,
     end: />/
   };
 

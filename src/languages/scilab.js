@@ -8,29 +8,26 @@ Category: scientific
 
 /** @type LanguageFn */
 export default function(hljs) {
-  // A single-quoted string. A doubled quote ('') is an escaped quote;
-  // backslashes are literal in both quote modes. Adjacent mixed quote
-  // pairs ('" and "') are string content, not delimiters.
+  // Any pair of adjacent quotes (doubled or mixed) is string content
+  // in both quote modes, per the Scilab lexer; backslashes are literal.
+  const QUOTE_PAIR = {
+    match: /["']{2}/
+  };
+
+  // A single-quoted string, e.g. `'text'`.
   const SINGLE_QUOTED_STRING = {
     scope: "string",
     begin: /'/,
     end: /'/,
-    contains: [
-      { begin: /''/ },
-      { begin: /'"|"'/ }
-    ]
+    contains: [ QUOTE_PAIR ]
   };
 
-  // A double-quoted string. A doubled quote ("") is an escaped quote;
-  // backslashes are literal, as in single-quoted strings.
+  // A double-quoted string, e.g. `"text"`.
   const DOUBLE_QUOTED_STRING = {
     scope: "string",
     begin: /"/,
     end: /"/,
-    contains: [
-      { begin: /""/ },
-      { begin: /'"|"'/ }
-    ]
+    contains: [ QUOTE_PAIR ]
   };
 
   const COMMON_CONTAINS = [
