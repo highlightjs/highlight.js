@@ -54,6 +54,7 @@ export default function(hljs) {
   };
 
   const PREDICATE_OPERATOR = {
+    scope: "operator",
     match: /:-/
   };
 
