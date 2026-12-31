@@ -6,22 +6,25 @@ Website: https://en.wikipedia.org/wiki/Prolog
 Category: functional
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
+  // Atoms start with a lowercase letter.
   const ATOM = {
-    begin: /[a-z][A-Za-z0-9_]*/,
+    match: /[a-z][A-Za-z0-9_]*/
   };
 
-  const VAR = {
-    className: 'symbol',
+  // Variables start with an uppercase letter or an underscore.
+  const VARIABLE = {
+    scope: "symbol",
     variants: [
-      { begin: /[A-Z][a-zA-Z0-9_]*/ },
-      { begin: /_[A-Za-z0-9_]*/ }
-    ],
+      { match: /[A-Z][a-zA-Z0-9_]*/ },
+      { match: /_[A-Za-z0-9_]*/ }
+    ]
   };
 
-  const PARENTED = {
+  const PARENTHESES = {
     begin: /\(/,
-    end: /\)/,
+    end: /\)/
   };
 
   const LIST = {
@@ -32,47 +35,50 @@ export default function(hljs) {
   const LINE_COMMENT = hljs.COMMENT(/%/, /$/);
 
   const BACKTICK_STRING = {
-    className: 'string',
+    scope: "string",
     begin: /`/,
     end: /`/,
-    contains: [ hljs.BACKSLASH_ESCAPE ]
+    contains: [hljs.modes.BACKSLASH_ESCAPE]
   };
 
-  const CHAR_CODE = {
-    className: 'string', // 0'a etc.
-    begin: /0'(\\'|.)/
+  // Character codes such as 0'a.
+  const CHARACTER_CODE = {
+    scope: "string",
+    match: /0'(\\'|.)/
   };
 
+  // The space character code, 0'\s.
   const SPACE_CODE = {
-    className: 'string',
-    begin: /0'\\s/ // 0'\s
+    scope: "string",
+    match: /0'\\s/
   };
 
-  const PRED_OP = {
+  const PREDICATE_OPERATOR = {
+    scope: "operator",
     match: /:-/
   };
 
   const inner = [
     ATOM,
-    VAR,
-    PARENTED,
-    PRED_OP,
+    VARIABLE,
+    PARENTHESES,
+    PREDICATE_OPERATOR,
     LIST,
     LINE_COMMENT,
-    hljs.C_BLOCK_COMMENT_MODE,
-    hljs.QUOTE_STRING_MODE,
-    hljs.APOS_STRING_MODE,
+    hljs.modes.C_BLOCK_COMMENT,
+    hljs.modes.DOUBLE_QUOTED_STRING,
+    hljs.modes.SINGLE_QUOTED_STRING,
     BACKTICK_STRING,
-    CHAR_CODE,
+    CHARACTER_CODE,
     SPACE_CODE,
-    hljs.C_NUMBER_MODE
+    hljs.modes.C_NUMBER
   ];
 
-  PARENTED.contains = inner;
+  PARENTHESES.contains = inner;
   LIST.contains = inner;
 
   return {
-    name: 'Prolog',
+    name: "Prolog",
     contains: [
       ...inner
     ]

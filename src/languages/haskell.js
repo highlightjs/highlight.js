@@ -120,9 +120,12 @@ export default function(hljs) {
       },
       {
         begin: '^(\\s*)?(class|instance)\\b',
-        end: 'where',
+        // The `where` is optional. Without it, the declaration ends at an empty
+        // line or at the next line that isn't indented.
+        end: /\bwhere\b|^(?=\S|$)/,
         keywords: 'class family instance where',
         contains: [
+          PRAGMA,
           CONSTRUCTOR,
           LIST,
           COMMENT

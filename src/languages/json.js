@@ -30,7 +30,7 @@ export default function(hljs) {
   // wrapping `literal` scope around the inner keyword.
   const LITERAL = {
     scope: "literal",
-    beginKeywords: LITERALS.join(" ")
+    beginKeywords: LITERALS
   };
 
   return {
