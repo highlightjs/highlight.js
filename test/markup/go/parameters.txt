@@ -1,0 +1,12 @@
+func Walk(root string, fn func(path string, err error) error) error {
+	return fn(root, nil)
+}
+
+func Retry(fn func(ctx context.Context, next func(int) bool) error, n int)
+
+func (s *Server) Handle(h func(http.ResponseWriter, *http.Request))
+
+func New(
+	name string, // the user's name (optional)
+	age int /* in years */,
+) *User

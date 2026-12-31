@@ -92,20 +92,40 @@ export default function(hljs) {
     literal: LITERALS,
     built_in: BUILT_INS
   };
+  const COMMENTS = [
+    hljs.C_LINE_COMMENT_MODE,
+    hljs.C_BLOCK_COMMENT_MODE
+  ];
+  // parentheses inside the parameters, ie the `(T)` of `(f func(T) bool)`
+  const NESTED_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: [ 'self', ...COMMENTS ]
+  };
   const PARAMS = {
     scope: 'params',
     begin: /\(/,
     end: /\)/,
     endsParent: true,
     keywords: KEYWORDS,
-    illegal: /["']/
+    illegal: /["']/,
+    contains: [ NESTED_PARENS, ...COMMENTS ]
+  };
+  // the `[K comparable, V any]` of a generic function
+  const TYPE_PARAMS = {
+    begin: /\[/,
+    end: /\]/,
+    keywords: KEYWORDS,
+    contains: [ 'self', ...COMMENTS ]
   };
   // a method's receiver, ie the `(c *exec.Cmd)` of `func (c *exec.Cmd) Run()` -
   // it must not end the function mode, otherwise the method name that follows
   // it is never seen; only a parenthesized group directly followed by
-  // `name(` qualifies, so a plain function's argument list is unaffected
+  // `name(` or `name[T any](` qualifies, so a plain function's argument list
+  // is unaffected
   const RECEIVER = hljs.inherit(PARAMS, {
-    begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/)),
+    begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*(\[[^(){}]*\]\s*)?\(/)),
     endsParent: false
   });
   return {
@@ -157,6 +177,7 @@ export default function(hljs) {
         contains: [
           RECEIVER,
           hljs.inherit(hljs.TITLE_MODE, {scope: "title.function"}),
+          TYPE_PARAMS,
           PARAMS
         ]
       }
