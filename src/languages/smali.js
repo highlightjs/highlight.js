@@ -89,8 +89,8 @@ export default function(hljs) {
       { match: /\s:[a-zA-Z_0-9]*/ },
       // Access modifiers: whitespace-preceded, and the trailing
       // lookahead keeps `public` out of member names like
-      // `publicHelper` or `épublic`.
-      { match: regex.concat(/\s/, regex.either(...KEYWORDS), /(?![\w$-])/) }
+      // `publicHelper`, `épublic`, or `publicé`.
+      { match: regex.concat(/\s/, regex.either(...KEYWORDS), /(?![\p{L}\p{N}_$-])/u) }
     ]
   };
 
@@ -124,15 +124,18 @@ export default function(hljs) {
   };
 
   // Register operands only: preceded by line start, whitespace, `{`,
-  // or a comma, and not followed by a name character — so member
-  // names like `ipv0` or fields like `v0:I` stay plain.
+  // a comma, or a range dot (`v0..v2`), and not followed by a name
+  // character, `(`, or a (possibly spaced) `:` — so member names
+  // like `ipv0`, `v0()`, and fields like `v0 : I` stay plain.
   const REGISTER = {
     scope: "variable",
-    match: /(?<=^|\s|[{,])[vp][0-9]+(?![\w$:-])/
+    match: /(?<=^|\s|[{,]|\.)[vp][0-9]+(?![\p{L}\p{N}_$(-]|[\t ]*:)/u
+
   };
 
   return {
     name: "Smali",
+    unicodeRegex: true,
     contains: [
       hljs.modes.DOUBLE_QUOTED_STRING,
       hljs.modes.HASH_COMMENT,
