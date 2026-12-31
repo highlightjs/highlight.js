@@ -1,0 +1,6 @@
+<span class="hljs-keyword">for</span> (i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>..<span class="hljs-number">10</span>) println(i)
+<span class="hljs-keyword">for</span> (i <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>..&lt;n step <span class="hljs-number">2</span>) println(i)
+<span class="hljs-keyword">val</span> unit = <span class="hljs-number">0.0</span>..<span class="hljs-number">1.0</span>
+<span class="hljs-keyword">val</span> half = <span class="hljs-number">.5f</span>..<span class="hljs-number">1.5f</span>
+<span class="hljs-keyword">val</span> grade = <span class="hljs-keyword">when</span> (score) { <span class="hljs-keyword">in</span> <span class="hljs-number">90</span>..<span class="hljs-number">100</span> -&gt; <span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-keyword">else</span> -&gt; <span class="hljs-string">&#x27;B&#x27;</span> }
+<span class="hljs-keyword">val</span> gap = <span class="hljs-number">8</span>.dp + <span class="hljs-number">1.5</span>.dp + <span class="hljs-number">2</span>.times(<span class="hljs-number">3</span>)

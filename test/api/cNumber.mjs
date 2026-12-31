@@ -41,5 +41,14 @@ export default function() {
 
       numbers.should.not.matchEach(pattern);
     });
+
+    it('should not take the dots of a range', () => {
+      const numbers = new RegExp(hljs.C_NUMBER_RE, 'g');
+
+      '1..10'.match(numbers).should.eql(['1', '10']);
+      '0...5'.match(numbers).should.eql(['0', '5']);
+      '1.5..2.5'.match(numbers).should.eql(['1.5', '2.5']);
+      '1. + .5'.match(numbers).should.eql(['1.', '.5']);
+    });
   });
 }

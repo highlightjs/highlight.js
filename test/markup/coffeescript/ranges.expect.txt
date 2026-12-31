@@ -1,0 +1,4 @@
+closed = [<span class="hljs-number">1</span>..<span class="hljs-number">10</span>]
+halfOpen = [<span class="hljs-number">0</span>...<span class="hljs-number">10</span>]
+slice = list[<span class="hljs-number">2</span>..<span class="hljs-number">4</span>]
+ratio = <span class="hljs-number">1.5</span> + <span class="hljs-number">.5</span>

@@ -74,7 +74,8 @@ export default function(hljs) {
       },
       {
         className: 'number',
-        begin: hljs.C_NUMBER_RE,
+        // unlike `C_NUMBER_RE`, two dots are never a range: `1..*x` is `1.` and `.*`
+        begin: '(-?)(\\b0[xX][a-fA-F0-9]+|(\\b\\d+(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)',
         starts: TRANSPOSE
       },
       {

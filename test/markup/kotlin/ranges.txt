@@ -1,0 +1,6 @@
+for (i in 1..10) println(i)
+for (i in 0..<n step 2) println(i)
+val unit = 0.0..1.0
+val half = .5f..1.5f
+val grade = when (score) { in 90..100 -> 'A' else -> 'B' }
+val gap = 8.dp + 1.5.dp + 2.times(3)

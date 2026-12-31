@@ -103,16 +103,18 @@ export default function(hljs) {
   };
 
   const decimalDigits = '[0-9](_*[0-9])*';
-  const fractional = `\\.(${decimalDigits})`;
+  // the dots of a range (`1..10`) are an operator, not part of either number,
+  // and the dot of `8.dp` is a member access: `8.` is not a number in Kotlin
+  const fractional = `(?<!\\.)\\.(${decimalDigits})`;
   const KOTLIN_NUMBER_MODE = {
     scope: 'number',
     variants: [
       // DecimalFloatingPointLiteral
       // including ExponentPart
-      { match: `(\\b(${decimalDigits})((${fractional})|\\.)?|(${fractional}))` +
+      { match: `(\\b(${decimalDigits})(${fractional})?|(${fractional}))` +
         `[eE][+-]?(${decimalDigits})[fF]?\\b` },
       // excluding ExponentPart
-      { match: `\\b(${decimalDigits})((${fractional})[fF]?\\b|\\.([fF]\\b)?)` },
+      { match: `\\b(${decimalDigits})(${fractional})[fF]?\\b` },
       { match: `(${fractional})[fF]?\\b` },
       { match: `\\b(${decimalDigits})[fF]\\b` },
 

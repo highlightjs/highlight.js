@@ -1,0 +1,4 @@
+def closed = 1..10
+def halfOpen = 0..<5
+def steps = (0.5..2.5).step(0.5)
+assert 'groovy'[0..2] == 'gro'

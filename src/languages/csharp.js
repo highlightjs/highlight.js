@@ -174,7 +174,8 @@ export default function(hljs) {
     variants: [
       { begin: '\\b0[bB]_*[01](_*[01])*' + INTEGER_SUFFIX },
       { begin: '(-?)\\b0[xX]_*[a-fA-F0-9](_*[a-fA-F0-9])*' + INTEGER_SUFFIX },
-      { begin: '(-?)(\\b' + DIGITS + '(\\.(' + DIGITS + ')?)?|\\.' + DIGITS + ')([eE][-+]?' + DIGITS + ')?' + REAL_SUFFIX }
+      // the dots of a range (`1..10`) are an operator, not part of either number
+      { begin: '(-?)(\\b' + DIGITS + '(\\.(?!\\.)(' + DIGITS + ')?)?|(?<!\\.)\\.' + DIGITS + ')([eE][-+]?' + DIGITS + ')?' + REAL_SUFFIX }
     ],
   };
   const RAW_STRING = {

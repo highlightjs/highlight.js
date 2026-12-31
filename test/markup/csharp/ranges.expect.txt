@@ -1,0 +1,5 @@
+<span class="hljs-keyword">var</span> middle = words[<span class="hljs-number">1</span>..<span class="hljs-number">4</span>];
+<span class="hljs-keyword">var</span> first = words[..<span class="hljs-number">4</span>];
+<span class="hljs-keyword">var</span> last = words[<span class="hljs-number">6</span>..];
+<span class="hljs-keyword">var</span> tail = words[^<span class="hljs-number">2</span>..^<span class="hljs-number">0</span>];
+<span class="hljs-keyword">var</span> ratio = <span class="hljs-number">1.5</span> + <span class="hljs-number">.5</span>;

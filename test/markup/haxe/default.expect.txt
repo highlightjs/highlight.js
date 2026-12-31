@@ -105,7 +105,7 @@
             <span class="hljs-keyword">case</span> <span class="hljs-literal">_</span>: <span class="hljs-number">-1</span>;
         }
 
-        <span class="hljs-keyword">for</span>(i <span class="hljs-keyword">in</span> <span class="hljs-number">0.</span>.<span class="hljs-number">.3</span>) {
+        <span class="hljs-keyword">for</span>(i <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>...<span class="hljs-number">3</span>) {
             <span class="hljs-built_in">trace</span>(i);
             <span class="hljs-keyword">continue</span>;
             <span class="hljs-keyword">break</span>;
