@@ -5,12 +5,12 @@ Description: Plain text without any highlighting.
 Category: common
 */
 
-export default function(hljs) {
+export default function() {
   return {
-    name: 'Plain text',
+    name: "Plain text",
     aliases: [
-      'text',
-      'txt'
+      "text",
+      "txt"
     ]
   };
 }
