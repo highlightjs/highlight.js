@@ -36,7 +36,7 @@ export default function(hljs) {
   const FUNCTION_NAME = {
     match: [
       /\(/,
-      /[^\n()]*(\([^()\n]*\)[^\n()]*)*/,
+      /[^\n()]*(\([^()\n]*(\([^()\n]*\)[^\n()]*)*\)[^\n()]*)*/,
       /\)$/
     ],
     beginScope: {

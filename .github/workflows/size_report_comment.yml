@@ -10,22 +10,59 @@ permissions:
   actions: read # list + download the size report artifact
   pull-requests: write # comment the report on the PR
 
-# Serialize comment writes per PR so an older report cannot replace a
-# newer one when two runs finish out of order.
-concurrency:
-  group: size-report-comment-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.id }}
-  cancel-in-progress: false
-
 jobs:
-  comment_report:
+  # Resolve the PR before any writing job runs, so comment writes can
+  # be serialized per PR (fork runs have no pull_requests association).
+  resolve:
     runs-on: ubuntu-latest
-    # NOTE: no `.length` check — the expression engine resolves array
-    # access by index, so `.length` is null. PR resolution (including
-    # fork PRs with an empty pull_requests array) happens in the step
-    # script via the GitHub API.
     if: >
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
+    outputs:
+      pr_number: ${{ steps.resolve.outputs.pr_number }}
+    steps:
+      - name: Resolve PR number
+        id: resolve
+        uses: actions/github-script@v9
+        with:
+          script: |
+            var run = context.payload.workflow_run;
+            var issue_number;
+            if (run.pull_requests && run.pull_requests.length > 0) {
+              issue_number = Number(run.pull_requests[0].number);
+            } else {
+              // Fork runs have no pull_requests association. Match on
+              // head SHA, head repo, and head branch; skip if the
+              // match is not unique (same branch against several
+              // base branches, or two branches at the same commit).
+              var pulls = await github.paginate(github.rest.pulls.list, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: 'open',
+                per_page: 100,
+              });
+              var matches = pulls.filter(pr =>
+                pr.head.sha === run.head_sha &&
+                pr.head.repo && pr.head.repo.id === run.head_repository.id &&
+                pr.head.ref === run.head_branch);
+              if (matches.length !== 1) {
+                console.log('No unique open PR matches this run; skipping.');
+                core.setOutput('pr_number', '');
+                return;
+              }
+              issue_number = Number(matches[0].number);
+            }
+            core.setOutput('pr_number', String(issue_number));
+
+  # Serialize comment writes per resolved PR so an older report cannot
+  # replace a newer one when two runs finish out of order.
+  comment_report:
+    needs: resolve
+    if: ${{ needs.resolve.outputs.pr_number != '' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: size-report-comment-${{ needs.resolve.outputs.pr_number }}
+      cancel-in-progress: false
     steps:
       - name: "Download size report artifact"
         uses: actions/github-script@v9
@@ -56,30 +93,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             var fs = require('fs');
-            // The PR number comes from trusted GitHub API metadata,
-            // never from the artifact (built from PR-controlled code).
-            // workflow_run.pull_requests is empty for fork PRs, so
-            // resolve those via pulls.list on head_sha + head repo.
-            var run = context.payload.workflow_run;
-            var issue_number;
-            if (run.pull_requests && run.pull_requests.length > 0) {
-              issue_number = Number(run.pull_requests[0].number);
-            } else {
-              var pulls = await github.paginate(github.rest.pulls.list, {
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                state: 'open',
-                per_page: 100,
-              });
-              var match = pulls.find(pr =>
-                pr.head.sha === run.head_sha &&
-                pr.head.repo && pr.head.repo.id === run.head_repository.id);
-              if (!match) {
-                console.log('No open PR matches this run; skipping.');
-                return;
-              }
-              issue_number = Number(match.number);
-            }
+            // Resolved in the resolve job from trusted GitHub API
+            // metadata, never from the artifact (PR-controlled code).
+            var issue_number = Number('${{ needs.resolve.outputs.pr_number }}');
             // Freshness: only publish if this run is still the PR's
             // current head; an older run finishing late must not
             // overwrite a newer report.
