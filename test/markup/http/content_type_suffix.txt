@@ -1,0 +1,4 @@
+POST /ld HTTP/1.1
+CONTENT-TYPE: application/ld+json; charset=utf-8
+
+{"@id": "https://example.org"}

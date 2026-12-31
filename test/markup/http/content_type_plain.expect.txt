@@ -1,0 +1,4 @@
+<span class="hljs-keyword">POST</span> <span class="hljs-string">/plain</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">:</span> text/plain
+
+{&quot;looks&quot;: &quot;like json but is not&quot;}
