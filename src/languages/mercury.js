@@ -132,7 +132,7 @@ export default function(hljs) {
 
   const CHAR_CODE = {
     scope: "number",
-    match: /0'(?:\\.|[^\\'])/
+    match: /\b0'(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\n\r])/
   };
 
   const BINARY_NUMBER = {
@@ -150,7 +150,7 @@ export default function(hljs) {
     match: /\b0[xX][0-9a-fA-F_]*[0-9a-fA-F](?:_*[iu](?:8|16|32|64)?)?/
   };
 
-  const SIMPLE_ESCAPE = /\\[abfnrtv]/;
+  const SIMPLE_ESCAPE = /\\[abfnrtve]/;
   const HEX_ESCAPE = /\\x[0-9a-fA-F]+\\/;
   const OCTAL_ESCAPE = /\\[0-7]+\\/;
   const UNICODE_ESCAPE = hljs.regex.either(
@@ -180,7 +180,7 @@ export default function(hljs) {
 
   const HEAD_BODY_CONJUNCTION = {
     scope: "built_in",
-    match: hljs.regex.either(/:-\|/, /-->(?!>)/, /=/)
+    match: hljs.regex.either(/(?<![:\w])-:(?![-\w])/, /-->(?!>)/, /=/)
   };
 
   return {
