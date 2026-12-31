@@ -230,10 +230,13 @@ const COMMENT = hljs.COMMENT(
   /[^\[\]\.,\+\-<> \n]/,
   /(?=[\[\]\.,\+\-<> \n]|$)/
 );
+```
+
 - **Multi-match `match` arrays pair with numeric-keyed `beginScope`**: When a
   mode uses an array `match: [ ... ]` to capture several pieces with different
   scopes, write the scoping as a numeric-keyed `beginScope` object keyed by
-  piece number (1-based) — e.g. `beginScope: { 1: "attr" }`. Never use a
+  piece number (1-based) — e.g. `beginScope: { 1: "attr" }`. A numeric-keyed
+  `scope` object is equally valid for match-only modes. Never use a
   positional `scope` array: slot 0 is dead, so piece k lives at literal index
   k and the leading `null` entries invite off-by-one mistakes.
 
