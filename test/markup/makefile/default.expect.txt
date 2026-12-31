@@ -11,3 +11,5 @@ EXTRAS       ?= <span class="hljs-variable">$(BUILDDIR)</span>/extras
 
 <span class="hljs-section">clean:</span>
 	rm -rf <span class="hljs-variable">$(BUILDDIR)</span>/*
+CC:=gcc
+include=x

@@ -21,13 +21,19 @@ export default function(hljs) {
     ]
   };
 
-  // Quoted string with variables inside
-  const DOUBLE_QUOTED_STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING, {
+  // Quoted string with variables inside. Local mode (not an inherit of
+  // DOUBLE_QUOTED_STRING) so the built-in `illegal: "\n"` rule does
+  // not get copied in; v12 ignores illegal matches, but the mode
+  // should not carry a rule the old grammar never had.
+  const DOUBLE_QUOTED_STRING = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
     contains: [
       hljs.modes.BACKSLASH_ESCAPE,
       VARIABLE
     ]
-  });
+  };
 
   // Function: $(func arg,...)
   const FUNCTION = {
@@ -80,7 +86,7 @@ export default function(hljs) {
 
   // Variable assignment
   const ASSIGNMENT = {
-    match: hljs.regex.concat(/^/, hljs.UNDERSCORE_IDENT_RE, /\\s*(?=[:+?]?=)/)
+    match: hljs.regex.concat(/^/, hljs.UNDERSCORE_IDENT_RE, /\s*(?=[:+?]?=)/)
   };
 
   // Meta targets (.PHONY)
