@@ -10,92 +10,312 @@ Category: scientific
   Formal syntax is not published, helpful link:
   https://github.com/kornilova-l/matlab-IntelliJ-plugin/blob/master/src/main/grammar/Matlab.bnf
 */
+
+/** @type LanguageFn */
 export default function(hljs) {
-  const TRANSPOSE_RE = '(\'|\\.\')+';
+  const TRANSPOSE_RE = /('|\.')+/;
+
   const TRANSPOSE = {
-    contains: [ { begin: TRANSPOSE_RE } ]
+    contains: [{ match: TRANSPOSE_RE }]
+  };
+
+  const FUNCTION_PARAMETERS = {
+    scope: "params",
+    variants: [
+      {
+        begin: /\(/,
+        end: /\)/
+      },
+      {
+        begin: /\[/,
+        end: /\]/
+      }
+    ]
+  };
+
+  const FUNCTION = {
+    beginKeywords: "function",
+    end: /$/,
+    contains: [
+      hljs.inherit(hljs.modes.UNDERSCORE_TITLE, {
+        scope: "title.function"
+      }),
+      FUNCTION_PARAMETERS
+    ]
+  };
+
+  const BOOLEAN = {
+    scope: "built_in",
+    begin: /true|false/,
+    starts: TRANSPOSE
+  };
+
+  const IDENTIFIER_TRANSPOSE = {
+    match: /[a-zA-Z][A-Za-z0-9_]*('|\.)+/
+  };
+
+  const NUMBER = hljs.inherit(hljs.modes.C_NUMBER, {
+    starts: TRANSPOSE
+  });
+
+  const SINGLE_QUOTED_STRING = hljs.inherit(hljs.modes.SINGLE_QUOTED_STRING, {
+    contains: [{ match: /''/ }]
+  });
+
+  const CLOSING_DELIMITER = {
+    begin: /\]|\}|\)/,
+    starts: TRANSPOSE
+  };
+
+  const DOUBLE_QUOTED_STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING, {
+    contains: [{ match: /""/ }],
+    starts: TRANSPOSE
+  });
+
+  const BLOCK_COMMENT = hljs.modes.COMMENT(/^\s*%\{\s*$/, /^\s*%\}\s*$/);
+  const LINE_COMMENT = hljs.modes.COMMENT(/%/, /$/);
+
+  const KEYWORDS = {
+    keyword: [
+      "arguments",
+      "break",
+      "case",
+      "catch",
+      "classdef",
+      "continue",
+      "else",
+      "elseif",
+      "end",
+      "enumeration",
+      "events",
+      "for",
+      "function",
+      "global",
+      "if",
+      "methods",
+      "otherwise",
+      "parfor",
+      "persistent",
+      "properties",
+      "return",
+      "spmd",
+      "switch",
+      "try",
+      "while"
+    ],
+    built_in: [
+      "abs",
+      "accumarray",
+      "acos",
+      "acosd",
+      "acosh",
+      "acot",
+      "acotd",
+      "acoth",
+      "acsc",
+      "acscd",
+      "acsch",
+      "airy",
+      "angle",
+      "ans",
+      "asec",
+      "asecd",
+      "asech",
+      "asin",
+      "asind",
+      "asinh",
+      "atan",
+      "atan2",
+      "atand",
+      "atanh",
+      "besselh",
+      "besseli",
+      "besselj",
+      "besselk",
+      "bessely",
+      "beta",
+      "betainc",
+      "betaln",
+      "blkdiag",
+      "bsxfun",
+      "cart2pol",
+      "cart2sph",
+      "cat",
+      "ceil",
+      "cellfun",
+      "circshift",
+      "compan",
+      "complex",
+      "conj",
+      "cos",
+      "cosd",
+      "cosh",
+      "cot",
+      "cotd",
+      "coth",
+      "cplxpair",
+      "cross",
+      "csc",
+      "cscd",
+      "csch",
+      "diag",
+      "disp",
+      "dot",
+      "ellipj",
+      "ellipke",
+      "eps",
+      "erf",
+      "erfc",
+      "erfcx",
+      "erfinv",
+      "exp",
+      "expint",
+      "expm1",
+      "eye",
+      "factor",
+      "factorial",
+      "figure",
+      "find",
+      "fix",
+      "flipdim",
+      "fliplr",
+      "flipud",
+      "floor",
+      "freqspace",
+      "gallery",
+      "gamma",
+      "gammainc",
+      "gammaln",
+      "gcd",
+      "hadamard",
+      "hankel",
+      "hilb",
+      "hold",
+      "hsv2rgb",
+      "hypot",
+      "i",
+      "imag",
+      "ind2sub",
+      "inf",
+      "intersect",
+      "invhilb",
+      "ipermute",
+      "isempty",
+      "isequal",
+      "isequalwithequalnans",
+      "isfinite",
+      "isinf",
+      "ismember",
+      "isnan",
+      "isprime",
+      "isreal",
+      "isscalar",
+      "isvector",
+      "j",
+      "lcm",
+      "legend",
+      "legendre",
+      "length",
+      "linspace",
+      "log",
+      "log10",
+      "log1p",
+      "log2",
+      "logspace",
+      "magic",
+      "max",
+      "mean",
+      "meshgrid",
+      "min",
+      "mod",
+      "nan",
+      "nanmax",
+      "nanmean",
+      "nanmin",
+      "nchoosek",
+      "ndgrid",
+      "ndims",
+      "nextpow2",
+      "nthroot",
+      "num2cell",
+      "numel",
+      "ones",
+      "pascal",
+      "perms",
+      "permute",
+      "pi",
+      "plot",
+      "plot3",
+      "pol2cart",
+      "pow2",
+      "primes",
+      "procrustes",
+      "psi",
+      "rand",
+      "randn",
+      "rat",
+      "rats",
+      "readtable",
+      "real",
+      "reallog",
+      "realmax",
+      "realmin",
+      "realpow",
+      "realsqrt",
+      "rem",
+      "repmat",
+      "reshape",
+      "rgb2hsv",
+      "rosser",
+      "rot90",
+      "round",
+      "scatter",
+      "scatter3",
+      "sec",
+      "secd",
+      "sech",
+      "shiftdim",
+      "sign",
+      "sin",
+      "sind",
+      "sinh",
+      "size",
+      "sort",
+      "sortrows",
+      "sph2cart",
+      "sqrt",
+      "squeeze",
+      "sub2ind",
+      "table",
+      "tan",
+      "tand",
+      "tanh",
+      "toeplitz",
+      "tril",
+      "triu",
+      "type",
+      "unwrap",
+      "vander",
+      "why",
+      "wilkinson",
+      "writetable",
+      "zeros"
+    ]
   };
 
   return {
-    name: 'Matlab',
-    keywords: {
-      keyword:
-        'arguments break case catch classdef continue else elseif end enumeration events for function '
-        + 'global if methods otherwise parfor persistent properties return spmd switch try while',
-      built_in:
-        'sin sind sinh asin asind asinh cos cosd cosh acos acosd acosh tan tand tanh atan '
-        + 'atand atan2 atanh sec secd sech asec asecd asech csc cscd csch acsc acscd acsch cot '
-        + 'cotd coth acot acotd acoth hypot exp expm1 log log1p log10 log2 pow2 realpow reallog '
-        + 'realsqrt sqrt nthroot nextpow2 abs angle complex conj imag real unwrap isreal '
-        + 'cplxpair fix floor ceil round mod rem sign airy besselj bessely besselh besseli '
-        + 'besselk beta betainc betaln ellipj ellipke erf erfc erfcx erfinv expint gamma '
-        + 'gammainc gammaln psi legendre cross dot factor isprime primes gcd lcm rat rats perms '
-        + 'nchoosek factorial cart2sph cart2pol pol2cart sph2cart hsv2rgb rgb2hsv zeros ones '
-        + 'eye repmat rand randn linspace logspace freqspace meshgrid accumarray size length '
-        + 'ndims numel disp isempty isequal isequalwithequalnans cat reshape diag blkdiag tril '
-        + 'triu fliplr flipud flipdim rot90 find sub2ind ind2sub bsxfun ndgrid permute ipermute '
-        + 'shiftdim circshift squeeze isscalar isvector ans eps realmax realmin pi i|0 inf nan '
-        + 'isnan isinf isfinite j|0 why compan gallery hadamard hankel hilb invhilb magic pascal '
-        + 'rosser toeplitz vander wilkinson max min nanmax nanmin mean nanmean type table '
-        + 'readtable writetable sortrows sort figure plot plot3 scatter scatter3 cellfun '
-        + 'legend intersect ismember procrustes hold num2cell '
-    },
-    illegal: '(//|"|#|/\\*|\\s+/\\w+)',
+    name: "Matlab",
+    keywords: KEYWORDS,
     contains: [
-      {
-        beginKeywords: 'function',
-        end: '$',
-        contains: [
-          hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, {
-            scope: "title.function"
-          }),
-          {
-            className: 'params',
-            variants: [
-              {
-                begin: '\\(',
-                end: '\\)'
-              },
-              {
-                begin: '\\[',
-                end: '\\]'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        className: 'built_in',
-        begin: /true|false/,
-        starts: TRANSPOSE
-      },
-      {
-        begin: '[a-zA-Z][a-zA-Z_0-9]*' + TRANSPOSE_RE,
-      },
-      {
-        className: 'number',
-        begin: hljs.C_NUMBER_RE,
-        starts: TRANSPOSE
-      },
-      {
-        className: 'string',
-        begin: /'/,
-        end: /'/,
-        contains: [ { begin: /''/ } ]
-      },
-      {
-        begin: /\]|\}|\)/,
-        starts: TRANSPOSE
-      },
-      {
-        className: 'string',
-        begin: '"',
-        end: '"',
-        contains: [ { begin: '""' } ],
-        starts: TRANSPOSE
-      },
-      hljs.COMMENT(/^\s*%\{\s*$/, /^\s*%\}\s*$/),
-      hljs.COMMENT(/%/, /$/)
+      FUNCTION,
+      BOOLEAN,
+      IDENTIFIER_TRANSPOSE,
+      NUMBER,
+      SINGLE_QUOTED_STRING,
+      CLOSING_DELIMITER,
+      DOUBLE_QUOTED_STRING,
+      BLOCK_COMMENT,
+      LINE_COMMENT
     ]
   };
 }
