@@ -129,8 +129,7 @@ export default function(hljs) {
   // like `ipv0`, `v0()`, and fields like `v0 : I` stay plain.
   const REGISTER = {
     scope: "variable",
-    match: /(?<=^|\s|[{,]|\.)[vp][0-9]+(?![\p{L}\p{N}_$(-]|[\t ]*:)/u
-
+    match: /(?<=^|\s|[{,]|\.)[vp][0-9]+(?![^\s,}.])(?![\t ]*[:(])/
   };
 
   return {

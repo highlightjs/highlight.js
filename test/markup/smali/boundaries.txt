@@ -1,5 +1,7 @@
 .method public static v0()V
+.method public static v0 ()V
 .field public v0 : I
+.field public v0©:I
     iget v0, p0, Lpkg/C;->v0:I
 invoke-static/range {v0..v2}, Lpkg/C;->f(III)V
 .method public static f()V .registers 0 return-void .end method
