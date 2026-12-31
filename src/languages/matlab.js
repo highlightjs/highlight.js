@@ -51,7 +51,7 @@ export default function(hljs) {
   };
 
   const IDENTIFIER_TRANSPOSE = {
-    match: /[a-zA-Z][A-Za-z0-9_]*('|\.)+/
+    match: /[a-zA-Z][A-Za-z0-9_]*('|\.')+/
   };
 
   const NUMBER = hljs.inherit(hljs.modes.C_NUMBER, {
