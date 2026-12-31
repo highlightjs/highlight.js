@@ -1,64 +1,104 @@
 /*
 Language: AutoHotkey
-Author: Seongwon Lee <dlimpid@gmail.com>
 Description: AutoHotkey language definition
 Category: scripting
 */
 
 /** @type LanguageFn */
 export default function(hljs) {
-  const BACKTICK_ESCAPE = { begin: '`[\\s\\S]' };
+  const BACKTICK_ESCAPE = { begin: /`[\s\S]/ };
+
+  // A variable like `%name%`.
+  const VARIABLE = {
+    scope: "variable",
+    match: /%[a-zA-Z0-9#_$@]+%/
+  };
+
+  // A command invocation, e.g. `MsgBox,` or `Gosub,`.
+  const COMMAND = {
+    scope: "built_in",
+    match: /^\s*\w+\s*(,|%)/
+  };
+
+  // A hotkey or hotstring definition, e.g. `#Space::` or `label1:`.
+  const HOTKEY = {
+    scope: "title",
+    variants: [
+      { begin: /^[^\n";]+::(?!=)/ },
+      {
+        begin: /^[^\n";]+:(?!=)/
+        // This catches a broad range of command forms.
+        // followed by a single ':' in many languages
+      }
+    ]
+  };
+
+  const PREPROCESSOR = {
+    scope: "meta.preprocessor",
+    begin: /^\s*#\w+/,
+    end: /$/
+  };
+
+  // An environment variable like `A_ComputerName`.
+  const ENV_VARIABLE = {
+    scope: "built_in",
+    match: /A_\w+/
+  };
 
   return {
-    name: 'AutoHotkey',
+    name: "AutoHotkey",
     case_insensitive: true,
-    aliases: [ 'ahk' ],
+    aliases: [ "ahk" ],
     keywords: {
-      keyword: 'Break Continue Critical Exit ExitApp Gosub Goto New OnExit Pause return SetBatchLines SetTimer Suspend Thread Throw Until ahk_id ahk_class ahk_pid ahk_exe ahk_group',
-      literal: 'true false NOT AND OR',
-      built_in: 'ComSpec Clipboard ClipboardAll ErrorLevel'
+      keyword: [
+        "ahk_class",
+        "ahk_exe",
+        "ahk_group",
+        "ahk_id",
+        "ahk_pid",
+        "Break",
+        "Continue",
+        "Critical",
+        "Exit",
+        "ExitApp",
+        "Gosub",
+        "Goto",
+        "New",
+        "OnExit",
+        "Pause",
+        "return",
+        "SetBatchLines",
+        "SetTimer",
+        "Suspend",
+        "Thread",
+        "Throw",
+        "Until"
+      ],
+      literal: [
+        "AND",
+        "false",
+        "NOT",
+        "OR",
+        "true"
+      ],
+      built_in: [
+        "Clipboard",
+        "ClipboardAll",
+        "ComSpec",
+        "ErrorLevel"
+      ]
     },
     contains: [
       BACKTICK_ESCAPE,
-      hljs.inherit(hljs.QUOTE_STRING_MODE, { contains: [ BACKTICK_ESCAPE ] }),
-      hljs.COMMENT(';', '$'),
-      hljs.C_BLOCK_COMMENT_MODE,
-      hljs.NUMBER_MODE,
-      {
-        // subst would be the most accurate however fails the point of
-        // highlighting. variable is comparably the most accurate that actually
-        // has some effect
-        className: 'variable',
-        begin: '%[a-zA-Z0-9#_$@]+%'
-      },
-      {
-        className: 'built_in',
-        begin: '^\\s*\\w+\\s*(,|%)'
-        // I don't really know if this is totally relevant
-      },
-      {
-        // symbol would be most accurate however is highlighted just like
-        // built_in and that makes up a lot of AutoHotkey code meaning that it
-        // would fail to highlight anything
-        className: 'title',
-        variants: [
-          { begin: '^[^\\n";]+::(?!=)' },
-          {
-            begin: '^[^\\n";]+:(?!=)',
-            // This catches a broad range of command forms.
-            // followed by a single ':' in many languages
-          }
-        ]
-      },
-      {
-        scope: 'meta.preprocessor',
-        begin: '^\\s*#\\w+',
-        end: '$',
-      },
-      {
-        className: 'built_in',
-        begin: 'A_[a-zA-Z0-9]+'
-      }
+      { ...hljs.modes.QUOTE_STRING, contains: [ BACKTICK_ESCAPE ] },
+      hljs.COMMENT(/;/, /$/),
+      hljs.modes.C_BLOCK_COMMENT,
+      hljs.modes.NUMBER,
+      VARIABLE,
+      COMMAND,
+      HOTKEY,
+      PREPROCESSOR,
+      ENV_VARIABLE
     ]
   };
 }
