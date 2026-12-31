@@ -135,18 +135,39 @@ export default function(hljs) {
     match: /0'./
   };
 
-  const RADIX_CODE = {
+  const BINARY_CODE = {
     scope: "number",
-    match: /0[box][0-9a-fA-F]*/
+    match: /0b[01]*/
   };
 
-  const SIMPLE_ESCAPE = /[abfnrtv]/;
-  const HEX_ESCAPE = hljs.regex.concat("\\x", "[0-9a-fA-F]+", "\\\\");
-  const PRINTF_FORMAT = hljs.regex.concat("%", "[-+# *.0-9]*", /[dioxXucsfeEgGp]/);
+  const OCTAL_CODE = {
+    scope: "number",
+    match: /0o[0-7]*/
+  };
+
+  const HEX_CODE = {
+    scope: "number",
+    match: /0[xX][0-9a-fA-F]*/
+  };
+
+  const SIMPLE_ESCAPE = /\\[abfnrtv]/;
+  const HEX_ESCAPE = /\\x[0-9a-fA-F]+\\/;
+  const OCTAL_ESCAPE = /\\[0-7]+\\/;
+  const UNICODE_ESCAPE = hljs.regex.either(
+    /\\u[0-9a-fA-F]{4}/,
+    /\\U[0-9a-fA-F]{8}/
+  );
+  const PRINTF_FORMAT = /%[-+# *.0-9]*[dioxXucsfeEgGp]/;
 
   const STRING_FORMAT = {
     scope: "subst",
-    match: hljs.regex.either(SIMPLE_ESCAPE, HEX_ESCAPE, PRINTF_FORMAT)
+    match: hljs.regex.either(
+      SIMPLE_ESCAPE,
+      HEX_ESCAPE,
+      OCTAL_ESCAPE,
+      UNICODE_ESCAPE,
+      PRINTF_FORMAT
+    )
   };
 
   const STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING);
@@ -176,7 +197,9 @@ export default function(hljs) {
       COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
       CHAR_CODE,
-      RADIX_CODE,
+      BINARY_CODE,
+      OCTAL_CODE,
+      HEX_CODE,
       hljs.modes.NUMBER,
       hljs.modes.SINGLE_QUOTED_STRING,
       STRING
