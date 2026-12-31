@@ -1,0 +1,6 @@
+enum Hash {
+  MD_NONE = 0;
+  SHA256 = 1;
+  HTTP_2 = 2;
+  _V1BETA1 = 3;
+}
