@@ -1,6 +1,5 @@
 /*
 Language: Clean
-Author: Camil Staps <info@camilstaps.nl>
 Category: functional
 Website: http://clean.cs.ru.nl
 */
@@ -8,56 +7,62 @@ Website: http://clean.cs.ru.nl
 /** @type LanguageFn */
 export default function(hljs) {
   const KEYWORDS = [
-    "if",
-    "let",
-    "in",
-    "with",
-    "where",
-    "case",
-    "of",
-    "class",
-    "instance",
-    "otherwise",
-    "implementation",
-    "definition",
-    "system",
-    "module",
-    "from",
-    "import",
-    "qualified",
     "as",
-    "special",
-    "code",
-    "inline",
-    "foreign",
-    "export",
+    "case",
     "ccall",
-    "stdcall",
-    "generic",
+    "class",
+    "code",
+    "definition",
     "derive",
+    "export",
+    "foreign",
+    "from",
+    "generic",
+    "if",
+    "implementation",
+    "import",
+    "in",
     "infix",
     "infixl",
-    "infixr"
+    "infixr",
+    "inline",
+    "instance",
+    "let",
+    "module",
+    "of",
+    "otherwise",
+    "qualified",
+    "special",
+    "stdcall",
+    "system",
+    "where",
+    "with"
   ];
   return {
-    name: 'Clean',
+    name: "Clean",
     aliases: [
-      'icl',
-      'dcl'
+      "icl",
+      "dcl"
     ],
     keywords: {
       keyword: KEYWORDS,
-      built_in:
-        'Int Real Char Bool',
-      literal:
-        'True False'
+      built_in: [
+        "Bool",
+        "Char",
+        "Int",
+        "Real"
+      ],
+      literal: [
+        "False",
+        "True"
+      ]
     },
     contains: [
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE,
-      hljs.APOS_STRING_MODE,
-      hljs.QUOTE_STRING_MODE,
-      hljs.C_NUMBER_MODE
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      hljs.modes.APOS_STRING,
+      hljs.modes.QUOTE_STRING,
+      hljs.modes.C_NUMBER
     ]
   };
 }
