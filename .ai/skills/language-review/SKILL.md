@@ -213,6 +213,12 @@ Ask yourself: **"What was this mode originally created for? Does that reason sti
 Example from accesslog: The `USER_AGENT` mode was only needed once for relevance scoring. Since v12 ignores relevance entirely, quoted strings starting with "Mozilla/" get identical treatment under the catch-all `QUOTED_STRING` mode anyway. So USER_AGENT is redundant cruft we can ruthlessly eliminate—but we understood its history first before deciding.
 
 ### Mode Declaration Best Practices
+- **Scope obvious operators and punctuation**: If a rule highlights a token
+  that is clearly an operator or punctuation (`:-`, `=`, `=>`, `;`, `,`,
+  `(`, `)`, brackets, etc.) and it currently has no scope, give it the
+  appropriate scope (`operator` or `punctuation`) rather than leaving it
+  plain. Unscoped operator/punctuation rules are a refresh defect, not a
+  style choice.
 - **Use `match` over `begin` for single-token patterns**: If a mode has only a beginning with no corresponding `end`, use `{ match: /pattern/, scope: "..." }` instead of `{ begin: /pattern/, scope: "..." }`. The latter creates unnecessary state tracking for what is essentially a one-shot match. This reduces cognitive overhead and aligns with how highlight.js optimizes simple pattern matching.
 
 ```javascript
