@@ -89,9 +89,9 @@ export default function(hljs) {
     match: hljs.regex.concat(/^/, hljs.UNDERSCORE_IDENT_RE, /\s*(?=[:+?]?=)/)
   };
 
-  // Meta targets (.PHONY)
+  // Meta targets (.PHONY) — a special make directive.
   const META = {
-    scope: "meta",
+    scope: "meta.preprocessor",
     begin: /^\.PHONY:/,
     end: /$/,
     keywords: {
