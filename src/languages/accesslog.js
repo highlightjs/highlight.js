@@ -70,7 +70,6 @@ export default function(hljs) {
 
   return {
     name: "Apache Access Log",
-    keywords: HTTP_VERBS,
     contains: [
       IP_ADDRESS,
       NUMBER,

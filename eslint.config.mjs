@@ -125,8 +125,6 @@ let my_config = {
     semi: ["error", "always"],
     // our codebase doesn't do this at all, so disabled for now
     "space-before-function-paren": ["error", "never"],
-    // prefer double quotes; warnings allow gradual migration alongside grammar refreshes
-    quotes: ["warn", "double"],
     // this is the style we are already using
     "operator-linebreak": ["error", "before", {
       overrides: {

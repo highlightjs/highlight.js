@@ -30,16 +30,15 @@ export default function(hljs) {
     "WSP"
   ];
 
-  const COMMENT = hljs.COMMENT(/;/, /$/);
+  const COMMENT = hljs.modes.COMMENT(/;/, /$/);
 
   // Prose values in <...> per RFC 5234 §4 are plain text: no nested modes,
-  // so operators inside them stay unscoped. The lookahead requires a
-  // closing > on the same line so an unterminated < cannot swallow the
-  // following rule while editing.
+  // so operators inside them stay unscoped. Ending at > or end of line
+  // keeps an unterminated < from swallowing the following rule.
   const PROSE_VALUE = {
     scope: "meta",
-    begin: /<(?=[^\n]*>)/,
-    end: />/
+    begin: /</,
+    end: />|$/
   };
 
   const TERMINAL_BINARY = {
@@ -80,8 +79,8 @@ export default function(hljs) {
 
   const RULE_DECLARATION = {
     scope: "attribute",
-    // Anchored rule names only—not any identifier followed by =; prevents false positives inside <...> prose
-    match: regex.concat(/(?<=^|\s)/, IDENT, /(?=\s*=)/)
+    // Rule names start at column 0 per RFC 5234 §3.1; indented lines are continuations.
+    match: regex.concat(/^/, IDENT, /(?=\s*=)/)
   };
 
   const ASSIGNMENT = {

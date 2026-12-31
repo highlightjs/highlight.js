@@ -20,3 +20,6 @@ a
 <span class="hljs-attribute">literal</span>     <span class="hljs-operator">=</span>   <span class="hljs-string">&quot;string literal&quot;</span>
 <span class="hljs-attribute">sensitive</span>   <span class="hljs-operator">=</span>   <span class="hljs-symbol">%s</span><span class="hljs-string">&quot;case-sensitive string&quot;</span>
 <span class="hljs-attribute">insensitive</span> <span class="hljs-operator">=</span>   <span class="hljs-symbol">%i</span><span class="hljs-string">&quot;case-insensitive string&quot;</span>
+<span class="hljs-attribute">note</span> <span class="hljs-operator">=</span> <span class="hljs-meta">&lt;a prose value with * / ( ) and ; semicolon&gt;</span>
+<span class="hljs-attribute">continued</span> <span class="hljs-operator">=</span> <span class="hljs-meta">&lt;unterminated prose</span>
+<span class="hljs-attribute">next-rule</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">ALPHA</span>
