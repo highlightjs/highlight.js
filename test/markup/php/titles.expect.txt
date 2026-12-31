@@ -5,19 +5,19 @@
         <span class="hljs-keyword">public</span> <span class="hljs-keyword">readonly</span> <span class="hljs-keyword">string</span> <span class="hljs-variable">$name</span> = <span class="hljs-built_in">self</span>::<span class="hljs-variable constant_">FOO</span>
     </span>) {}
 
-    <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getClass</span>(<span class="hljs-params"></span>): string {
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getClass</span>(<span class="hljs-params"></span>): <span class="hljs-keyword">string</span> {
         <span class="hljs-keyword">return</span> <span class="hljs-title class_">DateTimeImmutable</span>::<span class="hljs-variable language_">class</span>;
     }
 
-    <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getClassFromSelf</span>(<span class="hljs-params"></span>): string {
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getClassFromSelf</span>(<span class="hljs-params"></span>): <span class="hljs-keyword">string</span> {
         <span class="hljs-keyword">return</span> <span class="hljs-built_in">self</span>::<span class="hljs-variable language_">class</span>;
     }
 
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">static</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getClassFromStatic</span>(<span class="hljs-params"></span>): string {
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">static</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getClassFromStatic</span>(<span class="hljs-params"></span>): <span class="hljs-keyword">string</span> {
         <span class="hljs-keyword">return</span> <span class="hljs-built_in">static</span>::<span class="hljs-variable language_">class</span>;
     }
 
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">static</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getParentClass</span>(<span class="hljs-params"></span>): string {
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">static</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getParentClass</span>(<span class="hljs-params"></span>): <span class="hljs-keyword">string</span> {
         <span class="hljs-keyword">return</span> <span class="hljs-built_in">parent</span>::<span class="hljs-variable language_">class</span>;
     }
 }

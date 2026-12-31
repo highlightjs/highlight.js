@@ -521,6 +521,7 @@ export default function(hljs) {
     ],
     end: /[;{]/,
     excludeEnd: true,
+    keywords: KEYWORDS, // for the return type, `: ?array`
     illegal: '[$%\\[]',
     contains: [
       { match: /\buse\b/, scope: "keyword" },
@@ -632,6 +633,11 @@ export default function(hljs) {
         excludeEnd: true,
         contains: [
           { beginKeywords: 'extends implements' },
+          {
+            // the backing type of an enum
+            match: /(?<=:\s*)(int|string)\b/,
+            scope: 'keyword'
+          },
           hljs.UNDERSCORE_TITLE_MODE
         ]
       },
