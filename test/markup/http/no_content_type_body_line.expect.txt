@@ -1,0 +1,5 @@
+<span class="hljs-keyword">GET</span> <span class="hljs-string">/</span> <span class="hljs-meta">HTTP/1.1</span>
+
+Content-Type: application/json
+
+{&quot;x&quot;: 1}

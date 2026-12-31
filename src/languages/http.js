@@ -27,6 +27,7 @@ export default function(hljs) {
   // callbacks via the Match object (#4634). No compiled mode is mutated:
   // the body modes below are immutable and decline via ignoreMatch()
   // when the context names another language.
+  /** @param {import('highlight.js/private').EnhancedMatch} match */
   function markSeen(match) {
     match._priv_context.seen = true;
   }
@@ -53,6 +54,7 @@ export default function(hljs) {
     "on:begin": detectContentType
   };
 
+  /** @param {import('highlight.js/private').EnhancedMatch} match */
   function detectContentType(match) {
     const ctx = match._priv_context;
     ctx.seen = true;
@@ -85,15 +87,29 @@ export default function(hljs) {
   // language; otherwise the body stays plain. Three immutable modes are
   // tried in order; each declines when `_priv_context` names a different
   // language, and the plain mode is the fallback.
+  /**
+   * @param {string|null} language
+   * @returns {import('highlight.js').Mode}
+   */
   function makeBody(language) {
+    /** @type {import('highlight.js').Mode} */
     const mode = {
       begin: /\n\n/,
       excludeBegin: true,
       end: hljs.MATCH_NOTHING_RE,
-      "on:begin": (match, resp) => {
+      "on:begin": (/** @type {import('highlight.js/private').EnhancedMatch} */ match, /** @type {import('highlight.js').CallbackResponse} */ resp) => {
         const ctx = match._priv_context;
         // Leading blank lines before any start line or header are not a body.
-        if (!ctx || !ctx.seen || ctx.bodyLanguage !== language) resp.ignoreMatch();
+        // The plain fallback also accepts an unset (undefined) selection.
+        if (!ctx || !ctx.seen) {
+          resp.ignoreMatch();
+          return;
+        }
+        // The plain fallback also accepts an unset (undefined) selection.
+        const matches = language === null
+          ? ctx.bodyLanguage === null || ctx.bodyLanguage === undefined
+          : ctx.bodyLanguage === language;
+        if (!matches) resp.ignoreMatch();
       }
     };
     if (language !== null) mode.subLanguage = language;

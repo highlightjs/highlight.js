@@ -304,6 +304,8 @@ const HighlightJS = function() {
    * @param {string} languageName - the language to use for highlighting
    * @param {string} codeToHighlight - the code to highlight
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
+    * @param {Record<string, any>} [inheritedContext] - `_priv_context` from
+    *   the enclosing parse, inherited by sub-language parses
     * @returns {HighlightResult} - result of the highlight operation
    */
   function _highlight(languageName, codeToHighlight, continuation, inheritedContext) {
