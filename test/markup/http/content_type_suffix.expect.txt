@@ -1,0 +1,5 @@
+<span class="hljs-keyword">POST</span> <span class="hljs-string">/ld</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">CONTENT-TYPE</span><span class="hljs-punctuation">:</span> application/ld+json; charset=utf-8
+
+<span class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;@id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://example.org&quot;</span><span class="hljs-punctuation">}</span>
+</span>

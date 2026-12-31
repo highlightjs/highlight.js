@@ -1,0 +1,5 @@
+<span class="hljs-keyword">GET</span> <span class="hljs-string">/second</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">:</span> application/json
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">:</span> text/plain
+
+{&quot;not&quot;: &quot;json&quot;}

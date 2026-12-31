@@ -1,0 +1,3 @@
+Content-Type: application/xml
+
+<root><item>one</item></root>

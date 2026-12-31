@@ -1,0 +1,5 @@
+GET /second HTTP/1.1
+Content-Type: application/json
+Content-Type: text/plain
+
+{"not": "json"}

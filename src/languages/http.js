@@ -35,31 +35,36 @@ export default function(hljs) {
 
   const MEDIA_TYPE_RE = /[^\s;]+/;
   // Same shape as HEADER plus the media type. Header names are
-  // case-insensitive; langRe only adds the `i` flag for case-insensitive
-  // languages, so the name is spelled with character classes.
+  // case-insensitive (RFC 9110 5.1); langRe only adds the `i` flag for
+  // case-insensitive languages, so the name is spelled with character
+  // classes.
   const CONTENT_TYPE = {
     begin: [
-      /^[Cc]ontent-[Tt]ype/,
-      /[ \t]*:/,
-      /[ \t]*[^\s;]+/
+      /^[Cc][Oo][Nn][Tt][Ee][Nn][Tt]-[Tt][Yy][Pp][Ee]/,
+      /:/,
+      /[ \t]*/,
+      MEDIA_TYPE_RE
     ],
     beginScope: {
       1: "attribute",
       2: "punctuation"
     },
+    end: /$/,
     "on:begin": detectContentType
   };
 
   function detectContentType(match) {
     resetStaleContext(match);
-    const mediaType = match[3].toLowerCase();
+    const mediaType = match[4].toLowerCase();
     // IANA structured syntax suffixes: application/json, text/json,
     // application/ld+json, application/problem+json, application/vnd.api+json
-    if (/(?:^|[/+])json$/.test(mediaType)) context.bodyLanguage = "json";
+    if (/[/+]json$/.test(mediaType)) context.bodyLanguage = "json";
     // text/xml, application/xml, application/atom+xml, image/svg+xml,
     // application/xhtml+xml. text/html is not XML, but the xml grammar
     // renders it.
-    else if (/(?:^|[/+])xml$/.test(mediaType) || mediaType === "text/html") context.bodyLanguage = "xml";
+    else if (/[/+]xml$/.test(mediaType) || mediaType === "text/html") context.bodyLanguage = "xml";
+    // An unmapped Content-Type clears any earlier one.
+    else context.bodyLanguage = null;
   }
 
   const HEADER = {
@@ -75,26 +80,47 @@ export default function(hljs) {
   };
 
   // The blank line starts the body. Content-Type, if it mapped, picks the
-  // language; otherwise the body stays plain.
-  const BODY = {
-    begin: /\n\n/,
-    excludeBegin: true,
-    end: hljs.MATCH_NOTHING_RE,
-    // EXPERIMENTAL. Mutating subLanguage from a callback on top of a shared
-    // context object is a hack, not a pattern to emulate in other grammars
-    // (for now). The engine has no blessed per-parse context yet; see #4634.
-    // If you see a need to do this in another grammar, file an issue there
-    // BEFORE opening a PR.
-    "on:begin": (match) => {
-      resetStaleContext(match);
-      BODY.subLanguage = context.bodyLanguage;
-    }
-  };
+  // language; otherwise the body stays plain. Three immutable body modes
+  // are tried in order; a mapped mode declines via ignoreMatch() when the
+  // context names a different language, and the plain mode is the fallback.
+  // No compiled mode is mutated, so parked sub-language continuations and
+  // frozen modes are unaffected.
+  //
+  // EXPERIMENTAL. The closure-scoped context shared between modes is a
+  // hack, not a pattern to emulate in other grammars (for now). The engine
+  // has no blessed per-parse context yet; see #4634. If you see a need to
+  // do this in another grammar, file an issue there BEFORE opening a PR.
+  // Chunked continuations that split Content-Type from the blank line lose
+  // the pick until #4634 lands, for the same reason.
+  function makeBody(language) {
+    const mode = {
+      begin: /\n\n/,
+      excludeBegin: true,
+      end: hljs.MATCH_NOTHING_RE,
+      "on:begin": (match, resp) => {
+        resetStaleContext(match);
+        if (context.bodyLanguage !== language) {
+          resp.ignoreMatch();
+        } else {
+          // Body accepted: release the retained input string.
+          context.input = null;
+          context.bodyLanguage = null;
+        }
+      }
+    };
+    if (language !== null) mode.subLanguage = language;
+    return mode;
+  }
+  const BODY_JSON = makeBody("json");
+  const BODY_XML = makeBody("xml");
+  const BODY_PLAIN = makeBody(null);
 
   const HEADERS_AND_BODY = [
     CONTENT_TYPE,
     HEADER,
-    BODY
+    BODY_JSON,
+    BODY_XML,
+    BODY_PLAIN
   ];
 
   const RESPONSE_VERSION = {
@@ -168,7 +194,9 @@ export default function(hljs) {
       // to allow headers and bodies to work even without a preamble
       CONTENT_TYPE,
       hljs.inherit(HEADER),
-      BODY
+      BODY_JSON,
+      BODY_XML,
+      BODY_PLAIN
     ]
   };
 }
