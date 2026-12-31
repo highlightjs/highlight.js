@@ -9,7 +9,7 @@ This may be what you want if you'd like to install the pre-built distributable h
 To access these files via CDN:<br>
 https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/
 
-That `@latest` reference tracks the rolling prerelease channel (the cdn-release `main` branch). For reproducible use, pin an exact version tag, e.g. `cdn-release@12.0.0-beta.1`.
+That `@latest` reference tracks the rolling prerelease channel (the cdn-release `main` branch). For reproducible use, pin an exact version tag, e.g. `cdn-release@12.0.0-beta.2`.
 
 **The CDN build ships only the core and individual grammar files** — there is
 no all-languages single-file build. Load just the grammars you need

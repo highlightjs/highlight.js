@@ -1,4 +1,4 @@
-## Version 12.0.0-beta.1
+## Version 12.0.0-beta.2
 
 Pre-release of the v12 milestone: an ESM-only package, no content-sniffing autodetection, no relevance scoring, and a rebuilt types and CDN surface. Read [VERSION_12_UPGRADE.md](VERSION_12_UPGRADE.md) before upgrading; [VERSION_12_BREAKING_CHANGES.md](VERSION_12_BREAKING_CHANGES.md) has the complete list. Credits cite pull-request numbers where available, commit hashes otherwise.
 
