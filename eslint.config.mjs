@@ -125,8 +125,6 @@ let my_config = {
     semi: ["error", "always"],
     // our codebase doesn't do this at all, so disabled for now
     "space-before-function-paren": ["error", "never"],
-    // for now ignore diff between types of quoting
-    quotes: "off",
     // this is the style we are already using
     "operator-linebreak": ["error", "before", {
       overrides: {

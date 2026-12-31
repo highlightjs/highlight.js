@@ -1026,6 +1026,24 @@ const HighlightJS = function() {
   // merge all the modes/regexes into our main object
   Object.assign(hljs, MODES);
 
+  // New namespace API introduced in v12.x for cleaner organization
+  // Old constants remain available during transition period
+  hljs.modes = {
+    get COMMENT() { return hljs.COMMENT; },
+    get NUMBER() { return hljs.NUMBER_MODE; },
+    get SINGLE_QUOTED_STRING() { return hljs.APOS_STRING_MODE; },
+    get DOUBLE_QUOTED_STRING() { return hljs.QUOTE_STRING_MODE; },
+    get BACKSLASH_ESCAPE() { return hljs.BACKSLASH_ESCAPE; },
+    get C_LINE_COMMENT() { return hljs.C_LINE_COMMENT_MODE; },
+    get C_BLOCK_COMMENT() { return hljs.C_BLOCK_COMMENT_MODE; },
+    get HASH_COMMENT() { return hljs.HASH_COMMENT_MODE; },
+    get TITLE() { return hljs.TITLE_MODE; },
+    get UNDERSCORE_TITLE() { return hljs.UNDERSCORE_TITLE_MODE; },
+    get METHOD_GUARD() { return hljs.METHOD_GUARD; },
+    get REGEXP() { return hljs.REGEXP_MODE; },
+    get C_NUMBER() { return hljs.C_NUMBER_MODE; }
+  };
+
   return hljs;
 };
 
