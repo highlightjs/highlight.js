@@ -1,0 +1,21 @@
+items.<span class="hljs-title function_">map</span>(<span class="hljs-keyword">async</span> <span class="hljs-function">(<span class="hljs-params">item</span>) =&gt;</span> item.<span class="hljs-property">id</span>);
+app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;/&#x27;</span>, <span class="hljs-keyword">async</span> <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> { res.<span class="hljs-title function_">send</span>(<span class="hljs-keyword">await</span> <span class="hljs-title function_">load</span>()); });
+<span class="hljs-title function_">run</span>(<span class="hljs-keyword">async</span><span class="hljs-function">() =&gt;</span> {}, <span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x);
+<span class="hljs-keyword">const</span> handler = { <span class="hljs-attr">get</span>: <span class="hljs-keyword">async</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-number">1</span> };
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">async</span> (req) =&gt; {};
+
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> (x) === <span class="hljs-string">&#x27;function&#x27;</span> &amp;&amp; <span class="hljs-keyword">typeof</span>(y) !== <span class="hljs-string">&#x27;undefined&#x27;</span>) <span class="hljs-keyword">void</span> (<span class="hljs-number">0</span>);
+<span class="hljs-keyword">else</span> (fallback || noop)();
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> file <span class="hljs-keyword">of</span> (files || [])) {}
+<span class="hljs-keyword">const</span> has = <span class="hljs-string">&#x27;a&#x27;</span> <span class="hljs-keyword">in</span> (options ?? {}) || x <span class="hljs-keyword">instanceof</span> (<span class="hljs-title class_">Foo</span>);
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span> <span class="hljs-keyword">extends</span> (<span class="hljs-title function_">mixin</span>(B)) {}
+<span class="hljs-keyword">const</span> b = <span class="hljs-keyword">new</span> (<span class="hljs-title function_">getClass</span>())(<span class="hljs-number">1</span>);
+
+<span class="hljs-comment">// these are functions</span>
+<span class="hljs-title function_">of</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>);
+map.<span class="hljs-title function_">delete</span>(key);
+z.<span class="hljs-title function_">void</span>();
+schema.<span class="hljs-title function_">default</span>(<span class="hljs-string">&#x27;&#x27;</span>);
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">R</span> {
+  <span class="hljs-keyword">async</span> <span class="hljs-title function_">delete</span>(<span class="hljs-params">id</span>) {}
+}

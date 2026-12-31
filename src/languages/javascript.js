@@ -394,9 +394,16 @@ export default function(hljs) {
     return regex.concat("(?!", list.join("|"), ")");
   }
 
+  // `typeof (x)` and `async (x) => y` are not calls, but `z.void()` is one.
+  // `async`, `default`, `in` and `of` may also be the name of a function,
+  // `of(1, 2)`, so they are only taken for a keyword when a space follows.
+  const NOT_A_KEYWORD =
+    /((?!((else|extends|instanceof|new|typeof|void|yield)\s*|(async|default|in|of)\s+)\()|(?<=\.\s*))/;
+
   const FUNCTION_CALL = {
     match: regex.concat(
       /\b/,
+      NOT_A_KEYWORD,
       noneOf([
         ...ECMAScript.BUILT_IN_GLOBALS,
         "super",
@@ -533,6 +540,14 @@ export default function(hljs) {
                 ]
               }
             ]
+          },
+          { // async arrow function, the mode above does the rest
+            match: [
+              /async\b/,
+              /\s*/,
+              regex.lookahead(FUNC_LEAD_IN_RE)
+            ],
+            scope: { 1: "keyword" }
           },
           { // could be a comma delimited list of params to a function call
             begin: /,/,
