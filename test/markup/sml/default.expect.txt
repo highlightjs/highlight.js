@@ -8,19 +8,18 @@
     <span class="hljs-keyword">exception</span> <span class="hljs-type">Empty</span> = <span class="hljs-type">Empty</span>
 
     <span class="hljs-keyword">fun</span> last <span class="hljs-literal">[]</span> = <span class="hljs-keyword">raise</span> <span class="hljs-type">Empty</span>
-      | last [x] = x
-      | last (_::r) = last r
+      | last <span class="hljs-punctuation">[</span>x<span class="hljs-punctuation">]</span> = x
+      | last <span class="hljs-punctuation">(</span>_::r<span class="hljs-punctuation">)</span> = last r
 
-  <span class="hljs-keyword">fun</span> loop (<span class="hljs-literal">[]</span>, <span class="hljs-literal">[]</span>) = <span class="hljs-type">EQUAL</span>
-    | loop (<span class="hljs-literal">[]</span>, _) = <span class="hljs-type">LESS</span>
-    | loop (_, <span class="hljs-literal">[]</span>) = <span class="hljs-type">GREATER</span>
-    | loop (x :: xs, y :: ys) =
-      (<span class="hljs-keyword">case</span> compare (x, y) <span class="hljs-keyword">of</span>
-     <span class="hljs-type">EQUAL</span> =&gt; loop (xs, ys)
-         | unequal =&gt; unequal)
+  <span class="hljs-keyword">fun</span> loop <span class="hljs-punctuation">(</span><span class="hljs-literal">[]</span>, <span class="hljs-literal">[]</span><span class="hljs-punctuation">)</span> = <span class="hljs-type">EQUAL</span>
+    | loop <span class="hljs-punctuation">(</span><span class="hljs-literal">[]</span>, _<span class="hljs-punctuation">)</span> = <span class="hljs-type">LESS</span>
+    | loop <span class="hljs-punctuation">(</span>_, <span class="hljs-literal">[]</span><span class="hljs-punctuation">)</span> = <span class="hljs-type">GREATER</span>
+    | loop <span class="hljs-punctuation">(</span>x :: xs, y :: ys<span class="hljs-punctuation">)</span> =
+      <span class="hljs-punctuation">(</span><span class="hljs-keyword">case</span> compare <span class="hljs-punctuation">(</span>x, y<span class="hljs-punctuation">)</span> <span class="hljs-keyword">of</span>
+     <span class="hljs-type">EQUAL</span> =&gt; loop <span class="hljs-punctuation">(</span>xs, ys<span class="hljs-punctuation">)</span>
+         | unequal =&gt; unequal<span class="hljs-punctuation">)</span>
     <span class="hljs-keyword">in</span>
   loop
     <span class="hljs-keyword">end</span>
 
   <span class="hljs-keyword">end</span> <span class="hljs-comment">(* structure List *)</span>
-
