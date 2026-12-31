@@ -35,7 +35,7 @@ IF x is greater than 0 THEN
     beep
 END IF
 
-on addNumbers on firstNum, secondNum
+on addNumbers on firstNum by secondNum
     return firstNum + secondNum
 end addNumbers
 
@@ -44,3 +44,7 @@ turn on the light
 set x to on
 if y then return 5
 set greeting to "a" & return & "b"
+myHandler ¬
+  on theItem
+return "a" & ¬
+  return

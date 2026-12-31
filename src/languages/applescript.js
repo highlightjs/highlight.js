@@ -112,8 +112,21 @@ export default function(hljs) {
     ],
     scope: {
       2: "keyword",
-      4: "title"
+      4: "title.function"
     }
+  };
+
+  // A line continued with ¬ is part of the previous logical line, so
+  // an `on` or `return` at its start is not a declaration/statement.
+  // These guards consume the continuation and scope the keyword as
+  // it appears in the continued expression.
+  const CONTINUED_ON = {
+    match: [/¬[ \t]*\n[ \t]*/, /on\b/],
+    scope: { 2: "keyword" }
+  };
+  const CONTINUED_RETURN = {
+    match: [/¬[ \t]*\n[ \t]*/, /return\b/],
+    scope: { 2: "literal" }
   };
 
   // `return` at the start of a statement (line start or after `then`);
@@ -291,6 +304,8 @@ export default function(hljs) {
       ]
     },
     contains: [
+      CONTINUED_ON,
+      CONTINUED_RETURN,
       RETURN_STATEMENT,
       STRING,
       hljs.modes.C_NUMBER,
