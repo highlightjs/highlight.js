@@ -1,8 +1,11 @@
+*** before
+--- after
 ***************
-*** 1,5 ****
+*** 1,3 ****
+  first
 ! before
-  context line
+  third
+--- 1,3 ----
+  first
 ! after
---- 1,5 ----
-  context line
-  another context line
+  third
