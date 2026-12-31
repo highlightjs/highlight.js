@@ -53,7 +53,7 @@ export default function(hljs) {
       "uselib"
     ],
     contains: [
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       hljs.modes.NUMBER,
       hljs.modes.C_NUMBER,
       hljs.modes.C_LINE_COMMENT,
@@ -412,8 +412,8 @@ export default function(hljs) {
     contains: [
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
-      hljs.modes.QUOTE_STRING,
-      hljs.modes.APOS_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
       MULTILINE_STRING,
       hljs.COMMENT(/;/, /$/),
       PREPROCESSOR,

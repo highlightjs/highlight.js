@@ -42,10 +42,11 @@ export default function(hljs) {
   };
 
   // A long flag like `--policy-name`, or with an inline value like
-  // `--queue-address=myQueue`. One match covers hyphens, `=`, and `/`.
+  // `--hostname=server.example.com` or `--set=db-cache-percent:40`.
+  // One match runs to whitespace, covering dots, colons, and `/`.
   const FLAG = {
     scope: "built_in",
-    match: /--[\w\-=\/]+/
+    match: /--\S+/
   };
 
   return {

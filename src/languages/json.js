@@ -42,8 +42,8 @@ export default function(hljs) {
     contains: [
       ATTRIBUTE,
       PUNCTUATION,
-      hljs.modes.APOS_STRING,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       LITERAL,
       EXTENDED_NUMBER_MODE,
       hljs.modes.C_LINE_COMMENT,

@@ -95,7 +95,7 @@ export default function(hljs) {
     },
     contains: [
       hljs.modes.HASH_COMMENT,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       COMMAND_PARAMS,
       OPERATION,
       PATH,
