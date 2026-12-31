@@ -130,20 +130,47 @@ export default function(hljs) {
     '/\\*', '\\*/',
     { contains: [ 'self' ] }
   );
+  // the `>` of a function type, `<(A) -> B>`, does not close the list
+  const TYPE_END = /(?<!-)>/;
   const KOTLIN_PAREN_TYPE = { variants: [
     {
       className: 'type',
-      begin: hljs.UNDERSCORE_IDENT_RE
+      // a name before a colon is a parameter, `(id: Int) -> Unit`
+      begin: '\\b(?!suspend\\b)' + hljs.UNDERSCORE_IDENT_RE + '\\b(?!\\s*:)'
     },
     {
       begin: /\(/,
       end: /\)/,
       contains: [] // defined later
+    },
+    {
+      begin: /</,
+      end: TYPE_END,
+      contains: [] // defined later
     }
   ] };
-  const KOTLIN_PAREN_TYPE2 = KOTLIN_PAREN_TYPE;
-  KOTLIN_PAREN_TYPE2.variants[1].contains = [ KOTLIN_PAREN_TYPE ];
-  KOTLIN_PAREN_TYPE.variants[1].contains = [ KOTLIN_PAREN_TYPE2 ];
+  KOTLIN_PAREN_TYPE.variants[1].contains = [ KOTLIN_PAREN_TYPE ];
+  KOTLIN_PAREN_TYPE.variants[2].contains = [ KOTLIN_PAREN_TYPE ];
+  // the `<T>` inside `<T : Comparable<T>>`
+  const NESTED_TYPE_ARGUMENTS = {
+    begin: /</,
+    end: TYPE_END,
+    contains: [ 'self' ]
+  };
+  // the arguments of a call in a default value, `(x: Int = max(1, 2))`
+  const NESTED_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: [
+      'self',
+      hljs.C_LINE_COMMENT_MODE,
+      KOTLIN_NESTED_COMMENT,
+      QUOTED_IDENT_MODE,
+      STRING,
+      KOTLIN_NUMBER_MODE
+    ]
+  };
 
   return {
     name: 'Kotlin',
@@ -176,6 +203,12 @@ export default function(hljs) {
       ANNOTATION_USE_SITE,
       ANNOTATION,
       {
+        // `value` is a keyword only in `value class`, and the title of
+        // `fun interface Name` is that of an interface, not a function
+        scope: 'keyword',
+        match: /\b(value(?=\s+class\b)|fun(?=\s+interface\b))/
+      },
+      {
         beginKeywords: 'fun',
         end: '[(]|$',
         returnBegin: true,
@@ -191,8 +224,9 @@ export default function(hljs) {
           {
             className: 'type',
             begin: /</,
-            end: />/,
+            end: TYPE_END,
             keywords: 'reified',
+            contains: [ NESTED_TYPE_ARGUMENTS ]
           },
           {
             className: 'params',
@@ -202,10 +236,13 @@ export default function(hljs) {
             keywords: KEYWORDS,
             contains: [
               {
-                begin: /:/,
+                // not the colon of `?:` or `::`
+                begin: /(?<![?:]):(?!:)/,
                 end: /[=,\/]/,
                 endsWithParent: true,
+                keywords: 'suspend',
                 contains: [
+                  ANNOTATION,
                   KOTLIN_PAREN_TYPE,
                   hljs.C_LINE_COMMENT_MODE,
                   KOTLIN_NESTED_COMMENT
@@ -217,7 +254,8 @@ export default function(hljs) {
               ANNOTATION,
               QUOTED_IDENT_MODE,
               STRING,
-              hljs.C_NUMBER_MODE
+              KOTLIN_NUMBER_MODE,
+              NESTED_PARENS
             ]
           },
           KOTLIN_NESTED_COMMENT
@@ -225,26 +263,28 @@ export default function(hljs) {
       },
       {
         begin: [
-          /class|interface|trait/,
+          /class|interface|trait|object/,
           /\s+/,
           hljs.UNDERSCORE_IDENT_RE
         ],
         beginScope: {
           3: "title.class"
         },
-        keywords: 'class interface trait',
+        keywords: 'class interface trait object',
         end: /[:\{(]|$/,
         excludeEnd: true,
         illegal: 'extends implements',
         contains: [
-          { beginKeywords: 'public protected internal private constructor' },
+          { beginKeywords: 'public protected internal private expect actual constructor' },
           hljs.UNDERSCORE_TITLE_MODE,
           {
             className: 'type',
             begin: /</,
-            end: />/,
+            end: TYPE_END,
             excludeBegin: true,
             excludeEnd: true,
+            keywords: 'suspend',
+            contains: [ NESTED_TYPE_ARGUMENTS ]
           },
           {
             className: 'type',

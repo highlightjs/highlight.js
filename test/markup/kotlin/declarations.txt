@@ -1,0 +1,16 @@
+@JvmInline
+value class UserId(val id: String)
+
+fun interface Runner {
+  fun run()
+}
+
+data object Loading : UiState
+
+internal object Hook : ClientHook<suspend (Request) -> Unit>
+
+actual class Platform actual constructor(name: String)
+
+class Repo<T : List<Int>>(val value: T) : Base<Map<String, List<T>>, T>()
+
+fun <T : Comparable<T>> max(a: T, b: T): T = if (a > b) a else b

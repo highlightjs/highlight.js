@@ -1,0 +1,10 @@
+<span class="hljs-keyword">fun</span> <span class="hljs-title function_">Card</span><span class="hljs-params">(
+  title: <span class="hljs-type">String</span>,
+  modifier: <span class="hljs-type">Modifier</span> = Modifier.padding(all = max(<span class="hljs-number">2</span>, <span class="hljs-number">4</span>)), <span class="hljs-comment">// nested calls</span>
+  tags: <span class="hljs-type">Map</span>&lt;<span class="hljs-type">String</span>, <span class="hljs-type">List</span>&lt;<span class="hljs-type">Int</span>&gt;&gt; = mapOf(<span class="hljs-string">&quot;a&quot;</span> to listOf(<span class="hljs-number">1</span>)),
+  timeout: <span class="hljs-type">Long</span> = <span class="hljs-number">5_000L</span>,
+  limit: <span class="hljs-type">Long</span> = size ?: <span class="hljs-number">0L</span>,
+  kind: <span class="hljs-type">KClass</span>&lt;*&gt; = Any::<span class="hljs-keyword">class</span>,
+  onSave: <span class="hljs-keyword">suspend</span> (id: <span class="hljs-type">Int</span>, user: <span class="hljs-type">User</span>?) -&gt; <span class="hljs-type">Unit</span> = { id, _ -&gt; save(id) },
+  content: <span class="hljs-meta annotation_">@Composable</span> () -&gt; <span class="hljs-type">Unit</span>,
+)</span>: Card {}

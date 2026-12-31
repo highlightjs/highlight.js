@@ -1,0 +1,10 @@
+fun Card(
+  title: String,
+  modifier: Modifier = Modifier.padding(all = max(2, 4)), // nested calls
+  tags: Map<String, List<Int>> = mapOf("a" to listOf(1)),
+  timeout: Long = 5_000L,
+  limit: Long = size ?: 0L,
+  kind: KClass<*> = Any::class,
+  onSave: suspend (id: Int, user: User?) -> Unit = { id, _ -> save(id) },
+  content: @Composable () -> Unit,
+): Card {}
