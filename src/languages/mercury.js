@@ -147,7 +147,7 @@ export default function(hljs) {
 
   const HEX_NUMBER = {
     scope: "number",
-    match: /\b0[xX][0-9a-fA-F_]*[0-9a-fA-F](?:_*[iu](?:8|16|32|64)?)?/
+    match: /\b0x[0-9a-fA-F_]*[0-9a-fA-F](?:_*[iu](?:8|16|32|64)?)?/
   };
 
   const SIMPLE_ESCAPE = /\\[abfnrtve]/;
@@ -180,7 +180,7 @@ export default function(hljs) {
 
   const HEAD_BODY_CONJUNCTION = {
     scope: "built_in",
-    match: hljs.regex.either(/(?<![:\w])-:(?![-\w])/, /-->(?!>)/, /=/)
+    match: hljs.regex.either(/(?<![-:\w]):-(?![-\w])/, /(?<![-:])-->(?!>)/, /=/)
   };
 
   return {

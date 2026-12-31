@@ -1,4 +1,8 @@
 % "Hello World" in Mercury.
+0xff 0b1010u64 0o17 0'\n 0'😀 "simple\n" "\x0A\" "%-10d"
+p --> [].
+:- type t ---> f.
+-->>
 :- module hello.
 
 
@@ -19,6 +23,7 @@ main(!IO) :-
 filter(_, [], [], []).
 filter(P, [X | Xs], Ys, Zs) :-
     filter(P, Xs, Ys0, Zs0),
+    -- >
     ( if P(X)   then    Ys = [X | Ys0],   Zs = Zs0
                 else    Ys = Ys0      ,   Zs = [X | Zs0]
     ).
