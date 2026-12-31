@@ -108,7 +108,7 @@ export default function(hljs) {
   };
 
   const CLASS = {
-    scope: "class",
+    scope: "title.class",
     match: /L[^\(;:\n]*;/
   };
 
