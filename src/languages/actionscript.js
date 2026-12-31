@@ -15,7 +15,7 @@ export default function(hljs) {
 
   const AS3_REST_ARG = {
     match: [/\.\.\./, /\s*/, /[a-zA-Z_$][a-zA-Z0-9_$]*/],
-    beginScope: { 1: "punctuation", 2: null }  // Preserve punctuation scope on ellipsis; allow optional space after
+    scope: { 1: "punctuation" }
   };
 
   const KEYWORDS = [
