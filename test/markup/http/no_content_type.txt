@@ -1,3 +1,3 @@
 GET /no-header HTTP/1.1
 
-{"sniffed": true}
+{"looks": "like json but stays plain"}

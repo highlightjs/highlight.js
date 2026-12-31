@@ -80,6 +80,11 @@ export default function(hljs) {
     begin: /\n\n/,
     excludeBegin: true,
     end: hljs.MATCH_NOTHING_RE,
+    // EXPERIMENTAL. Mutating subLanguage from a callback on top of a shared
+    // context object is a hack, not a pattern to emulate in other grammars
+    // (for now). The engine has no blessed per-parse context yet; see #4634.
+    // If you see a need to do this in another grammar, file an issue there
+    // BEFORE opening a PR.
     "on:begin": (match) => {
       resetStaleContext(match);
       BODY.subLanguage = context.bodyLanguage;
