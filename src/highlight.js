@@ -338,15 +338,31 @@ const HighlightJS = function() {
       emitter.addText(buf);
     }
 
+    /** @param {CompiledMode} mode */
+    function subLanguageOf(mode) {
+      // v12 has no language detection: an array subLanguage is accepted for
+      // compatibility and its first entry is used, exactly like a string.
+      return Array.isArray(mode.subLanguage) ? mode.subLanguage[0] : mode.subLanguage;
+    }
+
+    /** @param {string} subLanguage */
+    function continuationMapForCurrentMode(subLanguage) {
+      const index = modeStack.length - 1;
+      const existing = continuationMapStack[index];
+      if (existing) return existing;
+
+      // Sibling blocks share by language. A nested block of the same
+      // language starts fresh and keeps its own state across buffer flushes.
+      const nested = modeStack.slice(0, index).some((mode) => subLanguageOf(mode) === subLanguage);
+      const continuations = nested ? {} : continuationMapStack[0];
+      continuationMapStack[index] = continuations;
+      return continuations;
+    }
+
     function processSubLanguage() {
       if (modeBuffer === "") return;
 
-      // v12 has no language detection: an array subLanguage is accepted for
-      // compatibility and its first entry is used, exactly like a string.
-      const subLanguage = Array.isArray(top.subLanguage)
-        ? top.subLanguage[0]
-        : top.subLanguage;
-
+      const subLanguage = subLanguageOf(top);
       if (!subLanguage || !languages[subLanguage]) {
         // Unknown or missing language — plain text, the same fallback the
         // string path has always had.
@@ -354,6 +370,7 @@ const HighlightJS = function() {
         return;
       }
 
+      const continuations = continuationMapForCurrentMode(subLanguage);
       const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage]);
       continuations[subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       emitter.__addSublanguage(result._emitter, result.language);
@@ -423,6 +440,7 @@ const HighlightJS = function() {
       }
 
       modeStack.push(mode);
+      continuationMapStack.push(null);
       top = mode;
       return top;
     }
@@ -549,6 +567,7 @@ const HighlightJS = function() {
           emitter.closeNode();
         }
         modeStack.pop();
+        continuationMapStack.pop();
         top = modeStack[modeStack.length - 1];
       }
       if (endMode.starts) {
@@ -663,8 +682,9 @@ const HighlightJS = function() {
     const modeStack = continuation ? continuation.slice() : [md];
     /** @type {CompiledMode} */
     let top = modeStack[modeStack.length - 1];
-    /** @type Record<string,CompiledMode[]> */
-    const continuations = {}; // keep continuations for sub-languages
+    // Parallel to modeStack. The root slot holds the shared map.
+    /** @type {(Record<string, CompiledMode[]> | null)[]} */
+    const continuationMapStack = modeStack.map((_, index) => (index === 0 ? {} : null));
     const emitter = new options.__emitter(options);
     processContinuations();
     let modeBuffer = '';
