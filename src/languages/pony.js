@@ -1,58 +1,119 @@
 /*
 Language: Pony
-Author: Joe Eli McIlvain <joe.eli.mac@gmail.com>
 Description: Pony is an open-source, object-oriented, actor-model,
              capabilities-secure, high performance programming language.
 Website: https://www.ponylang.io
 Category: system
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
+  const regex = hljs.regex;
   const KEYWORDS = {
-    keyword:
-      'actor addressof and as be break class compile_error compile_intrinsic '
-      + 'consume continue delegate digestof do else elseif embed end error '
-      + 'for fun if ifdef in interface is isnt lambda let match new not object '
-      + 'or primitive recover repeat return struct then trait try type until '
-      + 'use var where while with xor',
-    meta:
-      'iso val tag trn box ref',
-    literal:
-      'this false true'
+    keyword: [
+      "actor",
+      "addressof",
+      "and",
+      "as",
+      "be",
+      "break",
+      "class",
+      "compile_error",
+      "compile_intrinsic",
+      "consume",
+      "continue",
+      "delegate",
+      "digestof",
+      "do",
+      "else",
+      "elseif",
+      "embed",
+      "end",
+      "error",
+      "for",
+      "fun",
+      "if",
+      "ifdef",
+      "in",
+      "interface",
+      "is",
+      "isnt",
+      "lambda",
+      "let",
+      "match",
+      "new",
+      "not",
+      "object",
+      "or",
+      "primitive",
+      "recover",
+      "repeat",
+      "return",
+      "struct",
+      "then",
+      "trait",
+      "try",
+      "type",
+      "until",
+      "use",
+      "var",
+      "where",
+      "while",
+      "with",
+        "xor"
+    ],
+    meta: [
+      "box",
+      "iso",
+      "ref",
+      "tag",
+      "trn",
+        "val"
+    ],
+    literal: [
+      "false",
+      "this",
+        "true"
+    ]
   };
 
-  const TRIPLE_QUOTE_STRING_MODE = {
-    className: 'string',
-    begin: '"""',
-    end: '"""',
+  // A triple-quoted string, e.g. `"""text"""`.
+  const TRIPLE_QUOTE_STRING = {
+    scope: "string",
+    begin: /"""/,
+    end: /"""/
   };
 
-  const QUOTE_STRING_MODE = {
-    className: 'string',
-    begin: '"',
-    end: '"',
-    contains: [ hljs.BACKSLASH_ESCAPE ]
+  // A double-quoted string.
+  const QUOTE_STRING = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
+    contains: [ hljs.modes.BACKSLASH_ESCAPE ]
   };
 
-  const SINGLE_QUOTE_CHAR_MODE = {
-    className: 'string',
-    begin: '\'',
-    end: '\'',
-    contains: [ hljs.BACKSLASH_ESCAPE ],
+  // A single-quoted character literal.
+  const SINGLE_QUOTE_CHAR = {
+    scope: "string",
+    begin: /'/,
+    end: /'/,
+    contains: [ hljs.modes.BACKSLASH_ESCAPE ]
   };
 
+  // A type name, e.g. `String`.
   const TYPE_NAME = {
-    className: 'type',
-    begin: '\\b_?[A-Z][\\w]*',
+    scope: "type",
+    match: /\b_?[A-Z][\w]*/
   };
 
+  // A primed name, e.g. `x'`.
   const PRIMED_NAME = {
-    begin: hljs.IDENT_RE + '\'',
+    match: regex.concat(hljs.IDENT_RE, /'/),
   };
 
-  const NUMBER_MODE = {
-    className: 'number',
-    begin: '(-?)(\\b0[xX][a-fA-F0-9]+|\\b0[bB][01]+|(\\b\\d+(_\\d+)?(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)',
+  const NUMBER = {
+    scope: "number",
+    match: /(-?)(\b0[xX][a-fA-F0-9]+|\b0[bB][01]+|(\b\d+(_\d+)?(\.\d*)?|\.\d+)([eE][-+]?\d+)?)/
   };
 
   /**
@@ -67,17 +128,17 @@ export default function(hljs) {
    */
 
   return {
-    name: 'Pony',
+    name: "Pony",
     keywords: KEYWORDS,
     contains: [
       TYPE_NAME,
-      TRIPLE_QUOTE_STRING_MODE,
-      QUOTE_STRING_MODE,
-      SINGLE_QUOTE_CHAR_MODE,
+      TRIPLE_QUOTE_STRING,
+      QUOTE_STRING,
+      SINGLE_QUOTE_CHAR,
       PRIMED_NAME,
-      NUMBER_MODE,
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE
+      NUMBER,
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT
     ]
   };
 }
