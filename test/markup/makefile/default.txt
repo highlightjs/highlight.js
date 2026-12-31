@@ -11,3 +11,5 @@ main:
 
 clean:
 	rm -rf $(BUILDDIR)/*
+CC:=gcc
+include=x
