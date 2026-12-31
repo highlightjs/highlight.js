@@ -60,6 +60,8 @@ declare module 'highlight.js' {
         removePlugin: (plugin: HLJSPlugin) => void
         debugMode: () => void
         safeMode: () => void
+        /** EXPERIMENTAL: one context object per top-level parse (#4634). */
+        _priv_context?: Record<string, any>
         versionString: string
         regex: {
             concat: (...args: (RegExp | string)[]) => string,

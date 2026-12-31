@@ -27,6 +27,13 @@ export default function() {
     html.should.not.match(/language-/);
   });
 
+  it('cleans up _priv_context after a top-level parse', () => {
+    render('POST /a HTTP/1.1\nContent-Type: application/json\n\n{"x": 1}');
+    (hljs._priv_context === undefined).should.be.true();
+    render('{"x": 1}');
+    (hljs._priv_context === undefined).should.be.true();
+  });
+
   it('does not treat leading blank lines as a body', () => {
     const html = render('\n\nPOST / HTTP/1.1\nContent-Type: application/json\n\n{"ok": true}');
     html.should.match(/hljs-keyword/);

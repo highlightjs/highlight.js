@@ -306,7 +306,28 @@ const HighlightJS = function() {
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
     * @returns {HighlightResult} - result of the highlight operation
    */
+  // EXPERIMENTAL MVP: one `_priv_context` object per top-level parse.
+  // Nested sub-language parses share the enclosing parse's context.
+  // Not a blessed API yet; see #4634.
+  let _privDepth = 0;
   function _highlight(languageName, codeToHighlight, continuation) {
+    const isTopLevel = _privDepth === 0;
+    const hadPrevious = isTopLevel && '_priv_context' in hljs;
+    const previousContext = hadPrevious ? hljs._priv_context : null;
+    if (isTopLevel) hljs._priv_context = {};
+    _privDepth++;
+    try {
+      return _highlightInner(languageName, codeToHighlight, continuation);
+    } finally {
+      _privDepth--;
+      if (isTopLevel) {
+        if (hadPrevious) hljs._priv_context = previousContext;
+        else delete hljs._priv_context;
+      }
+    }
+  }
+
+  function _highlightInner(languageName, codeToHighlight, continuation) {
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
