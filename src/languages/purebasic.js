@@ -126,9 +126,8 @@ export default function(hljs) {
   const COMMENT = hljs.modes.COMMENT(/;/, /$/);
 
   // PureBASIC strings are double-quoted and allow a leading ~ to mark an
-  // escaped string. The built-in string mode also handles backslash escapes,
-  // but PureBASIC leaves backslash sequences uninterpreted here, so drop
-  // the escape handling to keep the whole string a single span.
+  // escaped string. `contains: []` preserves the grammar's current
+  // behavior: the whole string is one span, with no escape handling.
   const STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING, {
     begin: /(~)?"/,
     contains: []
