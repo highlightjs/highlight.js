@@ -140,8 +140,8 @@ export default function(hljs) {
       POLYMORPHIC_VARIANT,
       CONSTRUCTOR,
       QUOTED_IDENTIFIER,
-      hljs.modes.APOS_STRING,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       NUMBER
     ]
   };

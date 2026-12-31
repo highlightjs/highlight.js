@@ -9,25 +9,27 @@ Category: scientific
 /** @type LanguageFn */
 export default function(hljs) {
   // A single-quoted string. A doubled quote ('') is an escaped quote;
-  // backslashes are literal in single-quoted strings.
+  // backslashes are literal in both quote modes. Adjacent mixed quote
+  // pairs ('" and "') are string content, not delimiters.
   const SINGLE_QUOTED_STRING = {
     scope: "string",
     begin: /'/,
     end: /'/,
     contains: [
-      { begin: /''/ }
+      { begin: /''/ },
+      { begin: /'"|"'/ }
     ]
   };
 
   // A double-quoted string. A doubled quote ("") is an escaped quote;
-  // backslash escapes follow C conventions.
+  // backslashes are literal, as in single-quoted strings.
   const DOUBLE_QUOTED_STRING = {
     scope: "string",
     begin: /"/,
     end: /"/,
     contains: [
-      hljs.modes.BACKSLASH_ESCAPE,
-      { begin: /""/ }
+      { begin: /""/ },
+      { begin: /'"|"'/ }
     ]
   };
 

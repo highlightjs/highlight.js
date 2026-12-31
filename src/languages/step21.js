@@ -28,13 +28,6 @@ export default function(hljs) {
     match: /^END-ISO-10303-21;/
   };
 
-  // A single-quoted string, e.g. `'CUBE_4SQUARE'`.
-  const STRING = {
-    scope: "string",
-    begin: /'/,
-    end: /'/
-  };
-
   // An entity reference, e.g. `#1` or `#10`.
   const SYMBOL = {
     scope: "symbol",
@@ -57,9 +50,8 @@ export default function(hljs) {
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
       hljs.modes.C_NUMBER,
-      hljs.modes.APOS_STRING,
-      hljs.modes.QUOTE_STRING,
-      STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       SYMBOL
     ]
   };

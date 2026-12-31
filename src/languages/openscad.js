@@ -23,7 +23,7 @@ export default function(hljs) {
     match: /\b\d+(\.\d+)?(e-?\d+)?/ // adds 1e5, 1e-10
   };
 
-  const STRING = hljs.modes.QUOTE_STRING;
+  const STRING = hljs.modes.DOUBLE_QUOTED_STRING;
 
   const PREPROCESSOR = {
     scope: "meta.preprocessor",
@@ -31,7 +31,7 @@ export default function(hljs) {
       "include",
       "use"
     ],
-    begin: /(?<![\w$])(?:include|use)[ \t\n]*</,
+    begin: /(?<![\p{L}\p{N}_$])(?:include|use)[ \t\n]*</u,
     end: />/
   };
 
@@ -66,6 +66,7 @@ export default function(hljs) {
   return {
     name: "OpenSCAD",
     aliases: [ "scad" ],
+    unicodeRegex: true,
     keywords: {
       keyword: [
         "else",

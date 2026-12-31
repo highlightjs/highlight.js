@@ -90,7 +90,7 @@ export default function(hljs) {
     },
     contains: [
       BACKTICK_ESCAPE,
-      { ...hljs.modes.QUOTE_STRING, contains: [ BACKTICK_ESCAPE ] },
+      { ...hljs.modes.DOUBLE_QUOTED_STRING, contains: [ BACKTICK_ESCAPE ] },
       hljs.COMMENT(/;/, /$/),
       hljs.modes.C_BLOCK_COMMENT,
       hljs.modes.NUMBER,

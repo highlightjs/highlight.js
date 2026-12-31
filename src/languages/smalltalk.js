@@ -44,7 +44,7 @@ export default function(hljs) {
     begin: /#\(/,
     end: /\)/,
     contains: [
-      hljs.modes.APOS_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
       CHARACTER_LITERAL,
       hljs.modes.C_NUMBER,
       SYMBOL
@@ -64,7 +64,7 @@ export default function(hljs) {
     ],
     contains: [
       hljs.COMMENT(/"/, /"/),
-      hljs.modes.APOS_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
       TYPE,
       KEYWORD_LABEL,
       hljs.modes.C_NUMBER,
