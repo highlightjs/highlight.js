@@ -39,4 +39,4 @@ end Sqlite.Simple;
 type Δοκιμή is range 0 .. 10;
 
 subtype A‿B is Integer;
-type ᵮ_Name is range 0 .. 10;
+type ᛮ_Name is range 0 .. 10;
