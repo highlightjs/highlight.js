@@ -35,7 +35,7 @@ When reviewing or updating any grammar, grade it on:
 
 1. **Research the language**: Consult official documentation/specs/examples to understand actual syntax semantics—not assumed patterns from other languages.C++ inheritance assumptions won't apply universally; AngelScript comma-separated lists serve different purposes than C++ multiple inheritance (single base plus multiple interfaces vs true multiple inheritance). Understand what constructs actually exist and how they're used in real code.
 
-2. **Verify markup coverage adequacy**: Check that fixture pairs cover major constructs PLUS edge cases identified during audit. Are there syntax categories or common usage patterns lacking explicit fixture coverage thatcould hide regressions? Generate test samples exercising specific language features you plan to modify.
+2. **Verify markup coverage adequacy**: Check that fixture pairs cover major constructs PLUS edge cases identified during audit. Are there syntax categories or common usage patterns lacking explicit fixture coverage that could hide regressions? Generate test samples exercising specific language features you plan to modify. **Don't merely report a coverage gap—fill it.** If a construct your refresh touches has no fixture pair, author real `<name>.txt` + `<name>.expect.txt` files (valid shape; add `.skip`-marked edge cases where meaningful) rather than deferring to a note. See §6 Fixtures & Validation for the workflow and harness mechanics.
 
 3. **Confirm green starting point**: Run full test suite(`npm test`) plus individual grammar tests(`ONLY_LANGUAGES=<lang> npm run test-markup`) establishing baseline behavior BEFORE making changes.Document current output so you can compare post-change results without false positives from pre-existing issues.
 
@@ -124,6 +124,15 @@ Now that naming is fixed, migrate remaining deprecations:
 - `className` → `scope`/`beginScope` (object sugar compiles automatically)
 - Legacy keyword formats → direct arrays
 - **String-based patterns → regex literals**: When you encounter string patterns like `'\\s+:'` or `'(is|$)'`, convert them to regex literals `/\s+:/` or `/(is|$)/` whenever easily possible. This improves readability (regex syntax visible at glance without escape-string parsing overhead), enables better tooling support for pattern validation/editing, and aligns with modern JavaScript conventions where regex literals are preferred over constructor-style patterns. Exceptions remain valid when building dynamic patterns via concatenation (`regex.concat(...)`)—but static literal strings should always become `/.../`. Retroactive application during refresh: if touching existing code with string-based begin/end/match fields and the pattern is simple enough to convert cleanly, do so as part of cleanup work.
+- **Prefer lookahead boundaries over `returnEnd` / `excludeEnd`**: When a mode's
+  `end` must stop *before* a delimiter without consuming it, write the `end`
+  as a lookahead — `end: /(?=DELIMITER|$)/` — instead of matching the
+  delimiter and flagging it back with `returnEnd: true` / `excludeEnd: true`.
+  Lookahead states the boundary directly; the exclusion flags make intent
+  harder to read and are a last resort. When you touch a mode that uses
+  `returnEnd`/`excludeEnd` purely to leave a boundary character for the next
+  mode, convert it to a lookahead `end` and prove the fixture still passes
+  byte-for-byte. (See Mode Declaration Best Practices for the before/after.)
 - Any other AGENTS.md violations found during audit
 
 ### 5. Ruthless Simplification Pass
@@ -139,6 +148,7 @@ Ask: **"Would removing this change output?"** If no, delete regardless of age—
 After code changes, ensure test coverage:
 - Create/update fixture pair files in `test/markup/<lang>/default.txt` + `.expect.txt`
 - Cover major syntax categories plus edge cases identified during audit
+- **Fill every gap you find.** A mode with zero fixture coverage (e.g. a block mode no sample exercises) is not "verified by inspection"—author a real pair that exercises it. If you cannot yet confirm a valid input shape, mark it `.skip` (see harness below) and say so; do NOT leave it silently uncovered.
 - Run filtered build/test cycle: `node tools/build_esm.js --no-minify <lang>` then `ONLY_LANGUAGES=<lang> npm run test-markup`
 - Full suite sanity check: `npm test`
 
@@ -166,7 +176,7 @@ Each step builds on previous ones—you can't skip straight to #5 if modes are s
 
 ### Over-Engineering
 - Building full parser engines—we much prefer simple pattern matching if it gets the job done
-- Using `returnEnd`/`starts` excessively—these add complexity and should be considered last resort
+- Using `returnEnd`/`starts` excessively—these add complexity and should be considered last resort. **Default to a lookahead `end` (`end: /(?=BOUNDARY|$)/`) whenever a mode must stop before a boundary character instead of consuming it**; only reach for `returnEnd`/`excludeEnd` when a lookahead genuinely cannot express the boundary, and document why with an inline comment.
 - **Using `excludeEnd: true` without explanation**: If you must use `excludeEnd`, ALWAYS add an inline comment explaining WHY the simpler end pattern doesn't work. Document what breaks (semicolons? newlines? nested objects?) so future maintainers understand this isn't just arbitrary verbosity. The regex engine can't always stop cleanly at natural boundaries—when exclusion is genuinely needed, document why rather than leaving cryptic flags unexplained.
 - Using `on:begin` callbacks when look-behind suffices (prefer pure regex per AGENTS.md guidance)
 - String concatenation inside grammars (`"\\d+" + "|[a-z]+"`)—use template literals `${'['}...${']'}` instead
@@ -190,6 +200,30 @@ Example from accesslog: The `USER_AGENT` mode was only needed once for relevance
 
 // ✅ Prefer: match-only mode (cleaner intent)  
 { match: /\w+/, scope: "keyword" }
+```
+
+- **Prefer lookahead `end` over `returnEnd` / `excludeEnd`**: When a mode
+  should stop *before* a boundary character (a command char, a delimiter, a
+  newline) so the next mode can claim it, express that boundary as a
+  lookahead `end` — do not match the boundary and then give it back with
+  `returnEnd: true` or `excludeEnd: true`. The lookahead is the pure-regex
+  form of the rule; the exclusion flags are a last resort for cases where a
+  lookahead genuinely cannot express the boundary, and then they need an
+  inline comment explaining why.
+
+```javascript
+// ❌ Avoid: consumes the terminator, then returns it with a flag
+const COMMENT = hljs.COMMENT(
+  /[^\[\]\.,\+\-<> \n]/,
+  /[\[\]\.,\+\-<> \n]/,
+  { returnEnd: true }
+);
+
+// ✅ Prefer: end only looks at the boundary; nothing is consumed
+const COMMENT = hljs.COMMENT(
+  /[^\[\]\.,\+\-<> \n]/,
+  /(?=[\[\]\.,\+\-<> \n]|$)/
+);
 ```
 
 - **Multi-Match Recognition Checklist**: When you see ANY of these patterns during grammar audit, they're candidates for multi-match simplification:
@@ -280,6 +314,22 @@ keywords: {
 
 Note: Sort alphabetically for easier diffing/maintenance. Include both lowercase AND uppercase form when case-insensitive matching matters (e.g., JS keywords vs HTML tag names).
 
+**Avoid double nesting when `keyword` is the only key.** `compileKeywords`
+accepts a bare array and defaults it to the `keyword` scope
+(`src/lib/compile_keywords.js`), so a single-key object adds nothing:
+
+```javascript
+// ❌ Avoid: redundant nesting — the array alone compiles to scope "keyword"
+keywords: { keyword: [ 'and', 'or', 'not' ] }
+
+// ✅ Prefer: bare array (or bare KEYWORDS constant)
+keywords: [ 'and', 'or', 'not' ]
+```
+
+Keep the object form only when there are two or more keys (`$pattern`,
+`literal`, `built_in`, `type`, …). Apply on touch: any grammar whose
+`keywords:` object has `keyword` as its sole key gets collapsed.
+
 ### Mode Structure
 ```javascript
 const IDENT_RE = /[\p{L}_][\p{L}\p{Nd}_]*/u;
@@ -359,6 +409,8 @@ Every grammar update must include:
 
 If you touch keywords, verify identity preservation before/after conversion (same set, same order).
 
+For concrete mechanics on running, generating, and comparing markup fixtures (the harness flow, `.expect.txt` golden-output semantics, build coupling, the `.skip` convention), read **`LEARNINGS.md`** in this skill directory. It is the accumulated how-to; don't rederive it from source each time.
+
 ## Performance Guidelines
 
 - Check scslre super-linear backtracking detection after adding new modes
@@ -399,6 +451,22 @@ Maintain understanding notes in `.brain/grammars/<language>.md` capturing:
 - Open questions deferred to future cleanup
 
 Keep these updated alongside any grammar edits so context persists across sessions.
+
+## Learnings Log (grow the process)
+
+Alongside per-language notes, this skill keeps a running **`LEARNINGS.md`** in its own
+directory for durable facts about *doing* the work: harness quirks, tooling gotchas,
+verification traps, anything that cost a rederive.
+
+- **Read `LEARNINGS.md` before starting** any grammar—it carries the accumulated
+  how-to so you don't rediscover it.
+- **Append to it whenever you learn something useful** and lasting about this process,
+  in the same turn you discover it. One dated `## <title>` entry per learning, concrete
+  (commands, paths, exact failure modes). Never delete; supersede with a newer dated note
+  if one turns out wrong, so the history of how we learned survives.
+- Split of concerns: `SKILL.md` = the stable standard/criteria; `LEARNINGS.md` = the
+  growing experience; `.brain/grammars/<lang>.md` = per-grammar state. Keep them separate
+  so the standard doesn't bloat and lessons aren't lost.
 
 ---
 
