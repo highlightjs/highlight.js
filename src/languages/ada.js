@@ -179,7 +179,7 @@ export default function(hljs) {
   // Package definition (possibly generic/private), scoped as title until 'is' or newline
   const PACKAGE_DECLARATION = {
     scope: "title",
-    begin: /(\bwith\s+)?(\bprivate\s+)?\bpackage\s+(\bbody\s+)?/,
+    begin: /\b(?:with\s+)?(?:private\s+)?package\s+(?:body\s+)?/,
     end: /(is|$)/,
     keywords: ["package", "body"],  // Fixed: use array instead of space-separated string
     // Need both exclusions: begin captures leading optional words, 
