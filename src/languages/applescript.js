@@ -129,6 +129,13 @@ export default function(hljs) {
     scope: { 2: "literal" }
   };
 
+  // A `then` continued with ¬ introduces a statement on the next
+  // physical line, so its `return` is a statement, not the constant.
+  const CONTINUED_THEN_RETURN = {
+    match: [/then[ \t]*¬[ \t]*\n[ \t]*/, /return\b/],
+    scope: { 2: "keyword" }
+  };
+
   // `return` at the start of a statement (line start or after `then`);
   // other occurrences are the predefined text constant, handled by
   // the literal keyword list.
@@ -305,6 +312,7 @@ export default function(hljs) {
     },
     contains: [
       CONTINUED_ON,
+      CONTINUED_THEN_RETURN,
       CONTINUED_RETURN,
       RETURN_STATEMENT,
       STRING,
