@@ -329,7 +329,7 @@ work for you refer to the [building documentation][6].
 
 Prebuilt Highlight.js assets are hosted by several popular CDNs. The CDN tree ships the core only: no bundle preloads common languages, so load individual grammar files beside the core (examples below) or use async loading (`loadLanguage` / `highlightElement`).
 
-> **Transition note (v12 prerelease):** the examples below point at `12.0.0-beta.1`, the current prerelease of the ESM-only v12 line, via jsdelivr and unpkg once published. The stable `11.x` channel remains the recommendation for production until `12.0.0` final ships; see [VERSION_12_UPGRADE.md](VERSION_12_UPGRADE.md) for the full migration picture. cdnjs serves the stable line and picks up v12 versions after its own publish sync.
+> **Transition note (v12 prerelease):** the examples below point at `12.0.0-beta.2`, the current prerelease of the ESM-only v12 line, via jsdelivr and unpkg once published. The stable `11.x` channel remains the recommendation for production until `12.0.0` final ships; see [VERSION_12_UPGRADE.md](VERSION_12_UPGRADE.md) for the full migration picture. cdnjs serves the stable line and picks up v12 versions after its own publish sync.
 
 #### Subresource Integrity
 
@@ -340,7 +340,7 @@ rolling `main` branch: it tracks the prerelease channel, not any stable release.
 Replace the placeholder below with the full digest, including `sha384-`:
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.1/build/highlight.min.js"
+<script type="module" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.2/build/highlight.min.js"
         integrity="HASHGOESHERE" crossorigin="anonymous"></script>
 ```
 
@@ -376,11 +376,11 @@ hljs.registerLanguage('go', go);
 ##### ES modules <!-- omit in toc -->
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.1/build/themes/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.2/build/themes/default.min.css">
 <script type="module">
-import hljs from 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.1/build/highlight.min.js';
+import hljs from 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.2/build/highlight.min.js';
 // and it's easy to individually load additional languages
-import go from 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.1/build/languages/go.min.js';
+import go from 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.2/build/languages/go.min.js';
 hljs.registerLanguage('go', go);
 </script>
 ```
@@ -390,11 +390,11 @@ hljs.registerLanguage('go', go);
 ##### ES modules <!-- omit in toc -->
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.1/themes/default.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.2/themes/default.min.css">
 <script type="module">
-import hljs from 'https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.1/highlight.min.js';
+import hljs from 'https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.2/highlight.min.js';
 // and it's easy to individually load & register additional languages
-import go from 'https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.1/languages/go.min.js';
+import go from 'https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.2/languages/go.min.js';
 hljs.registerLanguage('go', go);
 </script>
 ```
