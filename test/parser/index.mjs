@@ -20,6 +20,7 @@ import redos4529Backtracking from './redos-4529-backtracking.mjs';
 import yamlKeyBacktracking from './yaml-key-backtracking.mjs';
 import cssNumberBacktracking from './css-number-backtracking.mjs';
 import javaAnnotationLiterals from './java-annotation-literals.mjs';
+import httpContentType from './http.mjs';
 
 describe('hljs', function() {
   describe('look-ahead end matchers', lookAheadEndMatchers.bind(this));
@@ -44,4 +45,5 @@ describe('hljs', function() {
   describe('redos #4529 backtracking', redos4529Backtracking.bind(this));
   describe('yaml key backtracking', yamlKeyBacktracking.bind(this));
   describe('css number backtracking', cssNumberBacktracking.bind(this));
+  describe('http Content-Type bodies', httpContentType.bind(this));
 });
