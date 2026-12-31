@@ -121,7 +121,7 @@ export default function(hljs) {
   // the literal keyword list.
   const RETURN_STATEMENT = {
     scope: "keyword",
-    match: /(?<=^|\bthen\s+)return\b/
+    match: /(?<=^[ \t]*|\bthen\s+)return\b/
   };
 
   return {

@@ -22,7 +22,7 @@
 <span class="hljs-keyword">end</span> <span class="hljs-keyword">repeat</span>
 
 <span class="hljs-keyword">use</span> scripting additions
-<span class="hljs-keyword">property</span> myProp = <span class="hljs-number">42</span>
+<span class="hljs-keyword">property</span> myProp : <span class="hljs-number">42</span>
 <span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-literal">missing value</span>
 <span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-literal">current application</span>
 <span class="hljs-keyword">try</span>
@@ -34,3 +34,13 @@
 <span class="hljs-keyword">IF</span> x <span class="hljs-keyword">is</span> <span class="hljs-keyword">greater than</span> <span class="hljs-number">0</span> <span class="hljs-keyword">THEN</span>
     <span class="hljs-built_in">beep</span>
 <span class="hljs-keyword">END</span> <span class="hljs-keyword">IF</span>
+
+<span class="hljs-keyword">on</span> <span class="hljs-title">addNumbers</span> <span class="hljs-keyword">on</span> firstNum, secondNum
+    <span class="hljs-keyword">return</span> firstNum + secondNum
+<span class="hljs-keyword">end</span> addNumbers
+
+myHandler <span class="hljs-keyword">on</span> theItem
+turn <span class="hljs-keyword">on</span> <span class="hljs-keyword">the</span> light
+<span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-keyword">on</span>
+<span class="hljs-keyword">if</span> y <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-number">5</span>
+<span class="hljs-keyword">set</span> greeting <span class="hljs-keyword">to</span> <span class="hljs-string">&quot;a&quot;</span> &amp; <span class="hljs-literal">return</span> &amp; <span class="hljs-string">&quot;b&quot;</span>

@@ -22,7 +22,7 @@ repeat with i from 1 to 10
 end repeat
 
 use scripting additions
-property myProp = 42
+property myProp : 42
 set x to missing value
 set x to current application
 try
@@ -34,3 +34,13 @@ set x to -1.5
 IF x is greater than 0 THEN
     beep
 END IF
+
+on addNumbers on firstNum, secondNum
+    return firstNum + secondNum
+end addNumbers
+
+myHandler on theItem
+turn on the light
+set x to on
+if y then return 5
+set greeting to "a" & return & "b"
