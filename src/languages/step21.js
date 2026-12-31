@@ -31,8 +31,7 @@ export default function(hljs) {
   // An entity reference, e.g. `#1` or `#10`.
   const SYMBOL = {
     scope: "symbol",
-    begin: /#/,
-    end: /\d+/
+    match: /#\d+/
   };
 
   return {
