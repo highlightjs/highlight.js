@@ -1,73 +1,343 @@
 /*
 Language: Oracle Rules Language
-Author: Jason Jacobson <jason.a.jacobson@gmail.com>
-Description: The Oracle Utilities Rules Language is used to program the Oracle Utilities Applications acquired from LODESTAR Corporation.  The products include Billing Component, LPSS, Pricing Component etc. through version 1.6.1.
+Description: The Oracle Utilities Rules Language is used to program the Oracle Utilities Applications acquired from LODESTAR Corporation. The products include Billing Component, LPSS, Pricing Component etc. through version 1.6.1.
 Website: https://docs.oracle.com/cd/E17904_01/dev.1111/e10227/rlref.htm
 Category: enterprise
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
+  // A `#` literal, e.g. `# comment` or `#value`.
+  const LITERAL = {
+    scope: "literal",
+    variants: [
+      { // looks like #-comment
+        match: /#\s+/
+      },
+      { match: /#[a-zA-Z .]+/ }
+    ]
+  };
+
   return {
-    name: 'Oracle Rules Language',
+    name: "Oracle Rules Language",
     keywords: {
-      keyword:
-        'BILL_PERIOD BILL_START BILL_STOP RS_EFFECTIVE_START RS_EFFECTIVE_STOP RS_JURIS_CODE RS_OPCO_CODE '
-        + 'INTDADDATTRIBUTE INTDADDVMSG INTDBLOCKOP INTDBLOCKOPNA INTDCLOSE INTDCOUNT '
-        + 'INTDCOUNTSTATUSCODE INTDCREATEMASK INTDCREATEDAYMASK INTDCREATEFACTORMASK '
-        + 'INTDCREATEHANDLE INTDCREATEOVERRIDEDAYMASK INTDCREATEOVERRIDEMASK '
-        + 'INTDCREATESTATUSCODEMASK INTDCREATETOUPERIOD INTDDELETE INTDDIPTEST INTDEXPORT '
-        + 'INTDGETERRORCODE INTDGETERRORMESSAGE INTDISEQUAL INTDJOIN INTDLOAD INTDLOADACTUALCUT '
-        + 'INTDLOADDATES INTDLOADHIST INTDLOADLIST INTDLOADLISTDATES INTDLOADLISTENERGY '
-        + 'INTDLOADLISTHIST INTDLOADRELATEDCHANNEL INTDLOADSP INTDLOADSTAGING INTDLOADUOM '
-        + 'INTDLOADUOMDATES INTDLOADUOMHIST INTDLOADVERSION INTDOPEN INTDREADFIRST INTDREADNEXT '
-        + 'INTDRECCOUNT INTDRELEASE INTDREPLACE INTDROLLAVG INTDROLLPEAK INTDSCALAROP INTDSCALE '
-        + 'INTDSETATTRIBUTE INTDSETDSTPARTICIPANT INTDSETSTRING INTDSETVALUE INTDSETVALUESTATUS '
-        + 'INTDSHIFTSTARTTIME INTDSMOOTH INTDSORT INTDSPIKETEST INTDSUBSET INTDTOU '
-        + 'INTDTOURELEASE INTDTOUVALUE INTDUPDATESTATS INTDVALUE STDEV INTDDELETEEX '
-        + 'INTDLOADEXACTUAL INTDLOADEXCUT INTDLOADEXDATES INTDLOADEX INTDLOADEXRELATEDCHANNEL '
-        + 'INTDSAVEEX MVLOAD MVLOADACCT MVLOADACCTDATES MVLOADACCTHIST MVLOADDATES MVLOADHIST '
-        + 'MVLOADLIST MVLOADLISTDATES MVLOADLISTHIST IF FOR NEXT DONE SELECT END CALL ABORT CLEAR CHANNEL FACTOR LIST NUMBER '
-        + 'OVERRIDE SET WEEK DISTRIBUTIONNODE ELSE WHEN THEN OTHERWISE IENUM CSV INCLUDE LEAVE RIDER SAVE DELETE '
-        + 'NOVALUE SECTION WARN SAVE_UPDATE DETERMINANT LABEL REPORT REVENUE EACH '
-        + 'IN FROM TOTAL CHARGE BLOCK AND OR CSV_FILE RATE_CODE AUXILIARY_DEMAND '
-        + 'UIDACCOUNT RS BILL_PERIOD_SELECT HOURS_PER_MONTH INTD_ERROR_STOP SEASON_SCHEDULE_NAME '
-        + 'ACCOUNTFACTOR ARRAYUPPERBOUND CALLSTOREDPROC GETADOCONNECTION GETCONNECT GETDATASOURCE '
-        + 'GETQUALIFIER GETUSERID HASVALUE LISTCOUNT LISTOP LISTUPDATE LISTVALUE PRORATEFACTOR RSPRORATE '
-        + 'SETBINPATH SETDBMONITOR WQ_OPEN BILLINGHOURS DATE DATEFROMFLOAT DATETIMEFROMSTRING '
-        + 'DATETIMETOSTRING DATETOFLOAT DAY DAYDIFF DAYNAME DBDATETIME HOUR MINUTE MONTH MONTHDIFF '
-        + 'MONTHHOURS MONTHNAME ROUNDDATE SAMEWEEKDAYLASTYEAR SECOND WEEKDAY WEEKDIFF YEAR YEARDAY '
-        + 'YEARSTR COMPSUM HISTCOUNT HISTMAX HISTMIN HISTMINNZ HISTVALUE MAXNRANGE MAXRANGE MINRANGE '
-        + 'COMPIKVA COMPKVA COMPKVARFROMKQKW COMPLF IDATTR FLAG LF2KW LF2KWH MAXKW POWERFACTOR '
-        + 'READING2USAGE AVGSEASON MAXSEASON MONTHLYMERGE SEASONVALUE SUMSEASON ACCTREADDATES '
-        + 'ACCTTABLELOAD CONFIGADD CONFIGGET CREATEOBJECT CREATEREPORT EMAILCLIENT EXPBLKMDMUSAGE '
-        + 'EXPMDMUSAGE EXPORT_USAGE FACTORINEFFECT GETUSERSPECIFIEDSTOP INEFFECT ISHOLIDAY RUNRATE '
-        + 'SAVE_PROFILE SETREPORTTITLE USEREXIT WATFORRUNRATE TO TABLE ACOS ASIN ATAN ATAN2 BITAND CEIL '
-        + 'COS COSECANT COSH COTANGENT DIVQUOT DIVREM EXP FABS FLOOR FMOD FREPM FREXPN LOG LOG10 MAX MAXN '
-        + 'MIN MINNZ MODF POW ROUND ROUND2VALUE ROUNDINT SECANT SIN SINH SQROOT TAN TANH FLOAT2STRING '
-        + 'FLOAT2STRINGNC INSTR LEFT LEN LTRIM MID RIGHT RTRIM STRING STRINGNC TOLOWER TOUPPER TRIM '
-        + 'NUMDAYS READ_DATE STAGING',
-      built_in:
-        'IDENTIFIER OPTIONS XML_ELEMENT XML_OP XML_ELEMENT_OF DOMDOCCREATE DOMDOCLOADFILE DOMDOCLOADXML '
-        + 'DOMDOCSAVEFILE DOMDOCGETROOT DOMDOCADDPI DOMNODEGETNAME DOMNODEGETTYPE DOMNODEGETVALUE DOMNODEGETCHILDCT '
-        + 'DOMNODEGETFIRSTCHILD DOMNODEGETSIBLING DOMNODECREATECHILDELEMENT DOMNODESETATTRIBUTE '
-        + 'DOMNODEGETCHILDELEMENTCT DOMNODEGETFIRSTCHILDELEMENT DOMNODEGETSIBLINGELEMENT DOMNODEGETATTRIBUTECT '
-        + 'DOMNODEGETATTRIBUTEI DOMNODEGETATTRIBUTEBYNAME DOMNODEGETBYNAME'
+      keyword: [
+        "ABORT",
+        "ACCOUNTFACTOR",
+        "ACCTREADDATES",
+        "ACCTTABLELOAD",
+        "ACOS",
+        "AND",
+        "ARRAYUPPERBOUND",
+        "ASIN",
+        "ATAN",
+        "ATAN2",
+        "AUXILIARY_DEMAND",
+        "AVGSEASON",
+        "BILLINGHOURS",
+        "BILL_PERIOD",
+        "BILL_PERIOD_SELECT",
+        "BILL_START",
+        "BILL_STOP",
+        "BITAND",
+        "BLOCK",
+        "CALL",
+        "CALLSTOREDPROC",
+        "CEIL",
+        "CHANNEL",
+        "CHARGE",
+        "CLEAR",
+        "COMPIKVA",
+        "COMPKVA",
+        "COMPKVARFROMKQKW",
+        "COMPLF",
+        "COMPSUM",
+        "CONFIGADD",
+        "CONFIGGET",
+        "COS",
+        "COSECANT",
+        "COSH",
+        "COTANGENT",
+        "CREATEOBJECT",
+        "CREATEREPORT",
+        "CSV",
+        "CSV_FILE",
+        "DATE",
+        "DATEFROMFLOAT",
+        "DATETIMEFROMSTRING",
+        "DATETIMETOSTRING",
+        "DATETOFLOAT",
+        "DAY",
+        "DAYDIFF",
+        "DAYNAME",
+        "DBDATETIME",
+        "DELETE",
+        "DETERMINANT",
+        "DISTRIBUTIONNODE",
+        "DIVQUOT",
+        "DIVREM",
+        "DONE",
+        "EACH",
+        "ELSE",
+        "EMAILCLIENT",
+        "END",
+        "EXP",
+        "EXPBLKMDMUSAGE",
+        "EXPMDMUSAGE",
+        "EXPORT_USAGE",
+        "FABS",
+        "FACTOR",
+        "FACTORINEFFECT",
+        "FLAG",
+        "FLOAT2STRING",
+        "FLOAT2STRINGNC",
+        "FLOOR",
+        "FMOD",
+        "FOR",
+        "FREPM",
+        "FREXPN",
+        "FROM",
+        "GETADOCONNECTION",
+        "GETCONNECT",
+        "GETDATASOURCE",
+        "GETQUALIFIER",
+        "GETUSERID",
+        "GETUSERSPECIFIEDSTOP",
+        "HASVALUE",
+        "HISTCOUNT",
+        "HISTMAX",
+        "HISTMIN",
+        "HISTMINNZ",
+        "HISTVALUE",
+        "HOUR",
+        "HOURS_PER_MONTH",
+        "IDATTR",
+        "IENUM",
+        "IF",
+        "IN",
+        "INCLUDE",
+        "INEFFECT",
+        "INSTR",
+        "INTDADDATTRIBUTE",
+        "INTDADDVMSG",
+        "INTDBLOCKOP",
+        "INTDBLOCKOPNA",
+        "INTDCLOSE",
+        "INTDCOUNT",
+        "INTDCOUNTSTATUSCODE",
+        "INTDCREATEDAYMASK",
+        "INTDCREATEFACTORMASK",
+        "INTDCREATEHANDLE",
+        "INTDCREATEMASK",
+        "INTDCREATEOVERRIDEDAYMASK",
+        "INTDCREATEOVERRIDEMASK",
+        "INTDCREATESTATUSCODEMASK",
+        "INTDCREATETOUPERIOD",
+        "INTDDELETE",
+        "INTDDELETEEX",
+        "INTDDIPTEST",
+        "INTDEXPORT",
+        "INTDGETERRORCODE",
+        "INTDGETERRORMESSAGE",
+        "INTDISEQUAL",
+        "INTDJOIN",
+        "INTDLOAD",
+        "INTDLOADACTUALCUT",
+        "INTDLOADDATES",
+        "INTDLOADEX",
+        "INTDLOADEXACTUAL",
+        "INTDLOADEXCUT",
+        "INTDLOADEXDATES",
+        "INTDLOADEXRELATEDCHANNEL",
+        "INTDLOADHIST",
+        "INTDLOADLIST",
+        "INTDLOADLISTDATES",
+        "INTDLOADLISTENERGY",
+        "INTDLOADLISTHIST",
+        "INTDLOADRELATEDCHANNEL",
+        "INTDLOADSP",
+        "INTDLOADSTAGING",
+        "INTDLOADUOM",
+        "INTDLOADUOMDATES",
+        "INTDLOADUOMHIST",
+        "INTDLOADVERSION",
+        "INTDOPEN",
+        "INTDREADFIRST",
+        "INTDREADNEXT",
+        "INTDRECCOUNT",
+        "INTDRELEASE",
+        "INTDREPLACE",
+        "INTDROLLAVG",
+        "INTDROLLPEAK",
+        "INTDSAVEEX",
+        "INTDSCALAROP",
+        "INTDSCALE",
+        "INTDSETATTRIBUTE",
+        "INTDSETDSTPARTICIPANT",
+        "INTDSETSTRING",
+        "INTDSETVALUE",
+        "INTDSETVALUESTATUS",
+        "INTDSHIFTSTARTTIME",
+        "INTDSMOOTH",
+        "INTDSORT",
+        "INTDSPIKETEST",
+        "INTDSUBSET",
+        "INTDTOU",
+        "INTDTOURELEASE",
+        "INTDTOUVALUE",
+        "INTDUPDATESTATS",
+        "INTDVALUE",
+        "INTD_ERROR_STOP",
+        "ISHOLIDAY",
+        "LABEL",
+        "LEAVE",
+        "LEFT",
+        "LEN",
+        "LF2KW",
+        "LF2KWH",
+        "LIST",
+        "LISTCOUNT",
+        "LISTOP",
+        "LISTUPDATE",
+        "LISTVALUE",
+        "LOG",
+        "LOG10",
+        "LTRIM",
+        "MAX",
+        "MAXKW",
+        "MAXN",
+        "MAXNRANGE",
+        "MAXRANGE",
+        "MAXSEASON",
+        "MID",
+        "MIN",
+        "MINNZ",
+        "MINRANGE",
+        "MINUTE",
+        "MODF",
+        "MONTH",
+        "MONTHDIFF",
+        "MONTHHOURS",
+        "MONTHLYMERGE",
+        "MONTHNAME",
+        "MVLOAD",
+        "MVLOADACCT",
+        "MVLOADACCTDATES",
+        "MVLOADACCTHIST",
+        "MVLOADDATES",
+        "MVLOADHIST",
+        "MVLOADLIST",
+        "MVLOADLISTDATES",
+        "MVLOADLISTHIST",
+        "NEXT",
+        "NOVALUE",
+        "NUMBER",
+        "NUMDAYS",
+        "OR",
+        "OTHERWISE",
+        "OVERRIDE",
+        "POW",
+        "POWERFACTOR",
+        "PRORATEFACTOR",
+        "RATE_CODE",
+        "READING2USAGE",
+        "READ_DATE",
+        "REPORT",
+        "REVENUE",
+        "RIDER",
+        "RIGHT",
+        "ROUND",
+        "ROUND2VALUE",
+        "ROUNDDATE",
+        "ROUNDINT",
+        "RS",
+        "RSPRORATE",
+        "RS_EFFECTIVE_START",
+        "RS_EFFECTIVE_STOP",
+        "RS_JURIS_CODE",
+        "RS_OPCO_CODE",
+        "RTRIM",
+        "RUNRATE",
+        "SAMEWEEKDAYLASTYEAR",
+        "SAVE",
+        "SAVE_PROFILE",
+        "SAVE_UPDATE",
+        "SEASONVALUE",
+        "SEASON_SCHEDULE_NAME",
+        "SECANT",
+        "SECOND",
+        "SECTION",
+        "SELECT",
+        "SET",
+        "SETBINPATH",
+        "SETDBMONITOR",
+        "SETREPORTTITLE",
+        "SIN",
+        "SINH",
+        "SQROOT",
+        "STAGING",
+        "STDEV",
+        "STRING",
+        "STRINGNC",
+        "SUMSEASON",
+        "TABLE",
+        "TAN",
+        "TANH",
+        "THEN",
+        "TO",
+        "TOLOWER",
+        "TOTAL",
+        "TOUPPER",
+        "TRIM",
+        "UIDACCOUNT",
+        "USEREXIT",
+        "WARN",
+        "WATFORRUNRATE",
+        "WEEK",
+        "WEEKDAY",
+        "WEEKDIFF",
+        "WHEN",
+        "WQ_OPEN",
+        "YEAR",
+        "YEARDAY",
+        "YEARSTR"
+      ],
+      built_in: [
+        "DOMDOCADDPI",
+        "DOMDOCCREATE",
+        "DOMDOCGETROOT",
+        "DOMDOCLOADFILE",
+        "DOMDOCLOADXML",
+        "DOMDOCSAVEFILE",
+        "DOMNODECREATECHILDELEMENT",
+        "DOMNODEGETATTRIBUTEBYNAME",
+        "DOMNODEGETATTRIBUTECT",
+        "DOMNODEGETATTRIBUTEI",
+        "DOMNODEGETBYNAME",
+        "DOMNODEGETCHILDCT",
+        "DOMNODEGETCHILDELEMENTCT",
+        "DOMNODEGETFIRSTCHILD",
+        "DOMNODEGETFIRSTCHILDELEMENT",
+        "DOMNODEGETNAME",
+        "DOMNODEGETSIBLING",
+        "DOMNODEGETSIBLINGELEMENT",
+        "DOMNODEGETTYPE",
+        "DOMNODEGETVALUE",
+        "DOMNODESETATTRIBUTE",
+        "IDENTIFIER",
+        "OPTIONS",
+        "XML_ELEMENT",
+        "XML_ELEMENT_OF",
+        "XML_OP"
+      ]
     },
     contains: [
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE,
-      hljs.APOS_STRING_MODE,
-      hljs.QUOTE_STRING_MODE,
-      hljs.C_NUMBER_MODE,
-      {
-        className: 'literal',
-        variants: [
-          { // looks like #-comment
-            begin: '#\\s+',
-          },
-          { begin: '#[a-zA-Z .]+' }
-        ]
-      }
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      hljs.modes.APOS_STRING,
+      hljs.modes.QUOTE_STRING,
+      hljs.modes.C_NUMBER,
+      LITERAL
     ]
   };
 }
