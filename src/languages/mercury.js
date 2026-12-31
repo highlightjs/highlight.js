@@ -130,9 +130,14 @@ export default function(hljs) {
 
   const COMMENT = hljs.COMMENT("%", "$");
 
-  const NUMERIC_CODE = {
+  const CHAR_CODE = {
     scope: "number",
-    match: /0'.\|0[box][0-9a-fA-F]*/
+    match: /0'./
+  };
+
+  const RADIX_CODE = {
+    scope: "number",
+    match: /0[box][0-9a-fA-F]*/
   };
 
   const STRING_FORMAT = {
@@ -175,7 +180,8 @@ export default function(hljs) {
       HEAD_BODY_CONJUNCTION,
       COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
-      NUMERIC_CODE,
+      CHAR_CODE,
+      RADIX_CODE,
       hljs.modes.NUMBER,
       hljs.modes.SINGLE_QUOTED_STRING,
       STRING
