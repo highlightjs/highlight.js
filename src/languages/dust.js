@@ -34,7 +34,7 @@ export default function(hljs) {
         begin: /[a-zA-Z\.-]+/,
         starts: {
           endsWithParent: true,
-          contains: [ hljs.modes.QUOTE_STRING ]
+          contains: [ hljs.modes.DOUBLE_QUOTED_STRING ]
         }
       }
     ]
