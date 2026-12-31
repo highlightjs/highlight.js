@@ -48,7 +48,10 @@ myHandler ¬
   on theItem
 return "a" & ¬
   return
-if true then ¯
+if true then ¬
   return 5
-if true then ¯
+if true then ¬
   return
+if true then ¬
+  ¬
+  return 5

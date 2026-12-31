@@ -48,7 +48,10 @@ myHandler ¬
   <span class="hljs-keyword">on</span> theItem
 <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;a&quot;</span> &amp; ¬
   <span class="hljs-literal">return</span>
-<span class="hljs-keyword">if</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">then</span> ¯
+<span class="hljs-keyword">if</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">then</span> ¬
   <span class="hljs-keyword">return</span> <span class="hljs-number">5</span>
-<span class="hljs-keyword">if</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">then</span> ¯
+<span class="hljs-keyword">if</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">then</span> ¬
   <span class="hljs-keyword">return</span>
+<span class="hljs-keyword">if</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">then</span> ¬
+  ¬
+  <span class="hljs-keyword">return</span> <span class="hljs-number">5</span>
