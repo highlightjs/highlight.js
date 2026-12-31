@@ -103,7 +103,7 @@ export default function(hljs) {
       REPETITION,
       ALTERNATION,
       GROUPING,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       hljs.modes.NUMBER
     ]
   };

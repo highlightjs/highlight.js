@@ -103,8 +103,6 @@ declare module 'highlight.js' {
         modes: {
             readonly COMMENT: (begin: string | RegExp, end: string | RegExp, modeOpts?: Mode | {}) => Mode
             readonly NUMBER: Mode
-            readonly APOS_STRING: Mode
-            readonly QUOTE_STRING: Mode
             readonly SINGLE_QUOTED_STRING: Mode
             readonly DOUBLE_QUOTED_STRING: Mode
             readonly BACKSLASH_ESCAPE: Mode

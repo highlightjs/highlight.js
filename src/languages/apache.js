@@ -42,7 +42,7 @@ export default function(hljs) {
     contains: [
       IP_ADDRESS,
       PORT_NUMBER,
-      hljs.inherit(hljs.modes.QUOTE_STRING)
+      hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING)
     ]
   };
   
@@ -82,7 +82,7 @@ export default function(hljs) {
         },
         IP_ADDRESS,
         NUMBER,
-        hljs.modes.QUOTE_STRING
+        hljs.modes.DOUBLE_QUOTED_STRING
       ]
     }
   };
