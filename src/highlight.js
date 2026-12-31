@@ -353,8 +353,9 @@ const HighlightJS = function() {
 
       // Sibling blocks share by language. A nested block of the same
       // language starts fresh and keeps its own state across buffer flushes.
-      const nested = modeStack.slice(0, index).some((mode) => subLanguageOf(mode) === subLanguage);
-      const continuations = nested ? {} : continuationMapStack[0];
+      const hasSameSublanguageAncestor = modeStack.slice(0, index)
+        .some((mode) => subLanguageOf(mode) === subLanguage);
+      const continuations = hasSameSublanguageAncestor ? {} : continuationMapStack[0];
       continuationMapStack[index] = continuations;
       return continuations;
     }
