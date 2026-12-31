@@ -1,0 +1,9 @@
+__DATA___
+__DATA__
+<p><% %><%== $value =%></p>
+<%
+  my $label = "example";
+%><p>After the block</p>
+
+  %= $label
+__END__
