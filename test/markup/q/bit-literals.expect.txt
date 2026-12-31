@@ -1,0 +1,9 @@
+<span class="hljs-literal">0b</span>
+<span class="hljs-literal">1b</span>
+<span class="hljs-number">2b</span>
+0bb
+<span class="hljs-number">1f</span>
+<span class="hljs-number">1.5f</span>
+<span class="hljs-number">42j</span>
+<span class="hljs-number">-7h</span>
+<span class="hljs-number">0x1a</span>
