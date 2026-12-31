@@ -6,79 +6,138 @@ Website: https://www.gnu.org/software/make/manual/html_node/Introduction.html
 Category: common, build-system
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
-  /* Variables: simple (eg $(var)) and special (eg $@) */
+  // Variables: simple (eg $(var)) and special (eg $@)
   const VARIABLE = {
-    className: 'variable',
+    scope: "variable",
     variants: [
       {
-        begin: '\\$\\(' + hljs.UNDERSCORE_IDENT_RE + '\\)',
-        contains: [ hljs.BACKSLASH_ESCAPE ]
+        match: hljs.regex.concat(/\$\(/, hljs.UNDERSCORE_IDENT_RE, /\)/)
       },
-      { begin: /\$[@%<?\^\+\*]/ }
+      {
+        match: /\$[@%<?\^\+\*]/
+      }
     ]
   };
-  /* Quoted string with variables inside */
-  const QUOTE_STRING = {
-    className: 'string',
-    begin: /"/,
-    end: /"/,
+
+  // Quoted string with variables inside
+  const DOUBLE_QUOTED_STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING, {
     contains: [
-      hljs.BACKSLASH_ESCAPE,
+      hljs.modes.BACKSLASH_ESCAPE,
       VARIABLE
     ]
-  };
-  /* Function: $(func arg,...) */
-  const FUNC = {
-    className: 'variable',
+  });
+
+  // Function: $(func arg,...)
+  const FUNCTION = {
+    scope: "variable",
     begin: /\$\([\w-]+\s/,
     end: /\)/,
-    keywords: { built_in:
-        'subst patsubst strip findstring filter filter-out sort '
-        + 'word wordlist firstword lastword dir notdir suffix basename '
-        + 'addsuffix addprefix join wildcard realpath abspath error warning '
-        + 'shell origin flavor foreach if or and call eval file value' },
-    contains: [ 
+    keywords: {
+      built_in: [
+        "abspath",
+        "addprefix",
+        "addsuffix",
+        "and",
+        "basename",
+        "call",
+        "dir",
+        "error",
+        "eval",
+        "file",
+        "filter",
+        "filter-out",
+        "findstring",
+        "firstword",
+        "flavor",
+        "foreach",
+        "if",
+        "join",
+        "lastword",
+        "notdir",
+        "or",
+        "origin",
+        "patsubst",
+        "realpath",
+        "shell",
+        "sort",
+        "strip",
+        "subst",
+        "suffix",
+        "value",
+        "warning",
+        "wildcard",
+        "word",
+        "wordlist"
+      ]
+    },
+    contains: [
       VARIABLE,
-      QUOTE_STRING // Added QUOTE_STRING as they can be a part of functions
+      DOUBLE_QUOTED_STRING
     ]
   };
-  /* Variable assignment */
-  const ASSIGNMENT = { begin: '^' + hljs.UNDERSCORE_IDENT_RE + '\\s*(?=[:+?]?=)' };
-  /* Meta targets (.PHONY) */
+
+  // Variable assignment
+  const ASSIGNMENT = {
+    match: hljs.regex.concat(/^/, hljs.UNDERSCORE_IDENT_RE, /\\s*(?=[:+?]?=)/)
+  };
+
+  // Meta targets (.PHONY)
   const META = {
-    className: 'meta',
+    scope: "meta",
     begin: /^\.PHONY:/,
     end: /$/,
     keywords: {
       $pattern: /[\.\w]+/,
-      keyword: '.PHONY'
+      keyword: [
+        ".PHONY"
+      ]
     }
   };
-  /* Targets */
+
+  // Targets
   const TARGET = {
-    className: 'section',
+    scope: "section",
     begin: /^[^\s]+:/,
     end: /$/,
-    contains: [ VARIABLE ]
+    contains: [VARIABLE]
   };
+
   return {
-    name: 'Makefile',
+    name: "Makefile",
     aliases: [
-      'mk',
-      'mak',
-      'make',
+      "mk",
+      "mak",
+      "make"
     ],
     keywords: {
       $pattern: /[\w-]+/,
-      keyword: 'define endef undefine ifdef ifndef ifeq ifneq else endif '
-      + 'include -include sinclude override export unexport private vpath'
+      keyword: [
+        "-include",
+        "define",
+        "else",
+        "endef",
+        "endif",
+        "export",
+        "ifdef",
+        "ifeq",
+        "ifndef",
+        "ifneq",
+        "include",
+        "override",
+        "private",
+        "sinclude",
+        "undefine",
+        "unexport",
+        "vpath"
+      ]
     },
     contains: [
-      hljs.HASH_COMMENT_MODE,
+      hljs.modes.HASH_COMMENT,
       VARIABLE,
-      QUOTE_STRING,
-      FUNC,
+      DOUBLE_QUOTED_STRING,
+      FUNCTION,
       ASSIGNMENT,
       META,
       TARGET
