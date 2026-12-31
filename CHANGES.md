@@ -80,7 +80,6 @@ Core Grammars:
 - fix(perl) eliminate quadratic ReDoS in `sub`/`method` end matcher, issue #4615 [Josh Goebel][]
 - fix(php) end one-line comments at the closing `?>` tag [Clark][]
 - fix(powershell) eliminate ReDoS backtracking in `PS_METHODS`, issue #4529 [Josh Goebel][]
-- fix(protobuf) highlight enum constants that contain digits [rohith200589][]
 - enh(python) add better support for functions and properties [Philipp][]
 - fix(python) highlight the rest of the line after `yield from` and `raise ... from` [Andres Doncel][]
 - fix(python) handle nested `{}` replacement fields in f-string format specs [Karim Masmoudi][]
@@ -194,7 +193,6 @@ CONTRIBUTORS
 [pikammmmm]: https://github.com/pikammmmm
 [Piotr Kaminski]: https://github.com/pkaminski
 [Puneet Dixit]: https://github.com/puneetdixit200
-[rohith200589]: https://github.com/rohith200589
 [Simon GAY]: https://github.com/simnJS
 [Sindre Sorhus]: https://github.com/sindresorhus
 [Slava Egorov]: https://github.com/mraleph
