@@ -1,0 +1,5 @@
+Content-Security-Policy-Report-Only: default-src 'none'; report-to endpoint
+default-src-extra ''; script-src 'self'
+Content-Security-Policy
+: img-src https://example.com/
+Content-Security-Policy
