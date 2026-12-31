@@ -118,6 +118,14 @@ Use `beginScope` when the mode continues after the begin (e.g. `end: /$/`, `cont
 
 String `beginScope: "keyword"` wraps the entire begin lexeme (not multi-index).
 
+### Scope obvious operators and punctuation
+
+If a rule highlights a token that is clearly an operator or punctuation
+(`:-`, `=`, `=>`, `;`, `,`, `(`, `)`, brackets, etc.) and it currently has
+no scope, give it the appropriate scope (`operator` or `punctuation`)
+rather than leaving it plain. Unscoped operator/punctuation rules are
+a refresh defect, not a style choice.
+
 ### Prefer multi-match for keyword + following token
 
 When a rule is really “keyword/punctuation, then whitespace, then an identifier (or similar)” with different scopes per piece, prefer multi-match over `begin` + `excludeBegin` / `end: /\W/` dances.
