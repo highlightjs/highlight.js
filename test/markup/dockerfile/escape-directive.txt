@@ -9,5 +9,4 @@ RUN powershell -Command " `
         $ProgressPreference = 'SilentlyContinue'; `
         Remove-Item -Force mingit.zip"
 
-RUN echo `date`
 COPY --from=installer ["/MinGit", "/Program Files/MinGit"]

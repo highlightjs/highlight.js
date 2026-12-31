@@ -9,5 +9,4 @@
         <span class="hljs-variable">$ProgressPreference</span> = &#x27;SilentlyContinue&#x27;; `
         Remove-Item -Force mingit.zip&quot;</span></span>
 
-<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> `<span class="hljs-built_in">date</span>`</span>
 <span class="hljs-keyword">COPY</span><span class="language-bash"> <span class="hljs-attr">--from</span>=installer [<span class="hljs-string">&quot;/MinGit&quot;</span>, <span class="hljs-string">&quot;/Program Files/MinGit&quot;</span>]</span>

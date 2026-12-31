@@ -10,7 +10,7 @@ RUN set -eux; \
 	if [ -n "$DEBUG" ]; then echo "debug"; fi
 
 # an empty line, and spaces after the backslash
-RUN echo "one" && \
+RUN echo "one" && \  
 
     echo "two" && \
     echo "three"

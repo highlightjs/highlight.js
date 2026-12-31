@@ -10,7 +10,7 @@
 	<span class="hljs-keyword">if</span> [ <span class="hljs-attr">-n</span> <span class="hljs-string">&quot;<span class="hljs-variable">$DEBUG</span>&quot;</span> ]; <span class="hljs-keyword">then</span> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;debug&quot;</span>; <span class="hljs-keyword">fi</span></span>
 
 <span class="hljs-comment"># an empty line, and spaces after the backslash</span>
-<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;one&quot;</span> &amp;&amp; \
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;one&quot;</span> &amp;&amp; \  
 
     <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;two&quot;</span> &amp;&amp; \
     <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;three&quot;</span></span>
