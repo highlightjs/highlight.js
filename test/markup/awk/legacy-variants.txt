@@ -1,0 +1,6 @@
+BEGIN {
+  print "", $0, $name, $(index)
+}
+${} ${name} $#tag $@name
+u'''a''' br"""b""" ur'c' r"d" br'e' b"f" 'g'
+$ ${unfinished

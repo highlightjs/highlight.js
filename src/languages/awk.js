@@ -6,57 +6,96 @@ Description: language definition for Awk scripts
 Category: scripting
 */
 
+const BARE_VARIABLE = {
+  match: /\$[\w\d#@][\w\d_]*/
+};
+
+const BRACED_VARIABLE = {
+  match: /\$\{(.*?)\}/
+};
+
+const VARIABLE = {
+  scope: "variable",
+  variants: [
+    BARE_VARIABLE,
+    BRACED_VARIABLE
+  ]
+};
+
+const KEYWORDS = [
+  "BEGIN",
+  "END",
+  "break",
+  "continue",
+  "delete",
+  "do",
+  "else",
+  "exit",
+  "for",
+  "func",
+  "function",
+  "if",
+  "in",
+  "next",
+  "nextfile",
+  "while"
+];
+
+const TRIPLE_SINGLE_QUOTED_STRING = {
+  begin: /(u|b)?r?'''/,
+  end: /'''/
+};
+
+const TRIPLE_DOUBLE_QUOTED_STRING = {
+  begin: /(u|b)?r?"""/,
+  end: /"""/
+};
+
+const PREFIXED_SINGLE_QUOTED_STRING = {
+  begin: /(u|r|ur)'/,
+  end: /'/
+};
+
+const PREFIXED_DOUBLE_QUOTED_STRING = {
+  begin: /(u|r|ur)"/,
+  end: /"/
+};
+
+const SINGLE_QUOTED_BYTE_STRING = {
+  begin: /(b|br)'/,
+  end: /'/
+};
+
+const DOUBLE_QUOTED_BYTE_STRING = {
+  begin: /(b|br)"/,
+  end: /"/
+};
+
 /** @type LanguageFn */
 export default function(hljs) {
-  const VARIABLE = {
-    className: 'variable',
-    variants: [
-      { begin: /\$[\w\d#@][\w\d_]*/ },
-      { begin: /\$\{(.*?)\}/ }
-    ]
-  };
-  const KEYWORDS = 'BEGIN END if else while do for in break continue delete next nextfile function func exit';
   const STRING = {
-    className: 'string',
-    contains: [ hljs.BACKSLASH_ESCAPE ],
+    scope: "string",
+    contains: [ hljs.modes.BACKSLASH_ESCAPE ],
     variants: [
-      {
-        begin: /(u|b)?r?'''/,
-        end: /'''/,
-      },
-      {
-        begin: /(u|b)?r?"""/,
-        end: /"""/,
-      },
-      {
-        begin: /(u|r|ur)'/,
-        end: /'/,
-      },
-      {
-        begin: /(u|r|ur)"/,
-        end: /"/,
-      },
-      {
-        begin: /(b|br)'/,
-        end: /'/
-      },
-      {
-        begin: /(b|br)"/,
-        end: /"/
-      },
-      hljs.APOS_STRING_MODE,
-      hljs.QUOTE_STRING_MODE
+      TRIPLE_SINGLE_QUOTED_STRING,
+      TRIPLE_DOUBLE_QUOTED_STRING,
+      PREFIXED_SINGLE_QUOTED_STRING,
+      PREFIXED_DOUBLE_QUOTED_STRING,
+      SINGLE_QUOTED_BYTE_STRING,
+      DOUBLE_QUOTED_BYTE_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING
     ]
   };
   return {
-    name: 'Awk',
+    name: "Awk",
     keywords: KEYWORDS,
     contains: [
       VARIABLE,
       STRING,
-      hljs.REGEXP_MODE,
-      hljs.HASH_COMMENT_MODE,
-      hljs.NUMBER_MODE
+      hljs.modes.REGEXP,
+      hljs.modes.HASH_COMMENT,
+      hljs.modes.NUMBER
     ]
   };
 }
