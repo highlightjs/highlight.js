@@ -1,75 +1,87 @@
 /*
 Language: Thrift
-Author: Oleg Efimov <efimovov@gmail.com>
 Description: Thrift message definition format
 Website: https://thrift.apache.org
 Category: protocols
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
   const TYPES = [
+    "binary",
     "bool",
     "byte",
+    "double",
     "i16",
     "i32",
     "i64",
-    "double",
-    "string",
-    "binary"
+    "string"
   ];
   const KEYWORDS = [
-    "namespace",
     "const",
-    "typedef",
-    "struct",
     "enum",
-    "service",
     "exception",
-    "void",
-    "oneway",
-    "set",
     "list",
     "map",
+    "namespace",
+    "oneway",
+    "optional",
     "required",
-    "optional"
+    "service",
+    "set",
+    "struct",
+    "typedef",
+    "void"
   ];
+
+  // A definition header, e.g. `struct Foo {`.
+  const DEFINITION = {
+    scope: "class",
+    beginKeywords: "struct enum service exception",
+    end: /\{/,
+    contains: [
+      hljs.inherit(hljs.modes.TITLE, {
+        // hack: eating everything after the first title
+        starts: {
+          endsWithParent: true,
+          excludeEnd: true
+        }
+      })
+    ]
+  };
+
+  // A generic type, e.g. `list<string>`.
+  const GENERIC_TYPE = {
+    begin: /\b(set|list|map)\s*</,
+    keywords: {
+      type: [
+        ...TYPES,
+        "set",
+        "list",
+        "map"
+      ]
+    },
+    end: />/,
+    contains: [ "self" ]
+  };
+
   return {
-    name: 'Thrift',
+    name: "Thrift",
     keywords: {
       keyword: KEYWORDS,
       type: TYPES,
-      literal: 'true false'
+      literal: [
+        "false",
+        "true"
+      ]
     },
     contains: [
-      hljs.QUOTE_STRING_MODE,
-      hljs.NUMBER_MODE,
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE,
-      {
-        className: 'class',
-        beginKeywords: 'struct enum service exception',
-        end: /\{/,
-        illegal: /\n/,
-        contains: [
-          hljs.inherit(hljs.TITLE_MODE, {
-            // hack: eating everything after the first title
-            starts: {
-              endsWithParent: true,
-              excludeEnd: true
-            } })
-        ]
-      },
-      {
-        begin: '\\b(set|list|map)\\s*<',
-        keywords: { type: [
-          ...TYPES,
-          "set",
-          "list",
-          "map"
-        ] },
-        end: '>',
-        contains: [ 'self' ]
-      }
+      hljs.modes.QUOTE_STRING,
+      hljs.modes.NUMBER,
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      DEFINITION,
+      GENERIC_TYPE
     ]
   };
 }
