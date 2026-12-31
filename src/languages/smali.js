@@ -94,19 +94,19 @@ export default function(hljs) {
   const BUILT_IN = {
     scope: "built_in",
     variants: [
-      { match: regex.concat(/\s/, regex.either(...LOW_PRIORITY_INSTRUCTIONS), /\s/) },
+      { match: regex.concat(/\s/, regex.either(...LOW_PRIORITY_INSTRUCTIONS), /(?=\s)/) },
       {
         match: regex.concat(
           /\s/,
           regex.either(...LOW_PRIORITY_INSTRUCTIONS),
-          /((?:-|\/)[a-zA-Z0-9]+)+\s/
+          /((?:-|\/)[a-zA-Z0-9]+)+(?=\s)/
         )
       },
       {
         match: regex.concat(
           /\s/,
           regex.either(...HIGH_PRIORITY_INSTRUCTIONS),
-          /((?:-|\/)[a-zA-Z0-9]+)*\s/
+          /((?:-|\/)[a-zA-Z0-9]+)*(?=\s)/
         )
       }
     ]
