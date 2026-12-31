@@ -53,7 +53,12 @@ export default function(hljs) {
   function detectContentType(match) {
     resetStaleContext(match);
     const mediaType = match[3].toLowerCase();
+    // IANA structured syntax suffixes: application/json, text/json,
+    // application/ld+json, application/problem+json, application/vnd.api+json
     if (/(?:^|[/+])json$/.test(mediaType)) context.bodyLanguage = "json";
+    // text/xml, application/xml, application/atom+xml, image/svg+xml,
+    // application/xhtml+xml. text/html is not XML, but the xml grammar
+    // renders it.
     else if (/(?:^|[/+])xml$/.test(mediaType) || mediaType === "text/html") context.bodyLanguage = "xml";
   }
 
