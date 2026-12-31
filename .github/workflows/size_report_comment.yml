@@ -35,17 +35,20 @@ jobs:
               // head SHA, head repo, and head branch; skip if the
               // match is not unique (same branch against several
               // base branches, or two branches at the same commit).
+              // Search all PRs, not just open ones: a branch can have
+              // PRs against two bases, and the producing one may have
+              // closed before resolution. Any ambiguity means skip.
               var pulls = await github.paginate(github.rest.pulls.list, {
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                state: 'open',
+                state: 'all',
                 per_page: 100,
               });
               var matches = pulls.filter(pr =>
                 pr.head.sha === run.head_sha &&
                 pr.head.repo && pr.head.repo.id === run.head_repository.id &&
                 pr.head.ref === run.head_branch);
-              if (matches.length !== 1) {
+              if (matches.length !== 1 || matches[0].state !== 'open') {
                 console.log('No unique open PR matches this run; skipping.');
                 core.setOutput('pr_number', '');
                 return;
@@ -63,6 +66,9 @@ jobs:
     concurrency:
       group: size-report-comment-${{ needs.resolve.outputs.pr_number }}
       cancel-in-progress: false
+      # queue: max keeps pending writers instead of evicting them;
+      # the freshness check inside the writer then skips stale ones.
+      queue: max
     steps:
       - name: "Download size report artifact"
         uses: actions/github-script@v9
