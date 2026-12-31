@@ -7,57 +7,37 @@ Category: config
 
 /** @type LanguageFn */
 export default function(hljs) {
-  // whitespaces: space, tab, formfeed
-  const WS0 = '[ \\t\\f]*';
-  const WS1 = '[ \\t\\f]+';
-  // delimiter
-  const EQUAL_DELIM = WS0 + '[:=]' + WS0;
-  const WS_DELIM = WS1;
-  const DELIM = '(' + EQUAL_DELIM + '|' + WS_DELIM + ')';
-  const KEY = '([^\\\\:= \\t\\f\\n]|\\\\.)+';
+  const { concat } = hljs.regex;
+  const KEY_RE = /(?:[^\\:= \t\n]|\\.)+/;
+  const DELIMITER_RE = /[ \t]*[:=][ \t]*|[ \t]+/;
 
-  const DELIM_AND_VALUE = {
-    // skip DELIM
-    end: DELIM,
-    starts: {
-      // value: everything until end of line (again, taking into account backslashes)
-      className: 'string',
-      end: /$/,
-      contains: [
-        { begin: '\\\\\\\\' },
-        { begin: '\\\\\\n' }
-      ]
-    }
+  const COMMENT = hljs.modes.COMMENT(/^\s*[!#]/, /$/);
+  const VALUE_ESCAPE = {
+    match: /\\[\\\n]/
+  };
+  const VALUE = {
+    scope: "string",
+    end: /$/,
+    contains: [VALUE_ESCAPE]
+  };
+
+  const KEY_VALUE_PAIR = {
+    match: [KEY_RE, DELIMITER_RE],
+    scope: { 1: "attr" },
+    starts: VALUE
+  };
+  const KEY_WITHOUT_VALUE = {
+    match: concat(KEY_RE, /[ \t]*$/),
+    scope: "attr"
   };
 
   return {
-    name: '.properties',
+    name: ".properties",
     case_insensitive: true,
-    illegal: /\S/,
     contains: [
-      hljs.COMMENT('^\\s*[!#]', '$'),
-      // key: everything until whitespace or = or : (taking into account backslashes)
-      // case of a key-value pair
-      {
-        returnBegin: true,
-        variants: [
-          { begin: KEY + EQUAL_DELIM },
-          { begin: KEY + WS_DELIM }
-        ],
-        contains: [
-          {
-            className: 'attr',
-            begin: KEY,
-            endsParent: true
-          }
-        ],
-        starts: DELIM_AND_VALUE
-      },
-      // case of an empty key
-      {
-        className: 'attr',
-        begin: KEY + WS0 + '$'
-      }
+      COMMENT,
+      KEY_VALUE_PAIR,
+      KEY_WITHOUT_VALUE
     ]
   };
 }
