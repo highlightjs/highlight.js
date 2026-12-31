@@ -218,7 +218,7 @@ const BEFORE = {
 // ✅ Simple: direct multi-match scoping each piece independently
 const AFTER = {
   match: [/\b(sub)?type\b/, /\s+/, /[A-Za-z_]\w*/],
-  beginScope: {
+  scope: {
     1: "keyword",     // "type" or "subtype" stays highlighted as hljs-keyword
     3: "type"         // actual type name gets hljs-type scope
   }
