@@ -398,11 +398,15 @@ export default function(hljs) {
   // `async`, `default`, `in` and `of` may also be the name of a function,
   // `of(1, 2)`, so they are only taken for a keyword when a space follows.
   const NOT_A_KEYWORD = regex.concat(
-    "((?!((",
-    ["else", "extends", "instanceof", "new", "typeof", "void", "yield"].join("|"),
-    ")\\s*|(",
-    ["async", "default", "in", "of"].join("|"),
-    ")\\s+)\\()|(?<=\\.\\s*))",
+    "((?!",
+    regex.either(
+      "else", "extends", "instanceof", "new", "typeof", "void", "yield"
+    ),
+    "\\s*|",
+    regex.either(
+      "async", "default", "in", "of"
+    ),
+    "\\s+\\()|(?<=\\.\\s*))",
   );
 
   const FUNCTION_CALL = {
