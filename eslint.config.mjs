@@ -39,7 +39,9 @@ let overrides = [
   },
   {
     // Grammars: parse + basic sanity only (legacy .eslintrc.lang.js intent).
-    // Do not enforce style here — avoids mass grammar reformats.
+    // No style errors are enforced here — style rules below are warnings
+    // only, to allow gradual migration alongside grammar refreshes. Parse
+    // and import sanity errors still apply.
     // ecmaVersion 2018 allows unicode property escapes used by some grammars.
     files: ["src/languages/**/*.js"],
     languageOptions: {
@@ -58,7 +60,11 @@ let overrides = [
       "no-useless-escape": "off",
       "no-empty": "off",
       "no-cond-assign": "off",
-      "no-misleading-character-class": "off"
+      "no-misleading-character-class": "off",
+      // Style warnings only (gradual migration alongside grammar refreshes):
+      // prefer double quotes and no trailing commas.
+      quotes: ["warn", "double"],
+      "comma-dangle": ["warn", "never"]
     }
   },
   {

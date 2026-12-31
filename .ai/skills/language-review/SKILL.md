@@ -96,6 +96,8 @@ Examples:
 - ✅ Right: `CHARACTER_LITERAL` (clear exactly what construct this mode handles)
 - ❌ Wrong: Any suffix abbreviation (`_REF`, `_DECL`, `_FUNC`) when full word fits naturally  
 - ✅ Right: Spell out completely (`_REFERENCE`, `_DECLARATION`, `_FUNCTION`) unless universally established convention like `_RE` for regex
+- ❌ Wrong: `CALL_ARGS` (plural abbreviation for the argument list)  
+- ✅ Right: `CALL_ARGUMENTS` (spell out `ARGUMENTS` in full, even for a short name)
 
 **Additional guidance on standardization:** Prefer language-spec terminology over informal shorthand. When a grammar highlights a specific Ada construct like "character literals", use that phrase in full (`CHARACTER_LITERAL`) rather than inventing your own abbreviation (`CHAR`). The language reference already names these concepts precisely—match their vocabulary instead of creating custom jargon. This makes grammars easier to audit against documentation and helps reviewers understand intent without cross-referencing syntax guides constantly.
 
@@ -139,6 +141,12 @@ Now that naming is fixed, migrate remaining deprecations:
   the `|N` part, so the weight is dead code in source. Whenever you touch
   a keyword list, strip every `|N` suffix and keep the bare word. Never
   reintroduce weights in new or rewritten keyword lists.
+- **No trailing commas; double quotes.** Do not write a trailing comma
+  after the last entry of an array or object literal, and use double
+  quotes for string literals. Both are enforced as warnings in the grammar
+  eslint block (`comma-dangle: never`, `quotes: double`); apply on touch
+  when rewriting a grammar file, including normalizing pre-existing
+  single-quoted literals.
 - Any other AGENTS.md violations found during audit
 
 ### 5. Ruthless Simplification Pass
@@ -156,6 +164,13 @@ After code changes, ensure test coverage:
 - Cover major syntax categories plus edge cases identified during audit
 - **Fill every gap you find.** A mode with zero fixture coverage (e.g. a block mode no sample exercises) is not "verified by inspection"—author a real pair that exercises it. If you cannot yet confirm a valid input shape, mark it `.skip` (see harness below) and say so; do NOT leave it silently uncovered.
 - Run filtered build/test cycle: `node tools/build_esm.js --no-minify <lang>` then `ONLY_LANGUAGES=<lang> npm run test-markup`
+- **Per-grammar iteration stays filtered.** Do not run a bare `npm run build`
+  or `npm test` after every grammar commit — the full build and the
+  1,900-line mocha output flood the session. Iterate with the filtered
+  build/test above (pipe the markup run through `grep -E 'passing|failing'`
+  or `tail` for the summary), and run the full `npm run build` + `npm test`
+  exactly once at the end of the batch, also piped to a summary. The
+  standalone `tools/buildSizeReport.js` is unused — never run it per commit.
 - Full suite sanity check: `npm test`
 
 Only proceed once tests pass cleanly. Then lint gate: `npm run lint-languages` ensures syntax floor compliance.
@@ -230,6 +245,23 @@ const COMMENT = hljs.COMMENT(
   /[^\[\]\.,\+\-<> \n]/,
   /(?=[\[\]\.,\+\-<> \n]|$)/
 );
+```
+
+- **Multi-match `match` arrays pair with `scope: [array]`**: When a mode uses
+  an array `match: [ ... ]` to capture several pieces with different scopes,
+  write the scoping as a positional `scope` array indexed by piece number
+  (1-based, `null` for pieces that stay unscoped) — not `beginScope` and not
+  a numeric-keyed object. The compiler's `scopeSugar` remaps `scope` into
+  `beginScope` for array `match`es. Note: the array's first element is
+  never read (slot 0 is dead), so piece k's scope lives at literal index
+  k — write `[null, null, "string"]`, never `[null, "string", ...]`.
+
+```javascript
+// ❌ Avoid: beginScope object for a match array
+{ match: [/\(/, /.*?/, /\)$/], beginScope: { 2: "string" } }
+
+// ✅ Prefer: scope array, indexed by piece number
+{ match: [/\(/, /.*?/, /\)$/], scope: [null, null, "string"] }
 ```
 
 - **Multi-match `match` arrays pair with numeric-keyed `beginScope`**: When a
