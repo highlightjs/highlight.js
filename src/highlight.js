@@ -355,7 +355,7 @@ const HighlightJS = function() {
       // language starts fresh and keeps its own state across buffer flushes.
       const hasSameSublanguageAncestor = modeStack.slice(0, index)
         .some((mode) => subLanguageOf(mode) === subLanguage);
-      const continuations = hasSameSublanguageAncestor ? {} : continuationMapStack[0];
+      const continuations = hasSameSublanguageAncestor ? {} : sharedContinuationMap;
       continuationMapStack[index] = continuations;
       return continuations;
     }
@@ -683,9 +683,11 @@ const HighlightJS = function() {
     const modeStack = continuation ? continuation.slice() : [md];
     /** @type {CompiledMode} */
     let top = modeStack[modeStack.length - 1];
-    // Parallel to modeStack. The root slot holds the shared map.
+    /** @type {Record<string, CompiledMode[]>} */
+    const sharedContinuationMap = {};
+    // Each mode caches its choice of shared or private map on first use.
     /** @type {(Record<string, CompiledMode[]> | null)[]} */
-    const continuationMapStack = modeStack.map((_, index) => (index === 0 ? {} : null));
+    const continuationMapStack = modeStack.map(() => null);
     const emitter = new options.__emitter(options);
     processContinuations();
     let modeBuffer = '';
