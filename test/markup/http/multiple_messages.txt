@@ -1,0 +1,17 @@
+POST /tasks HTTP/1.1
+Host: example.org
+Content-Type: application/json
+
+{
+  "name": "a } in a string",
+
+  "tags": ["x", "y"]
+}
+
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+[{"id": 1}, {"id": 2}]
+
+GET /tasks/1 HTTP/1.1
+Host: example.org

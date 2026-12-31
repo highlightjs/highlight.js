@@ -1,0 +1,4 @@
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">:</span> application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ok&quot;</span><span class="hljs-punctuation">}</span>
+</span>
