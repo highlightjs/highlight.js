@@ -1,0 +1,13 @@
+# escape=`
+
+FROM mcr.microsoft.com/windows/servercore:ltsc2025
+
+RUN powershell -Command " `
+        $ErrorActionPreference = 'Stop'; `
+        `
+        # Don't show the progress bar
+        $ProgressPreference = 'SilentlyContinue'; `
+        Remove-Item -Force mingit.zip"
+
+RUN echo `date`
+COPY --from=installer ["/MinGit", "/Program Files/MinGit"]
