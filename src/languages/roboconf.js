@@ -6,74 +6,92 @@ Website: http://roboconf.net
 Category: config
 */
 
-export default function(hljs) {
-  const IDENTIFIER = '[a-zA-Z-_][^\\n{]+\\{';
+const SECTION_HEADER_RE = /[a-zA-Z-_][^\n{]+\{/;
 
-  const PROPERTY = {
-    className: 'attribute',
-    begin: /[a-zA-Z-_]+/,
-    end: /\s*:/,
-    excludeEnd: true,
-    starts: {
-      end: ';',
-      contains: [
-        {
-          className: 'variable',
-          begin: /\.[a-zA-Z-_]+/
-        },
-        {
-          className: 'keyword',
-          begin: /\(optional\)/
-        }
-      ]
-    }
+const VARIABLE = {
+  scope: "variable",
+  match: /\.[a-zA-Z-_]+/
+};
+
+const OPTIONAL = {
+  scope: "keyword",
+  match: /\(optional\)/
+};
+
+const PROPERTY_VALUE = {
+  end: /;/,
+  contains: [
+    VARIABLE,
+    OPTIONAL
+  ]
+};
+
+const PROPERTY = {
+  scope: "attribute",
+  begin: /[a-zA-Z-_]+/,
+  end: /(?=\s*:)/,
+  starts: PROPERTY_VALUE
+};
+
+export default function(hljs) {
+  const { regex } = hljs;
+  const { HASH_COMMENT } = hljs.modes;
+
+  const FACET = {
+    begin: regex.concat(/^facet /, SECTION_HEADER_RE),
+    end: /\}/,
+    keywords: [
+      "facet"
+    ],
+    contains: [
+      PROPERTY,
+      HASH_COMMENT
+    ]
+  };
+
+  const INSTANCE = {
+    begin: regex.concat(/^\s*instance of /, SECTION_HEADER_RE),
+    end: /\}/,
+    keywords: [
+      "channels",
+      "count",
+      "instance",
+      "instance-data",
+      "instance-state",
+      "name",
+      "of"
+    ],
+    contains: [
+      "self",
+      PROPERTY,
+      HASH_COMMENT
+    ]
+  };
+
+  const COMPONENT = {
+    begin: regex.concat(/^/, SECTION_HEADER_RE),
+    end: /\}/,
+    contains: [
+      PROPERTY,
+      HASH_COMMENT
+    ]
   };
 
   return {
-    name: 'Roboconf',
+    name: "Roboconf",
     aliases: [
-      'graph',
-      'instances'
+      "graph",
+      "instances"
     ],
     case_insensitive: true,
-    keywords: 'import',
+    keywords: [
+      "import"
+    ],
     contains: [
-      // Facet sections
-      {
-        begin: '^facet ' + IDENTIFIER,
-        end: /\}/,
-        keywords: 'facet',
-        contains: [
-          PROPERTY,
-          hljs.HASH_COMMENT_MODE
-        ]
-      },
-
-      // Instance sections
-      {
-        begin: '^\\s*instance of ' + IDENTIFIER,
-        end: /\}/,
-        keywords: 'name count channels instance-data instance-state instance of',
-        illegal: /\S/,
-        contains: [
-          'self',
-          PROPERTY,
-          hljs.HASH_COMMENT_MODE
-        ]
-      },
-
-      // Component sections
-      {
-        begin: '^' + IDENTIFIER,
-        end: /\}/,
-        contains: [
-          PROPERTY,
-          hljs.HASH_COMMENT_MODE
-        ]
-      },
-
-      // Comments
-      hljs.HASH_COMMENT_MODE
+      FACET,
+      INSTANCE,
+      COMPONENT,
+      HASH_COMMENT
     ]
   };
 }
