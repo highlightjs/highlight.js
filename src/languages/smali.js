@@ -86,6 +86,11 @@ export default function(hljs) {
     ]
   };
 
+  // Instructions are only matched when bounded by whitespace on both
+  // sides, so `add` does not match inside `padding` or `add-int`, and
+  // a suffixed form is not matched twice. High-priority instructions
+  // (invoke, aget, ...) may appear bare or suffixed; low-priority ones
+  // (add, const, ...) appear bare or with a required suffix.
   const BUILT_IN = {
     scope: "built_in",
     variants: [
@@ -113,6 +118,7 @@ export default function(hljs) {
   };
 
   const REGISTER = {
+    scope: "variable",
     match: /[vp][0-9]+/
   };
 
