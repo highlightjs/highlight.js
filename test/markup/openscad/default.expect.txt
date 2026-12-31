@@ -6,10 +6,22 @@
     <span class="hljs-built_in">translate</span>([<span class="hljs-number">0</span>,-<span class="hljs-number">10</span>,<span class="hljs-number">0</span>])
     <span class="hljs-built_in">difference</span>(){
         <span class="hljs-built_in">cube</span>([<span class="hljs-number">5</span>,<span class="hljs-number">10.04</span>,<span class="hljs-number">15</span>]);
-        <span class="hljs-built_in">sphere</span>(r=<span class="hljs-number">10</span>,<span class="hljs-keyword">$fn</span>=<span class="hljs-number">100</span>);
+        <span class="hljs-built_in">sphere</span>(r=<span class="hljs-number">10</span>,<span class="hljs-variable language_">$fn</span>=<span class="hljs-number">100</span>);
     }
 }
 
 foobar();
-#<span class="hljs-built_in">cube</span> ([<span class="hljs-number">5</span>,<span class="hljs-number">5</span>,<span class="hljs-number">5</span>]);
+<span class="hljs-operator">#</span><span class="hljs-built_in">cube</span> ([<span class="hljs-number">5</span>,<span class="hljs-number">5</span>,<span class="hljs-number">5</span>]);
 <span class="hljs-built_in">echo</span>(<span class="hljs-string">&quot;done&quot;</span>);
+<span class="hljs-meta preprocessor_"><span class="hljs-keyword">include</span>&lt;shapes.scad&gt;</span>
+<span class="hljs-meta preprocessor_"><span class="hljs-keyword">use</span>	&lt;lib.scad&gt;</span>
+includeCount = <span class="hljs-number">7</span>;
+<span class="hljs-keyword">include</span>
+<span class="hljs-keyword">use</span>
+<span class="hljs-keyword">if</span> (abuse&lt;<span class="hljs-number">3</span>) <span class="hljs-built_in">cube</span>(<span class="hljs-number">1</span>);
+<span class="hljs-built_in">sphere</span>(<span class="hljs-number">2</span>);
+<span class="hljs-meta preprocessor_"><span class="hljs-keyword">include</span>
+&lt;file.scad&gt;</span>
+<span class="hljs-meta preprocessor_"><span class="hljs-keyword">use</span>
+&lt;other.scad&gt;</span>
+<span class="hljs-keyword">if</span> ($<span class="hljs-keyword">use</span>&lt;<span class="hljs-number">3</span>) <span class="hljs-built_in">cube</span>(<span class="hljs-number">1</span>);
