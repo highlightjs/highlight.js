@@ -35,3 +35,5 @@ package body Sqlite.Simple is
    end Message;
 
 end Sqlite.Simple;
+
+type Δοκιμή is range 0 .. 10;

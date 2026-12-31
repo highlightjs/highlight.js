@@ -35,3 +35,5 @@
    <span class="hljs-keyword">end</span> Message;
 
 <span class="hljs-keyword">end</span> Sqlite.Simple;
+
+<span class="hljs-keyword">type</span> <span class="hljs-type">Δοκιμή</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">range</span> <span class="hljs-number">0</span> .. <span class="hljs-number">10</span>;

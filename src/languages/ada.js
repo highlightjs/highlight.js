@@ -45,11 +45,9 @@ export default function(hljs) {
   // Identifier regex
   const ID_REGEX = '[A-Za-z](_?[A-Za-z0-9.])*';
 
-  // Bad chars, only allowed in literals
-  const BAD_CHARS = `\\{\\}%#'"`;
 
   // Line comments (Ada doesn't have block comments)
-  const COMMENTS = hljs.COMMENT('--', '$');
+  const COMMENTS = hljs.modes.COMMENT('--', '$');
 
   // Variable declarations of the form Foo : Bar := Baz; where only Bar is highlighted
   const VARIABLE_DECLARATIONS = {
@@ -77,7 +75,7 @@ export default function(hljs) {
   // Keywords sorted alphabetically for easier maintenance/diffing (no semantic groupings present)
   const KEYWORDS = [
     "abort",
-    "abs",        // Restored per review HIGH-1(Ada reservedword—sortposition:before "abstract")
+    "abs",
     "abstract",
     "accept",
     "access",
@@ -93,7 +91,7 @@ export default function(hljs) {
     "declare",
     "delay",
     "delta",
-    "digits",        // Restored per Sol H4 finding—was silently dropped during sort commit c7190ebd
+    "digits",
     "do",
     "else",
     "elsif",
@@ -228,16 +226,18 @@ export default function(hljs) {
 
   // Type declarations (subtypes use same pattern) - simplified via multi-match per AGENTS.md guidance
   const TYPE_DECLARATION = {
-    match: [/\b(sub)?type\b/, /\s+/, /[A-Za-z_]\w*/],
+    // Ada 2022 §2.3 permits Unicode letters and combining marks in identifiers.
+    match: [/\b(sub)?type\b/, /\s+/, /[\p{L}_][\p{L}\p{M}\p{N}_]*/u],
     beginScope: {
-      1: "keyword",     // "type" or "subtype" keyword stays highlighted
-      3: "type"         // the actual type name gets scoped as hljs-type
+      1: "keyword",
+      3: "type"
     }
   };
 
   return {
     name: "Ada",
     case_insensitive: true,
+    unicodeRegex: true,
     keywords: {
       keyword: KEYWORDS,
       literal: LITERALS

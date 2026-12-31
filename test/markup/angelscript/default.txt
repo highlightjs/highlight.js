@@ -32,8 +32,9 @@ namespace MyApplication
             float exponentForm = 1e-5;   // Exponential notation
             float fullPrecision = 2.71828f;
             
-            // Edge cases: invalid forms that shouldn't match
-            double leadingDotInvalid = .5e-2;   // Should NOT be fully highlighted
+            // Leading-dot floats are valid
+            double leadingDot = .5e-2;
+            uint digitSep = 123'456;
             double negativeSign = -42;          // Negative sign handled separately
         }
 

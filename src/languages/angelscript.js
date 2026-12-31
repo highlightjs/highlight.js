@@ -136,7 +136,7 @@ export default function(hljs) {
     scope: "string",
     begin: /'/,
     end: /'/,
-    contains: [hljs.BACKSLASH_ESCAPE]
+    contains: [hljs.modes.BACKSLASH_ESCAPE]
   };
 
   // Triple-quoted heredoc strings """multiline content"""
@@ -151,7 +151,7 @@ export default function(hljs) {
     scope: "string",
     begin: /"/,
     end: /"/,
-    contains: [hljs.BACKSLASH_ESCAPE]
+    contains: [hljs.modes.BACKSLASH_ESCAPE]
   };
 
   // Metadata blocks [Attribute] before class declarations
@@ -161,23 +161,31 @@ export default function(hljs) {
     end: /\]/
   };
 
-  // Interface or namespace declaration header ending at opening brace - simplified via multi-match per skill guideline
+  // Interface or namespace declaration header ending at opening brace.
+  // The contained name mode scopes every identifier, so namespace
+  // paths such as `Outer::Inner` are fully highlighted.
   const INTERFACE_NAMESPACE_DECLARATION = {
-    match: [/\b(interface|namespace)\b/, /\s+/, /[a-zA-Z0-9_]+/],
-    beginScope: {
-      1: "keyword",      // "interface" or "namespace" stays highlighted as hljs-keyword  
-      3: "title.class"   // actual name gets scoped as hljs-title.class
-    }
+    beginKeywords: "interface namespace",
+    end: /\{/,
+    contains: [
+      {
+        scope: "title.class",
+        match: /[a-zA-Z0-9_]+/
+      }
+    ]
   };
 
-  // Class declaration: scopes the keyword and the declared name.
+  // Class declaration: scopes the keyword and every name up to the
+  // brace, including inherited names after `:`.
   const CLASS_DECLARATION = {
-    match: [/\b(class)\b/, /\s+/, /[a-zA-Z0-9_]+/],
-    beginScope: {
-      1: "keyword",       // "class" stays highlighted as hljs-keyword  
-      3: "title.class"    // actual name gets scoped as hljs-title.class
-    },
-    contains: []
+    beginKeywords: "class",
+    end: /\{/,
+    contains: [
+      {
+        scope: "title.class",
+        match: /[a-zA-Z0-9_]+/
+      }
+    ]
   };
 
   // Literals null/true/false(D fix:trailing word bound ary to preventmid-token matches like "nullableThing")
@@ -192,7 +200,6 @@ export default function(hljs) {
   const BINARY_NUMBER = /\b0[bB][01](?:[01]|'[01])*/;
   const OCTAL_NUMBER = /\b0[oO][0-7](?:[0-7]|'[0-7])*/;
   const PREFIXED_DECIMAL = /\b0[dD]\d(?:\d|'\d)*/;  // '0d'/'0D' decimal prefix
-  const DECIMAL_INTEGER = /\b\d(?:\d|'\d)*/;
 
   // The SDK tokenizer consumes a trailing dot without requiring any
   // fractional digit (as_tokenizer.cpp), so the fraction allows zero-or-more
@@ -205,7 +212,7 @@ export default function(hljs) {
 
   const NUMBER = {
     scope: "number",
-    match: regex.either(HEX_NUMBER, BINARY_NUMBER, OCTAL_NUMBER, PREFIXED_DECIMAL, DECIMAL_LITERAL, DECIMAL_INTEGER)
+    match: regex.either(HEX_NUMBER, BINARY_NUMBER, OCTAL_NUMBER, PREFIXED_DECIMAL, DECIMAL_LITERAL)
   };
 
   return {

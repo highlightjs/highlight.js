@@ -8,7 +8,7 @@
     <span class="hljs-comment">/*
      * This ia a test class.
      */</span>
-    <span class="hljs-keyword">class</span> <span class="hljs-title class_">SomeClass</span> : IInterface
+    <span class="hljs-keyword">class</span> <span class="hljs-title class_">SomeClass</span> : <span class="hljs-title class_">IInterface</span>
     {
         <span class="hljs-type">array&lt;<span class="hljs-type">float</span>&gt;</span> m_arr;
 
@@ -32,8 +32,9 @@
             <span class="hljs-type">float</span> exponentForm = <span class="hljs-number">1e-5</span>;   <span class="hljs-comment">// Exponential notation</span>
             <span class="hljs-type">float</span> fullPrecision = <span class="hljs-number">2.71828f</span>;
             
-            <span class="hljs-comment">// Edge cases: invalid forms that shouldn&#x27;t match</span>
-            <span class="hljs-type">double</span> leadingDotInvalid = <span class="hljs-number">.5e-2</span>;   <span class="hljs-comment">// Should NOT be fully highlighted</span>
+            <span class="hljs-comment">// Leading-dot floats are valid</span>
+            <span class="hljs-type">double</span> leadingDot = <span class="hljs-number">.5e-2</span>;
+            <span class="hljs-type">uint</span> digitSep = <span class="hljs-number">123&#x27;456</span>;
             <span class="hljs-type">double</span> negativeSign = -<span class="hljs-number">42</span>;          <span class="hljs-comment">// Negative sign handled separately</span>
         }
 
