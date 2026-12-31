@@ -140,9 +140,13 @@ export default function(hljs) {
     match: /0[box][0-9a-fA-F]*/
   };
 
+  const SIMPLE_ESCAPE = /[abfnrtv]/;
+  const HEX_ESCAPE = hljs.regex.concat("\\x", "[0-9a-fA-F]+", "\\\\");
+  const PRINTF_FORMAT = hljs.regex.concat("%", "[-+# *.0-9]*", /[dioxXucsfeEgGp]/);
+
   const STRING_FORMAT = {
     scope: "subst",
-    match: /\\[abfnrtv]\|\\x[0-9a-fA-F]*\\\|%[-+# *.0-9]*[dioxXucsfeEgGp]/
+    match: hljs.regex.either(SIMPLE_ESCAPE, HEX_ESCAPE, PRINTF_FORMAT)
   };
 
   const STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING);
@@ -151,21 +155,12 @@ export default function(hljs) {
 
   const IMPLICATION = {
     scope: "built_in",
-    variants: [
-      { match: /<=>/ },
-      { match: /<=/ },
-      { match: /=>/ },
-      { match: /\/\\/ },
-      { match: /\\\// }
-    ]
+    match: hljs.regex.either(/<=>/, /<=/, /=>/, /\/\\/, /\\\//)
   };
 
   const HEAD_BODY_CONJUNCTION = {
     scope: "built_in",
-    variants: [
-      { match: /:-\|-->/ },
-      { match: /=/ }
-    ]
+    match: hljs.regex.either(/:-\|-->/, /=/)
   };
 
   return {
