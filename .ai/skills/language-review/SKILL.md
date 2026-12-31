@@ -80,7 +80,7 @@ Why this matters: Makes the grammar readable at a glance—the structure becomes
 ### 3. Remove `_MODE` Suffixes
 Once constants are lifted, rename them following our naming convention:
 - Local mode constants → plain noun (`REQUEST_LINE` not `REQUEST_LINE_MODE`)
-- Built-in references → use new `hljs.modes.*` namespace (`TITLE`, `QUOTE_STRING`, etc.)
+- Built-in references → use new `hljs.modes.*` namespace (`TITLE`, `DOUBLE_QUOTED_STRING`, etc.)
 - Keep `_RE` on regex fragments since those aren't modes themselves
 
 See "Naming: Drop _MODE Suffixes" section below for details.

@@ -33,7 +33,7 @@ export default function(hljs) {
   const IDENT_RE = /[\p{L}\p{Nl}_][\p{L}\p{M}\p{N}\p{Nl}\p{Pc}]*/u;
 
   // Qualified names such as Foo.Bar.Baz
-  const DOTTED_IDENT_RE = regex.concat(IDENT_RE, '(?:\\.[A-Za-z0-9_]+)*');
+  const DOTTED_IDENT_RE = regex.concat(IDENT_RE, '(?:\\.', IDENT_RE, ')*');
 
   // Decimal literal: integer part, optional fraction, optional exponent
   const DECIMAL_RE = `${INTEGER_RE.source}(?:\\.\\d(?:_?\\d)*)?(?:${EXPONENT_RE.source})?`;

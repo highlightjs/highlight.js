@@ -40,3 +40,5 @@ type Δοκιμή is range 0 .. 10;
 
 subtype A‿B is Integer;
 type ᛮ_Name is range 0 .. 10;
+
+Obj : Pkg.Δοκιμή := 1;

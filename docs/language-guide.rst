@@ -162,7 +162,7 @@ Modes Namespace (v12+)
 Starting from v12.x, Highlight.js provides a cleaner ``hljs.modes`` namespace for better code organization.
 The namespace currently exposes a small set of the most commonly reused helpers under shorter names;
 it does not yet cover every mode in the flat API. The available entries are ``COMMENT``, ``NUMBER``,
-``APOS_STRING``, ``QUOTE_STRING``, ``BACKSLASH_ESCAPE``, ``C_LINE_COMMENT``, ``C_BLOCK_COMMENT``,
+``SINGLE_QUOTED_STRING``, ``DOUBLE_QUOTED_STRING``, ``BACKSLASH_ESCAPE``, ``C_LINE_COMMENT``, ``C_BLOCK_COMMENT``,
 ``HASH_COMMENT``, ``TITLE``, ``UNDERSCORE_TITLE``, ``METHOD_GUARD``, ``REGEXP`` and ``C_NUMBER``.
 For anything else, use the corresponding entry in the flat API.
 
@@ -172,7 +172,7 @@ For anything else, use the corresponding entry in the flat API.
 
   contains: [
     hljs.modes.NUMBER,          // clean name without _MODE suffix
-    hljs.modes.QUOTE_STRING,
+    hljs.modes.DOUBLE_QUOTED_STRING,
     hljs.modes.C_LINE_COMMENT,
     hljs.modes.BACKSLASH_ESCAPE,
   ]
