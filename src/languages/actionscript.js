@@ -117,8 +117,8 @@ export default function(hljs) {
     begin: /\(/,
     end: /\)/,
     contains: [
-      hljs.modes.APOS_STRING,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
       AS3_REST_ARG  // Rest arg pattern (...args) with punctuation scope for ...
@@ -155,8 +155,8 @@ export default function(hljs) {
       literal: LITERALS
     },
     contains: [
-      hljs.modes.APOS_STRING,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       hljs.modes.C_LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
       hljs.modes.C_NUMBER,

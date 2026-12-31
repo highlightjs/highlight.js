@@ -1017,6 +1017,8 @@ const HighlightJS = function() {
     get NUMBER() { return hljs.NUMBER_MODE; },
     get APOS_STRING() { return hljs.APOS_STRING_MODE; },
     get QUOTE_STRING() { return hljs.QUOTE_STRING_MODE; },
+    get SINGLE_QUOTED_STRING() { return hljs.APOS_STRING_MODE; },
+    get DOUBLE_QUOTED_STRING() { return hljs.QUOTE_STRING_MODE; },
     get BACKSLASH_ESCAPE() { return hljs.BACKSLASH_ESCAPE; },
     get C_LINE_COMMENT() { return hljs.C_LINE_COMMENT_MODE; },
     get C_BLOCK_COMMENT() { return hljs.C_BLOCK_COMMENT_MODE; },

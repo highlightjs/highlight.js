@@ -105,6 +105,8 @@ declare module 'highlight.js' {
             readonly NUMBER: Mode
             readonly APOS_STRING: Mode
             readonly QUOTE_STRING: Mode
+            readonly SINGLE_QUOTED_STRING: Mode
+            readonly DOUBLE_QUOTED_STRING: Mode
             readonly BACKSLASH_ESCAPE: Mode
             readonly C_LINE_COMMENT: Mode
             readonly C_BLOCK_COMMENT: Mode
