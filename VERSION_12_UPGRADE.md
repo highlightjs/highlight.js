@@ -41,7 +41,7 @@ Read the complete list carefully, plus everything above.
 - The old `highlight(language, code)` signature, `ignoreIllegals`, `highlightBlock()`, and `initHighlighting*()` are removed.
 - `relevance` and `secondBest` are gone from results.
 - Code blocks containing HTML now throw `HTMLInjectionError`.
-- `flix` and `1c` were removed, and `coq` is now `rocq` (`coq` still works as an alias).
+- `flix` and `1c` were removed, and `coq` is now `rocq` (`coq` still works as an alias). `vbscript-html` is now `asp-vbscript` (`vbscript-html` still works as an alias).
 
 ### A custom theme
 
