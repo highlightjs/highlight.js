@@ -135,17 +135,17 @@ export default function(hljs) {
     match: /0'(?:\\.|[^\\'])/
   };
 
-  const BINARY_CODE = {
+  const BINARY_NUMBER = {
     scope: "number",
     match: /\b0b[01_]*[01](?:_*[iu](?:8|16|32|64)?)?/
   };
 
-  const OCTAL_CODE = {
+  const OCTAL_NUMBER = {
     scope: "number",
     match: /\b0o[0-7_]*[0-7](?:_*[iu](?:8|16|32|64)?)?/
   };
 
-  const HEX_CODE = {
+  const HEX_NUMBER = {
     scope: "number",
     match: /\b0[xX][0-9a-fA-F_]*[0-9a-fA-F](?:_*[iu](?:8|16|32|64)?)?/
   };
@@ -196,9 +196,9 @@ export default function(hljs) {
       COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
       CHAR_CODE,
-      BINARY_CODE,
-      OCTAL_CODE,
-      HEX_CODE,
+      BINARY_NUMBER,
+      OCTAL_NUMBER,
+      HEX_NUMBER,
       hljs.modes.NUMBER,
       hljs.modes.SINGLE_QUOTED_STRING,
       STRING
