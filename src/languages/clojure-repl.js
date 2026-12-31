@@ -7,19 +7,18 @@ Website: https://clojure.org
 Category: lisp
 */
 
+const INPUT_LINE = {
+  // Namespace prompts, bare prompts, and indented #_=> continuation prompts.
+  begin: /^(?:[\w.-]+|\s*#_)?=>/,
+  beginScope: "meta.prompt",
+  end: /$/,
+  subLanguage: "clojure"
+};
+
 /** @type LanguageFn */
-export default function(hljs) {
+export default function() {
   return {
-    name: 'Clojure REPL',
-    contains: [
-      {
-        className: 'meta.prompt',
-        begin: /^([\w.-]+|\s*#_)?=>/,
-        starts: {
-          end: /$/,
-          subLanguage: 'clojure'
-        }
-      }
-    ]
+    name: "Clojure REPL",
+    contains: [INPUT_LINE]
   };
 }
