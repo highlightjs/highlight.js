@@ -202,7 +202,7 @@ export default function(hljs) {
     keywords: KEYWORDS,
     contains: [
       hljs.modes.C_LINE_COMMENT,
-      hljs.modes.QUOTE_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       hljs.modes.C_NUMBER
     ]
   };

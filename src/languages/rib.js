@@ -117,8 +117,8 @@ export default function(hljs) {
     contains: [
       hljs.modes.HASH_COMMENT,
       hljs.modes.C_NUMBER,
-      hljs.modes.APOS_STRING,
-      hljs.modes.QUOTE_STRING
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING
     ]
   };
 }
