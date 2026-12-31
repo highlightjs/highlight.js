@@ -1,0 +1,10 @@
+<span class="language-xml">__DATA___
+</span><span class="hljs-meta">__DATA__</span><span class="language-xml">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&lt;%</span><span class="language-perl"> </span><span class="language-xml">%&gt;&lt;%==</span><span class="language-perl"> <span class="hljs-variable">$value</span> </span><span class="language-xml">=%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+&lt;%</span><span class="language-perl">
+  <span class="hljs-keyword">my</span> <span class="hljs-variable">$label</span> = <span class="hljs-string">&quot;example&quot;</span>;
+</span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>After the block<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span><span class="language-perl">
+  %= <span class="hljs-variable">$label</span></span><span class="language-xml">
+</span><span class="hljs-meta">__END__</span><span class="language-xml">
+</span>
