@@ -121,11 +121,11 @@ export default function(hljs) {
   // These guards consume the continuation and scope the keyword as
   // it appears in the continued expression.
   const CONTINUED_ON = {
-    match: [/(?:¬[ \t]*\n[ \t]*)+/, /on\b/],
+    match: [/¬[ \t]*\n[ \t]*/, /on\b/],
     scope: { 2: "keyword" }
   };
   const CONTINUED_RETURN = {
-    match: [/(?:¬[ \t]*\n[ \t]*)+/, /return\b/],
+    match: [/¬[ \t]*\n[ \t]*/, /return\b/],
     scope: { 2: "literal" }
   };
 
