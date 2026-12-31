@@ -27,6 +27,10 @@ export default function(hljs) {
   // within it, e.g. 1e5_3
   const EXPONENT_RE = /[eE][-+]?\d(?:_?\d)*/;
 
+  // Ada 2022 §2.3 identifiers: Unicode letters/number letters, combining
+  // marks, digits, and connector punctuation (including '_').
+  const IDENT_RE = /[\p{L}\p{Nl}_][\p{L}\p{M}\p{N}\p{Nl}\p{Pc}]*/u;
+
   // Decimal literal: integer part, optional fraction, optional exponent
   const DECIMAL_RE = `${INTEGER_RE.source}(?:\\.\\d(?:_?\\d)*)?(?:${EXPONENT_RE.source})?`;
 
@@ -226,8 +230,7 @@ export default function(hljs) {
 
   // Type declarations (subtypes use same pattern) - simplified via multi-match per AGENTS.md guidance
   const TYPE_DECLARATION = {
-    // Ada 2022 §2.3 permits Unicode letters and combining marks in identifiers.
-    match: [/\b(sub)?type\b/, /\s+/, /[\p{L}\p{Nl}_][\p{L}\p{M}\p{N}\p{Nl}\p{Pc}]*/u],
+    match: [/\b(sub)?type\b/, /\s+/, IDENT_RE],
     scope: {
       1: "keyword",
       3: "type"
