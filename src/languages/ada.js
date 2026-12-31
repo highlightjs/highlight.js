@@ -19,6 +19,7 @@ Description: Ada is a general-purpose programming language that has great suppor
 
 /** @type LanguageFn */
 export default function(hljs) {
+  const regex = hljs.regex;
   // Digit runs may be separated by single underscores (ARM 2.4.1/2.4.2);
   // \d(?:_?\d)* rejects invalid forms like 1__2 or trailing 42_.
   const INTEGER_RE = /\d(?:_?\d)*/;
@@ -30,6 +31,9 @@ export default function(hljs) {
   // Ada 2022 §2.3 identifiers: Unicode letters/number letters, combining
   // marks, digits, and connector punctuation (including '_').
   const IDENT_RE = /[\p{L}\p{Nl}_][\p{L}\p{M}\p{N}\p{Nl}\p{Pc}]*/u;
+
+  // Qualified names such as Foo.Bar.Baz
+  const DOTTED_IDENT_RE = regex.concat(IDENT_RE, '(?:\\.[A-Za-z0-9_]+)*');
 
   // Decimal literal: integer part, optional fraction, optional exponent
   const DECIMAL_RE = `${INTEGER_RE.source}(?:\\.\\d(?:_?\\d)*)?(?:${EXPONENT_RE.source})?`;
@@ -46,8 +50,6 @@ export default function(hljs) {
   // Full numeric matcher supporting both decimal and based formats
   const NUMBER_RE = `\\b(${BASED_RE}|${DECIMAL_RE})`;
 
-  // Identifier regex
-  const ID_REGEX = '[A-Za-z](_?[A-Za-z0-9.])*';
 
 
   // Line comments (Ada doesn't have block comments)
@@ -70,7 +72,7 @@ export default function(hljs) {
       },
       {
         scope: "type",
-        begin: ID_REGEX,
+        begin: DOTTED_IDENT_RE,
         endsParent: true,
       }
     ]
@@ -177,7 +179,7 @@ export default function(hljs) {
   // Attributes like 'Attribute_Name
   const ATTRIBUTE = {
     scope: "symbol",
-    match: "'" + ID_REGEX
+    match: regex.concat(/'/, DOTTED_IDENT_RE)
   };
 
   // Package definition (possibly generic/private), scoped as title until 'is' or newline
