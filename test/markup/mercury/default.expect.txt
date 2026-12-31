@@ -1,8 +1,14 @@
 <span class="hljs-comment">% &quot;Hello World&quot; in Mercury.</span>
-<span class="hljs-number">0xff</span> <span class="hljs-number">0b1010u64</span> <span class="hljs-number">0o17</span> <span class="hljs-number">0&#x27;\</span>n <span class="hljs-number">0&#x27;😀</span> <span class="hljs-string">&quot;simple<span class="hljs-subst">\n</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-subst">\x0A\</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-subst">%-10d</span>&quot;</span>
+<span class="hljs-number">0xff</span> <span class="hljs-number">0</span>XFF <span class="hljs-number">0b1010u64</span> <span class="hljs-number">0o17</span> <span class="hljs-number">0&#x27;\</span>n <span class="hljs-number">0&#x27;😀</span> <span class="hljs-string">&quot;simple<span class="hljs-subst">\n</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-subst">\x0A\</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-subst">%-10d</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-subst">\e</span>&quot;</span>
+p <span class="hljs-built_in">:-</span><span class="hljs-built_in">true</span>.
+<span class="hljs-built_in">:-</span><span class="hljs-keyword">module</span> m.
 p <span class="hljs-built_in">--&gt;</span> [].
 <span class="hljs-built_in">:-</span> <span class="hljs-keyword">type</span> t ---&gt; f.
 --&gt;&gt;
+f(:-&gt;).
+f(+:-).
+f(+--&gt;).
+f(--&gt;+).
 <span class="hljs-built_in">:-</span> <span class="hljs-keyword">module</span> hello.
 
 

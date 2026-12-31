@@ -1,8 +1,14 @@
 % "Hello World" in Mercury.
-0xff 0b1010u64 0o17 0'\n 0'😀 "simple\n" "\x0A\" "%-10d"
+0xff 0XFF 0b1010u64 0o17 0'\n 0'😀 "simple\n" "\x0A\" "%-10d" "\e"
+p :-true.
+:-module m.
 p --> [].
 :- type t ---> f.
 -->>
+f(:->).
+f(+:-).
+f(+-->).
+f(-->+).
 :- module hello.
 
 
