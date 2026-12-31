@@ -20,12 +20,12 @@ jobs:
   comment_report:
     runs-on: ubuntu-latest
     # NOTE: no `.length` check — the expression engine resolves array
-    # access by index, so `.length` is null. A run with no associated
-    # PR (e.g. forks) has no pull_requests[0] and is skipped.
+    # access by index, so `.length` is null. PR resolution (including
+    # fork PRs with an empty pull_requests array) happens in the step
+    # script via the GitHub API.
     if: >
       github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.pull_requests[0].number
+      github.event.workflow_run.conclusion == 'success'
     steps:
       - name: "Download size report artifact"
         uses: actions/github-script@v9
@@ -56,10 +56,30 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             var fs = require('fs');
-            // The PR number comes from the trusted workflow_run event
-            // metadata, not from the artifact (which is built from
-            // PR-controlled code).
-            var issue_number = Number(context.payload.workflow_run.pull_requests[0].number);
+            // The PR number comes from trusted GitHub API metadata,
+            // never from the artifact (built from PR-controlled code).
+            // workflow_run.pull_requests is empty for fork PRs, so
+            // resolve those via pulls.list on head_sha + head repo.
+            var run = context.payload.workflow_run;
+            var issue_number;
+            if (run.pull_requests && run.pull_requests.length > 0) {
+              issue_number = Number(run.pull_requests[0].number);
+            } else {
+              var pulls = await github.paginate(github.rest.pulls.list, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: 'open',
+                per_page: 100,
+              });
+              var match = pulls.find(pr =>
+                pr.head.sha === run.head_sha &&
+                pr.head.repo && pr.head.repo.id === run.head_repository.id);
+              if (!match) {
+                console.log('No open PR matches this run; skipping.');
+                return;
+              }
+              issue_number = Number(match.number);
+            }
             // Freshness: only publish if this run is still the PR's
             // current head; an older run finishing late must not
             // overwrite a newer report.

@@ -245,6 +245,8 @@ const COMMENT = hljs.COMMENT(
   /[^\[\]\.,\+\-<> \n]/,
   /(?=[\[\]\.,\+\-<> \n]|$)/
 );
+```
+
 - **Multi-match `match` arrays pair with `scope: [array]`**: When a mode uses
   an array `match: [ ... ]` to capture several pieces with different scopes,
   write the scoping as a positional `scope` array indexed by piece number
