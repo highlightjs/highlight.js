@@ -306,28 +306,7 @@ const HighlightJS = function() {
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
     * @returns {HighlightResult} - result of the highlight operation
    */
-  // EXPERIMENTAL MVP: one `_priv_context` object per top-level parse.
-  // Nested sub-language parses share the enclosing parse's context.
-  // Not a blessed API yet; see #4634.
-  let _privDepth = 0;
-  function _highlight(languageName, codeToHighlight, continuation) {
-    const isTopLevel = _privDepth === 0;
-    const hadPrevious = isTopLevel && '_priv_context' in hljs;
-    const previousContext = hadPrevious ? hljs._priv_context : null;
-    if (isTopLevel) hljs._priv_context = {};
-    _privDepth++;
-    try {
-      return _highlightInner(languageName, codeToHighlight, continuation);
-    } finally {
-      _privDepth--;
-      if (isTopLevel) {
-        if (hadPrevious) hljs._priv_context = previousContext;
-        else delete hljs._priv_context;
-      }
-    }
-  }
-
-  function _highlightInner(languageName, codeToHighlight, continuation) {
+  function _highlight(languageName, codeToHighlight, continuation, privContext) {
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
@@ -375,7 +354,7 @@ const HighlightJS = function() {
         return;
       }
 
-      const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage]);
+      const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage], _priv_context);
       continuations[subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       emitter.__addSublanguage(result._emitter, result.language);
     }
@@ -598,6 +577,7 @@ const HighlightJS = function() {
      * @param {EnhancedMatch} [match] - the match itself
      */
     function processLexeme(textBeforeMatch, match) {
+      if (match) match._priv_context = _priv_context;
       const lexeme = match && match[0];
 
       // add non-matched text to the current mode buffer
@@ -679,6 +659,10 @@ const HighlightJS = function() {
     }
 
     const md = compileLanguage(language);
+    // EXPERIMENTAL MVP: one `_priv_context` per top-level parse, shared
+    // with callbacks via the Match object (`match._priv_context`) and
+    // inherited by sub-language parses. See #4634.
+    const _priv_context = privContext || {};
     let result = '';
     /** @type {CompiledMode[]} */
     const modeStack = continuation ? continuation.slice() : [md];

@@ -7,7 +7,9 @@ declare module 'highlight.js/private' {
     import { CompiledMode, Mode, Language } from "highlight.js";
 
     type MatchType = "begin" | "end" | "illegal"
-    type EnhancedMatch = RegExpMatchArray & {rule: CompiledMode, type: MatchType}
+    // EXPERIMENTAL: one context object per parse, passed to callbacks
+    // via the Match object (#4634).
+    type EnhancedMatch = RegExpMatchArray & {rule: CompiledMode, type: MatchType, _priv_context?: Record<string, any>}
     type AnnotatedError = Error & {mode?: Mode | Language, languageName?: string, badRule?: Mode}
 
     // Compiled keywords: each keyword maps to its scope name. The legacy
@@ -60,8 +62,6 @@ declare module 'highlight.js' {
         removePlugin: (plugin: HLJSPlugin) => void
         debugMode: () => void
         safeMode: () => void
-        /** EXPERIMENTAL: one context object per top-level parse (#4634). */
-        _priv_context?: Record<string, any>
         versionString: string
         regex: {
             concat: (...args: (RegExp | string)[]) => string,

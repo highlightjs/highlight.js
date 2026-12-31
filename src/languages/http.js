@@ -22,16 +22,17 @@ export default function(hljs) {
 
   // A message is headers, a blank line, then a body that runs to the end of
   // the input. The Content-Type header is the only heuristic that picks the
-  // body's language. Per-parse state lives in `hljs._priv_context`, the
-  // engine's experimental one-object-per-top-level-parse context (#4634).
-  // No compiled mode is mutated: the body modes below are immutable and
-  // decline via ignoreMatch() when the context names another language.
-  function privContext() {
-    if (!hljs._priv_context) hljs._priv_context = {};
-    return hljs._priv_context;
+  // body's language. Per-parse state lives in `match._priv_context`, the
+  // engine's experimental one-object-per-parse context, shared with
+  // callbacks via the Match object (#4634). No compiled mode is mutated:
+  // the body modes below are immutable and decline via ignoreMatch()
+  // when the context names another language.
+  function privContext(match) {
+    if (!match._priv_context) match._priv_context = {};
+    return match._priv_context;
   }
-  function markSeen() {
-    privContext().seen = true;
+  function markSeen(match) {
+    privContext(match).seen = true;
   }
 
   // Empty values (e.g. "Content-Type:") still run the callback so they
@@ -57,7 +58,7 @@ export default function(hljs) {
   };
 
   function detectContentType(match) {
-    const ctx = privContext();
+    const ctx = privContext(match);
     ctx.seen = true;
     const mediaType = match[4].toLowerCase();
     // IANA structured syntax suffixes: application/json, text/json,
@@ -93,8 +94,8 @@ export default function(hljs) {
       begin: /\n\n/,
       excludeBegin: true,
       end: hljs.MATCH_NOTHING_RE,
-      "on:begin": (_match, resp) => {
-        const ctx = hljs._priv_context;
+      "on:begin": (match, resp) => {
+        const ctx = match._priv_context;
         // Leading blank lines before any start line or header are not a body.
         if (!ctx || !ctx.seen || ctx.bodyLanguage !== language) resp.ignoreMatch();
       }
