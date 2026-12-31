@@ -9,3 +9,5 @@ ping <span class="hljs-literal">-4</span>
 tool <span class="hljs-literal">-8bit</span>
 tool <span class="hljs-literal">--option</span>=<span class="hljs-literal">-1</span>
 tool <span class="hljs-variable">$value</span>=<span class="hljs-literal">-1</span>
+tool `
+  <span class="hljs-variable">$value</span>=<span class="hljs-literal">-1</span>

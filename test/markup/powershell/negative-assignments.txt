@@ -9,3 +9,5 @@ ping -4
 tool -8bit
 tool --option=-1
 tool $value=-1
+tool `
+  $value=-1
