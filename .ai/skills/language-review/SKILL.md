@@ -33,13 +33,13 @@ When reviewing or updating any grammar, grade it on:
 
 **Before refactoring any grammar rule**, complete these steps first:
 
-1. **Research the language**: Consult official documentation/specs/examples to understand actual syntax semantics—not assumed patternsfromother languages.C++ inheritance assumptions won'tapply universally; AngelScript comma-separated lists serve different purposes than C++ multi-heritance (single base + multiple interfaces vs true multi-heritance). Understand what constructs actually exist and how they're used in real code.
+1. **Research the language**: Consult official documentation/specs/examples to understand actual syntax semantics—not assumed patterns from other languages.C++ inheritance assumptions won't apply universally; AngelScript comma-separated lists serve different purposes than C++ multiple inheritance (single base plus multiple interfaces vs true multiple inheritance). Understand what constructs actually exist and how they're used in real code.
 
-2. **Verify markup coverage adequacy**: Check thatfixture pairscover majorconstructs PLUS edge cases identified during audit. Are there syntax categories or common usage patterns lacking explicitfixture coverage thatcould hide regressions? Generate test samples exercising specific language features you plan to modify.
+2. **Verify markup coverage adequacy**: Check that fixture pairs cover major constructs PLUS edge cases identified during audit. Are there syntax categories or common usage patterns lacking explicit fixture coverage thatcould hide regressions? Generate test samples exercising specific language features you plan to modify.
 
-3. **Confirm green starting point**: Run fulltest suite(`npm test`) plus individual grammar tests(`ONLY_LANGUAGES=<lang> npm run test-markup`) establishing baseline behavior BEFORE making changes.Document current output so you can compare post-change results without false positives from pre-existing issues.
+3. **Confirm green starting point**: Run full test suite(`npm test`) plus individual grammar tests(`ONLY_LANGUAGES=<lang> npm run test-markup`) establishing baseline behavior BEFORE making changes.Document current output so you can compare post-change results without false positives from pre-existing issues.
 
-This preventsover-simplificationthat loses functionality whilealso preventingunder-researched additions thatassume patternsdon't applytospecific languages.The goal isn't just "make changesthat pass tests"—it's"makechanges that correctly highlight targetlanguagebasedonactualsemanticsnotassumptions."
+This prevents over-simplification that loses functionality while also preventing under-researched additions that assume patterns don't apply to specific languages. The goal isn't just "make changes that pass tests"—it's "make changes that correctly highlight the target language based on actual semantics, not assumptions."
 
 ---
 
@@ -119,8 +119,6 @@ Examples:
 
 This principle applies especially to modes where scope names already follow descriptive patterns—match their linguistic style rather than inventing different conventions for similar concepts. The goal isn't just clarity through expansion; it's clarity through **natural language fluency**. Future maintainers should be able to scan these constants and understand them instantly without translating technical notation into sentences first.
 
-Co-authored-by: Melissa Geels <melissa@nimble.tools>. Assisted-by: Qwen4 35B-A3B (medium).
-
 ### 4. Convert Deprecated Features
 Now that naming is fixed, migrate remaining deprecations:
 - `className` → `scope`/`beginScope` (object sugar compiles automatically)
@@ -146,14 +144,14 @@ After code changes, ensure test coverage:
 
 Only proceed once tests pass cleanly. Then lint gate: `npm run lint-languages` ensures syntax floor compliance.
 
-**Final verification step**: Before reporting completion, dispatch a cheap-model subagent review (Glimmer 1.5 via OpenRouter, or similar) against the modified grammar file(s). The reviewer should:
-1. Run `/tmp/audit-touched-grammars.sh` style checks on changed files only
+**Final verification step**: Before reporting completion, dispatch a cheap-model subagent review (or similar) against the modified grammar file(s). The reviewer should:
+1. Run grep-based checks for `_MODE`, `className`, `illegal`, and relevance weights on changed files only
 2. Verify no `_MODE` suffixes remain in touched code  
 3. Confirm keyword weights stripped if present originally
 4. Check exclusion flags have documentation comments per skill requirement
 5. Validate test results match expected output patterns
 
-This catches missed rules before owner sees incomplete work—don't throw the ball back until you've thrown it to yourself first with automated audit + model review. Document findings in `.brain/grammars/<lang>.md` with commit SHA and what was verified clean vs any remaining issues requiring manual attention.
+This catches missed rules before owner sees incomplete work—don't throw the ball back until you've thrown it to yourself first with automated audit + model review. Document findings in the project's memory store with commit SHA and what was verified clean vs any remaining issues requiring manual attention.
 
 Each step builds on previous ones—you can't skip straight to #5 if modes are still inline (#2), or rename symbols mid-stream (#3) before extraction finishes. Sequential discipline keeps diffs reviewable and mental overhead manageable.
 
@@ -242,9 +240,9 @@ This pattern applies across ALL grammars whenever encountering begin+excludeBegi
 const DECIMAL = new RegExp(`${FLOAT_PATTERN.source}(?:${EXPONENT_PATTERN.source})?`);
 
 // ✅ Prefer: template literals with hljs.regex helpers directly  
-const DECIMAL = regex.concat(FLOAT_PATTERN, /(?:/, EXPONENT_PATTERN, /)?/);
+const DECIMAL = regex.concat(FLOAT_PATTERN, '(?:', EXPONENT_PATTERN, ')?');
 // OR pure template string if patterns are simple enough:
-const DECIMAL = `${FLOAT_PATTERN}(?:${EXPONENT_PATTERN})?`;
+const DECIMAL = `${FLOAT_PATTERN.source}(?:${EXPONENT_PATTERN.source})?`;
 ```
 
 **Owner ruling (Dec 30, 2026):** Repo policy governs—AGENTS.md Building-patterns section takes precedence over any external "kill rule" references. Rework recent commits (ADA d13a600a, AngelScript NUMBER rework) toward plain string/template patterns rather than RegExp constructors where possible. This also erases stray 'g' flag objections mentioned in reviews.

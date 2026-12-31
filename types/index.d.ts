@@ -98,7 +98,7 @@ declare module 'highlight.js' {
         BINARY_NUMBER_RE: string
         RE_STARTERS_RE: string
         
-        // v12.x namespace API for cleaner organization(F-1 fixper ABNFreview ses_d383f594cffeFl7XPOjQv1hgWO)
+        // Namespace form of the mode constants above.
         // Old *_MODE constants remain available during transition period but new code should use hljs.modes.*
         modes: {
             readonly COMMENT: (begin: string | RegExp, end: string | RegExp, modeOpts?: Mode | {}) => Mode
@@ -113,7 +113,7 @@ declare module 'highlight.js' {
             readonly UNDERSCORE_TITLE: Mode
             readonly METHOD_GUARD: Mode
             readonly REGEXP: Mode
-            readonly C_NUMBER: Mode  // Added by ActionScript modernization(#4902)
+            readonly C_NUMBER: Mode
         }
     }
 

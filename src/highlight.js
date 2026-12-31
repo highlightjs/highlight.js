@@ -1025,7 +1025,6 @@ const HighlightJS = function() {
     get UNDERSCORE_TITLE() { return hljs.UNDERSCORE_TITLE_MODE; },
     get METHOD_GUARD() { return hljs.METHOD_GUARD; },
     get REGEXP() { return hljs.REGEXP_MODE; },
-    // Additional mode added by ActionScript modernization (#4902)
     get C_NUMBER() { return hljs.C_NUMBER_MODE; }
   };
 
