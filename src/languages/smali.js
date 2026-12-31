@@ -79,10 +79,12 @@ export default function(hljs) {
   const KEYWORD = {
     scope: "keyword",
     variants: [
-      { match: /\s*\.end\s[a-zA-Z0-9]*/ },
-      { match: /^[ ]*\.[a-zA-Z]*/ },
+      // Directive at line start: `.class`, `.method`, or `.end method`.
+      // The trailing name is only allowed after `.end`, so `.class`
+      // does not swallow the following class name.
+      { match: /^[ \t]*\.(?:end[ \t]+[a-zA-Z0-9]+|[a-zA-Z]+)/ },
       { match: /\s:[a-zA-Z_0-9]*/ },
-      { match: regex.concat(/\s/, regex.either(...KEYWORDS)) }
+      { match: regex.concat(/\b/, regex.either(...KEYWORDS)) }
     ]
   };
 
