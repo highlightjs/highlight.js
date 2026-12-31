@@ -10,9 +10,7 @@
 export default function(hljs) {
   const regex = hljs.regex;
 
-  // Strings cannot span lines in AppleScript; QUOTE_STRING's illegal rule
-  // would flag that, so the inherited copy drops it.
-  const STRING = hljs.inherit(hljs.modes.QUOTE_STRING, { illegal: null });
+  const STRING = hljs.modes.DOUBLE_QUOTED_STRING;
 
   const LINE_COMMENT = hljs.modes.COMMENT(/--/, /$/);
   const BLOCK_COMMENT = hljs.modes.COMMENT(
@@ -36,7 +34,6 @@ export default function(hljs) {
     /aside from/,
     /instead of/,
     /out of/,
-    /greater than/,
     /isn't|(doesn't|does not) (equal|come before|come after|contain)/,
     /(greater|less) than( or equal)?/,
     /(starts?|ends|begins?) with/,
@@ -69,7 +66,7 @@ export default function(hljs) {
     /scripting components/,
     /ASCII (character|number)/,
     /localized string/,
-    /choose (application|color|file|file name|folder|from list|remote application|URL)/,
+    /choose (application|color|file name|file|folder|from list|remote application|URL)/,
     /display (alert|dialog)/
   ];
 
@@ -99,19 +96,32 @@ export default function(hljs) {
   // Handler declaration: `on name`. Multi-match scopes the keyword and
   // the handler name separately. The negative lookahead keeps `on error`
   // (error-handling clause, not a handler) keyword-scoped.
+  // Handler declarations always begin a line (optionally indented);
+  // anchoring keeps `on` used as a prepositional label or argument
+  // (`myHandler on theItem`) from being scoped as a title. The
+  // negative lookahead keeps `on error` keyword-scoped.
   const HANDLER_DECLARATION = {
     match: [
-      /\bon/,
-      /\s+/,
+      /^[ \t]*/,
+      /on/,
+      /[ \t]+/,
       regex.concat(
         regex.negativeLookahead(/error\b/),
         /[a-zA-Z_][a-zA-Z0-9_]*/
       )
     ],
     scope: {
-      1: "keyword",
-      3: "title"
+      2: "keyword",
+      4: "title"
     }
+  };
+
+  // `return` at the start of a statement (line start or after `then`);
+  // other occurrences are the predefined text constant, handled by
+  // the literal keyword list.
+  const RETURN_STATEMENT = {
+    scope: "keyword",
+    match: /(?<=^|\bthen\s+)return\b/
   };
 
   return {
@@ -188,7 +198,6 @@ export default function(hljs) {
         'ref',
         'reference',
         'repeat',
-        'return',
         'returning',
         'script',
         'second',
@@ -225,6 +234,7 @@ export default function(hljs) {
         'pi',
         'quote',
         'result',
+        'return',
         'space',
         'tab',
         'true'
@@ -281,6 +291,7 @@ export default function(hljs) {
       ]
     },
     contains: [
+      RETURN_STATEMENT,
       STRING,
       hljs.modes.C_NUMBER,
       BUILT_IN_COMMAND,
