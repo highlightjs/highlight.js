@@ -85,7 +85,7 @@ export default function(hljs) {
       /\s+/,
       PACKAGE_NAME_RE
     ],
-    beginScope: {
+    scope: {
       1: "keyword",
       3: "title.class"
     }
@@ -98,7 +98,7 @@ export default function(hljs) {
       /\s+/,
       IDENT_RE
     ],
-    beginScope: {
+    scope: {
       1: "keyword",
       3: "title.class"
     }

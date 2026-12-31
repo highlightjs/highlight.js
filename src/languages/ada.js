@@ -228,7 +228,7 @@ export default function(hljs) {
   const TYPE_DECLARATION = {
     // Ada 2022 §2.3 permits Unicode letters and combining marks in identifiers.
     match: [/\b(sub)?type\b/, /\s+/, /[\p{L}\p{Nl}_][\p{L}\p{M}\p{N}\p{Nl}\p{Pc}]*/u],
-    beginScope: {
+    scope: {
       1: "keyword",
       3: "type"
     }
