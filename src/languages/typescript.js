@@ -108,6 +108,21 @@ export default function(hljs) {
     "variable.language": ECMAScript.BUILT_IN_VARIABLES
   };
 
+  // words that are an operator inside a type, and a plain name anywhere else,
+  // `const is = z.infer<typeof schema>`
+  const TYPE_OPERATOR = {
+    scope: 'keyword',
+    match: regex.either(
+      /\bkeyof(?=\s+[\w$({"'`])/,
+      /\binfer(?=\s+[A-Za-z_$])/,
+      /\bunique(?=\s+symbol\b)/,
+      // isString(x: unknown): x is string
+      /\bis(?=\s)(?<=(:|=>)\s*(asserts\s+)?[\w$]+\s+is)/,
+      // assertString(x: unknown): asserts x is string
+      /\basserts(?=\s+[\w$])(?<=(:|=>)\s*asserts)/
+    )
+  };
+
   const DECORATOR = {
     scope: 'meta.annotation',
     begin: '@' + IDENT_RE,
@@ -136,6 +151,7 @@ export default function(hljs) {
     { match: regex.concat(IDENT_RE, regex.lookahead(/\s*\?:/)) }
   );
   tsLanguage.exports.PARAMS_CONTAINS.push([
+    TYPE_OPERATOR,
     tsLanguage.exports.CLASS_REFERENCE, // class reference for highlighting the params types
     ATTRIBUTE_HIGHLIGHT, // highlight the params key
     OPTIONAL_KEY_OR_ARGUMENT, // Added for optional property assignment highlighting
@@ -144,6 +160,7 @@ export default function(hljs) {
   // Add the optional property assignment highlighting for objects or classes
   tsLanguage.contains = tsLanguage.contains.concat([
     DECORATOR,
+    TYPE_OPERATOR,
     NAMESPACE,
     INTERFACE,
     OPTIONAL_KEY_OR_ARGUMENT, // Added for optional property assignment highlighting
@@ -173,6 +190,7 @@ export default function(hljs) {
       hljs.C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE,
       tsLanguage.exports.CLASS_REFERENCE,
+      TYPE_OPERATOR,
       'self'
     ]
   };
