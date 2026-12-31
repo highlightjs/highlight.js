@@ -479,6 +479,7 @@ This would matter if you use these languages, or import their files directly.
 - `flix` has been removed. Use the separately maintained grammar at [flix/highlightjs-flix](https://github.com/flix/highlightjs-flix).
 - `1c` (1C:Enterprise) has been removed. Use [highlightjs/highlightjs-1c-enterprise](https://github.com/highlightjs/highlightjs-1c-enterprise).
 - `coq` has been renamed to `rocq`. `coq` remains an alias.
+- `vbscript-html` has been renamed to `asp-vbscript` (Classic ASP with VBScript). `vbscript-html` remains an alias.
 
 Removed grammars are not in the alias catalog, so `language-flix` / `language-1c` blocks reject until you register a grammar yourself.
 
