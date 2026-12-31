@@ -1,0 +1,6 @@
+@annotated
+function sample = -> "@annotated"
+
+# @annotated
+@
+@123
