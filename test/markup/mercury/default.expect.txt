@@ -11,7 +11,7 @@
 :- <span class="hljs-keyword">implementation</span>.
 
 main(!IO) :-
-    io.write_string(<span class="hljs-string">&quot;Hello, world\n&quot;</span>, !IO).
+    io.write_string(<span class="hljs-string">&quot;Hello, world<span class="hljs-subst">\n</span>&quot;</span>, !IO).
 
 :- <span class="hljs-keyword">pred</span> filter(<span class="hljs-keyword">pred</span>(T), list(T), list(T), list(T) ).
 :- <span class="hljs-keyword">mode</span> filter(in(<span class="hljs-keyword">pred</span>(in) <span class="hljs-keyword">is</span> <span class="hljs-keyword">semidet</span>), in, out, out ) <span class="hljs-keyword">is</span> <span class="hljs-keyword">det</span>.

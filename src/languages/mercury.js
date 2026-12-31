@@ -132,22 +132,22 @@ export default function(hljs) {
 
   const CHAR_CODE = {
     scope: "number",
-    match: /0'./
+    match: /0'(?:\\.|[^\\'])/
   };
 
   const BINARY_CODE = {
     scope: "number",
-    match: /0b[01]*/
+    match: /\b0b[01_]*[01](?:_*[iu](?:8|16|32|64)?)?/
   };
 
   const OCTAL_CODE = {
     scope: "number",
-    match: /0o[0-7]*/
+    match: /\b0o[0-7_]*[0-7](?:_*[iu](?:8|16|32|64)?)?/
   };
 
   const HEX_CODE = {
     scope: "number",
-    match: /0[xX][0-9a-fA-F]*/
+    match: /\b0[xX][0-9a-fA-F_]*[0-9a-fA-F](?:_*[iu](?:8|16|32|64)?)?/
   };
 
   const SIMPLE_ESCAPE = /\\[abfnrtv]/;
@@ -171,8 +171,7 @@ export default function(hljs) {
   };
 
   const STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING);
-  STRING.contains = STRING.contains.slice(); // we need our own copy of contains
-  STRING.contains.push(STRING_FORMAT);
+  STRING.contains = [STRING_FORMAT, ...STRING.contains.slice()];
 
   const IMPLICATION = {
     scope: "built_in",
@@ -181,7 +180,7 @@ export default function(hljs) {
 
   const HEAD_BODY_CONJUNCTION = {
     scope: "built_in",
-    match: hljs.regex.either(/:-\|-->/, /=/)
+    match: hljs.regex.either(/:-\|/, /-->/, /=/)
   };
 
   return {
