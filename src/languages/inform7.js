@@ -1,53 +1,76 @@
 /*
 Language: Inform 7
-Author: Bruno Dias <bruno.r.dias@gmail.com>
 Description: Language definition for Inform 7, a DSL for writing parser interactive fiction.
 Website: http://inform7.com
 Category: gaming
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
-  const START_BRACKET = '\\[';
-  const END_BRACKET = '\\]';
-  return {
-    name: 'Inform 7',
-    aliases: [ 'i7' ],
-    case_insensitive: true,
-    keywords: {
-      keyword:
-        // kind:
-        'thing room person man woman animal container '
-        + 'supporter backdrop door '
-        // characteristic:
-        + 'scenery open closed locked inside gender '
-        // verb:
-        + 'is are say understand '
-        // misc keyword:
-        + 'kind of rule' },
+  // A quoted string, with [substitutions] highlighted as subst.
+  const STRING = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
     contains: [
       {
-        className: 'string',
-        begin: '"',
-        end: '"',
-        contains: [
-          {
-            className: 'subst',
-            begin: START_BRACKET,
-            end: END_BRACKET
-          }
-        ]
-      },
-      {
-        className: 'section',
-        begin: /^(Volume|Book|Part|Chapter|Section|Table)\b/,
-        end: '$'
-      },
-      {
-        className: 'comment',
-        begin: START_BRACKET,
-        end: END_BRACKET,
-        contains: [ 'self' ]
+        scope: "subst",
+        begin: /\[/,
+        end: /\]/
       }
+    ]
+  };
+
+  // A structural header, e.g. `Chapter One`.
+  const SECTION = {
+    scope: "section",
+    begin: /^(Volume|Book|Part|Chapter|Section|Table)\b/,
+    end: /$/
+  };
+
+  // A comment in square brackets, e.g. `[a note]`.
+  const COMMENT = {
+    scope: "comment",
+    begin: /\[/,
+    end: /\]/,
+    contains: [ "self" ]
+  };
+
+  return {
+    name: "Inform 7",
+    aliases: [ "i7" ],
+    case_insensitive: true,
+    keywords: {
+      keyword: [
+        "animal",
+        "are",
+        "backdrop",
+        "closed",
+        "container",
+        "door",
+        "gender",
+        "inside",
+        "is",
+        "kind",
+        "locked",
+        "man",
+        "of",
+        "open",
+        "person",
+        "room",
+        "rule",
+        "say",
+        "scenery",
+        "supporter",
+        "thing",
+        "understand",
+        "woman"
+      ]
+    },
+    contains: [
+      STRING,
+      SECTION,
+      COMMENT
     ]
   };
 }
