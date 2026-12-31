@@ -1,7 +1,22 @@
 <span class="hljs-keyword">.method</span><span class="hljs-keyword"> public</span><span class="hljs-keyword"> static</span> v0()V
 <span class="hljs-keyword">.method</span><span class="hljs-keyword"> public</span><span class="hljs-keyword"> static</span> v0 ()V
-<span class="hljs-keyword">.field</span><span class="hljs-keyword"> public</span> v0<span class="hljs-keyword"> :</span> I
+<span class="hljs-keyword">.method</span><span class="hljs-keyword"> public</span><span class="hljs-keyword"> static</span> v0
+()V
+<span class="hljs-keyword">.field</span><span class="hljs-keyword"> public</span> v0 : I
+<span class="hljs-keyword">.field</span><span class="hljs-keyword"> public</span> v0
+    :I
 <span class="hljs-keyword">.field</span><span class="hljs-keyword"> public</span> v0©:I
-   <span class="hljs-built_in"> iget</span> <span class="hljs-variable">v0</span>, <span class="hljs-variable">p0</span>, <span class="hljs-title class_">Lpkg/C;</span>-&gt;v0:I<span class="hljs-built_in">
-invoke-static/range</span> {<span class="hljs-variable">v0</span>..<span class="hljs-variable">v2</span>}, <span class="hljs-title class_">Lpkg/C;</span>-&gt;f(III)V
+<span class="hljs-keyword">.field</span><span class="hljs-keyword"> public</span> v0﻿:I
+<span class="hljs-keyword">.field</span><span class="hljs-keyword"> public</span> public©:I
+<span class="hljs-keyword">.field</span><span class="hljs-keyword"> public</span> `part v0 rest`:I
+   <span class="hljs-built_in"> iget</span> <span class="hljs-variable">v0</span>, <span class="hljs-variable">p0</span>, <span class="hljs-title class_">Lpkg/C;</span><span class="hljs-operator">-&gt;</span>v0:I
+   <span class="hljs-built_in"> iget</span> <span class="hljs-variable">v0</span>, <span class="hljs-variable">p0</span>, v0<span class="hljs-keyword"> :</span> I
+   <span class="hljs-built_in"> invoke-static</span> {}, <span class="hljs-title class_">Lpkg/C;</span> <span class="hljs-operator">-&gt;</span> v0 ()V<span class="hljs-built_in">
+invoke-static/range</span> {<span class="hljs-variable">v0</span>..<span class="hljs-variable">v2</span>}, <span class="hljs-title class_">Lpkg/C;</span><span class="hljs-operator">-&gt;</span>f(III)V
+<span class="hljs-keyword">.method</span><span class="hljs-keyword"> public</span><span class="hljs-keyword"> static</span> f()I
+   <span class="hljs-built_in"> return</span> <span class="hljs-variable">v0</span><span class="hljs-comment"># note</span>
+   <span class="hljs-built_in"> return</span> <span class="hljs-variable">v1</span><span class="hljs-keyword"> :same_line</span>
+   <span class="hljs-built_in"> return</span> <span class="hljs-variable">v2</span>
+   <span class="hljs-keyword"> :next_line</span><span class="hljs-keyword">
+.end method</span>
 <span class="hljs-keyword">.method</span><span class="hljs-keyword"> public</span><span class="hljs-keyword"> static</span> f()V .registers 0<span class="hljs-built_in"> return-void</span><span class="hljs-keyword"> .end method</span>

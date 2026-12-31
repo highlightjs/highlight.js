@@ -1,7 +1,22 @@
 .method public static v0()V
 .method public static v0 ()V
+.method public static v0
+()V
 .field public v0 : I
+.field public v0
+    :I
 .field public v0©:I
+.field public v0﻿:I
+.field public public©:I
+.field public `part v0 rest`:I
     iget v0, p0, Lpkg/C;->v0:I
+    iget v0, p0, v0 : I
+    invoke-static {}, Lpkg/C; -> v0 ()V
 invoke-static/range {v0..v2}, Lpkg/C;->f(III)V
+.method public static f()I
+    return v0# note
+    return v1 :same_line
+    return v2
+    :next_line
+.end method
 .method public static f()V .registers 0 return-void .end method
