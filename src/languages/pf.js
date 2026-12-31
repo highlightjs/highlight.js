@@ -1,60 +1,156 @@
 /*
 Language: Packet Filter config
 Description: pf.conf — packet filter configuration file (OpenBSD)
-Author: Peter Piwowarski <oldlaptop654@aol.com>
 Website: http://man.openbsd.org/pf.conf
 Category: config
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
+  // A macro reference, e.g. `$iface`.
   const MACRO = {
-    className: 'variable',
-    begin: /\$[\w\d#@][\w\d_]*/,
+    scope: "variable",
+    match: /\$[\w\d#@][\w\d_]*/
   };
+
+  // A table reference, e.g. `<table>`.
   const TABLE = {
-    className: 'variable',
+    scope: "variable",
     begin: /<(?!\/)/,
     end: />/
   };
-  const QUOTE_STRING = {
-    className: 'string',
-    begin: /"/,
-    end: /"/
-  };
 
   return {
-    name: 'Packet Filter config',
-    aliases: [ 'pf.conf' ],
+    name: "Packet Filter config",
+    aliases: [ "pf.conf" ],
     keywords: {
       $pattern: /[a-z0-9_<>-]+/,
-      built_in: /* block match pass are "actions" in pf.conf(5), the rest are
-                 * lexically similar top-level commands.
-                 */
-        'block match pass load anchor|5 antispoof|10 set table',
-      keyword:
-        'in out log quick on rdomain inet inet6 proto from port os to route '
-        + 'allow-opts divert-packet divert-reply divert-to flags group icmp-type '
-        + 'icmp6-type label once probability recieved-on rtable prio queue '
-        + 'tos tag tagged user keep fragment for os drop '
-        + 'af-to|10 binat-to|10 nat-to|10 rdr-to|10 bitmask least-stats random round-robin '
-        + 'source-hash static-port '
-        + 'dup-to reply-to route-to '
-        + 'parent bandwidth default min max qlimit '
-        + 'block-policy debug fingerprints hostid limit loginterface optimization '
-        + 'reassemble ruleset-optimization basic none profile skip state-defaults '
-        + 'state-policy timeout '
-        + 'const counters persist '
-        + 'no modulate synproxy state|5 floating if-bound no-sync pflow|10 sloppy '
-        + 'source-track global rule max-src-nodes max-src-states max-src-conn '
-        + 'max-src-conn-rate overload flush '
-        + 'scrub|5 max-mss min-ttl no-df|10 random-id',
-      literal:
-        'all any no-route self urpf-failed egress|5 unknown'
+      // block match pass are "actions" in pf.conf(5), the rest are
+      // lexically similar top-level commands.
+      built_in: [
+        "anchor",
+        "antispoof",
+        "block",
+        "load",
+        "match",
+        "pass",
+        "set",
+        "table"
+      ],
+      keyword: [
+        "af-to",
+        "allow-opts",
+        "bandwidth",
+        "basic",
+        "binat-to",
+        "bitmask",
+        "block-policy",
+        "const",
+        "counters",
+        "debug",
+        "default",
+        "divert-packet",
+        "divert-reply",
+        "divert-to",
+        "drop",
+        "dup-to",
+        "fingerprints",
+        "flags",
+        "floating",
+        "flush",
+        "for",
+        "fragment",
+        "from",
+        "global",
+        "group",
+        "hostid",
+        "icmp-type",
+        "icmp6-type",
+        "if-bound",
+        "in",
+        "inet",
+        "inet6",
+        "keep",
+        "label",
+        "least-stats",
+        "limit",
+        "log",
+        "loginterface",
+        "max",
+        "max-mss",
+        "max-src-conn",
+        "max-src-conn-rate",
+        "max-src-nodes",
+        "max-src-states",
+        "min",
+        "min-ttl",
+        "modulate",
+        "nat-to",
+        "no",
+        "no-df",
+        "no-sync",
+        "none",
+        "on",
+        "once",
+        "optimization",
+        "os",
+        "out",
+        "overload",
+        "parent",
+        "persist",
+        "pflow",
+        "port",
+        "prio",
+        "probability",
+        "profile",
+        "proto",
+        "qlimit",
+        "queue",
+        "quick",
+        "random",
+        "random-id",
+        "rdomain",
+        "rdr-to",
+        "reassemble",
+        "recieved-on",
+        "reply-to",
+        "round-robin",
+        "route",
+        "route-to",
+        "rtable",
+        "rule",
+        "ruleset-optimization",
+        "scrub",
+        "skip",
+        "sloppy",
+        "source-hash",
+        "source-track",
+        "state",
+        "state-defaults",
+        "state-policy",
+        "static-port",
+        "synproxy",
+        "tag",
+        "tagged",
+        "timeout",
+        "to",
+        "tos",
+        "user"
+      ],
+      literal: [
+        "all",
+        "any",
+        "egress",
+        "no-route",
+        "self",
+        "unknown",
+        "urpf-failed"
+      ]
     },
     contains: [
-      hljs.HASH_COMMENT_MODE,
-      hljs.NUMBER_MODE,
-      hljs.QUOTE_STRING_MODE,
+      hljs.modes.HASH_COMMENT,
+      hljs.modes.NUMBER,
+      hljs.modes.QUOTE_STRING,
       MACRO,
       TABLE
     ]
