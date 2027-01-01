@@ -429,7 +429,10 @@ export default function(hljs) {
     regex.either(
       "default", "in"
     ),
-    "\\s+\\()|(?<=\\.\\s*)|(?=(?:else|extends|instanceof|new|typeof|void|default|in)\\s*",
+    "\\s+\\()|(?<=\\.\\s*)|(?=(?:else|extends",
+    // the `extends (mixin(B)) {` of a class header is not a method
+    "(?<!\\bclass\\b[^{}()]*\\sextends)",
+    "|instanceof|new|typeof|void|default|in)\\s*",
     METHOD_LEAD_IN_RE,
     "))",
   );

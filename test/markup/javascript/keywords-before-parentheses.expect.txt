@@ -2,7 +2,8 @@
 <span class="hljs-keyword">else</span> (fallback || noop)();
 <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> file <span class="hljs-title function_">of</span> (files || [])) {}
 <span class="hljs-keyword">const</span> has = <span class="hljs-string">&#x27;a&#x27;</span> <span class="hljs-keyword">in</span> (options ?? {}) || x <span class="hljs-keyword">instanceof</span> (<span class="hljs-title class_">Foo</span>);
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span> <span class="hljs-title function_">extends</span> (<span class="hljs-title function_">mixin</span>(B)) {}
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span> <span class="hljs-keyword">extends</span> (<span class="hljs-title function_">mixin</span>(B)) {}
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">B</span> <span class="hljs-keyword">extends</span> (A) { <span class="hljs-title function_">extends</span> (x) { <span class="hljs-keyword">return</span> x; } <span class="hljs-keyword">static</span> <span class="hljs-title function_">extends</span> (x) {} }
 <span class="hljs-keyword">const</span> b = <span class="hljs-keyword">new</span> (<span class="hljs-title function_">getClass</span>())(<span class="hljs-number">1</span>);
 
 <span class="hljs-comment">// these are functions</span>

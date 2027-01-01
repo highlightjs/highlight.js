@@ -3,6 +3,7 @@ else (fallback || noop)();
 for (const file of (files || [])) {}
 const has = 'a' in (options ?? {}) || x instanceof (Foo);
 class A extends (mixin(B)) {}
+class B extends (A) { extends (x) { return x; } static extends (x) {} }
 const b = new (getClass())(1);
 
 // these are functions
