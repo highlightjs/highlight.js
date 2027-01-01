@@ -1,7 +1,8 @@
 This project includes material Copyright (c) 2025, Oracle and/or its affiliates.
 
-The markdown grammar bundles micromark and its runtime dependencies, all
-distributed under the MIT License below. The bundled packages are:
+The markdown grammar is built from micromark and its runtime dependencies,
+all distributed under the MIT License below. The packages loaded by Rollup
+for that build are (some are tree-shaken out of the emitted bundle):
 
 Copyright (c) Titus Wormer <tituswormer@gmail.com>:
 - micromark
