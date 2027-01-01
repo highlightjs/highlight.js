@@ -9,6 +9,12 @@ Category: common, system
 
 export default function(hljs) {
   const regex = hljs.regex;
+  // https://go.dev/ref/spec#Identifiers - a letter or `_`, then letters,
+  // `_` and decimal digits, where letters and digits may be any Unicode ones
+  const IDENT_RE = /[\p{L}_][\p{L}\p{Nd}_]*/u;
+  // `\b` only knows ASCII, even with the `u` flag, so the start of a number
+  // needs its own check to not match the `2` of `π2`
+  const NUMBER_START_RE = /-?(?<![\p{L}\p{Nd}_])/u;
   const LITERALS = [
     "true",
     "false",
@@ -87,6 +93,7 @@ export default function(hljs) {
     "var",
   ];
   const KEYWORDS = {
+    $pattern: IDENT_RE,
     keyword: KWS,
     type: TYPES,
     literal: LITERALS,
@@ -129,12 +136,13 @@ export default function(hljs) {
   // it is never seen; only a parenthesized group directly followed by
   // `name(` qualifies, so a plain function's argument list is unaffected
   const RECEIVER = hljs.inherit(PARAMS, {
-    begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/)),
+    begin: regex.concat(/\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func(?![\p{L}\p{Nd}_]))/u, IDENT_RE, /\s*\(/))),
     endsParent: false
   });
   return {
     name: 'Go',
     aliases: [ 'golang' ],
+    unicodeRegex: true,
     keywords: KEYWORDS,
     illegal: '</',
     contains: [
@@ -155,32 +163,34 @@ export default function(hljs) {
         className: 'number',
         variants: [
           {
-            match: /-?\b0[xX]\.[a-fA-F0-9](_?[a-fA-F0-9])*[pP][+-]?\d(_?\d)*i?/, // hex without a present digit before . (making a digit afterwards required)
+            match: regex.concat(NUMBER_START_RE, /0[xX]\.[a-fA-F0-9](_?[a-fA-F0-9])*[pP][+-]?\d(_?\d)*i?/), // hex without a present digit before . (making a digit afterwards required)
           },
           {
-            match: /-?\b0[xX](_?[a-fA-F0-9])+((\.([a-fA-F0-9](_?[a-fA-F0-9])*)?)?[pP][+-]?\d(_?\d)*)?i?/, // hex with a present digit before . (making a digit afterwards optional)
+            match: regex.concat(NUMBER_START_RE, /0[xX](_?[a-fA-F0-9])+((\.([a-fA-F0-9](_?[a-fA-F0-9])*)?)?[pP][+-]?\d(_?\d)*)?i?/), // hex with a present digit before . (making a digit afterwards optional)
           },
           {
-            match: /-?\b0[oO](_?[0-7])*i?/, // leading 0o octal
+            match: regex.concat(NUMBER_START_RE, /0[oO](_?[0-7])*i?/), // leading 0o octal
           },
           {
-            match: /-?\b0[bB](_?[01])*i?/, // leading 0b binary
+            match: regex.concat(NUMBER_START_RE, /0[bB](_?[01])*i?/), // leading 0b binary
           },
           {
             match: /-?\.\d(_?\d)*([eE][+-]?\d(_?\d)*)?i?/, // decimal without a present digit before . (making a digit afterwards required)
           },
           {
-            match: /-?\b\d(_?\d)*(\.(\d(_?\d)*)?)?([eE][+-]?\d(_?\d)*)?i?/, // decimal with a present digit before . (making a digit afterwards optional)
+            match: regex.concat(NUMBER_START_RE, /\d(_?\d)*(\.(\d(_?\d)*)?)?([eE][+-]?\d(_?\d)*)?i?/), // decimal with a present digit before . (making a digit afterwards optional)
           }
         ]
       },
       {
-        beginKeywords: 'func',
+        // not `beginKeywords`, its `\b` would also match the `func` of `func名`
+        begin: /(?<![\p{L}\p{Nd}_.])func(?![\p{L}\p{Nd}_.])/u,
+        beginScope: 'keyword',
         end: '\\s*(\\{|$)',
         excludeEnd: true,
         contains: [
           RECEIVER,
-          hljs.inherit(hljs.TITLE_MODE, {scope: "title.function"}),
+          hljs.inherit(hljs.TITLE_MODE, { scope: "title.function", begin: IDENT_RE }),
           TYPE_PARAMS,
           PARAMS
         ]
