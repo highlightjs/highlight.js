@@ -132,20 +132,67 @@ export default function(hljs) {
     '/\\*', '\\*/',
     { contains: [ 'self' ] }
   );
+  // the `>` of a function type, `<(A) -> B>`, does not close the list
+  const TYPE_END = /(?<!-)>/;
+  // a bracket inside any of these does not open or close a type
+  const OPAQUE = [
+    hljs.C_LINE_COMMENT_MODE,
+    KOTLIN_NESTED_COMMENT,
+    QUOTED_IDENT_MODE,
+    ANNOTATION
+  ];
   const KOTLIN_PAREN_TYPE = { variants: [
     {
       className: 'type',
-      begin: hljs.UNDERSCORE_IDENT_RE
+      // a name before a colon is a parameter, `(id: Int) -> Unit`
+      begin: hljs.regex.concat(/\b(?!suspend\b)/, hljs.UNDERSCORE_IDENT_RE, /\b(?!\s*:)/)
     },
     {
       begin: /\(/,
       end: /\)/,
+      keywords: 'suspend',
+      contains: [] // defined later
+    },
+    {
+      begin: /</,
+      end: TYPE_END,
+      keywords: 'suspend',
       contains: [] // defined later
     }
   ] };
-  const KOTLIN_PAREN_TYPE2 = KOTLIN_PAREN_TYPE;
-  KOTLIN_PAREN_TYPE2.variants[1].contains = [ KOTLIN_PAREN_TYPE ];
-  KOTLIN_PAREN_TYPE.variants[1].contains = [ KOTLIN_PAREN_TYPE2 ];
+  KOTLIN_PAREN_TYPE.variants[1].contains = [
+    ...OPAQUE,
+    KOTLIN_PAREN_TYPE
+  ];
+  KOTLIN_PAREN_TYPE.variants[2].contains = [
+    ...OPAQUE,
+    KOTLIN_PAREN_TYPE
+  ];
+  // the `<T>` inside `<T : Comparable<T>>`
+  const NESTED_TYPE_ARGUMENTS = {
+    begin: /</,
+    end: TYPE_END,
+    keywords: 'suspend',
+    contains: [
+      'self',
+      ...OPAQUE
+    ]
+  };
+  // the arguments of a call in a default value, `(x: Int = max(1, 2))`
+  const NESTED_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: [
+      'self',
+      KEYWORDS_WITH_LABEL,
+      LABEL,
+      ANNOTATION_USE_SITE,
+      ...OPAQUE,
+      STRING,
+      KOTLIN_NUMBER_MODE
+    ]
+  };
 
   return {
     name: 'Kotlin',
@@ -178,6 +225,12 @@ export default function(hljs) {
       ANNOTATION_USE_SITE,
       ANNOTATION,
       {
+        // `value` is a keyword only in `value class`, and the title of
+        // `fun interface Name` is that of an interface, not a function
+        scope: 'keyword',
+        match: /(?<!\.\s*)\bvalue(?=[ \t]+class\b)|\bfun(?=\s+interface\b)/
+      },
+      {
         beginKeywords: 'fun',
         end: '[(]|$',
         returnBegin: true,
@@ -193,8 +246,12 @@ export default function(hljs) {
           {
             className: 'type',
             begin: /</,
-            end: />/,
-            keywords: 'reified',
+            end: TYPE_END,
+            keywords: 'reified suspend',
+            contains: [
+              NESTED_TYPE_ARGUMENTS,
+              ...OPAQUE
+            ]
           },
           {
             className: 'params',
@@ -204,22 +261,23 @@ export default function(hljs) {
             keywords: KEYWORDS,
             contains: [
               {
-                begin: /:/,
+                // not the colon of `?:` or `::`
+                begin: /(?<![?:]):(?!:)/,
                 end: /[=,\/]/,
                 endsWithParent: true,
+                keywords: 'suspend',
                 contains: [
-                  KOTLIN_PAREN_TYPE,
-                  hljs.C_LINE_COMMENT_MODE,
-                  KOTLIN_NESTED_COMMENT
-                ],
+                  ...OPAQUE,
+                  KOTLIN_PAREN_TYPE
+                ]
               },
-              hljs.C_LINE_COMMENT_MODE,
-              KOTLIN_NESTED_COMMENT,
+              KEYWORDS_WITH_LABEL,
+              LABEL,
               ANNOTATION_USE_SITE,
-              ANNOTATION,
-              QUOTED_IDENT_MODE,
+              ...OPAQUE,
               STRING,
-              KOTLIN_NUMBER_MODE
+              KOTLIN_NUMBER_MODE,
+              NESTED_PARENS
             ]
           },
           KOTLIN_NESTED_COMMENT
@@ -227,26 +285,33 @@ export default function(hljs) {
       },
       {
         begin: [
-          /class|interface|trait/,
+          /\b(?:class|interface|trait|object)/,
           /\s+/,
           hljs.UNDERSCORE_IDENT_RE
         ],
         beginScope: {
           3: "title.class"
         },
-        keywords: 'class interface trait',
+        keywords: 'class interface trait object',
         end: /[:\{(]|$/,
         excludeEnd: true,
         illegal: 'extends implements',
         contains: [
-          { beginKeywords: 'public protected internal private constructor' },
+          hljs.C_LINE_COMMENT_MODE,
+          KOTLIN_NESTED_COMMENT,
+          { beginKeywords: 'public protected internal private expect actual constructor' },
           hljs.UNDERSCORE_TITLE_MODE,
           {
             className: 'type',
             begin: /</,
-            end: />/,
+            end: TYPE_END,
             excludeBegin: true,
             excludeEnd: true,
+            keywords: 'suspend',
+            contains: [
+              NESTED_TYPE_ARGUMENTS,
+              ...OPAQUE
+            ]
           },
           {
             className: 'type',
