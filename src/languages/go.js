@@ -111,8 +111,14 @@ export default function(hljs) {
   // it must not end the function mode, otherwise the method name that follows
   // it is never seen; only a parenthesized group directly followed by
   // `name(` qualifies, so a plain function's argument list is unaffected
+  //
+  // a conversion to a function's result type, ie `var _ = func(int) T(x)`, looks
+  // the same from `func` on, but it is part of an expression: a method is
+  // declared at the start of a line, and when a conversion is wrapped onto its
+  // own line it is indented and gofmt writes `func(`, without the space
+  const METHOD_START_RE = /(?<=^func\s*|^[ \t]+func\s+)/;
   const RECEIVER = hljs.inherit(PARAMS, {
-    begin: regex.concat(/\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func(?![\p{L}\p{Nd}_]))/u, IDENT_RE, /\s*\(/))),
+    begin: regex.concat(METHOD_START_RE, /\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func(?![\p{L}\p{Nd}_]))/u, IDENT_RE, /\s*\(/))),
     endsParent: false
   });
   return {

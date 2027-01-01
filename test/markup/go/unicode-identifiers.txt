@@ -25,3 +25,9 @@ func名()
 π٢ := 1
 π2 := -1
 café0x10 := 0x10
+
+// conversions to a function type are not methods
+var _ = func(int) É(makeF(42))
+var _ = []any{
+  func(int) É(makeF(42)),
+}
