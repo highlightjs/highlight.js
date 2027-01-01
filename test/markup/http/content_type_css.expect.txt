@@ -1,0 +1,5 @@
+<span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">:</span> text/css; charset=utf-8
+
+<span class="language-css"><span class="hljs-selector-tag">body</span> { <span class="hljs-attribute">color</span>: red; }
+</span>
