@@ -36,8 +36,7 @@ https://github.com/highlightjs/highlightjs-grammar-template
 It provides:
 
 * ``src/languages/<grammar>.js`` — the grammar definition (ES module)
-* ``src/cjs-entry.js`` — the CJS build input: registers the grammar against
-  the host's ``hljs`` global and exports nothing (step 5)
+* ``src/cjs-entry.js`` — the build input for the optional v11 CJS files (step 5)
 * ``test/markup/<grammar>/`` — markup test pairs (``default.txt`` +
   ``default.expect.txt``)
 * ``rollup.config.mjs`` — the reference build (step 5)
@@ -46,11 +45,15 @@ It provides:
 Workflow::
 
   npm install
-  npm test          # builds, then runs your markup tests against the ESM build
+  npm test          # builds, then runs your markup tests against every dist file
   npm run build     # writes dist/
 
 Commit the generated ``dist/`` files together with your source — they are the
 published artifact consumers download.
+
+ES modules are the canonical build. Every grammar should ship, at minimum, a
+readable and a minified ES module: ``dist/<grammar>.js`` and
+``dist/<grammar>.min.js``. Supporting Highlight.js v11 as well is your choice.
 
 3. Create a language grammar definition file
 --------------------------------------------
@@ -58,9 +61,8 @@ published artifact consumers download.
 The file defines a function accepting a reference to the library and returning a language object.
 The library parameter (``hljs``) is useful to access common modes and regexps. You should not
 immediately call this function (you only need to export it). Whether, when, and how it gets
-called is the consumer's business: your bundler config, the v12 loader, or — for the CJS
-asset — the ``registerLanguage`` call in its ``src/cjs-entry.js`` build input (step 5),
-which registers against the host's existing ``hljs`` global and exports nothing.
+called is the consumer's business: your bundler config, the v12 loader, or — for the
+optional v11 CJS files — the ``registerLanguage`` call in ``src/cjs-entry.js`` (step 5).
 
 ::
 
@@ -119,34 +121,26 @@ and the config reads::
   const MINIFY = !!process.env.MINIFY;
   const ext = MINIFY ? '.min' : '';
 
+  const build = (input, file, format) => ({
+    input,
+    output: { file, format, banner },
+    plugins: MINIFY ? [terser()] : []
+  });
+
   export default [
-    {
-      // Pure ES module — the v12/npm asset. No side effects; consumers
-      // register explicitly (or via <script type="module"> + register).
-      input: 'src/languages/example.js',
-      output: { file: `dist/example${ext}.js`, format: 'es', banner },
-      plugins: MINIFY ? [terser()] : []
-    },
-    {
-      // CommonJS — THE self-registering asset: registers against the
-      // host's EXISTING hljs global (a global assignment in Node), never
-      // loads highlight.js itself, and exports NOTHING — require()
-      // returns {} by design. Node require() shape, not a browser
-      // <script>: v12 ships no global-script build, so browsers use the
-      // ESM file (see below).
-      input: 'src/cjs-entry.js',
-      output: { file: `dist/example${ext}.cjs`, format: 'cjs', banner },
-      plugins: MINIFY ? [terser()] : []
-    }
+    // ES module: the canonical build.
+    build('src/languages/example.js', `dist/example${ext}.js`, 'es'),
+    // Optional Highlight.js v11 support: registers on the global `hljs`.
+    build('src/cjs-entry.js', `dist/example${ext}.cjs`, 'cjs')
   ];
 
-The CJS pair builds from a tiny companion entry rather than the grammar
-itself — ``src/cjs-entry.js``::
+The CJS files build from a small companion entry rather than the grammar
+itself, ``src/cjs-entry.js``::
 
-  // Register against the host's existing hljs global and export nothing:
-  // the CDN asset's contract, carried into a require()-able module.
+  // Optional Highlight.js v11 support: register on the host's global `hljs`
+  // and export nothing.
   import grammar from './languages/example.js';
-  hljs.registerLanguage("example", grammar);
+  hljs.registerLanguage('example', grammar);
 
 (add ``@rollup/plugin-terser`` as a devDependency.)
 
@@ -155,30 +149,39 @@ rollup setup, not against a particular highlight.js release, so there is no
 version worth stamping — and a stamped one would go stale while making
 identical sources build to different bytes depending on install date.
 
-The four committed artifacts, from one grammar source:
+The committed files, all from one grammar source:
 
-* ``dist/example.js`` — pure ES module, ``export default`` grammar function.
-  The v12/npm asset: import it and register explicitly. No side effects.
-* ``dist/example.min.js`` — minified ESM; same contract.
-* ``dist/example.cjs`` — THE self-registering asset, and the classic CDN
-  asset's contract carried into a require()-able module: it registers the
-  grammar against the host's ``hljs`` global and exports NOTHING —
-  ``require('example-grammar')`` returns ``{}`` by design. The same
-  assumption the classic script-tag assets made: the host provides the
-  global, and the asset never loads highlight.js itself.
-* ``dist/example.min.cjs`` — minified CJS; same contract.
+* ``dist/example.js`` and ``dist/example.min.js`` (required) — ES modules with
+  the grammar function as the default export. No side effects; the consumer
+  registers it.
+* ``dist/example.cjs`` and ``dist/example.min.cjs`` (optional, v11) — register
+  the grammar on the global ``hljs`` as soon as they load and export nothing,
+  so ``require('example-grammar')`` returns ``{}``. They never load
+  highlight.js themselves. They also work as classic ``<script>`` files.
 
-There is no separate IIFE/global-script asset. Browser consumers load the
-ESM file as a module and register explicitly::
+Users install your package from npm or copy files from ``dist/`` into their own
+project. In the browser with ES modules::
 
   <script type="module">
-    import hljs from "https://cdn.example.com/highlight.min.js";
-    import example from "https://unpkg.com/example-grammar/dist/example.min.js";
-    hljs.registerLanguage("example", example);
+    import hljs from '/assets/highlight.min.js';
+    import example from '/assets/example.min.js';
+    hljs.registerLanguage('example', example);
     await hljs.highlightAll();
   </script>
 
-The matching ``package.json`` contract::
+With v11 script tags, after copying ``example.min.cjs`` (the server must send
+``.cjs`` files as JavaScript, which some do not by default)::
+
+  <script src="/assets/highlight.min.js"></script>
+  <script src="/assets/example.min.cjs"></script>
+  <script>hljs.highlightAll();</script>
+
+With v11 and ``require()``::
+
+  globalThis.hljs = require('highlight.js');
+  require('example-grammar');
+
+The matching ``package.json``::
 
   {
     "type": "module",
@@ -188,16 +191,23 @@ The matching ``package.json`` contract::
       ".": {
         "import": "./dist/example.js",
         "require": "./dist/example.cjs"
-      }
+      },
+      "./dist/*": "./dist/*",
+      "./package.json": "./package.json"
     },
     "files": [ "src", "dist" ]
   }
 
 ``"type": "module"`` is what makes ``example.js`` resolve as ESM; the
-``.cjs`` extension keeps the CommonJS pair unambiguous regardless. The
-``.min`` files are CDN/manual-download artifacts — the exports map
-intentionally points at the readable builds (bundlers minify at consumer
-build time).
+``.cjs`` extension keeps the CommonJS files unambiguous regardless.
+``./dist/*`` lets users import the minified files from your package.
+
+**Dropping v11.** Delete ``src/cjs-entry.js``, its build entry, and the two
+``.cjs`` files. In ``package.json``, remove the ``require`` export and point
+``main`` at ``dist/example.js``.
+
+**If you publish releases,** bump the major version when you move to this
+layout: file formats and what ``require()`` returns both change.
 
 6. Test your grammar
 --------------------

@@ -60,7 +60,7 @@ detection.
 
 #### Upgrading to Version 12
 
-As always, major releases do contain breaking changes which may require action from users.  Please read [VERSION_12_UPGRADE.md](https://github.com/highlightjs/highlight.js/blob/main/VERSION_12_UPGRADE.md) for a detailed summary of breaking changes and any actions you may need to take.
+As always, major releases do contain breaking changes which may require action from users.  Please read [VERSION_12_UPGRADE.md](https://github.com/highlightjs/highlight.js/blob/main/VERSION_12_UPGRADE.md) for the actions you may need to take, and [VERSION_12_BREAKING_CHANGES.md](https://github.com/highlightjs/highlight.js/blob/main/VERSION_12_BREAKING_CHANGES.md) for the complete list.
 
 
 #### Support for older versions <!-- omit in toc -->
@@ -256,8 +256,8 @@ import hljs from 'highlight.js';
 It is more efficient to import only the library and register the languages you need:
 
 ```js
-import hljs from 'highlight.js/lib/core';
-import javascript from 'highlight.js/lib/languages/javascript';
+import hljs from 'highlight.js';
+import javascript from 'highlight.js/languages/javascript.js';
 hljs.registerLanguage('javascript', javascript);
 ```
 
@@ -276,17 +276,13 @@ See [Download prebuilt CDN assets](#download-prebuilt-cdn-assets)*
 To import the library and register only those languages that you need:
 
 ```js
-import hljs from './assets/js/@highlightjs/cdn-assets/es/core.js';
-import javascript from './assets/js/@highlightjs/cdn-assets/es/languages/javascript.min.js';
+import hljs from './assets/js/@highlightjs/cdn-assets/highlight.min.js';
+import javascript from './assets/js/@highlightjs/cdn-assets/languages/javascript.min.js';
 
 hljs.registerLanguage('javascript', javascript);
 ```
 
-To import the library and register all languages:
-
-```js
-import hljs from './assets/js/@highlightjs/cdn-assets/es/highlight.js';
-```
+There is no single file that registers every language: the v12 CDN package ships the core plus individual grammar files. Load the grammars you need as shown above, or let DOM-driven highlighting (`highlightElement`) fetch them on demand. Bundler users get an eager-all entry from the npm package at `highlight.js/all`.
 
 *Note: The path to these files will vary depending on where you have installed/copied them
 within your project or site. The above path is only an example.*
@@ -297,7 +293,7 @@ You can also use [`importmap`](https://developer.mozilla.org/en-US/docs/Web/HTML
 <script type="importmap">
 {
 	"imports": {
-		"@highlightjs": "./assets/js/@highlightjs/cdn-assets/es/"
+		"@highlightjs": "./assets/js/@highlightjs/cdn-assets/"
 	}
 }
 </script>
@@ -307,7 +303,7 @@ Use the above code in your HTML. After that, your JavaScript can import using th
 your `importmap`, for example `@highlightjs` in this case:
 
 ```js
-import hljs from '@highlightjs/core.js';
+import hljs from '@highlightjs/highlight.min.js';
 import javascript from '@highlightjs/languages/javascript.min.js';
 
 hljs.registerLanguage('javascript', javascript);
@@ -318,42 +314,39 @@ hljs.registerLanguage('javascript', javascript);
 
 ## Getting the Library
 
-You can get highlight.js as a hosted, or custom-build, browser script or
-as a server module. Right out of the box the browser script supports
-both AMD and CommonJS, so if you wish you can use RequireJS or
-Browserify without having to build from source. The server module also
-works perfectly fine with Browserify, but there is the option to use a
-build specific to browsers rather than something meant for a server.
+You can get highlight.js prebuilt for the browser from any of the CDNs
+below, as an npm package for server-side or bundled use, or as a custom
+single-file bundle from the download page. Version 12 is ESM-only: there
+are no AMD, RequireJS, or CommonJS builds, and browser consumption goes
+through `<script type="module">` imports.
 
 
 **Do not link to GitHub directly.** The library is not supposed to work straight
 from the source, it requires building. If none of the pre-packaged options
 work for you refer to the [building documentation][6].
 
-**On Almond.** You need to use the optimizer to give the module a name. For
-example:
-
-```bash
-r.js -o name=hljs paths.hljs=/path/to/highlight out=highlight.js
-```
-
 ### Fetch via CDN
 
-A prebuilt version of Highlight.js bundled with many common languages is hosted by several popular CDNs.
+Prebuilt Highlight.js assets are hosted by several popular CDNs. The CDN tree ships the core only: no bundle preloads common languages, so load individual grammar files beside the core (examples below) or use async loading (`loadLanguage` / `highlightElement`).
+
+> **Transition note (v12 prerelease):** the examples below point at `12.0.0-beta.2`, the current prerelease of the ESM-only v12 line, via jsdelivr and unpkg once published. The stable `11.x` channel remains the recommendation for production until `12.0.0` final ships; see [VERSION_12_UPGRADE.md](VERSION_12_UPGRADE.md) for the full migration picture. cdnjs serves the stable line and picks up v12 versions after its own publish sync.
 
 #### Subresource Integrity
 
 To let the browser verify a CDN script before running it, copy the SHA-384 digest
-for that exact file from [DIGESTS.md](https://github.com/highlightjs/cdn-release/blob/main/DIGESTS.md).
-Select the tag matching your script version in the CDN repository first.
+for that exact file from `DIGESTS.md` in the [cdn-release repository](https://github.com/highlightjs/cdn-release),
+at the same version tag your script URL references. Do not copy digests from the
+rolling `main` branch: it tracks the prerelease channel, not any stable release.
 Replace the placeholder below with the full digest, including `sha384-`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/highlight.min.js"
+<script type="module" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.2/build/highlight.min.js"
         integrity="HASHGOESHERE" crossorigin="anonymous"></script>
 ```
 
 #### cdnjs ([link](https://cdnjs.com/libraries/highlight.js))
+
+*cdnjs currently serves the stable `11.x` line, and these examples remain valid for it. v12 versions appear there after cdnjs runs its publish sync; at that point the paths follow the flat ESM layout shown in the jsdelivr and unpkg examples.*
 
 ##### Common JS <!-- omit in toc -->
 
@@ -380,53 +373,34 @@ hljs.registerLanguage('go', go);
 
 #### jsdelivr ([link](https://www.jsdelivr.com/package/gh/highlightjs/cdn-release))
 
-##### Common JS <!-- omit in toc -->
+##### ES modules <!-- omit in toc -->
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/styles/default.min.css">
-<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/highlight.min.js"></script>
-<!-- and it's easy to individually load additional languages -->
-<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/languages/go.min.js"></script>
-```
-
-##### ES6 Modules <!-- omit in toc -->
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/styles/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.2/build/themes/default.min.css">
 <script type="module">
-import hljs from 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/es/highlight.min.js';
-//  and it's easy to individually load additional languages
-import go from 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/es/languages/go.min.js';
+import hljs from 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.2/build/highlight.min.js';
+// and it's easy to individually load additional languages
+import go from 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@12.0.0-beta.2/build/languages/go.min.js';
 hljs.registerLanguage('go', go);
 </script>
 ```
 
 #### unpkg ([link](https://unpkg.com/browse/@highlightjs/cdn-assets/))
 
-##### Common JS <!-- omit in toc -->
+##### ES modules <!-- omit in toc -->
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.13.0/styles/default.min.css">
-<script src="https://unpkg.com/@highlightjs/cdn-assets@11.13.0/highlight.min.js"></script>
-<!-- and it's easy to individually load additional languages -->
-<script src="https://unpkg.com/@highlightjs/cdn-assets@11.13.0/languages/go.min.js"></script>
-```
-
-##### ES6 Modules <!-- omit in toc -->
-
-```html
-<link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.13.0/styles/default.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.2/themes/default.min.css">
 <script type="module">
-import hljs from 'https://unpkg.com/@highlightjs/cdn-assets@11.13.0/es/highlight.min.js';
-//  and it's easy to individually load & register additional languages
-import go from 'https://unpkg.com/@highlightjs/cdn-assets@11.13.0/es/languages/go.min.js';
+import hljs from 'https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.2/highlight.min.js';
+// and it's easy to individually load & register additional languages
+import go from 'https://unpkg.com/@highlightjs/cdn-assets@12.0.0-beta.2/languages/go.min.js';
 hljs.registerLanguage('go', go);
 </script>
 ```
 
 
-**Note:** *The CDN-hosted `highlight.min.js` package doesn't bundle every language.* It would be
-very large. You can find our list of "common" languages that we bundle by default on our [download page][5].
+**Note:** *The CDN-hosted core ships without languages preloaded.* It never bundles everything, and in v12 it does not preload a "common" set either: register the grammar files you need individually, or rely on async loading for DOM-based highlighting. [SUPPORTED_LANGUAGES.md](SUPPORTED_LANGUAGES.md) lists every built-in grammar.
 
 ### Download prebuilt CDN assets
 

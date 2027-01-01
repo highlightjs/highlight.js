@@ -13,7 +13,7 @@ function install(file, dest = file) {
 }
 
 const DEFAULT_CSS = `
-.hljs {
+:where(pre) .hljs {
   font-size: 16px;
 }
 

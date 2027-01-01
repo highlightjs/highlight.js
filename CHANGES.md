@@ -1,3 +1,86 @@
+## Version 12.0.0-beta.2
+
+Pre-release of the v12 milestone: an ESM-only package, no content-sniffing autodetection, no relevance scoring, and a rebuilt types and CDN surface. Read [VERSION_12_UPGRADE.md](VERSION_12_UPGRADE.md) before upgrading; [VERSION_12_BREAKING_CHANGES.md](VERSION_12_BREAKING_CHANGES.md) has the complete list. Credits cite pull-request numbers where available, commit hashes otherwise.
+
+Breaking changes:
+
+- feat(package)!: ESM-only publish tree. `"type": "module"` with a guarded exports map (`.`, `./all`, `./languages/*`, themes, types); no CommonJS entry and no `require` condition. A single ESM builder stack produces everything (steps A1-A6, 8a0f76dd through fe56dad2); the legacy builder stack is retired (f84dca8a), the extra/ third-party mechanism is retired (4f0218ad), and the browser/IIFE target is retired (df78eb58)
+- feat(core)!: content-sniffing autodetection removed. `highlightAuto` is gone (a5596a24, e01d5b5a), the remaining detect surface was purged (36a655e1), `tools/checkAutoDetect` deleted (9c72ec93), and `disableAutodetect` removed from grammars and TypeScript types (5b45036f, c1bb26b3)
+- feat(core)!: relevance scoring removed across the compiler, modes, keywords, and grammars (cd392f12, 53734c45, 74a32ac2, d20ac4b5, b60d00ef, 02c9ffd9); the `justPlainText` result property is dropped (64fa9a10)
+- feat(core)!: unescaped HTML inside code blocks is now a single unchangeable hard error (`HTMLInjectionError`); the `ignoreUnescapedHTML` and `throwUnescapedHTML` options are gone (17f8d73b)
+- feat(parser)!: grammar illegal matches are always ignored; highlighting no longer aborts on `illegal` rules (22c76f70), see #4776 for the v11 behavior comparison
+- feat(api)!: deprecated surfaces removed: `HighlightBlock` (22b1213e), `initHighlighting*` (54769627), the old-style `highlight()` overload (d089dea4), and Block-to-Element plugin rewriting (81d06589); the Vue plugin recommendation left the README (#4779)
+- chore(api)!: `classNameAliases` renamed to `scopeAliases` (1105199c); the `styles/` directory renamed to `themes/` (78a12a7d); bundled `scss` no longer ships (03cb2a7f)
+- feat(grammar)!: built-in Flix removed (5c595e58); built-in 1C removed (96a17845); the Coq grammar renamed to Rocq with a `rocq` alias (12a72d69)
+- chore(core)!: Node.js support floor raised to 22 (cd36f6b8)
+- feat(parser)!: `subLanguage` accepts a single string value; arrays resolve to their first entry (033b308b, docs d30be78d)
+
+Core and parser engine:
+
+- feat(esm): eager-all entry point `highlight.js/all` for bundlers (5d8165b8); async grammar loading with `grammarPath` defaulting from `import.meta.url` (227dcf81, 774c8041)
+- fix(core): input normalization extended: CRLF and CR become LF before highlighting (7887d6f1), form feed and vertical tab become spaces (5f23645e)
+- fix(core): loader hardening: `loadLanguage()` resolves already-registered grammars before catalog lookup (#4847), registration enforces strictly-lowercase names (#4867), `rememberGrammarModule` normalizes null versus undefined (#4865), array `subLanguage` routes through the guarded path (#4841), and the alias generator cold-load gap is fixed (9da3375c)
+- fix(core): `newInstance()` exposed on every HLJSApi instance (#4734)
+- enh(parser): meta scopes broaden with semantic subscopes (#4675); `title.function` and `title.class` scoping improves (52b15862); lookbehind guards adopted for safe grammar boundaries, C++ initializers, and YAML anchors (81d06589, 8d2b9600, 28f79a09); parent-dependent variants isolated (#4732)
+- feat(types): declarations aligned with the v12 ESM API (fe56dad2), compiled keyword maps typed as `Record<string, string>` (a28881d8), the named `HighlightJS` export declared with a repository typecheck gate (#4862), and an export-map key-set guard added while dropping the undeclared core filename-twin (#4874)
+- chore: ENGLISH_WORDS complexity heuristic removed from default comment handling (da261fa6); ESLint migrated to flat config for tools and languages (ce879548)
+
+Grammars:
+
+- javascript/typescript: shebangs recognized for runtimes other than node (#4739); `d`, `s`, and `v` regexp flags highlighted (#4667); strings and comments inside interface headers (#4673); `alert` added to built-in globals (52f1d71c)
+- c/cpp: additional numeric type names including compiler extensions (#4753, #4662); `0B` binary constants with unsigned/long suffixes (#4699); full integer suffixes on hexadecimal literals (#4681); the C23 `nullptr` constant (#4682); the C23 `#embed` directive (#4685) with digit separators preserved in its parameters (#4687)
+- python: PEP 695 type parameters and the `type` statement (#4808); whole-identifier keyword matching (#4703); import keywords kept out of Unicode identifiers (#4815); comments inside multi-line f-string replacement fields (#4676)
+- css-like: `@starting-style` in Less and Stylus (#4643); container queries (#4638); three modern block at-rules (#4645); display and custom-state pseudo-classes (#4647); Less namespace directives distinguished from variables (#4679); Stylus namespace at-rule preludes (#4678)
+- perl: quote-like operators require a word boundary (#4771); nested paired delimiters counted (#4723); slashes allowed inside regexps with other delimiters (#4745)
+- rust: lifetimes inside attribute token groups (#4727); C-string and raw C-string literals (#4860)
+- ruby: slash-delimited regexp boundaries preserved (#4761); block params scoped to `do` and brace blocks (#4609)
+- yaml: block scalars with the indentation indicator alone, after the chomping indicator, or before a comment (#4622); anchor lookbehind no longer matches after plain scalars carrying `!!` tags (#4854)
+- ini: TOML `#` comments close sections (#4836); better `section` detection (17ba07cd); dotted tokens survive the lookbehind refactor (#4853)
+- graphql: case-sensitive keywords plus `extend`, `implements`, and repeatable definitions (#4695); block strings (#4694)
+- csharp: method highlighting kept for nested generic and tuple return types (#4621)
+- powershell: complete number literals (#4799); tightened character ranges shared with autoit and xml, plus the `--!>` comment end (#4689)
+- xml: single-quoted values in the XML declaration and entity names containing digits (#4780)
+- php: anonymous functions inside call arguments (#4607)
+- lua: long brackets of level 1 and up close only at the same level (#4693)
+- dart: whole-identifier keyword matching (#4795)
+- r: numbers directly after the `<-` assignment operator (#4820)
+- scala: character literals (#4819)
+- ocaml: quoted strings highlighted, strings inside comments skipped (#4870)
+- vhdl: the custom number mode restored, covering base-prefixed, underscored, and exponent literals (f3a0205e)
+- vim: double-quote comments at the beginning of a line supported (e9d9ab5b)
+- bash: comparisons scoped as operators (60b4a28e); DOS grammar cleanup (bab65547)
+- misc: crmsh types scoped as `type` (6d968c0f); anglescript generics unwrapped from `keyword` with built-ins as `types` (686a3b41, 0e72feb8); arcade attr rule and cruft cleanup (00b308a8, 53404c9e, 0a3ba658); profile improvements (f18616f7); llvm switched to `title.function` (39addaf1); nsis escape-character ordering (3dd983ba); pgsql and http no longer use `subLanguage` (8e441467, 0bb678c0); Rocq fixture migration completed (d6f7ab61)
+
+New Grammars:
+
+- added 3rd party Agent Script grammar to SUPPORTED_LANGUAGES (#4800)
+- added 3rd party Visualforce grammar to SUPPORTED_LANGUAGES (#4811)
+- added 3rd party Rattle and AnTT grammars to SUPPORTED_LANGUAGES (#4791)
+- added 3rd party Blyx grammar to SUPPORTED_LANGUAGES (#4692)
+
+Themes and contrast:
+
+- feat(themes): checkTheme reports signed APCA Lc alongside WCAG ratios (2f4ebbee) and parses colors honestly instead of fabricating values for inputs it cannot read (#4848)
+- fix(themes): default theme contrast raised (fb692ae4); dark theme contrast improved (6e9e413c); comment contrast improved across themes (7d4569ac); arduino-light comment contrast brought to target (#4849); default theme font size set and mirrored in the baseline stylesheet (f685e9f1, #4850)
+- docs(themes): comment styling checklist for theme authors (#4684)
+
+Build, tooling, and tests:
+
+- The single-builder migration ran in steps: pipeline scaffold plus theme, language, and core emitters (A1-A4: 8a0f76dd, b390992b, 6457a90e, bb4b64fd), package manifest and exports generation (A5: 10070d20), CDN-mode digests with CI and scripts swapped to the ESM builders (step 4a: 21daf4ac), and the finalized four-artifact dist contract (5d046e71)
+- The test suite migrated onto the ESM package tree (steps 2A/2B: f05c2836, f9dac8e8) with every api, parser, browser, regex, and index port landing wired-in (19bc1369, 8e5598e1, cc003a4e, 89fbf186, 41e1be0d, fc0d64dd, 7432f910, 7172cd3e, 6cdaf765, a2e45a1d, 8d770556); the markup suite rebaselined (f068e1a6) and loader-failure expectations aligned with the default grammar path (bcefa65e)
+- Tools: `scan_regex` CLI with a shared regex-detection library extracted (48359a44, part9 batch #4863); perf.js repaired for v12 (#4845); `--mode all --out` no longer lets the cdn pass wipe the npm pass (#4833); the build marker stays out of publish dirs (#4832); invalid build targets fail loudly with awaited completion (#4702); ESM grammars included in the Node package (#4705)
+- Demo: ESM-native runtime-assembled demo with no build step (f33fde53); developer.html runnable under v12 dynamic grammars (e4ddc9b7); the dead `(Auto)` option dropped from the dropdown (ad7e6389); dead browser_iife output config removed (2f9333e8)
+
+Docs:
+
+- VERSION_12_UPGRADE.md drafted and iterated through the window (f3f59977, e3ff7666) with correction passes for the all-entry, results, headings, and TypeScript lists (#4856) and API truth fixes (#4852)
+- Autodetection and relevance mentions purged from documentation (410747d8, 1d1e2346, f551fa4a, 38a1e830)
+- Security posture refreshed for the v12 era (#4873); Subresource Integrity guidance added for CDN scripts (#4683); unsafe-markup rejection documented with the release (17f8d73b)
+- SUPPORTED_LANGUAGES.md: delisted third-party rows restored and Rocq placement fixed (#4855)
+- Contribution guides rewritten for the build-outside world (b9076d3d) with devDependency, import re-verification, and dist-banner corrections (89b2056d, 4157e16b, 05898a4a); agent workflow notes added (#4688); remaining documentation links moved to https (#4784, #4767); ignoreIllegals behavior clarified (#4776); plugin configuration documented as instance-level (#4729); css-classes-reference renamed to scope-reference (e2437dd4); styles-to-themes rename leftovers finished (#4834, 48e06425, b797ca39)
+
+Thanks to the most active committers this cycle: Joshua Lernerman, Andres-devp, kami, Tobiasz Sawicki, Pusparghya Manna, Nanda Leo Ardana, David Schach, AresWei, Lucky Sharma, and Rahul Chaube, and many others. Full list in the [contributors graph](https://github.com/highlightjs/highlight.js/graphs/contributors).
+
 ## Version 11.13.0
 
 Parser Engine:

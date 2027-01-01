@@ -55,7 +55,7 @@ copyright = u'2012–2024, Ivan Sagalaev'
 # built documents.
 
 # The full version, including alpha/beta/rc tags.
-release = '11.13.0'
+release = '12.0.0-beta.2'
 # The short X.Y version.
 version = ".".join(release.split(".")[:2])
 
