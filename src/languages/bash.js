@@ -51,16 +51,6 @@ export default function(hljs) {
   const HERE_STRING = {
     match: /(?<!\\)(?:\\\\)*<<</
   };
-  const HERE_DOC = {
-    begin: /<<-?\s*(?=\w+)/,
-    starts: { contains: [
-      hljs.END_SAME_AS_BEGIN({
-        begin: /(\w+)/,
-        end: /(\w+)/,
-        className: 'string'
-      })
-    ] }
-  };
   const QUOTE_STRING = {
     className: 'string',
     begin: /"/,
@@ -142,10 +132,10 @@ export default function(hljs) {
     begin: /\b\w+(?=\s*\(\s*\)\s*\{)/
   };
 
-  const BASH_ARGUMENTS = {
-    match: [ /\s/, /-{1,2}[\w-]+/ ],
+  const bashArguments = (whitespace = /\s/) => ({
+    match: [ whitespace, /-{1,2}[\w-]+/ ],
     scope: { 2: "attr" }
-  };
+  });
 
   const KEYWORDS = [
     "if",
@@ -413,10 +403,83 @@ export default function(hljs) {
     // flags — scope them `operator` everywhere. Consumes leading HORIZONTAL
     // whitespace ([ \t], NOT \s — a \s+ run across blank lines backtracks
     // O(n²) and trips the blank-lines-backtracking guard) so it ties with
-    // BASH_ARGUMENTS at the same match position and (being ordered before it
+    // bashArguments at the same match position and (being ordered before it
     // in `contains`) wins the tie; `(?![\w-])` keeps `-equal`/`-eq-foo` out.
     match: [/[ \t]+/, regex.concat(regex.either(...COMPARISONS), /(?![\w-])/)],
     scope: { 2: "operator" }
+  };
+
+  const BASH_KEYWORDS = {
+    $pattern: /\b[a-z][a-z0-9._-]+\b/,
+    keyword: KEYWORDS,
+    literal: LITERALS,
+    built_in: [
+      ...SHELL_BUILT_INS,
+      ...BASH_BUILT_INS,
+      // Shell modifiers
+      "set",
+      "shopt",
+      ...ZSH_BUILT_INS,
+      ...GNU_CORE_UTILS
+    ]
+  };
+
+  const COMMAND_LINE_MODES = [
+    FUNCTION,
+    ARITHMETIC,
+    COMMENT,
+    COMPARISON,
+    // Leave the newline to the heredoc opener's end rule.
+    bashArguments(/[ \t]/),
+    HERE_STRING,
+    PATH_MODE,
+    QUOTE_STRING,
+    ESCAPED_QUOTE,
+    ANSI_C_STRING,
+    APOS_STRING,
+    ESCAPED_APOS,
+    VAR
+  ];
+
+  // Heredoc with nothing else on the opening line keeps delimiter and body in
+  // one string span.
+  const HERE_DOC = {
+    begin: /<<-?[ \t]*(?=\w+[ \t]*(?:\n|$))/,
+    starts: {
+      contains: [
+        hljs.END_SAME_AS_BEGIN({
+          begin: /(\w+)/,
+          end: /^[ \t]*(\w+)$/,
+          scope: 'string'
+        })
+      ]
+    }
+  };
+  // Heredoc with commands/redirects/comments following on the opening line:
+  // highlight the rest of that command line before entering the heredoc body.
+  let heredocDelimiter = "";
+  const HERE_DOC_TRAILING = {
+    begin: [ /<<-?[ \t]*/, /\w+/ ],
+    beginScope: { 2: 'string' },
+    end: /\n/,
+    keywords: BASH_KEYWORDS,
+    contains: [
+      { match: /\\\\/ },
+      { match: /\\\n/ },
+      ...COMMAND_LINE_MODES
+    ],
+    /** @type {import('highlight.js').ModeCallback} */
+    'on:begin': (m) => {
+      heredocDelimiter = m[2];
+    },
+    starts: {
+      scope: 'string',
+      end: /^[ \t]*(\w+)$/,
+      /** @type {import('highlight.js').ModeCallback} */
+      'on:end': (m, resp) => {
+        if (heredocDelimiter !== m[1]) resp.ignoreMatch();
+      }
+    }
   };
 
   return {
@@ -425,20 +488,7 @@ export default function(hljs) {
       'sh',
       'zsh'
     ],
-    keywords: {
-      $pattern: /\b[a-z][a-z0-9._-]+\b/,
-      keyword: KEYWORDS,
-      literal: LITERALS,
-      built_in: [
-        ...SHELL_BUILT_INS,
-        ...BASH_BUILT_INS,
-        // Shell modifiers
-        "set",
-        "shopt",
-        ...ZSH_BUILT_INS,
-        ...GNU_CORE_UTILS
-      ]
-    },
+    keywords: BASH_KEYWORDS,
     contains: [
       KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang
@@ -446,9 +496,10 @@ export default function(hljs) {
       ARITHMETIC,
       COMMENT,
       COMPARISON,
-      BASH_ARGUMENTS,
+      bashArguments(),
       HERE_STRING,
       HERE_DOC,
+      HERE_DOC_TRAILING,
       PATH_MODE,
       QUOTE_STRING,
       ESCAPED_QUOTE,
