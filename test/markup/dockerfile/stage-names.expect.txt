@@ -1,0 +1,11 @@
+<span class="hljs-keyword">FROM</span> golang:alpine AS add
+
+<span class="hljs-keyword">FROM</span> alpine AS run
+
+<span class="hljs-keyword">ENV</span> CMD=server
+<span class="hljs-keyword">ARG</span> shell
+
+<span class="hljs-keyword">ONBUILD</span> <span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;built&quot;</span></span>
+<span class="hljs-keyword">onbuild</span> <span class="hljs-keyword">copy</span><span class="language-bash"> . /app</span>
+  <span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;indented&quot;</span></span>
+<span class="hljs-keyword">USER</span> app
