@@ -110,6 +110,7 @@ export default function(hljs) {
         begin: '\\(',
         end: '\\)',
         contains: [
+          ...COMMENT_MODES,
           'self',
           LITERAL,
           STRING,

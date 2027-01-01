@@ -1,2 +1,6 @@
 <span class="hljs-comment">#| outer <span class="hljs-comment">#| inner |#</span> still a comment: (defun a ()) |#</span>
 (<span class="hljs-name">defun</span> b () <span class="hljs-comment">#| inline |#</span> <span class="hljs-number">2</span>)
+
+&#x27;(a <span class="hljs-comment">#| outer <span class="hljs-comment">#| inner |#</span> ) still |#</span> <span class="hljs-number">123</span>)
+(<span class="hljs-comment">#| before <span class="hljs-comment">#| inner |#</span> tail |#</span> defun b () <span class="hljs-number">2</span>)
+

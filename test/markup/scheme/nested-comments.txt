@@ -1,2 +1,4 @@
 #| outer #| inner |# still a comment: (define a 1) |#
 (define b 2)
+
+'(a #| outer #| inner |# ) still |# 123)

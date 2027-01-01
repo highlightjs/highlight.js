@@ -49,6 +49,7 @@ export default function(hljs) {
     begin: '\\(',
     end: '\\)',
     contains: [
+      BLOCK_COMMENT,
       'self',
       LITERAL,
       STRING,
@@ -58,6 +59,7 @@ export default function(hljs) {
   };
   const QUOTED = {
     contains: [
+      BLOCK_COMMENT,
       NUMBER,
       STRING,
       VARIABLE,
@@ -90,6 +92,7 @@ export default function(hljs) {
     endsWithParent: true,
   };
   LIST.contains = [
+    BLOCK_COMMENT,
     {
       className: 'name',
       variants: [
