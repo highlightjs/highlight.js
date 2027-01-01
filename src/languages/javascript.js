@@ -423,11 +423,18 @@ export default function(hljs) {
   // `async (params) => ...` is an arrow function, not a call named `async`.
   // Placed before FUNCTION_CALL so the keyword wins inside call arguments
   // and object literals, where the value-container arrow mode never runs.
+  // The lookahead forbids quotes and comment starters inside the parameter
+  // list, so a `=>` inside a string or comment in a plain call such as
+  // `async(") =>")` does not turn `async` into a keyword. Arrows with
+  // string or comment defaults keep their main behavior (function title).
   const ASYNC_ARROW = {
     match: [
       /(?<![A-Za-z0-9_$])async\b/,
       /[ \t]*/,
-      regex.lookahead(FUNC_LEAD_IN_RE)
+      regex.lookahead(regex.concat(regex.either(
+        /\((?:[^()"'\/]|\([^()"'\/]*\))*\)/,
+        hljs.UNDERSCORE_IDENT_RE
+      ), /\s*=>/))
     ],
     scope: { 1: "keyword" }
   };
