@@ -12,7 +12,6 @@ enum Suit // notes: string {
     : /* notes */ int # notes
 {
 }
-enum /* notes */ Suit: int {}
 final class Hand /* notes: string */ extends Cards // notes
 {
 }

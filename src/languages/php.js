@@ -570,18 +570,6 @@ export default function(hljs) {
     { beginKeywords: 'extends implements' },
     hljs.UNDERSCORE_TITLE_MODE
   ];
-  // Trivia (whitespace / comments) may stand between `enum` and its name.
-  // A call such as `->enum('a')` or `enum /* notes */ ('a')` is not a
-  // declaration, so require an identifier start after the trivia.
-  const ENUM_TRIVIA = regex.anyNumberOfTimes(regex.either(
-    /\s/,
-    /\/\*(?:[^*]|\*(?!\/))*\*\//,
-    /(?:\/\/|#(?!\[))[^\n]*\n/
-  ));
-  const ENUM_BEGIN = regex.concat(
-    /\benum/,
-    regex.lookahead(regex.concat(ENUM_TRIVIA, /[a-zA-Z_\x80-\uffff]/))
-  );
   const ENUM_BACKING_TYPE = {
     begin: /:/,
     endsWithParent: true,
@@ -656,8 +644,9 @@ export default function(hljs) {
         scope: 'class',
         variants: [
           {
-            // `enum` is a plain name unless another name follows, `->enum('a')`
-            begin: ENUM_BEGIN,
+            // `enum` is a plain name unless another name follows, `->enum('a')`;
+            // only whitespace may stand between the two (comments do not)
+            begin: /\benum(?=\s+[a-zA-Z_\x80-\uffff])/,
             keywords: "enum",
             illegal: /[($"]/,
             contains: [
