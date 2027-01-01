@@ -101,7 +101,9 @@ export default function(hljs) {
     begin: /\(/,
     end: /\)/,
     keywords: KEYWORDS,
-    contains: [ 'self', ...COMMENTS ]
+    // Strings are consumed as units so a `(` inside one (a struct tag)
+    // does not open a nested group of its own.
+    contains: [ 'self', hljs.QUOTE_STRING_MODE, hljs.APOS_STRING_MODE, { begin: '`', end: '`' }, ...COMMENTS ]
   };
   const PARAMS = {
     scope: 'params',
@@ -125,9 +127,13 @@ export default function(hljs) {
   // `name(` or `name[T any](` qualifies, so a plain function's argument list
   // is unaffected
   const RECEIVER = hljs.inherit(PARAMS, {
+    // Only a parenthesized group followed by `name(` or `name[T any](`
+    // qualifies. The group must contain whitespace or `*` (a receiver is
+    // `name Type` or `*Type`), which keeps a plain type conversion such
+    // as `func(int) Box[int](nil)` out; the bracketed list itself is
+    // consumed later by TYPE_PARAMS.
     begin: regex.concat(/\(/, regex.lookahead(regex.concat(
-      /[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*/,
-      // `[T any]`, with up to two more levels of brackets inside
+      /[^)]*(?:\s|\*)[^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*/,
       /(?:\[(?:[^[\]]|\[(?:[^[\]]|\[[^[\]]*\])*\])*\]\s*)?/,
       /\(/
     ))),
