@@ -29,3 +29,9 @@ enum Suit: integer {}
 $table->enum('suit', ['hearts'])->default('hearts');
 $schema = Schema::enum(Suit::class);
 $table->enum /* notes */ ('suit', ['hearts']);
+enum Mixed : /* notes */ STRING {}
+enum /* before name */ Mixed /* first */ /* second */ : INT {}
+enum('a');
+Vendor\implements(); echo 'ok';
+interface Palette extends Vendor\Contract, HasColor {}
+trait Colors {}

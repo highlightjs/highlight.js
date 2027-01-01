@@ -5,14 +5,14 @@
 <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Name</span>: <span class="hljs-keyword">STRING</span> {}
 <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Plain</span> {}
 <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Spaced</span> : <span class="hljs-keyword">INT</span> {}
-<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Spaced</span><span class="hljs-comment"> /* notes */</span> : <span class="hljs-keyword">STRING</span> {}
-<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Spaced</span>:<span class="hljs-comment"> /* notes */</span> <span class="hljs-keyword">INT</span> {}
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Spaced</span> <span class="hljs-comment">/* notes */</span> : <span class="hljs-keyword">STRING</span> {}
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Spaced</span>: <span class="hljs-comment">/* notes */</span> <span class="hljs-keyword">INT</span> {}
 
 <span class="hljs-comment">// comments in the header</span>
-<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Suit</span><span class="hljs-comment"> /* notes: string { */</span> : <span class="hljs-keyword">int</span> {}
-<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Suit</span>:<span class="hljs-comment"> /* notes: int */</span> <span class="hljs-keyword">string</span> {}
-<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Suit</span><span class="hljs-comment"> // notes: string {
-</span>    :<span class="hljs-comment"> /* notes */</span> <span class="hljs-keyword">int</span> <span class="hljs-comment"># notes</span>
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Suit</span> <span class="hljs-comment">/* notes: string { */</span> : <span class="hljs-keyword">int</span> {}
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Suit</span>: <span class="hljs-comment">/* notes: int */</span> <span class="hljs-keyword">string</span> {}
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Suit</span> <span class="hljs-comment">// notes: string {</span>
+    : <span class="hljs-comment">/* notes */</span> <span class="hljs-keyword">int</span> <span class="hljs-comment"># notes</span>
 {
 }
 <span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Hand</span> <span class="hljs-comment">/* notes: string */</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Cards</span> <span class="hljs-comment">// notes</span>
@@ -29,4 +29,9 @@
 <span class="hljs-variable">$table</span>-&gt;<span class="hljs-keyword">enum</span>(<span class="hljs-string">&#x27;suit&#x27;</span>, [<span class="hljs-string">&#x27;hearts&#x27;</span>])-&gt;<span class="hljs-keyword">default</span>(<span class="hljs-string">&#x27;hearts&#x27;</span>);
 <span class="hljs-variable">$schema</span> = <span class="hljs-title class_">Schema</span>::<span class="hljs-keyword">enum</span>(<span class="hljs-title class_">Suit</span>::<span class="hljs-variable language_">class</span>);
 <span class="hljs-variable">$table</span>-&gt;<span class="hljs-keyword">enum</span> <span class="hljs-comment">/* notes */</span> (<span class="hljs-string">&#x27;suit&#x27;</span>, [<span class="hljs-string">&#x27;hearts&#x27;</span>]);
-
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Mixed</span> : <span class="hljs-comment">/* notes */</span> <span class="hljs-keyword">STRING</span> {}
+<span class="hljs-keyword">enum</span> <span class="hljs-comment">/* before name */</span> <span class="hljs-title class_">Mixed</span> <span class="hljs-comment">/* first */</span> <span class="hljs-comment">/* second */</span> : <span class="hljs-keyword">INT</span> {}
+<span class="hljs-keyword">enum</span>(<span class="hljs-string">&#x27;a&#x27;</span>);
+Vendor\<span class="hljs-keyword">implements</span>(); <span class="hljs-keyword">echo</span> <span class="hljs-string">&#x27;ok&#x27;</span>;
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Palette</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Vendor</span>\<span class="hljs-title class_">Contract</span>, <span class="hljs-title class_">HasColor</span> {}
+<span class="hljs-keyword">trait</span> <span class="hljs-title class_">Colors</span> {}
