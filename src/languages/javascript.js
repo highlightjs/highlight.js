@@ -419,7 +419,7 @@ export default function(hljs) {
     "\\s+\\(|",
     "async\\s+",
     regex.lookahead(FUNC_LEAD_IN_RE),
-    ")|(?<=\\.\\s*))",
+    ")|(?<=\\.\\s*)|(?=(?:new|default)\\s*\\([^)]*\\)\\s*\\{))",
   );
 
   const FUNCTION_CALL = {
@@ -604,7 +604,7 @@ export default function(hljs) {
         // bounding ( ).  There could be any number of sub-expressions inside
         // also surrounded by parens.
         begin: '\\b(?!function)' + hljs.UNDERSCORE_IDENT_RE +
-          '\\s*\\(' + // first parens
+          '\\(' + // first parens
           '[^()]*(\\(' +
             '[^()]*(\\(' +
               '[^()]*' +

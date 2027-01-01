@@ -8,7 +8,7 @@ app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x2
 <span class="hljs-keyword">else</span> (fallback || noop)();
 <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> file <span class="hljs-title function_">of</span> (files || [])) {}
 <span class="hljs-keyword">const</span> has = <span class="hljs-string">&#x27;a&#x27;</span> <span class="hljs-keyword">in</span> (options ?? {}) || x <span class="hljs-keyword">instanceof</span> (<span class="hljs-title class_">Foo</span>);
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span> <span class="hljs-title function_">extends</span> (<span class="hljs-params">mixin(B)</span>) {}
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span> <span class="hljs-keyword">extends</span> (<span class="hljs-title function_">mixin</span>(B)) {}
 <span class="hljs-keyword">const</span> b = <span class="hljs-keyword">new</span> (<span class="hljs-title function_">getClass</span>())(<span class="hljs-number">1</span>);
 
 <span class="hljs-comment">// these are functions</span>
@@ -29,10 +29,10 @@ p.<span class="hljs-title function_">catch</span>(f);
 
 <span class="hljs-comment">// left as they were: methods in &quot;standard&quot; style</span>
 <span class="hljs-title function_">delete</span> (x);
-<span class="hljs-title function_">with</span> (<span class="hljs-params">x</span>) {}
+<span class="hljs-title function_">with</span> (x) {}
 <span class="hljs-title function_">do</span> (x);
 
 <span class="hljs-comment">// spaced methods keep their function title</span>
-<span class="hljs-keyword">const</span> obj = { <span class="hljs-title function_">new</span> (<span class="hljs-params">x</span>) { <span class="hljs-keyword">return</span> x; }, <span class="hljs-title function_">default</span> (<span class="hljs-params">x</span>) { <span class="hljs-keyword">return</span> x; } };
+<span class="hljs-keyword">const</span> obj = { <span class="hljs-title function_">new</span> (x) { <span class="hljs-keyword">return</span> x; }, <span class="hljs-title function_">default</span> (x) { <span class="hljs-keyword">return</span> x; } };
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">demo</span>(<span class="hljs-params"><span class="hljs-keyword">of</span></span>) { <span class="hljs-title function_">of</span> (<span class="hljs-number">1</span>, <span class="hljs-number">2</span>); }
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">demo2</span>(<span class="hljs-params"><span class="hljs-keyword">yield</span></span>) { <span class="hljs-title function_">yield</span>(<span class="hljs-number">42</span>); }
