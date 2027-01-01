@@ -428,7 +428,7 @@ export default function(hljs) {
         contains: [
           // prevents these from being highlighted `title`
           {
-            beginKeywords: FUNCTION_MODIFIERS.join(" "),
+            beginKeywords: FUNCTION_MODIFIERS,
           },
           {
             begin: hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',

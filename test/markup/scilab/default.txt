@@ -12,3 +12,10 @@ endfunction
 b = cos(a) + cosh(a);
 bar_matrix = [ "Hello", "world" ];
 foo_matrix = [1, 2, 3; 4, 5, 6];
+x = B /A'
+y = B /A.'
+a = 'He said:''Good''';
+b = "He said:""Very Good""";
+a = "C:\\data"; b = cos(1);
+a = "x''"; b = cos(1);
+a = 'x""'; b = cos(1);

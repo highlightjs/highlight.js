@@ -21,3 +21,6 @@ quick*
 /work
 /website
 /tmp
+
+# local review artifacts (not shipped)
+.brain/

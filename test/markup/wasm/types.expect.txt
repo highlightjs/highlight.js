@@ -1,0 +1,20 @@
+<span class="hljs-punctuation">(</span><span class="hljs-keyword">module</span>
+  <span class="hljs-punctuation">(</span><span class="hljs-keyword">type</span> <span class="hljs-variable">$t</span> <span class="hljs-punctuation">(</span><span class="hljs-keyword">func</span> <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">(</span><span class="hljs-keyword">result</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)))</span>
+  <span class="hljs-punctuation">(</span><span class="hljs-keyword">func</span> <span class="hljs-title function_">$f</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$a</span> <span class="hljs-type">v128</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$b</span> <span class="hljs-type">funcref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$c</span> <span class="hljs-type">externref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$d</span> <span class="hljs-type">anyref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$e</span> <span class="hljs-type">eqref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$f</span> <span class="hljs-type">i31ref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$g</span> <span class="hljs-type">structref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$h</span> <span class="hljs-type">arrayref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$i</span> <span class="hljs-type">exnref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$j</span> <span class="hljs-type">i31ref</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">result</span> <span class="hljs-type">v128</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">v128.const</span> i32x4 <span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span> <span class="hljs-number">4</span><span class="hljs-punctuation">)</span>
+  <span class="hljs-punctuation">)</span>
+  <span class="hljs-punctuation">(</span><span class="hljs-keyword">global</span> <span class="hljs-variable">$g</span> <span class="hljs-type">funcref</span> <span class="hljs-punctuation">(</span><span class="hljs-keyword">ref.null</span> <span class="hljs-keyword">func</span><span class="hljs-punctuation">))</span>
+  <span class="hljs-punctuation">(</span><span class="hljs-keyword">table</span> <span class="hljs-variable">$t</span> <span class="hljs-number">1</span> <span class="hljs-type">funcref</span><span class="hljs-punctuation">)</span>
+  <span class="hljs-punctuation">(</span><span class="hljs-keyword">memory</span> <span class="hljs-variable">$m</span> <span class="hljs-number">1</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">)</span>

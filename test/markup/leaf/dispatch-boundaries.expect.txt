@@ -1,0 +1,10 @@
+<span class="hljs-punctuation">#</span><span class="hljs-keyword">if</span><span class="hljs-params">(<span class="hljs-params">(<span class="hljs-keyword">true</span> <span class="hljs-operator">||</span> <span class="hljs-keyword">false</span>)</span> <span class="hljs-operator">==</span> <span class="hljs-keyword">true</span>)</span><span class="hljs-punctuation">:</span>
+  <span class="hljs-punctuation">#</span><span class="hljs-params">(<span class="hljs-variable">value</span>)</span>
+<span class="hljs-punctuation">#</span><span class="hljs-keyword">endif</span>
+
+<span class="hljs-punctuation">#</span><span class="hljs-keyword">count</span><span class="hljs-params">()</span>
+<span class="hljs-punctuation">#</span><span class="hljs-keyword">count</span><span class="hljs-params">()</span> :
+<span class="hljs-punctuation">#</span><span class="hljs-punctuation">:</span>
+<span class="hljs-punctuation">#</span>
+<span class="hljs-punctuation">#</span><span class="hljs-keyword">count</span><span class="hljs-params">(
+</span>

@@ -11,11 +11,64 @@ permissions:
   pull-requests: write # comment the report on the PR
 
 jobs:
-  comment_report:
+  # Resolve the PR before any writing job runs, so comment writes can
+  # be serialized per PR (fork runs have no pull_requests association).
+  resolve:
     runs-on: ubuntu-latest
     if: >
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
+    outputs:
+      pr_number: ${{ steps.resolve.outputs.pr_number }}
+    steps:
+      - name: Resolve PR number
+        id: resolve
+        uses: actions/github-script@v9
+        with:
+          script: |
+            var run = context.payload.workflow_run;
+            var issue_number;
+            if (run.pull_requests && run.pull_requests.length > 0) {
+              issue_number = Number(run.pull_requests[0].number);
+            } else {
+              // Fork runs have no pull_requests association. Match on
+              // head SHA, head repo, and head branch; skip if the
+              // match is not unique (same branch against several
+              // base branches, or two branches at the same commit).
+              // Search all PRs, not just open ones: a branch can have
+              // PRs against two bases, and the producing one may have
+              // closed before resolution. Any ambiguity means skip.
+              var pulls = await github.paginate(github.rest.pulls.list, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: 'all',
+                per_page: 100,
+              });
+              var matches = pulls.filter(pr =>
+                pr.head.sha === run.head_sha &&
+                pr.head.repo && pr.head.repo.id === run.head_repository.id &&
+                pr.head.ref === run.head_branch);
+              if (matches.length !== 1 || matches[0].state !== 'open') {
+                console.log('No unique open PR matches this run; skipping.');
+                core.setOutput('pr_number', '');
+                return;
+              }
+              issue_number = Number(matches[0].number);
+            }
+            core.setOutput('pr_number', String(issue_number));
+
+  # Serialize comment writes per resolved PR so an older report cannot
+  # replace a newer one when two runs finish out of order.
+  comment_report:
+    needs: resolve
+    if: ${{ needs.resolve.outputs.pr_number != '' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: size-report-comment-${{ needs.resolve.outputs.pr_number }}
+      cancel-in-progress: false
+      # queue: max keeps pending writers instead of evicting them;
+      # the freshness check inside the writer then skips stale ones.
+      queue: max
     steps:
       - name: "Download size report artifact"
         uses: actions/github-script@v9
@@ -46,11 +99,50 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             var fs = require('fs');
-            var issue_number = Number(fs.readFileSync('./size_report/pull_req_nr'));
+            // Resolved in the resolve job from trusted GitHub API
+            // metadata, never from the artifact (PR-controlled code).
+            var issue_number = Number('${{ needs.resolve.outputs.pr_number }}');
+            // Freshness: only publish if this run is still the PR's
+            // current head; an older run finishing late must not
+            // overwrite a newer report.
+            var pr = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: issue_number,
+            });
+            if (pr.data.head.sha !== context.payload.workflow_run.head_sha) {
+              console.log('Skipping stale report: PR head moved on.');
+              return;
+            }
             var size_report = String(fs.readFileSync('./size_report/report.md'));
-            await github.rest.issues.createComment({
+            // Update the previous size-report comment instead of posting a
+            // new one on every push — but only if it was created/updated
+            // within the last 10 minutes; after that, start a fresh one.
+            var comments = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issue_number,
-              body: size_report
             });
+            var existing = comments
+              .filter(c =>
+                c.user && c.user.login === 'github-actions[bot]' &&
+                typeof c.body === 'string' && c.body.startsWith('# Build Size Report')
+              )
+              .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0];
+            var isRecent = existing &&
+              (Date.now() - Date.parse(existing.updated_at)) <= 10 * 60 * 1000;
+            if (isRecent) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body: size_report,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue_number,
+                body: size_report,
+              });
+            }

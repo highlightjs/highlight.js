@@ -17,6 +17,7 @@ import normalizeLineEncoding from './normalizeLineEncoding.mjs'
 import newInstance from './newInstance.mjs'
 import loadLanguage from './loadLanguage.mjs'
 import aliasMapGuard from './aliasMapGuard.mjs'
+import modes from './modes.mjs'
 import exportsManifest from './exportsManifest.mjs'
 
 describe('api', function() {
@@ -37,5 +38,6 @@ describe('api', function() {
   newInstance.apply(this);
   loadLanguage.apply(this);
   aliasMapGuard.apply(this);
+  modes.apply(this);
   exportsManifest.apply(this);
 });

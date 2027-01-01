@@ -3719,7 +3719,7 @@ export default function(hljs) {
       SWITCH_CASE,
       {
         // Prevent keywords being taken by function calls.
-        beginKeywords: KEYWORDS.join(" ")
+        beginKeywords: KEYWORDS
       },
       DS_MAP_ACCESS,
       TERNARY,

@@ -1,0 +1,4 @@
+<span class="hljs-meta prompt_">   % </span><span class="language-bash"><span class="hljs-built_in">echo</span> ready</span>
+    % echo not a prompt
+echo /path/to/home &gt; t.exe
+<span class="hljs-meta prompt_">&gt;</span><span class="language-bash">foo</span>

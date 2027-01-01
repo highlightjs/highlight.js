@@ -248,7 +248,7 @@ export default function(hljs) {
   const REGEX_MODIFIERS = /[dualxmsipngr]{0,12}/; // aa and xx are valid, making max length 12
   const PERL_KEYWORDS = {
     $pattern: /[\w.]+/,
-    keyword: KEYWORDS.join(" ")
+    keyword: KEYWORDS
   };
   const SUBST = {
     className: 'subst',
