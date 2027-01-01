@@ -186,7 +186,7 @@ const REGISTERS = [
   "zero"
 ];
 
-const SINGLE_QUOTED_STRING = {
+const CHARACTER_LITERAL = {
   scope: "string",
   begin: /'/,
   end: /[^\\]'/
@@ -259,7 +259,7 @@ export default function(hljs) {
       LINE_COMMENT,
       modes.C_BLOCK_COMMENT,
       modes.DOUBLE_QUOTED_STRING,
-      SINGLE_QUOTED_STRING,
+      CHARACTER_LITERAL,
       PIPE_QUOTED_TITLE,
       NUMBER,
       LABEL
