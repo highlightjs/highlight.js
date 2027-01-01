@@ -1,0 +1,13 @@
+>>> if True:
+...     print(["", ["café"]])
+...
+['', ['café']]
+>>>
+>>>> not a prompt
+.... not a prompt
+>>>print("no separator")
+...pass
+ ... pass
+output >>> print("not input")
+>>> print("<&")
+<&

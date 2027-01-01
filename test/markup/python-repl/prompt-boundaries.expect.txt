@@ -1,0 +1,13 @@
+<span class="hljs-meta prompt_">&gt;&gt;&gt;</span> <span class="language-python"><span class="hljs-keyword">if</span> <span class="hljs-literal">True</span>:</span>
+<span class="hljs-meta prompt_">...</span> <span class="language-python">    <span class="hljs-built_in">print</span>([<span class="hljs-string">&quot;&quot;</span>, [<span class="hljs-string">&quot;café&quot;</span>]])</span>
+<span class="hljs-meta prompt_">...</span>
+[&#x27;&#x27;, [&#x27;café&#x27;]]
+<span class="hljs-meta prompt_">&gt;&gt;&gt;</span>
+&gt;&gt;&gt;&gt; not a prompt
+.... not a prompt
+&gt;&gt;&gt;print(&quot;no separator&quot;)
+...pass
+ ... pass
+output &gt;&gt;&gt; print(&quot;not input&quot;)
+<span class="hljs-meta prompt_">&gt;&gt;&gt;</span> <span class="language-python"><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;&lt;&amp;&quot;</span>)</span>
+&lt;&amp;
