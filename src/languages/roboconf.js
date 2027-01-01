@@ -36,9 +36,12 @@ const NUMBER = {
 
 const BOOLEAN = {
   scope: "literal",
-  // Only as an assigned value (`checked: true`, `x = true`), never as a
-  // bare name in a list (`exports: true, false;`).
-  match: /(?<=[:=][ \t]*)(?:true|false)(?=[ \t]*(?:;|$))/
+  // Accepted trade-off: `true` and `false` are also legal Roboconf names
+  // (`exports: true, false;`, `children: false;`), but the shared property
+  // mode cannot reliably tell a name from a value. Assume a whole-word
+  // `true`/`false` is a boolean value and accept the mis-highlighting
+  // when it is a name.
+  match: /(?<![A-Za-z0-9_.-])(?:true|false)(?![A-Za-z0-9_-])/
 };
 
 const PROPERTY_VALUE = {
