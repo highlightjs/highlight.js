@@ -26,4 +26,8 @@ tool `
 <span class="hljs-variable">$x</span> = <span class="hljs-number">-1</span>
 <span class="hljs-comment"># note`</span>
 <span class="hljs-variable">$x</span> = <span class="hljs-number">-1</span>
+<span class="hljs-built_in">Write-Output</span> <span class="hljs-string">&quot;a#b&quot;</span>`
+<span class="hljs-variable">$x</span> = <span class="hljs-literal">-1</span>
+<span class="hljs-built_in">Write-Output</span> <span class="hljs-string">&quot;a#b&quot;</span>,
+<span class="hljs-variable">$x</span> = <span class="hljs-literal">-1</span>
 

@@ -26,3 +26,7 @@ Write-Output first # note,
 $x = -1
 # note`
 $x = -1
+Write-Output "a#b"`
+$x = -1
+Write-Output "a#b",
+$x = -1
