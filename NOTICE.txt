@@ -23,8 +23,6 @@ Copyright (c) Titus Wormer <tituswormer@gmail.com>:
 - micromark-util-resolve-all
 - micromark-util-sanitize-uri
 - micromark-util-subtokenize
-- micromark-util-symbol
-- micromark-util-types
 - decode-named-character-reference
 
 Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>:
