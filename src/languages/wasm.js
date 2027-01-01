@@ -12,6 +12,8 @@ const KEYWORDS = [
   "array.copy",
   "array.fill",
   "array.get",
+  "array.get_s",
+  "array.get_u",
   "array.init_data",
   "array.init_elem",
   "array.len",
@@ -21,7 +23,6 @@ const KEYWORDS = [
   "array.new_elem",
   "array.new_fixed",
   "array.set",
-  "array.slice",
   "block",
   "br",
   "br_if",
@@ -30,6 +31,8 @@ const KEYWORDS = [
   "call_indirect",
   "catch",
   "catch_all",
+  "catch_all_ref",
+  "catch_ref",
   "data",
   "data.drop",
   "declare",
@@ -57,7 +60,6 @@ const KEYWORDS = [
   "loop",
   "memory",
   "memory.copy",
-  "memory.drop",
   "memory.fill",
   "memory.grow",
   "memory.init",
@@ -71,6 +73,7 @@ const KEYWORDS = [
   "ref.cast",
   "ref.eq",
   "ref.func",
+  "ref.i31",
   "ref.is_null",
   "ref.null",
   "ref.test",
@@ -83,6 +86,8 @@ const KEYWORDS = [
   "start",
   "struct",
   "struct.get",
+  "struct.get_s",
+  "struct.get_u",
   "struct.new",
   "struct.new_default",
   "struct.set",
@@ -98,6 +103,7 @@ const KEYWORDS = [
   "tee_local",
   "then",
   "throw",
+  "throw_ref",
   "try",
   "try_table",
   "type",
@@ -108,10 +114,6 @@ const IDENTIFIER_CHARACTER = /[\w!#$%&'*+./:<=>?@\\^`|~-]/;
 const QUOTED_NAME = /"(?:[^"\\\n]|\\[^\n])*"/;
 const DECIMAL_DIGITS = /\d(?:_?\d)*/;
 const HEX_DIGITS = /[\da-fA-F](?:_?[\da-fA-F])*/;
-const VARIABLE = {
-  scope: "variable",
-  match: /\$\w+/
-};
 const PARENTHESES = {
   scope: "punctuation",
   match: /(?:\((?!;)|\))+/
@@ -119,7 +121,7 @@ const PARENTHESES = {
 const TYPE = {
   scope: "type",
   // Leave dotted instruction names for NUMERIC_INSTRUCTION.
-  match: /\b(?:[if](?:32|64)|v128|funcref|externref|anyref|eqref|i31ref|structref|arrayref|exnref|nullref|no-func)\b(?!\.)/
+  match: /\b(?:[if](?:32|64)|v128|funcref|externref|anyref|eqref|i31ref|structref|arrayref|exnref|nullref|nofunc|nullfuncref|nullexternref|nullexnref)\b(?!\.)/
 };
 
 /** @type LanguageFn */
@@ -131,6 +133,10 @@ export default function(hljs) {
   const BARE_IDENTIFIER = concat(IDENTIFIER_CHARACTER, "+");
   const IDENTIFIER = either(BARE_IDENTIFIER, QUOTED_NAME);
   const TOKEN_START = concat("(?<!", IDENTIFIER_CHARACTER, ")");
+  const VARIABLE = {
+    scope: "variable",
+    match: concat(/\$/, IDENTIFIER)
+  };
 
   // A WAT annotation is an extension directive. Scope its name and leave its
   // arguments in the regular token stream.
@@ -211,56 +217,308 @@ export default function(hljs) {
       /demote_f64/,
       /promote_f32/,
       /reinterpret_[fi](?:32|64)/
-    ), /\b/)
+    ), /(?![\w.])/)
   };
 
-  const VECTOR_INSTRUCTION = {
+  // Vector instructions, grouped by lane shape per the reference lexer.
+  const VECTOR_V128 = {
     scope: "keyword",
-    match: concat(/\b(?:i8x16|i16x8|i32x4|i64x2|f32x4|f64x2|v128)\./, either(
-      /const/,
-      /splat/,
-      /shuffle/,
-      /swizzle/,
-      /bitmask/,
+    match: concat(/\bv128\./, either(
+      /and/,
+      /andnot/,
       /any_true/,
-      /extract_lane/,
-      /replace_lane/,
-      /load(?:8|16|32|64)?(?:_(?:lane|zero|splat))?/,
-      /store(?:8|16|32|64)?(?:_lane)?/,
-      /add/,
-      /sub/,
-      /mul/,
-      /div/,
-      /min/,
-      /max/,
+      /bitselect/,
+      /const/,
+      /load/,
+      /load16_lane/,
+      /load16_splat/,
+      /load16x4_s/,
+      /load16x4_u/,
+      /load32_lane/,
+      /load32_splat/,
+      /load32_zero/,
+      /load32x2_s/,
+      /load32x2_u/,
+      /load64_lane/,
+      /load64_splat/,
+      /load64_zero/,
+      /load8_lane/,
+      /load8_splat/,
+      /load8x8_s/,
+      /load8x8_u/,
+      /not/,
+      /or/,
+      /store/,
+      /store16_lane/,
+      /store32_lane/,
+      /store64_lane/,
+      /store8_lane/,
+      /xor/
+    ), /(?![\w.])/)
+  };
+
+  const VECTOR_I8X16 = {
+    scope: "keyword",
+    match: concat(/\bi8x16\./, either(
       /abs/,
+      /add/,
+      /add_sat_s/,
+      /add_sat_u/,
+      /all_true/,
+      /avgr_u/,
+      /bitmask/,
+      /eq/,
+      /extract_lane_s/,
+      /extract_lane_u/,
+      /ge_s/,
+      /ge_u/,
+      /gt_s/,
+      /gt_u/,
+      /le_s/,
+      /le_u/,
+      /lt_s/,
+      /lt_u/,
+      /max_s/,
+      /max_u/,
+      /min_s/,
+      /min_u/,
+      /narrow_i16x8_s/,
+      /narrow_i16x8_u/,
+      /ne/,
       /neg/,
       /popcnt/,
-      /and/,
-      /or/,
-      /xor/,
+      /relaxed_laneselect/,
+      /relaxed_swizzle/,
+      /replace_lane/,
       /shl/,
-      /shr_[su]/,
-      /eq/,
-      /ne/,
-      /lt_[su]/,
-      /gt_[su]/,
-      /le_[su]/,
-      /ge_[su]/,
-      /ceil/,
-      /floor/,
-      /nearest/,
-      /trunc/,
-      /sqrt/,
-      /extend_[a-z0-9]+/,
-      /trunc_[su]/,
-      /convert_[su]/,
-      /reinterpret_[a-z0-9]+/,
-      /promote_[a-z0-9]+/,
-      /demote_[a-z0-9]+/,
-      /relaxed_[a-z0-9_]+/
-    ), /\b/)
+      /shr_s/,
+      /shr_u/,
+      /shuffle/,
+      /splat/,
+      /sub/,
+      /sub_sat_s/,
+      /sub_sat_u/,
+      /swizzle/
+    ), /(?![\w.])/)
   };
+
+  const VECTOR_I16X8 = {
+    scope: "keyword",
+    match: concat(/\bi16x8\./, either(
+      /abs/,
+      /add/,
+      /add_sat_s/,
+      /add_sat_u/,
+      /all_true/,
+      /avgr_u/,
+      /bitmask/,
+      /eq/,
+      /extadd_pairwise_i8x16_s/,
+      /extadd_pairwise_i8x16_u/,
+      /extend_high_i8x16_s/,
+      /extend_high_i8x16_u/,
+      /extend_low_i8x16_s/,
+      /extend_low_i8x16_u/,
+      /extmul_high_i8x16_s/,
+      /extmul_high_i8x16_u/,
+      /extmul_low_i8x16_s/,
+      /extmul_low_i8x16_u/,
+      /extract_lane_s/,
+      /extract_lane_u/,
+      /ge_s/,
+      /ge_u/,
+      /gt_s/,
+      /gt_u/,
+      /le_s/,
+      /le_u/,
+      /lt_s/,
+      /lt_u/,
+      /max_s/,
+      /max_u/,
+      /min_s/,
+      /min_u/,
+      /mul/,
+      /narrow_i32x4_s/,
+      /narrow_i32x4_u/,
+      /ne/,
+      /neg/,
+      /q15mulr_sat_s/,
+      /relaxed_dot_i8x16_i7x16_s/,
+      /relaxed_laneselect/,
+      /relaxed_q15mulr_s/,
+      /replace_lane/,
+      /shl/,
+      /shr_s/,
+      /shr_u/,
+      /splat/,
+      /sub/,
+      /sub_sat_s/,
+      /sub_sat_u/
+    ), /(?![\w.])/)
+  };
+
+  const VECTOR_I32X4 = {
+    scope: "keyword",
+    match: concat(/\bi32x4\./, either(
+      /abs/,
+      /add/,
+      /all_true/,
+      /bitmask/,
+      /dot_i16x8_s/,
+      /eq/,
+      /extadd_pairwise_i16x8_s/,
+      /extadd_pairwise_i16x8_u/,
+      /extend_high_i16x8_s/,
+      /extend_high_i16x8_u/,
+      /extend_low_i16x8_s/,
+      /extend_low_i16x8_u/,
+      /extmul_high_i16x8_s/,
+      /extmul_high_i16x8_u/,
+      /extmul_low_i16x8_s/,
+      /extmul_low_i16x8_u/,
+      /extract_lane/,
+      /ge_s/,
+      /ge_u/,
+      /gt_s/,
+      /gt_u/,
+      /le_s/,
+      /le_u/,
+      /lt_s/,
+      /lt_u/,
+      /max_s/,
+      /max_u/,
+      /min_s/,
+      /min_u/,
+      /mul/,
+      /ne/,
+      /neg/,
+      /relaxed_dot_i8x16_i7x16_add_s/,
+      /relaxed_laneselect/,
+      /relaxed_trunc_f32x4_s/,
+      /relaxed_trunc_f32x4_u/,
+      /relaxed_trunc_f64x2_s_zero/,
+      /relaxed_trunc_f64x2_u_zero/,
+      /replace_lane/,
+      /shl/,
+      /shr_s/,
+      /shr_u/,
+      /splat/,
+      /sub/,
+      /trunc_sat_f32x4_s/,
+      /trunc_sat_f32x4_u/,
+      /trunc_sat_f64x2_s_zero/,
+      /trunc_sat_f64x2_u_zero/
+    ), /(?![\w.])/)
+  };
+
+  const VECTOR_I64X2 = {
+    scope: "keyword",
+    match: concat(/\bi64x2\./, either(
+      /abs/,
+      /add/,
+      /all_true/,
+      /bitmask/,
+      /eq/,
+      /extend_high_i32x4_s/,
+      /extend_high_i32x4_u/,
+      /extend_low_i32x4_s/,
+      /extend_low_i32x4_u/,
+      /extmul_high_i32x4_s/,
+      /extmul_high_i32x4_u/,
+      /extmul_low_i32x4_s/,
+      /extmul_low_i32x4_u/,
+      /extract_lane/,
+      /ge_s/,
+      /gt_s/,
+      /le_s/,
+      /lt_s/,
+      /mul/,
+      /ne/,
+      /neg/,
+      /relaxed_laneselect/,
+      /replace_lane/,
+      /shl/,
+      /shr_s/,
+      /shr_u/,
+      /splat/,
+      /sub/
+    ), /(?![\w.])/)
+  };
+
+  const VECTOR_F32X4 = {
+    scope: "keyword",
+    match: concat(/\bf32x4\./, either(
+      /abs/,
+      /add/,
+      /ceil/,
+      /convert_i32x4_s/,
+      /convert_i32x4_u/,
+      /demote_f64x2_zero/,
+      /div/,
+      /eq/,
+      /extract_lane/,
+      /floor/,
+      /ge/,
+      /gt/,
+      /le/,
+      /lt/,
+      /max/,
+      /min/,
+      /mul/,
+      /ne/,
+      /nearest/,
+      /neg/,
+      /pmax/,
+      /pmin/,
+      /relaxed_madd/,
+      /relaxed_max/,
+      /relaxed_min/,
+      /relaxed_nmadd/,
+      /replace_lane/,
+      /splat/,
+      /sqrt/,
+      /sub/,
+      /trunc/
+    ), /(?![\w.])/)
+  };
+
+  const VECTOR_F64X2 = {
+    scope: "keyword",
+    match: concat(/\bf64x2\./, either(
+      /abs/,
+      /add/,
+      /ceil/,
+      /convert_low_i32x4_s/,
+      /convert_low_i32x4_u/,
+      /div/,
+      /eq/,
+      /extract_lane/,
+      /floor/,
+      /ge/,
+      /gt/,
+      /le/,
+      /lt/,
+      /max/,
+      /min/,
+      /mul/,
+      /ne/,
+      /nearest/,
+      /neg/,
+      /pmax/,
+      /pmin/,
+      /promote_low_f32x4/,
+      /relaxed_madd/,
+      /relaxed_max/,
+      /relaxed_min/,
+      /relaxed_nmadd/,
+      /replace_lane/,
+      /splat/,
+      /sqrt/,
+      /sub/,
+      /trunc/
+    ), /(?![\w.])/)
+  };
+
 
   const MEMORY_ATTRIBUTE = {
     match: [
@@ -291,7 +549,13 @@ export default function(hljs) {
       modes.DOUBLE_QUOTED_STRING,
       TYPE,
       NUMERIC_INSTRUCTION,
-      VECTOR_INSTRUCTION,
+      VECTOR_V128,
+      VECTOR_I8X16,
+      VECTOR_I16X8,
+      VECTOR_I32X4,
+      VECTOR_I64X2,
+      VECTOR_F32X4,
+      VECTOR_F64X2,
       NUMBER
     ]
   };
