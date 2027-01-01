@@ -1,0 +1,7 @@
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">receiver:accept</span><span class="hljs-params">(
+    <span class="hljs-comment">--[=[ A ) here does not close the parameter list. ]=]</span>
+    value)</span>
+    <span class="hljs-keyword">return</span> value, <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&#x27;&#x27;</span>, <span class="hljs-string">[[]]</span>, <span class="hljs-string">[=[]=]</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>, <span class="hljs-literal">nil</span>
+<span class="hljs-keyword">end</span>
+<span class="hljs-comment">--[= This is a line comment, not a long-bracket opener.</span>
+<span class="hljs-keyword">local</span> result = receiver:accept(<span class="hljs-string">&quot;ready&quot;</span>)
