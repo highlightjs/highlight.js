@@ -31,3 +31,8 @@ const f = async() => 1;
 delete (x);
 with (x) {}
 do (x);
+
+// spaced methods keep their function title
+const obj = { new (x) { return x; }, default (x) { return x; } };
+function demo(of) { of (1, 2); }
+function demo2(yield) { yield(42); }

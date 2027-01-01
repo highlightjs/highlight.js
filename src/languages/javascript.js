@@ -410,11 +410,11 @@ export default function(hljs) {
   const NOT_A_KEYWORD = regex.concat(
     "((?!",
     regex.either(
-      "else", "extends", "instanceof", "new", "typeof", "void", "yield"
+      "else", "extends", "instanceof", "new", "typeof", "void"
     ),
     "\\s*\\(|",
     regex.either(
-      "default", "in", "of"
+      "default", "in"
     ),
     "\\s+\\(|",
     "async\\s+",
@@ -604,7 +604,7 @@ export default function(hljs) {
         // bounding ( ).  There could be any number of sub-expressions inside
         // also surrounded by parens.
         begin: '\\b(?!function)' + hljs.UNDERSCORE_IDENT_RE +
-          '\\(' + // first parens
+          '\\s*\\(' + // first parens
           '[^()]*(\\(' +
             '[^()]*(\\(' +
               '[^()]*' +
