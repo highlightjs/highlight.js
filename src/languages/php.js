@@ -576,14 +576,66 @@ export default function(hljs) {
   // Name start excludes \xa0 (a \s character) so the \s+ piece and the
   // name piece cannot trade the same character.
   const HEADER_NAME_RE = /[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*/;
+  const ENUM_TYPE_RE = /(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/;
+  // A comment (with leading whitespace) between the name and the colon,
+  // or between the colon and the backing type.
+  const ENUM_COMMENT_RE = /\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)/;
   const ENUM_DECLARATION = { variants: [
     {
       match: [
         /\benum/,
         /\s+/,
         HEADER_NAME_RE,
+        ENUM_COMMENT_RE,
+        /\s*:/,
+        /\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 4: "comment", 7: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        /:/,
+        ENUM_COMMENT_RE,
+        /\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 5: "comment", 7: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        ENUM_COMMENT_RE,
+        /\s*:/,
+        ENUM_COMMENT_RE,
+        /\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 4: "comment", 6: "comment", 8: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        /\s*:/,
+        /\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 6: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
         /:\s*/,
-        /(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/
+        ENUM_TYPE_RE
       ],
       scope: { 1: "keyword", 3: "title.class", 5: "keyword" }
     },
@@ -596,14 +648,20 @@ export default function(hljs) {
       scope: { 1: "keyword", 3: "title.class" }
     }
   ] };
-  // `implements HasLabel, HasColor` after a flat enum declaration
+  // `implements HasLabel, HasColor` after a flat enum declaration.
+  // A mode (not a multi-match) so qualified names, line breaks, and
+  // comments in the list all keep title.class scope per name segment.
   const INHERITANCE = {
-    match: [
-      /\b(extends|implements)/,
-      /\s+/,
-      /(?:[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*[ \t]*,[ \t]*)*[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*/
-    ],
-    scope: { 1: "keyword", 3: "title.class" }
+    begin: /\b(extends|implements)/,
+    keywords: "extends implements",
+    end: /(?=\{)/,
+    excludeEnd: true,
+    contains: [
+      hljs.C_BLOCK_COMMENT_MODE,
+      C_LINE_COMMENT_MODE,
+      HASH_COMMENT_MODE,
+      hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" })
+    ]
   };
 
   return {

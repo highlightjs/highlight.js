@@ -4,6 +4,9 @@ enum Suit: string implements HasLabel, HasColor {
 enum Level: INT {}
 enum Name: STRING {}
 enum Plain {}
+enum Spaced : INT {}
+enum Spaced /* notes */ : STRING {}
+enum Spaced: /* notes */ INT {}
 
 // comments in the header
 enum Suit /* notes: string { */ : int {}
@@ -15,6 +18,11 @@ enum Suit // notes: string {
 final class Hand /* notes: string */ extends Cards // notes
 {
 }
+
+enum Qualified: int implements \Vendor\Contract, HasColor {}
+enum Broken: int implements HasLabel,
+    HasColor {}
+enum Broken: int implements HasLabel /* notes */, HasColor {}
 
 // not a backing type, and not an enum
 enum Suit: integer {}
