@@ -125,7 +125,12 @@ export default function(hljs) {
   // `name(` or `name[T any](` qualifies, so a plain function's argument list
   // is unaffected
   const RECEIVER = hljs.inherit(PARAMS, {
-    begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*(\[[^(){}]*\]\s*)?\(/)),
+    begin: regex.concat(/\(/, regex.lookahead(regex.concat(
+      /[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*/,
+      // `[T any]`, with up to two more levels of brackets inside
+      /(?:\[(?:[^[\]]|\[(?:[^[\]]|\[[^[\]]*\])*\])*\]\s*)?/,
+      /\(/
+    ))),
     endsParent: false
   });
   return {
