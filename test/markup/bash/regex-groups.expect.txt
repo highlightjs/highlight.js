@@ -1,0 +1,22 @@
+<span class="hljs-keyword">if</span> [[ <span class="hljs-variable">$url</span> =~ ^((https?)://[^/]+) ]]; <span class="hljs-keyword">then</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">${BASH_REMATCH[1]}</span>&quot;</span>
+<span class="hljs-keyword">fi</span>
+
+[[ <span class="hljs-variable">$name</span> =~ ((foo)|bar) ]] || <span class="hljs-built_in">echo</span> missing
+[[ ( <span class="hljs-variable">$v</span> =~ ^((v)?[0-9.]+)(-|$) ) ]] &amp;&amp; <span class="hljs-built_in">echo</span> version
+[[ <span class="hljs-variable">$cmd</span> =~ ^(echo|printf)$ ]] &amp;&amp; <span class="hljs-built_in">echo</span> matched
+[[ <span class="hljs-variable">$ip</span> =~ ^(([0-9]+\.){3}[0-9]+)$ &amp;&amp; <span class="hljs-variable">$ip</span> != 0.0.0.0 ]]
+[[ <span class="hljs-variable">$n</span> =~ $((<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">3</span>)) ]] &amp;&amp; <span class="hljs-built_in">echo</span> ok
+(( mask = <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">4</span> ))
+[[ <span class="hljs-variable">$mask</span> <span class="hljs-operator">-eq</span> 16 ]] &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$mask</span>&quot;</span>
+[[ <span class="hljs-string">&quot;]]&quot;</span> =~ ^((echo)|printf)$ ]]; <span class="hljs-built_in">echo</span> matched
+<span class="hljs-built_in">echo</span> =~ foo;<span class="hljs-built_in">echo</span> &amp;&amp; <span class="hljs-built_in">echo</span> hi
+<span class="hljs-built_in">echo</span> =~ foo|<span class="hljs-built_in">echo</span> &amp;&amp; <span class="hljs-built_in">echo</span> hi
+<span class="hljs-built_in">echo</span> [[ =~ foo|<span class="hljs-built_in">echo</span> &amp;&amp; <span class="hljs-built_in">echo</span> hi
+<span class="hljs-built_in">set</span> =~ <span class="hljs-attr">-x</span> &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-keyword">done</span>
+<span class="hljs-built_in">echo</span> =~ foo&amp;&amp;<span class="hljs-built_in">echo</span> &amp;&amp; <span class="hljs-built_in">echo</span> hi
+<span class="hljs-built_in">cat</span> =~ file&lt;&lt;<span class="hljs-string">EOF</span> &amp;&amp; <span class="hljs-built_in">echo</span> ok
+<span class="hljs-string">$var
+EOF</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-keyword">done</span>
+

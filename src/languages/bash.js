@@ -101,6 +101,22 @@ export default function(hljs) {
   const ESCAPED_APOS = {
     match: /\\'/
   };
+  // At a word boundary: preceded by whitespace or the start of input.
+  const PRECEDING_WS = /(?<!\S)/;
+  // The body of a [[ ... =~ pattern ]] regex: one unquoted word, leaving
+  // expansions like $((...)) alone. A $ anchor can also end an alternative
+  // or a group, as in (-|$).
+  const REGEX_BODY = /(?:\\.|\$(?=[|)\]\s])|[^\s\\'"`$&<>])+/;
+  // In [[ ... =~ pattern ]], (( can open nested groups. Consume the
+  // unquoted pattern as one word, leaving expansions like $((...)) alone.
+  const REGEX_TEST = {
+    match: regex.concat(
+      PRECEDING_WS,
+      /=~[ \t]+(?![#<>&|;])/,
+      REGEX_BODY,
+      /(?=\s+(?:\]\]|\)|&&|\|\|))/
+    )
+  };
   const ARITHMETIC = {
     begin: /\$?\(\(/,
     end: /\)\)/,
@@ -409,7 +425,9 @@ export default function(hljs) {
     scope: { 2: "operator" }
   };
 
+
   const BASH_KEYWORDS = {
+
     $pattern: /\b[a-z][a-z0-9._-]+\b/,
     keyword: KEYWORDS,
     literal: LITERALS,
@@ -424,14 +442,18 @@ export default function(hljs) {
     ]
   };
 
+
   const COMMAND_LINE_MODES = [
+
     FUNCTION,
     ARITHMETIC,
     COMMENT,
     COMPARISON,
+
     // Leave the newline to the heredoc opener's end rule.
     bashArguments(/[ \t]/),
     HERE_STRING,
+
     PATH_MODE,
     QUOTE_STRING,
     ESCAPED_QUOTE,
@@ -440,6 +462,17 @@ export default function(hljs) {
     ESCAPED_APOS,
     VAR
   ];
+
+
+  // Look for [[ in common command positions, not as an ordinary argument.
+  // Reuse the shell modes so quoted or expanded text does not close the test.
+  const CONDITIONAL = {
+    // Check the prefix after matching [[, without consuming its keywords.
+    begin: /\[\[(?=[ \t\n(])(?<=(?:^|(?<!\\)[;&|(])[ \t]*(?:(?:if|elif|while|until|then|else|do|!|\{)[ \t]+)*\[\[)/,
+    end: /[ \t\n)]\]\](?=$|[ \t\n;&|)<>])/,
+    keywords: BASH_KEYWORDS,
+    contains: [ REGEX_TEST, ...COMMAND_LINE_MODES ]
+  };
 
   // Heredoc with nothing else on the opening line keeps delimiter and body in
   // one string span.
@@ -466,7 +499,8 @@ export default function(hljs) {
     contains: [
       { match: /\\\\/ },
       { match: /\\\n/ },
-      ...COMMAND_LINE_MODES
+      ...COMMAND_LINE_MODES,
+      CONDITIONAL
     ],
     /** @type {import('highlight.js').ModeCallback} */
     'on:begin': (m) => {
@@ -480,6 +514,7 @@ export default function(hljs) {
         if (heredocDelimiter !== m[1]) resp.ignoreMatch();
       }
     }
+
   };
 
   return {
@@ -488,10 +523,12 @@ export default function(hljs) {
       'sh',
       'zsh'
     ],
+
     keywords: BASH_KEYWORDS,
     contains: [
       KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang
+      CONDITIONAL,
       FUNCTION,
       ARITHMETIC,
       COMMENT,
@@ -507,6 +544,7 @@ export default function(hljs) {
       APOS_STRING,
       ESCAPED_APOS,
       VAR
+
     ]
   };
 }
