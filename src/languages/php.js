@@ -586,7 +586,7 @@ export default function(hljs) {
   const ENUM_DECLARATION = { variants: [
     {
       match: [
-        /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\benum/,
+        /(?<!->.)(?<!::.)\benum/,
         ENUM_NAME_COMMENT,
         HEADER_NAME_RE,
         /\s*:/,
@@ -597,7 +597,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\benum/,
+        /(?<!->.)(?<!::.)\benum/,
         ENUM_NAME_COMMENT,
         HEADER_NAME_RE
       ],
@@ -605,7 +605,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\benum/,
+        /(?<!->.)(?<!::.)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         ENUM_COMMENT_RE,
@@ -617,7 +617,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\benum/,
+        /(?<!->.)(?<!::.)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         /\s*:/,
@@ -629,7 +629,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\benum/,
+        /(?<!->.)(?<!::.)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         ENUM_COMMENT_RE,
@@ -642,7 +642,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\benum/,
+        /(?<!->.)(?<!::.)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         /\s*:/,
@@ -653,7 +653,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\benum/,
+        /(?<!->.)(?<!::.)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         /:\s*/,
@@ -663,27 +663,23 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\benum/,
+        /(?<!->.)(?<!::.)\benum/,
         /\s+/,
         HEADER_NAME_RE
       ],
       scope: { 1: "keyword", 3: "title.class" }
     }
   ] };
-  // `implements HasLabel, HasColor` after a flat enum declaration.
-  // A mode (not a multi-match) so qualified names, line breaks, and
-  // comments in the list all keep title.class scope per name segment.
+  // `implements HasLabel, \Vendor\Contract` after a flat enum declaration.
+  // Multi-match only: qualified names and line breaks in the list keep
+  // title.class scope. Comments in the list are not handled.
   const INHERITANCE = {
-    begin: /(?<!(?:->|::|\\)(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)*)\b(extends|implements)\b/,
-    keywords: "extends implements",
-    end: /(?=\{|;)/,
-    excludeEnd: true,
-    contains: [
-      hljs.C_BLOCK_COMMENT_MODE,
-      C_LINE_COMMENT_MODE,
-      HASH_COMMENT_MODE,
-      hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" })
-    ]
+    match: [
+      /(?<!->.)(?<!::.)\b(extends|implements)(?![\w\x80-\uffff])/,
+      /\s+/,
+      /(?:\\?[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*(?:\\[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*)*)(?:\s*,\s*(?:\\?[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*(?:\\[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*)*))*/
+    ],
+    scope: { 1: "keyword", 3: "title.class" }
   };
 
   return {
