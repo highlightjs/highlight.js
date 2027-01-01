@@ -327,6 +327,27 @@ export default function(hljs) {
     built_in: BUILT_INS,
   };
 
+  // The type after a parameter list. A qualified name (`\Vendor\match\Value`)
+  // is looked up as one word, so that no part of it is taken for a keyword.
+  const RETURN_TYPE_KEYWORDS = {
+    $pattern: /[a-zA-Z_\x80-\uffff][\w\x80-\uffff]*(?:\\[a-zA-Z_\x80-\uffff][\w\x80-\uffff]*)*/,
+    keyword: [
+      "array",
+      "bool",
+      "callable",
+      "float",
+      "int",
+      "iterable",
+      "mixed",
+      "never",
+      "object",
+      "string",
+      "void"
+    ],
+    literal: dualCase(LITERALS),
+    built_in: BUILT_INS
+  };
+
   /**
    * @param {string[]} items */
   const normalizeKeywords = (items) => {
@@ -521,9 +542,19 @@ export default function(hljs) {
     ],
     end: /[;{]/,
     excludeEnd: true,
+    keywords: RETURN_TYPE_KEYWORDS,
     illegal: '[$%\\[]',
     contains: [
-      { match: /\buse\b/, scope: "keyword" },
+      hljs.C_BLOCK_COMMENT_MODE,
+      C_LINE_COMMENT_MODE,
+      HASH_COMMENT_MODE,
+      // Closure capture only: `use (...)`. A bare `use` can also be a
+      // component of a qualified return type (`\Vendor\use\Exception`),
+      // which the return-type keyword scanner must see whole.
+      {
+        match: /\buse\b(?=(?:[ \t\n]|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#(?!\[))(?:[^?\n]|\?(?!>))*\n)*\()/,
+        scope: "keyword"
+      },
       {
         begin: '=>', // No markup; this ends the parent mode
         endsParent: true

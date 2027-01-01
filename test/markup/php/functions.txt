@@ -96,3 +96,25 @@ function gen() {
     yield($value);
     yield from inner();
 }
+
+/**
+ * Return types
+ */
+abstract public static function make(int|string $id): ?static;
+$first = fn(array $items): int|string|null => $items[0] ?? null;
+$find = function (int $id) use ($users): ?User { return $users[$id]; };
+$capture = function () use /* capture */ ($user): void {};
+$capture = function () use // capture
+    ($user): void {};
+function commented(): /* return string or null */ ?string {}
+function commented() // return string {
+    : static|null # or int
+{}
+
+/**
+ * A qualified or longer name is not a keyword
+ */
+function qualified(): \Vendor\Exception|\Vendor\match\Value {}
+function qualified(): namespace\string|\Exception {}
+function longer(): stringé|éstring|string2 {}
+function qualified(): \Vendor\use\Exception {}
