@@ -51,10 +51,9 @@ export default function(hljs) {
       regex.concat(/(?<![\w$])(?:keyof|infer)/, NAME_FOLLOWS),
       // `keyof (A | B)` looks like a function call, and `keyof [1, 2]` like an
       // index, so they need something in front that only a type has
-      // Punctuation operands are only scoped after a `type` declaration.
-      // `extends` is not exclusive: `class extends keyof(Base)` is a
-      // call to a variable named `keyof`.
-      /(?<![\w$])keyof(?=[ \t]*[([{])(?<=\btype\s+[\w$]+\s*(?:<[^;]*>\s*)?=\s*keyof)/,
+      // Punctuation operands (`keyof (A | B)`, `keyof [1, 2]`) are left
+      // plain: no local lookbehind can tell them apart from calls to a
+      // variable named `keyof` without crossing statement boundaries.
       /(?<![\w$])unique(?=[ \t]+symbol\b)/,
       // isString(x: unknown): x is string
       /\bis(?=\s)(?<=(?::|=>)\s*(?:asserts[ \t]+)?[\w$]+[ \t]+is)/,
