@@ -238,8 +238,10 @@ export default function(hljs) {
   const SYMBOL = {
     scope: "symbol",
     variants: [
-      { match: /^[ \t]*[a-z_.$][a-z0-9_.$]+:/ }, // GNU ARM label.
-      { match: /^[a-z_.$][a-z0-9_.$]+/ }, // ARM label.
+      { match: /^[ \t]*[a-z_.$][a-z0-9_.$]+:/ }, // GNU ARM label (incl. .L1: locals).
+      // No leading dot here: dot-prefixed tokens are directives (meta),
+      // not labels. The colon variant above keeps local labels.
+      { match: /^[a-z_$][a-z0-9_.$]+/ }, // ARM label.
       { match: /[=#]\w+/ } // Label reference.
     ]
   };
