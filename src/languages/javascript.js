@@ -407,9 +407,40 @@ export default function(hljs) {
     '\\)[^()]*)*' +
     '\\)|' + hljs.UNDERSCORE_IDENT_RE + ')\\s*=>';
 
+  const METHOD_LEAD_IN_RE = '(\\(' +
+    '[^()]*(\\(' +
+    '[^()]*(\\(' +
+    '[^()]*' +
+    '\\)[^()]*)*' +
+    '\\)[^()]*)*' +
+    '\\)\\s*(?:\\/\\*[^*]*\\*\\/\\s*)?\\{)';
+
+  // `typeof (x)` is not a call, but `z.void()` is one.
+  // `default` and `in` may also be the name of a function, so they are only
+  // taken for a keyword when a space follows.
+  // A guarded name followed by `(params) {` is a method declaration, not
+  // a call, so it keeps its function title.
+  const NOT_A_KEYWORD = regex.concat(
+    "((?!",
+    regex.either(
+      "else", "extends", "instanceof", "new", "typeof", "void"
+    ),
+    "\\s*\\(|",
+    regex.either(
+      "default", "in"
+    ),
+    "\\s+\\()|(?<=\\.\\s*)|(?=(?:else|extends",
+    // the `extends (mixin(B)) {` of a class header is not a method
+    "(?<!\\bclass\\b[^{}()]*\\sextends)",
+    "|instanceof|new|typeof|void|default|in)\\s*",
+    METHOD_LEAD_IN_RE,
+    "))",
+  );
+
   const FUNCTION_CALL = {
     match: regex.concat(
       /\b/,
+      NOT_A_KEYWORD,
       noneOf([
         ...ECMAScript.BUILT_IN_GLOBALS,
         "super",
