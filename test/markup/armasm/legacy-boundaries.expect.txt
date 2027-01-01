@@ -1,0 +1,14 @@
+<span class="hljs-comment"># line-start comment</span>
+    <span class="hljs-comment"># indented comment</span>
+<span class="hljs-symbol">entry:</span>
+    <span class="hljs-keyword">MOVNE</span> <span class="hljs-built_in">r0</span>, <span class="hljs-number">#0b101</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">r1</span>, <span class="hljs-number">#12</span> <span class="hljs-comment">@ immediate, not a comment</span>
+    <span class="hljs-keyword">ldr</span> <span class="hljs-built_in">r2</span>, <span class="hljs-symbol">=message</span>
+    <span class="hljs-meta">.ascii</span> <span class="hljs-string">&quot;a;@#&quot;</span> <span class="hljs-comment">/* block comment */</span>
+    <span class="hljs-meta">.byte</span> <span class="hljs-string">&#x27;A&#x27;</span>, <span class="hljs-number">7</span>
+<span class="hljs-symbol">message</span> <span class="hljs-meta">DCB</span> <span class="hljs-string">&quot;ok&quot;</span>, <span class="hljs-number">0</span> <span class="hljs-comment">; ARM label and directive</span>
+<span class="hljs-title">|handler|</span> <span class="hljs-meta">PROC</span>
+    <span class="hljs-keyword">bx</span> <span class="hljs-built_in">lr</span>
+    <span class="hljs-meta">ENDP</span>
+
+    addendum <span class="hljs-built_in">r0</span>, <span class="hljs-number">#0</span>x
