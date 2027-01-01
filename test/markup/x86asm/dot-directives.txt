@@ -1,0 +1,8 @@
+    .text
+    .p2align 4
+start: .nolist
+.Lreturn:
+    MOV EAX, 1
+    ret
+
+    .2byte 0x55
