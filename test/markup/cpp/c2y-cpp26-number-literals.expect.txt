@@ -1,0 +1,19 @@
+<span class="hljs-comment">/* C++ explicit octal (P0085) and _BitInt literal suffix extensions (GCC P3666R5 wb/uwb, Clang __wb/__uwb). */</span>
+<span class="hljs-type">int</span> a = <span class="hljs-number">0o755</span>;
+<span class="hljs-type">unsigned</span> b = <span class="hljs-number">0O123&#x27;4u</span>;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span> c = <span class="hljs-number">0o1&#x27;2ull</span>;
+<span class="hljs-keyword">auto</span> sz = <span class="hljs-number">0o1&#x27;2z</span>;
+<span class="hljs-keyword">auto</span> usz = <span class="hljs-number">0o1&#x27;2zu</span>;
+<span class="hljs-keyword">_BitInt</span>(<span class="hljs-number">8</span>) d = <span class="hljs-number">5wb</span>;
+<span class="hljs-type">unsigned</span> <span class="hljs-keyword">_BitInt</span>(<span class="hljs-number">8</span>) e = <span class="hljs-number">5uwb</span>;
+<span class="hljs-keyword">_BitInt</span>(<span class="hljs-number">16</span>) f = <span class="hljs-number">0x1&#x27;FFWB</span>;
+<span class="hljs-keyword">_BitInt</span>(<span class="hljs-number">8</span>) g = <span class="hljs-number">5__wb</span>;
+<span class="hljs-type">unsigned</span> <span class="hljs-keyword">_BitInt</span>(<span class="hljs-number">8</span>) h = <span class="hljs-number">5__uwb</span>;
+
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> CONTINUED_WB <span class="hljs-number">12&#x27;\
+34wb</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> OCT_Z <span class="hljs-number">0o1&#x27;\
+2z</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">if</span> 0o1&#x27;22u == 10 &amp;&amp; 0o1&#x27;22z == 10</span>
+<span class="hljs-type">int</span> ok = <span class="hljs-number">1</span>;
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">endif</span></span>

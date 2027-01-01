@@ -1,0 +1,18 @@
+#embed <data.bin> limit(1 < 2)
+#embed<foo>
+#embed /* comment */ <foo> limit(1 < 2 && 3 > 1)
+#embed <nested/header.bin> if_empty(0, "fallback") limit(1 < 2 && 3 > 1)
+#embed "payload.bin" prefix(0x01, "x") /* trailing comment */
+#embed "foo" prefix(R"(a " b)")
+int x;
+#embed "foo" prefix('A')
+int y;
+#embed "foo" \
+  limit(1'\
+000) // spliced\
+comment
+int after_continued;
+#embed MY_MACRO_HEADER limit(1 < 2)
+#embed // comment\
+<not-a-resource>
+int after_comment;

@@ -100,15 +100,82 @@ export default function(hljs) {
     ]
   };
 
+  const PP_SPLICE = /(?:\\\n)?/;
+  const PP_RADIX_PREFIX = (radix) => regex.concat(/0/, PP_SPLICE, radix, PP_SPLICE);
+  const PP_WB_SUFFIX = /(?:w(?:\\\n)?b|W(?:\\\n)?B)/;
+  const PP_LL_SUFFIX = /(?:l(?:\\\n)?l|L(?:\\\n)?L|[lL])/;
+  const PP_INT_SUFFIX = regex.either(
+    regex.concat(regex.either(PP_WB_SUFFIX, PP_LL_SUFFIX), regex.optional(regex.concat(PP_SPLICE, /[uU]/))),
+    regex.concat(/[uU]/, regex.optional(regex.concat(PP_SPLICE, regex.either(PP_WB_SUFFIX, PP_LL_SUFFIX))))
+  );
+  const PP_WB_ONLY_SUFFIX = regex.either(
+    regex.concat(PP_WB_SUFFIX, regex.optional(regex.concat(PP_SPLICE, /[uU]/))),
+    regex.concat(/[uU]/, PP_SPLICE, PP_WB_SUFFIX)
+  );
+  const PP_DIGIT_SEQUENCE = (digit) => regex.concat(
+    digit,
+    regex.anyNumberOfTimes(regex.concat(/(?:\\\n)?(?:'(?:\\\n)?)?/, digit))
+  );
+  const PP_HEX_LOOKAHEAD = /(?![0-9a-fA-F'.pP]|\\\n[0-9a-fA-F'.pP])/;
+  const PP_PREFIXED_INT_BODY = regex.either(
+    regex.concat(
+      PP_RADIX_PREFIX(/[xX]/),
+      PP_DIGIT_SEQUENCE(/[0-9a-fA-F]/),
+      regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX)),
+      PP_HEX_LOOKAHEAD
+    ),
+    regex.concat(
+      PP_RADIX_PREFIX(/[bB]/),
+      PP_DIGIT_SEQUENCE(/[01]/),
+      regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX))
+    ),
+    regex.concat(
+      PP_RADIX_PREFIX(/[oO]/),
+      PP_DIGIT_SEQUENCE(/[0-7]/),
+      regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX))
+    ),
+    // Decimal and octal share the digit matcher: this is not validation.
+    regex.concat(
+      PP_DIGIT_SEQUENCE(/[0-9]/),
+      regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX))
+    )
+  );
+
   const NUMBERS = {
     scope: 'number',
     variants: [
       {
         match: regex.concat(
-          /-?\b0[bB][01]/,
+          /-?\b/,
+          PP_RADIX_PREFIX(/[bB]/),
           // A line splice on either side of a separator must not start a character literal.
-          /(?:(?:\\\n)?(?:'(?:\\\n)?)?[01])*/,
-          /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
+          PP_DIGIT_SEQUENCE(/[01]/),
+          regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX))
+        )
+      },
+      {
+        match: regex.concat(
+          /-?\b/,
+          PP_RADIX_PREFIX(/[oO]/),
+          PP_DIGIT_SEQUENCE(/[0-7]/),
+          regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX))
+        )
+      },
+      {
+        match: regex.concat(
+          /-?\b/,
+          PP_RADIX_PREFIX(/[xX]/),
+          PP_DIGIT_SEQUENCE(/[0-9a-fA-F]/),
+          regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX)),
+          PP_HEX_LOOKAHEAD
+        )
+      },
+      {
+        match: regex.concat(
+          /-?\b/,
+          PP_DIGIT_SEQUENCE(/[0-9]/),
+          PP_SPLICE,
+          PP_WB_ONLY_SUFFIX
         )
       },
       { match: /(-?)\b([\d']+(\.[\d']*)?|\.[\d']+)((ll|LL|l|L)(u|U)?|(u|U)(ll|LL|l|L)?|f|F|b|B)/ },  
@@ -119,25 +186,18 @@ export default function(hljs) {
 
   const CONTINUED_PREPROCESSOR_NUMBER = {
     scope: 'number',
-    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)+/
+    begin: regex.concat(
+      /[+-]?\b(?=[0-9a-fA-FxXoObB']*\\\n)/,
+      PP_PREFIXED_INT_BODY
+    )
   };
 
   // Keep numbers in the surrounding directive scope and consume digit
   // separators before STRINGS can interpret them as character quotes.
-  const PP_DIGIT_SEQUENCE = (digit) => regex.concat(
-    digit,
-    regex.anyNumberOfTimes(regex.concat(/(?:\\\n)?(?:'(?:\\\n)?)?/, digit))
-  );
   const UNHIGHLIGHTED_PREPROCESSOR_NUMBER = {
     begin: regex.concat(
       /[+-]?\b/,
-      regex.either(
-        regex.concat(/0[xX]/, PP_DIGIT_SEQUENCE(/[0-9a-fA-F]/)),
-        regex.concat(/0[bB]/, PP_DIGIT_SEQUENCE(/[01]/)),
-        // Decimal and octal share the digit matcher: this is not validation.
-        PP_DIGIT_SEQUENCE(/[0-9]/)
-      ),
-      /(?:(?:ll|LL|l|L)[uU]?|[uU](?:ll|LL|l|L)?)?/
+      PP_PREFIXED_INT_BODY
     )
   };
 

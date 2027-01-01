@@ -1,0 +1,47 @@
+<span class="hljs-comment">/* C2y explicit octal and C23/C2y _BitInt suffixes. */</span>
+<span class="hljs-number">0o0</span>
+<span class="hljs-number">0o755</span>
+<span class="hljs-number">0O123u</span>
+<span class="hljs-number">0o7&#x27;5l</span>
+<span class="hljs-number">0O1&#x27;2ULL</span>
+<span class="hljs-number">0o10&#x27;\
+20WB</span>
+
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">8</span>) a = <span class="hljs-number">5wb</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">8</span>) b = <span class="hljs-number">-5WB</span>;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">_BitInt</span>(<span class="hljs-number">8</span>) c = <span class="hljs-number">5uwb</span>;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">_BitInt</span>(<span class="hljs-number">8</span>) d = <span class="hljs-number">5WBu</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) e = <span class="hljs-number">0x1&#x27;FFwb</span>;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) f = <span class="hljs-number">0X10UWB</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) g = <span class="hljs-number">0b101uwb</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) h = <span class="hljs-number">0o77&#x27;1WB</span>;
+<span class="hljs-type">double</span> f_bad = <span class="hljs-number">1.5</span>wb;
+
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> OCT_VAL <span class="hljs-number">0o755wb</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> SPLICE_WB <span class="hljs-number">12&#x27;\
+34wb</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> SPLICE_WB2 <span class="hljs-number">12\
+34wb</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">define</span> SPLICE_PREFIX <span class="hljs-number">0\
+o755\
+wb</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">if</span> 0o755wb &gt; 0 &amp;&amp; 0o1&#x27;22u == 10 &amp;&amp; 0\
+o7&#x27;55\
+wb &gt; 0</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">endif</span></span>
+
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) s1 = <span class="hljs-number">0\
+o755</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) s2 = <span class="hljs-number">0o\
+755</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) s3 = <span class="hljs-number">0o755\
+wb</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) s4 = <span class="hljs-number">5\
+uwb</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) s5 = <span class="hljs-number">0\
+xFF\
+wb</span>;
+<span class="hljs-type">_BitInt</span>(<span class="hljs-number">16</span>) s6 = <span class="hljs-number">0\
+b10\
+wb</span>;
+<span class="hljs-type">int</span> ok = <span class="hljs-number">1</span>;
