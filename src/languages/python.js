@@ -8,6 +8,9 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  // Left boundary for keywords: not preceded by a Unicode identifier
+  // continuation character (\b is ASCII-only).
+  const IDENT_BOUNDARY = /(?<!\p{XID_Continue})/u;
   // A prompt such as ">>> " already consumed its trailing space,
   // so the lookbehind below checks the preceding code point instead.
   const IMPORT_KEYWORD = /import(?!\p{XID_Continue})/u;
@@ -492,20 +495,20 @@ export default function(hljs) {
       {
         // very common convention
         scope: 'variable.language',
-        match: /(?<!\p{XID_Continue})self(?!\p{XID_Continue})/u,
+        match: regex.concat(IDENT_BOUNDARY, /self(?!\p{XID_Continue})/u),
       },
       {
         // eat "if" and "or" prior to string so that they won't accidentally be
         // labeled as f-strings (`if"..."`) or raw strings (`or"..."`)
-        match: /(?<!\p{XID_Continue})(?:if|or)(?!\p{XID_Continue})/u,
+        match: regex.concat(IDENT_BOUNDARY, /(?:if|or)(?!\p{XID_Continue})/u),
         scope: "keyword"
       },
       {
         // Only enter import mode for `from` followed by a module and `import`.
         // Leave `yield from` and `raise ... from` in expression mode.
         begin: regex.either(
-          regex.concat(/(?<!\p{XID_Continue})/u, IMPORT_KEYWORD),
-          regex.concat(/(?<!\p{XID_Continue})from(?!\p{XID_Continue})/u, regex.lookahead(IMPORT_FROM))
+          regex.concat(IDENT_BOUNDARY, IMPORT_KEYWORD),
+          regex.concat(regex.concat(IDENT_BOUNDARY, /from(?!\p{XID_Continue})/u), regex.lookahead(IMPORT_FROM))
         ),
         end: /$/,
         keywords: { $pattern: IDENT_RE, keyword: "from import as" },
@@ -535,7 +538,7 @@ export default function(hljs) {
         // PEP 695 `type` statement (soft keyword): `type Point[T] = tuple[T, T]`
         // `type(obj)` and other uses keep the built-in scope.
         match: regex.concat(
-          /(?<!\p{XID_Continue})type/u,
+          regex.concat(IDENT_BOUNDARY, /type/u),
           regex.lookahead(regex.concat(
             /[ \t]+/,
             `(?!(?:${RESERVED_WORDS.join('|')})(?!\\p{XID_Continue}))`,
@@ -550,7 +553,7 @@ export default function(hljs) {
       hljs.HASH_COMMENT_MODE,
       {
         match: [
-          /(?<!\p{XID_Continue})def/u, /\s+/,
+          regex.concat(IDENT_BOUNDARY, /def/u), /\s+/,
           IDENT_RE,
         ],
         scope: {
@@ -567,7 +570,7 @@ export default function(hljs) {
       {
         // PEP 695 generic class: `class Box[T](Base):`
         match: [
-          /(?<!\p{XID_Continue})class/u, /\s+/,
+          regex.concat(IDENT_BOUNDARY, /class/u), /\s+/,
           IDENT_RE,
           /(?=\[)/
         ],
@@ -589,14 +592,14 @@ export default function(hljs) {
         variants: [
           {
             match: [
-              /(?<!\p{XID_Continue})class/u, /\s+/,
+              regex.concat(IDENT_BOUNDARY, /class/u), /\s+/,
               IDENT_RE, /\s*/,
               /\(\s*/, IDENT_RE,/\s*\)/
             ],
           },
           {
             match: [
-              /(?<!\p{XID_Continue})class/u, /\s+/,
+              regex.concat(IDENT_BOUNDARY, /class/u), /\s+/,
               IDENT_RE
             ],
           }
