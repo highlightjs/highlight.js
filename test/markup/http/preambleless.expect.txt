@@ -1,0 +1,4 @@
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">:</span> application/xml
+
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">root</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">item</span>&gt;</span>one<span class="hljs-tag">&lt;/<span class="hljs-name">item</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">root</span>&gt;</span>
+</span>

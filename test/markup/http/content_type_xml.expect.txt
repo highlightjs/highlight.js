@@ -1,0 +1,6 @@
+<span class="hljs-keyword">POST</span> <span class="hljs-string">/tasks</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">:</span> example.org
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">:</span> text/xml; charset=utf-8
+
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">note</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">to</span>&gt;</span>Tove<span class="hljs-tag">&lt;/<span class="hljs-name">to</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">from</span>&gt;</span>Jani<span class="hljs-tag">&lt;/<span class="hljs-name">from</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">note</span>&gt;</span>
+</span>
