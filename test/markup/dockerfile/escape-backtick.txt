@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1
+# escape=`
+FROM mcr.microsoft.com/windows/servercore:ltsc2025
+
+# the backtick doesn't need a space before it
+COPY app.conf C:\`
+     C:\app\
+USER app
+RUN echo "one";`
+`
+    echo "two" `
+  `
+    echo "three"
+USER app
+
+# a backslash and a doubled backtick are not continuations
+WORKDIR C:\
+USER app
+RUN echo "four" ``
+USER app
