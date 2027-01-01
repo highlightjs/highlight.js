@@ -6,6 +6,9 @@ export default async (req) => {};
 const f = async (req) => {};
 
 async (42);
+async(`) =>`);
+async(") =>");
+async(/* ) => */ x);
 newline();
 newWidget();
 let notasync;
