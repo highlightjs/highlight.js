@@ -11,4 +11,9 @@ Tomcat {
 	<span class="hljs-attribute">port</span>: <span class="hljs-number">11000</span>;
 	<span class="hljs-attribute">welcome_message</span>: <span class="hljs-string">&quot;We can insert several semicolons ;; on the same line.&quot;</span>;
 }
+Negative {
+	<span class="hljs-attribute">children</span>: Child-2;
+	<span class="hljs-attribute">imports</span>: false-worker<span class="hljs-variable">.port</span> <span class="hljs-keyword">(optional)</span>;
+	<span class="hljs-attribute">exports</span>: true = <span class="hljs-number">8080</span>, endpoint = <span class="hljs-number">192.168.1.1</span>;
+}
 

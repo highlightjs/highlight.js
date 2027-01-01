@@ -21,21 +21,28 @@ const OPTIONAL = {
 const STRING = {
   scope: "string",
   begin: /"/,
-  end: /"/
+  // End at the closing quote or at end of line, so an unfinished quote
+  // does not swallow the following properties.
+  end: /"|$/
 };
 
 const NUMBER = {
   scope: "number",
-  match: /\b\d+(?:\.\d+)?\b/
+  // A complete scalar token in value position: not part of an identifier
+  // (Child-2, portAJP) and followed only by a list/property terminator,
+  // so an export name such as `true = 8080` is not treated as a scalar.
+  match: /(?<![A-Za-z0-9_-])\d+(?:\.\d+)*(?=\s*(?:;|,))/
 };
 
 const BOOLEAN = {
   scope: "literal",
-  match: /\b(?:true|false)\b/
+  match: /(?<![A-Za-z0-9_-])(?:true|false)(?=\s*(?:;|,))/
 };
 
 const PROPERTY_VALUE = {
-  end: /;/,
+  // Properties are one per line; ending at end of line also recovers
+  // after an unfinished quote.
+  end: /;|$/,
   contains: [
     STRING,
     NUMBER,

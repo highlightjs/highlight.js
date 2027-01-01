@@ -11,3 +11,8 @@ instance of Tomcat {
 	port: 11000;
 	welcome_message: "We can insert several semicolons ;; on the same line.";
 }
+Negative {
+	children: Child-2;
+	imports: false-worker.port (optional);
+	exports: true = 8080, endpoint = 192.168.1.1;
+}
