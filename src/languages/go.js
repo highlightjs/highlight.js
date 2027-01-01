@@ -111,21 +111,8 @@ export default function(hljs) {
   // it must not end the function mode, otherwise the method name that follows
   // it is never seen; only a parenthesized group directly followed by
   // `name(` qualifies, so a plain function's argument list is unaffected
-  //
-  // a conversion to a function's result type, ie `var _ = func(int) T(x)`, looks
-  // the same from `func` on, but it is part of an expression: a method is
-  // declared at the start of a line, and when a conversion is wrapped onto its
-  // own line it is indented and gofmt writes `func(`, without the space
-  const METHOD_START_RE = /(?<=^func\s*|^[ \t]+func\s+)/;
   const RECEIVER = hljs.inherit(PARAMS, {
-    // Unnamed value receivers (`func (R) M()`) and function-type
-    // conversions (`func(int) T(x)`) look identical locally: a single
-    // type in parentheses, then a name, then `(`. Only the surrounding
-    // program can tell them apart, and a single-pass highlighter has no
-    // symbol table, so this accepts the receiver reading. Unnamed
-    // receivers occur more often in Go than function-type conversions,
-    // which are left highlighted as if they were methods.
-    begin: regex.concat(METHOD_START_RE, /\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func(?![\p{L}\p{Nd}_]))/u, IDENT_RE, /\s*\(/))),
+    begin: regex.concat(/\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func(?![\p{L}\p{Nd}_]))/u, IDENT_RE, /\s*\(/))),
     endsParent: false
   });
   return {
