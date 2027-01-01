@@ -116,13 +116,42 @@ export default function(hljs) {
   const NUMERIC_INSTRUCTION = {
     scope: "keyword",
     match: concat(/\b[if](?:32|64)\./, either(
-      /abs|add|ceil|const|copysign|div(?:_[su])?|floor|max|min|mul|nearest|neg?|sqrt|sub/,
-      /eqz?|(?:ge|gt|le|lt)(?:_[su])?/,
-      /and|clz|ctz|or|popcnt|rem_[su]|rot[lr]|shl|shr_[su]|xor/,
-      /load(?:(?:8|16|32)_[su])?|store(?:8|16|32)?/,
+      /abs/,
+      /add/,
+      /ceil/,
+      /const/,
+      /copysign/,
+      /div(?:_[su])?/,
+      /floor/,
+      /max/,
+      /min/,
+      /mul/,
+      /nearest/,
+      /neg?/,
+      /sqrt/,
+      /sub/,
+      /eqz?/,
+      /(?:ge|gt|le|lt)(?:_[su])?/,
+      /and/,
+      /clz/,
+      /ctz/,
+      /or/,
+      /popcnt/,
+      /rem_[su]/,
+      /rot[lr]/,
+      /shl/,
+      /shr_[su]/,
+      /xor/,
+      /load(?:(?:8|16|32)_[su])?/,
+      /store(?:8|16|32)?/,
       // Older text formats use slash-separated type conversions.
-      /convert_[su]\/i(?:32|64)|demote\/f64|extend_[su]\/i32|promote\/f32/,
-      /reinterpret\/[fi](?:32|64)|trunc(?:_[su]\/f(?:32|64))?|wrap\/i64/
+      /convert_[su]\/i(?:32|64)/,
+      /demote\/f64/,
+      /extend_[su]\/i32/,
+      /promote\/f32/,
+      /reinterpret\/[fi](?:32|64)/,
+      /trunc(?:_[su]\/f(?:32|64))?/,
+      /wrap\/i64/
     ), /\b/)
   };
 
