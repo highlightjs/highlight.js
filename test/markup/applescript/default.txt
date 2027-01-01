@@ -12,3 +12,46 @@ on do_something(s, y)
 end do_something
 
 do shell script "/bin/echo 'hello'"
+
+tell application "Finder"
+    get name of (item 1 of folder "Desktop")
+end tell
+
+repeat with i from 1 to 10
+    set x to i * 2
+end repeat
+
+use scripting additions
+property myProp : 42
+set x to missing value
+set x to current application
+try
+    set x to 1
+on error
+    set x to 0
+end try
+set x to -1.5
+IF x is greater than 0 THEN
+    beep
+END IF
+
+on addNumbers on firstNum by secondNum
+    return firstNum + secondNum
+end addNumbers
+
+myHandler on theItem
+turn on the light
+set x to on
+if y then return 5
+set greeting to "a" & return & "b"
+myHandler ¬
+  on theItem
+return "a" & ¬
+  return
+if true then ¬
+  return 5
+if true then ¬
+  return
+if true then ¬
+  ¬
+  return 5

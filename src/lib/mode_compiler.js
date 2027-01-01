@@ -28,15 +28,15 @@ export function compileLanguage(language) {
    * Builds a regex with the case sensitivity of the current language
    *
    * @param {RegExp | string} value
-   * @param {boolean} [global]
+   * @param {"" | "g" | "y"} [flag]
    */
-  function langRe(value, global) {
+  function langRe(value, flag = "") {
     return new RegExp(
       regex.source(value),
       'm'
       + (language.case_insensitive ? 'i' : '')
       + (language.unicodeRegex ? 'u' : '')
-      + (global ? 'g' : '')
+      + flag
     );
   }
 
@@ -78,7 +78,7 @@ export function compileLanguage(language) {
         this.exec = () => null;
       }
       const terminators = this.regexes.map(el => el[1]);
-      this.matcherRe = langRe(regex._rewriteBackreferences(terminators, { joinWith: '|' }), true);
+      this.matcherRe = langRe(regex._rewriteBackreferences(terminators, { joinWith: '|' }), "g");
       this.lastIndex = 0;
     }
 
@@ -331,13 +331,13 @@ export function compileLanguage(language) {
       mode.keywords = compileKeywords(mode.keywords, language.case_insensitive);
     }
 
-    cmode.keywordPatternRe = langRe(keywordPattern, true);
+    cmode.keywordPatternRe = langRe(keywordPattern, "g");
 
     if (parent) {
       if (!mode.begin) mode.begin = /\B|\b/;
       cmode.beginRe = langRe(cmode.begin);
       if (!mode.end && !mode.endsWithParent) mode.end = /\B|\b/;
-      if (mode.end) cmode.endRe = langRe(cmode.end);
+      if (mode.end) cmode.endRe = langRe(cmode.end, "y");
       cmode.terminatorEnd = regex.source(cmode.end) || '';
       if (mode.endsWithParent && parent.terminatorEnd) {
         cmode.terminatorEnd += (mode.end ? '|' : '') + parent.terminatorEnd;

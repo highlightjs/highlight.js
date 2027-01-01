@@ -22,3 +22,4 @@
 <span class="hljs-built_in">    MsgBox,</span> , <span class="hljs-built_in">Clipboard</span>, <span class="hljs-variable">%temp%</span>
   }
 <span class="hljs-keyword">return</span>
+x := <span class="hljs-built_in">A_Custom_Name</span>

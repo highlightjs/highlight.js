@@ -1,9 +1,3 @@
-items.map(async (item) => item.id);
-app.get('/', async (req, res) => { res.send(await load()); });
-run(async() => {}, async x => x);
-const handler = { get: async () => 1 };
-export default async (req) => {};
-
 if (typeof (x) === 'function' && typeof(y) !== 'undefined') void (0);
 else (fallback || noop)();
 for (const file of (files || [])) {}

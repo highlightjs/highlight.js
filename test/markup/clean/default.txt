@@ -28,3 +28,6 @@ select [f:r] n = select r (n - 1)
 
 Start :: Int
 Start = select [2, 3 : primes] NrOfPrimes
+implementation module Example
+
+f x = case x of 0 = True

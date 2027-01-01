@@ -1,0 +1,8 @@
+items.map(async (item) => item.id);
+const f = async (req) => {};
+
+async (42);
+async(`) =>`);
+async(") =>");
+async(/* ) => */ x);
+newline();

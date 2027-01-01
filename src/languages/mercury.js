@@ -6,92 +6,204 @@ Website: https://www.mercurylang.org
 Category: functional
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
   const KEYWORDS = {
-    keyword:
-      'module use_module import_module include_module end_module initialise '
-      + 'mutable initialize finalize finalise interface implementation pred '
-      + 'mode func type inst solver any_pred any_func is semidet det nondet '
-      + 'multi erroneous failure cc_nondet cc_multi typeclass instance where '
-      + 'pragma promise external trace atomic or_else require_complete_switch '
-      + 'require_det require_semidet require_multi require_nondet '
-      + 'require_cc_multi require_cc_nondet require_erroneous require_failure',
-    meta:
-      // pragma
-      'inline no_inline type_spec source_file fact_table obsolete memo '
-      + 'loop_check minimal_model terminates does_not_terminate '
-      + 'check_termination promise_equivalent_clauses '
-      // preprocessor
-      + 'foreign_proc foreign_decl foreign_code foreign_type '
-      + 'foreign_import_module foreign_export_enum foreign_export '
-      + 'foreign_enum may_call_mercury will_not_call_mercury thread_safe '
-      + 'not_thread_safe maybe_thread_safe promise_pure promise_semipure '
-      + 'tabled_for_io local untrailed trailed attach_to_io_state '
-      + 'can_pass_as_mercury_type stable will_not_throw_exception '
-      + 'may_modify_trail will_not_modify_trail may_duplicate '
-      + 'may_not_duplicate affects_liveness does_not_affect_liveness '
-      + 'doesnt_affect_liveness no_sharing unknown_sharing sharing',
-    built_in:
-      'some all not if then else true fail false try catch catch_any '
-      + 'semidet_true semidet_false semidet_fail impure_true impure semipure'
+    keyword: [
+      "any_func",
+      "any_pred",
+      "atomic",
+      "cc_multi",
+      "cc_nondet",
+      "det",
+      "end_module",
+      "erroneous",
+      "external",
+      "failure",
+      "finalise",
+      "finalize",
+      "func",
+      "implementation",
+      "import_module",
+      "include_module",
+      "initialise",
+      "initialize",
+      "inst",
+      "instance",
+      "interface",
+      "is",
+      "mode",
+      "module",
+      "multi",
+      "mutable",
+      "nondet",
+      "or_else",
+      "pragma",
+      "pred",
+      "promise",
+      "require_cc_multi",
+      "require_cc_nondet",
+      "require_complete_switch",
+      "require_det",
+      "require_erroneous",
+      "require_failure",
+      "require_multi",
+      "require_nondet",
+      "require_semidet",
+      "semidet",
+      "solver",
+      "trace",
+      "type",
+      "typeclass",
+      "use_module",
+      "where"
+    ],
+    meta: [
+      "affects_liveness",
+      "attach_to_io_state",
+      "can_pass_as_mercury_type",
+      "check_termination",
+      "does_not_affect_liveness",
+      "does_not_terminate",
+      "doesnt_affect_liveness",
+      "fact_table",
+      "foreign_code",
+      "foreign_decl",
+      "foreign_enum",
+      "foreign_export",
+      "foreign_export_enum",
+      "foreign_import_module",
+      "foreign_proc",
+      "foreign_type",
+      "inline",
+      "local",
+      "loop_check",
+      "may_call_mercury",
+      "may_duplicate",
+      "may_modify_trail",
+      "may_not_duplicate",
+      "maybe_thread_safe",
+      "memo",
+      "minimal_model",
+      "no_inline",
+      "no_sharing",
+      "not_thread_safe",
+      "obsolete",
+      "promise_equivalent_clauses",
+      "promise_pure",
+      "promise_semipure",
+      "sharing",
+      "source_file",
+      "stable",
+      "tabled_for_io",
+      "terminates",
+      "thread_safe",
+      "trailed",
+      "type_spec",
+      "unknown_sharing",
+      "untrailed",
+      "will_not_call_mercury",
+      "will_not_modify_trail",
+      "will_not_throw_exception"
+    ],
+    built_in: [
+      "all",
+      "catch",
+      "catch_any",
+      "else",
+      "fail",
+      "false",
+      "if",
+      "impure",
+      "impure_true",
+      "not",
+      "semidet_fail",
+      "semidet_false",
+      "semidet_true",
+      "semipure",
+      "some",
+      "then",
+      "true",
+      "try"
+    ]
   };
 
-  const COMMENT = hljs.COMMENT('%', '$');
+  const COMMENT = hljs.COMMENT("%", "$");
 
-  const NUMCODE = {
-    className: 'number',
-    begin: "0'.\\|0[box][0-9a-fA-F]*"
+  const CHAR_CODE = {
+    scope: "number",
+    match: /\b0'(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\n\r])/
   };
 
-  const ATOM = hljs.APOS_STRING_MODE;
-  const STRING = hljs.inherit(hljs.QUOTE_STRING_MODE);
-  const STRING_FMT = {
-    className: 'subst',
-    begin: '\\\\[abfnrtv]\\|\\\\x[0-9a-fA-F]*\\\\\\|%[-+# *.0-9]*[dioxXucsfeEgGp]',
+  const BINARY_NUMBER = {
+    scope: "number",
+    match: /\b0b[01_]*[01](?:_*[iu](?:8|16|32|64)?)?/
   };
-  STRING.contains = STRING.contains.slice(); // we need our own copy of contains
-  STRING.contains.push(STRING_FMT);
+
+  const OCTAL_NUMBER = {
+    scope: "number",
+    match: /\b0o[0-7_]*[0-7](?:_*[iu](?:8|16|32|64)?)?/
+  };
+
+  const HEX_NUMBER = {
+    scope: "number",
+    match: /\b0x[0-9a-fA-F_]*[0-9a-fA-F](?:_*[iu](?:8|16|32|64)?)?/
+  };
+
+  const SIMPLE_ESCAPE = /\\[abfnrtve]/;
+  const HEX_ESCAPE = /\\x[0-9a-fA-F]+\\/;
+  const OCTAL_ESCAPE = /\\[0-7]+\\/;
+  const UNICODE_ESCAPE = hljs.regex.either(
+    /\\u[0-9a-fA-F]{4}/,
+    /\\U[0-9a-fA-F]{8}/
+  );
+  const PRINTF_FORMAT = /%[-+# *.0-9]*[dioxXucsfeEgGp]/;
+
+  const STRING_FORMAT = {
+    scope: "subst",
+    match: hljs.regex.either(
+      SIMPLE_ESCAPE,
+      HEX_ESCAPE,
+      OCTAL_ESCAPE,
+      UNICODE_ESCAPE,
+      PRINTF_FORMAT
+    )
+  };
+
+  const STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING);
+  STRING.contains = [STRING_FORMAT, ...STRING.contains.slice()];
 
   const IMPLICATION = {
-    className: 'built_in',
-    variants: [
-      { begin: '<=>' },
-      {
-        begin: '<=',
-      },
-      {
-        begin: '=>',
-      },
-      { begin: '/\\\\' },
-      { begin: '\\\\/' }
-    ]
+    scope: "built_in",
+    match: hljs.regex.either(/<=>/, /<=/, /=>/, /\/\\/, /\\\//)
   };
 
   const HEAD_BODY_CONJUNCTION = {
-    className: 'built_in',
-    variants: [
-      { begin: ':-\\|-->' },
-      {
-        begin: '=',
-      }
-    ]
+    scope: "built_in",
+    match: hljs.regex.either(
+      /(?<![-!#&*+./:<=>?@^~\\$])(?::-|-->)(?![-!#&*+./:<=>?@^~\\$])/,
+      /=/
+    )
   };
 
   return {
-    name: 'Mercury',
+    name: "Mercury",
     aliases: [
-      'm',
-      'moo'
+      "m",
+      "moo"
     ],
     keywords: KEYWORDS,
     contains: [
       IMPLICATION,
       HEAD_BODY_CONJUNCTION,
       COMMENT,
-      hljs.C_BLOCK_COMMENT_MODE,
-      NUMCODE,
-      hljs.NUMBER_MODE,
-      ATOM,
+      hljs.modes.C_BLOCK_COMMENT,
+      CHAR_CODE,
+      BINARY_NUMBER,
+      OCTAL_NUMBER,
+      HEX_NUMBER,
+      hljs.modes.NUMBER,
+      hljs.modes.SINGLE_QUOTED_STRING,
       STRING
     ]
   };

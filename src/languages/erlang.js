@@ -197,7 +197,7 @@ export default function(hljs) {
         returnBegin: true,
         keywords: {
           $pattern: '-' + hljs.IDENT_RE,
-          keyword: DIRECTIVES.map(x => `${x}|1.5`).join(" ")
+          keyword: DIRECTIVES
         },
         contains: [
           PARAMS,

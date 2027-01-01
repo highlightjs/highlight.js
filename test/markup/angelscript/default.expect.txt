@@ -20,13 +20,22 @@
 
         SomeClass()
         {
-            <span class="hljs-comment">// Add some integers</span>
-            m_arr.insertLast(<span class="hljs-number">1.0f</span>);
-            m_arr.insertLast(<span class="hljs-number">1.75f</span>);
-            m_arr.insertLast(<span class="hljs-number">3.14159f</span>);
-            <span class="hljs-type">uint</span> x = <span class="hljs-number">0x7fff0000</span>;
-            <span class="hljs-type">int</span> y = <span class="hljs-number">9001</span>;
-            <span class="hljs-type">uint</span> z = <span class="hljs-number">0b10101010</span>;
+            <span class="hljs-comment">// Integer literal variations (all bases)</span>
+            <span class="hljs-type">uint</span> decimalInt = <span class="hljs-number">42</span>;
+            <span class="hljs-type">uint</span> octalInt = <span class="hljs-number">0o777</span>;      <span class="hljs-comment">// Octal: digits 0-7 only</span>
+            <span class="hljs-type">uint</span> binaryInt = <span class="hljs-number">0b10101010</span>; <span class="hljs-comment">// Binary: 0 or 1 only</span>
+            <span class="hljs-type">uint</span> hexInt = <span class="hljs-number">0xFFA5C3</span>;     <span class="hljs-comment">// Hexadecimal with mixed case</span>
+            
+            <span class="hljs-comment">// Float variations (with/without fraction/exponent)</span>
+            <span class="hljs-type">float</span> simpleFloat = <span class="hljs-number">3.14</span>;
+            <span class="hljs-type">float</span> trailingDot = <span class="hljs-number">5.</span>;       <span class="hljs-comment">// Leading integer part required before dot</span>
+            <span class="hljs-type">float</span> exponentForm = <span class="hljs-number">1e-5</span>;   <span class="hljs-comment">// Exponential notation</span>
+            <span class="hljs-type">float</span> fullPrecision = <span class="hljs-number">2.71828f</span>;
+            
+            <span class="hljs-comment">// Leading-dot floats are valid</span>
+            <span class="hljs-type">double</span> leadingDot = <span class="hljs-number">.5e-2</span>;
+            <span class="hljs-type">uint</span> digitSep = <span class="hljs-number">123&#x27;456</span>;
+            <span class="hljs-type">double</span> negativeSign = -<span class="hljs-number">42</span>;          <span class="hljs-comment">// Negative sign handled separately</span>
         }
 
         <span class="hljs-type">int</span> get_Thing() <span class="hljs-keyword">property</span> { <span class="hljs-keyword">return</span> m_thing; }

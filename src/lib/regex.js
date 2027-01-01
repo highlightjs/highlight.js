@@ -100,13 +100,16 @@ export function countMatchGroups(re) {
 }
 
 /**
- * Does lexeme start with a regular expression match at the beginning
- * @param {RegExp} re
- * @param {string} lexeme
+ * Recheck a mode end at this exact position, keeping the prefix visible
+ * to lookbehinds, line anchors and word boundaries.
+ * @param {RegExp | undefined} re A sticky end pattern
+ * @param {string} input
+ * @param {number} index
  */
-export function startsWith(re, lexeme) {
-  const match = re && re.exec(lexeme);
-  return match && match.index === 0;
+export function execAt(re, input, index) {
+  if (!re) return null;
+  re.lastIndex = index;
+  return re.exec(input);
 }
 
 // BACKREF_RE matches an open parenthesis or backreference. To avoid an

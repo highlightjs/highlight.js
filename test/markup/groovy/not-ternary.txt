@@ -1,0 +1,26 @@
+// safe navigation
+def name = user?.address?.city
+if (name == null) {
+    return new Address(city: 'Paris', zip: null)
+}
+
+// safe indexing
+def first = users?[0]
+return first as User
+
+// Elvis operator and Elvis assignment
+def city = name ?: null
+city ?= 'Paris'
+return city
+
+// wildcards
+List<?> items = null
+Map<String, ?> options = [debug: true]
+Class<? extends Number> type = null
+static void run(Map<String, ?> args) { return }
+
+// ternary
+def label = ready ? null : true
+def next = ready ? new Foo(this) : user?.name
+def nested = a ? b ? 1 : null : false
+return label

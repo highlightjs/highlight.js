@@ -22,3 +22,4 @@ label1:
     MsgBox, , Clipboard, %temp%
   }
 return
+x := A_Custom_Name
