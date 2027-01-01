@@ -48,8 +48,8 @@ export default function(hljs) {
         /bfi/,
         /[su]bfx/,
         /bkpt/,
-        /crc32/,
-        /crc32c/,
+        /crc32[bhw]/,
+        /crc32c[bhw]/,
         /csdb/,
         /cdp2?/,
         /clz/,
@@ -76,7 +76,7 @@ export default function(hljs) {
         /lsr/,
         /ldr[bhst]?/,
         /ldrd/,
-        /ldre[xbhd]?/,
+        /ldrex/,
         /ror/,
         /rrx/,
         /ldm(([id][ab])|f[ds])?/,
@@ -223,6 +223,13 @@ export default function(hljs) {
     scope: "title",
     begin: /\|/,
     end: /\|/
+  };
+
+  // Numeric GNU directives (.2byte/.4byte/.8byte) must win over NUMBER,
+  // whose bare-decimal variant would otherwise consume the digit.
+  const NUMERIC_DIRECTIVE = {
+    scope: "meta",
+    match: /\.(?:2|4|8)byte\b/
   };
 
   const NUMBER = {
@@ -696,6 +703,7 @@ export default function(hljs) {
       hljs.modes.DOUBLE_QUOTED_STRING,
       SINGLE_QUOTED_STRING,
       QUOTED_SYMBOL,
+      NUMERIC_DIRECTIVE,
       NUMBER,
       SYMBOL
     ]
