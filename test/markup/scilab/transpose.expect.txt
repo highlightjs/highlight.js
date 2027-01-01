@@ -1,0 +1,4 @@
+a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]<span class="hljs-operator">&#x27;</span>
+b = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]<span class="hljs-operator">.&#x27;</span>
+c = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]<span class="hljs-operator">&#x27;</span> * <span class="hljs-number">2</span>
+d = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]<span class="hljs-operator">.&#x27;</span> + b

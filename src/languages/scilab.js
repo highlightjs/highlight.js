@@ -58,7 +58,7 @@ export default function(hljs) {
   // A bracketed block, e.g. `[1, 2]`.
   const BRACKET = {
     begin: /\[/,
-    end: /\][\.']*/,
+    end: /\](?=[\.' ]*)/,
     contains: COMMON_CONTAINS
   };
 
@@ -188,6 +188,13 @@ export default function(hljs) {
       // keywords.
       SUFFIXED_IDENTIFIER,
       BRACKET,
+      // A transpose suffix directly after `]` (e.g. `[1, 2]'` or `[1, 2].'`).
+      // The lookbehind is load-bearing: without it every stray dot or quote
+      // would be tagged as an operator.
+      {
+        scope: 'operator',
+        match: /(?<=\])['.]+/
+      },
       hljs.modes.C_LINE_COMMENT,
       ...COMMON_CONTAINS
     ]
