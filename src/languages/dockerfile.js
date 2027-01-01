@@ -26,8 +26,9 @@ export default function(hljs) {
   const BACKTICK_ESCAPE_DIRECTIVE = regex.concat(
     /(?<![\s\S])/,
     regex.lookahead(regex.concat(
-      /(?:#[ \t]*(?:syntax|check)[ \t]*=.*\n){0,2}/,
-      /#[ \t]*escape[ \t]*=[ \t]*`[ \t]*$/
+      /\ufeff?/,
+      /(?:[ \t]*#[ \t]*(?:syntax|check)[ \t]*=.*\n){0,2}/,
+      /[ \t]*#[ \t]*escape[ \t]*=[ \t]*`[ \t]*$/
     ))
   );
 
@@ -42,6 +43,7 @@ export default function(hljs) {
   // Instructions whose arguments are delegated to bash highlighting
   // (subLanguage) up to the end of the logical line — a heuristic: only
   // some of these (RUN, CMD, ENTRYPOINT) actually take shell commands.
+  /** @param {RegExp} endOfInstruction */
   const shellCommand = (endOfInstruction) => ({
     // Only at the start of a line: `run` is a stage name in `FROM alpine AS run`
     begin: regex.concat(

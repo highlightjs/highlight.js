@@ -1,0 +1,9 @@
+  <span class="hljs-comment"># syntax=docker/dockerfile:1</span>
+	<span class="hljs-comment"># escape=`</span>
+
+<span class="hljs-keyword">FROM</span> mcr.microsoft.com/windows/servercore:ltsc2025
+
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> C:\Windows\</span>
+
+<span class="hljs-keyword">USER</span> ContainerUser
+
