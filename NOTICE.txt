@@ -6,13 +6,19 @@ distributed under the MIT License below. The bundled packages are:
 Copyright (c) Titus Wormer <tituswormer@gmail.com>:
 - micromark
 - micromark-core-commonmark
+- micromark-factory-destination
+- micromark-factory-label
 - micromark-factory-space
+- micromark-factory-title
+- micromark-factory-whitespace
 - micromark-util-character
 - micromark-util-chunked
+- micromark-util-classify-character
 - micromark-util-combine-extensions
 - micromark-util-decode-numeric-character-reference
 - micromark-util-edit-map
 - micromark-util-encode
+- micromark-util-html-tag-name
 - micromark-util-normalize-identifier
 - micromark-util-resolve-all
 - micromark-util-sanitize-uri
@@ -21,11 +27,24 @@ Copyright (c) Titus Wormer <tituswormer@gmail.com>:
 - micromark-util-types
 - decode-named-character-reference
 
+Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>:
+- character-entities
+
 Copyright (c) 2023 Titus Wormer <tituswormer@gmail.com>:
 - devlop
 
 Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>:
 - debug
+
+Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com):
+- dequal
+
+Copyright (c) 2020 Vercel, Inc.:
+- ms
+
+Copyright (c) Microsoft Corporation:
+- @types/debug
+- @types/ms
 
 (The MIT License)
 
