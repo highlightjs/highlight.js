@@ -29,6 +29,26 @@ export default function() {
       .should.equal('<span class="hljs-string">[<span class="hljs-meta">{x]</span></span>tail');
   });
 
+  it("uses the parent's longer end when the child ignores its own end", () => {
+    hljs.registerLanguage("child-ignore-parent-end", () => ({
+      contains: [{
+        scope: "string",
+        begin: /\[/,
+        end: /(?<=x)(\]tail)/,
+        contains: [{
+          scope: "meta",
+          begin: /\{/,
+          end: /\]/,
+          endsWithParent: true,
+          "on:end": (_m, response) => response.ignoreMatch()
+        }]
+      }]
+    }));
+
+    hljs.highlight("[{x]tail!", { language: "child-ignore-parent-end" }).value
+      .should.equal('<span class="hljs-string">[<span class="hljs-meta">{x]tail</span></span>!');
+  });
+
   it("passes the parent's own captures to its end callback", () => {
     const seen = [];
     hljs.registerLanguage("inherited-end", () => ({
