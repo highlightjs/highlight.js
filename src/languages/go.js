@@ -133,7 +133,7 @@ export default function(hljs) {
     // as `func(int) Box[int](nil)` out; the bracketed list itself is
     // consumed later by TYPE_PARAMS.
     begin: regex.concat(/\(/, regex.lookahead(regex.concat(
-      /[^)]*(?:\s|\*)[^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*/,
+      /[^)\s*]*[\s*][^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*/,
       /(?:\[(?:[^[\]]|\[(?:[^[\]]|\[[^[\]]*\])*\])*\]\s*)?/,
       /\(/
     ))),
