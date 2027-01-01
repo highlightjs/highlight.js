@@ -1,0 +1,26 @@
+<span class="hljs-comment">// safe navigation</span>
+<span class="hljs-keyword">def</span> name = user?.address?.city
+<span class="hljs-keyword">if</span> (name == <span class="hljs-literal">null</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> Address(<span class="hljs-attr">city:</span> <span class="hljs-string">&#x27;Paris&#x27;</span>, <span class="hljs-attr">zip:</span> <span class="hljs-literal">null</span>)
+}
+
+<span class="hljs-comment">// safe indexing</span>
+<span class="hljs-keyword">def</span> first = users?[<span class="hljs-number">0</span>]
+<span class="hljs-keyword">return</span> first <span class="hljs-keyword">as</span> User
+
+<span class="hljs-comment">// Elvis operator and Elvis assignment</span>
+<span class="hljs-keyword">def</span> city = name ?: <span class="hljs-literal">null</span>
+city ?= <span class="hljs-string">&#x27;Paris&#x27;</span>
+<span class="hljs-keyword">return</span> city
+
+<span class="hljs-comment">// wildcards</span>
+List&lt;?&gt; items = <span class="hljs-literal">null</span>
+Map&lt;String, ?&gt; options = [<span class="hljs-attr">debug:</span> <span class="hljs-literal">true</span>]
+Class&lt;? <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Number</span>&gt; type = <span class="hljs-literal">null</span>
+<span class="hljs-keyword">static</span> <span class="hljs-type">void</span> run(Map&lt;String, ?&gt; args) { <span class="hljs-keyword">return</span> }
+
+<span class="hljs-comment">// ternary</span>
+<span class="hljs-keyword">def</span> label = ready ? <span class="hljs-literal">null</span> : <span class="hljs-literal">true</span>
+<span class="hljs-keyword">def</span> next = ready ? <span class="hljs-keyword">new</span> Foo(<span class="hljs-variable language_">this</span>) : user?.name
+<span class="hljs-keyword">def</span> nested = a ? b ? <span class="hljs-number">1</span> : <span class="hljs-literal">null</span> : <span class="hljs-literal">false</span>
+<span class="hljs-keyword">return</span> label

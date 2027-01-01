@@ -1,50 +1,56 @@
 /*
 Language: Tagger Script
-Author: Philipp Wolfer <ph.wolfer@gmail.com>
 Description: Syntax Highlighting for the Tagger Script as used by MusicBrainz Picard.
 Website: https://picard.musicbrainz.org
 Category: scripting
- */
+*/
+
+/** @type LanguageFn */
 export default function(hljs) {
+  // A `$noop(...)` block, treated as a comment.
   const NOOP = {
-    className: 'comment',
+    scope: "comment",
     begin: /\$noop\(/,
     end: /\)/,
     contains: [
-      { begin: /\\[()]/ },
+      { match: /\\[()]/ },
       {
         begin: /\(/,
         end: /\)/,
         contains: [
-          { begin: /\\[()]/ },
-          'self'
+          { match: /\\[()]/ },
+          "self"
         ]
       }
-    ],
+    ]
   };
 
+  // A function call, e.g. `$upper(...)`.
   const FUNCTION = {
-    className: 'keyword',
-    begin: /\$[_a-zA-Z0-9]+(?=\()/
+    scope: "keyword",
+    match: /\$[_a-zA-Z0-9]+(?=\()/
   };
 
+  // A variable reference, e.g. `%artist%`.
   const VARIABLE = {
-    className: 'variable',
-    begin: /%[_a-zA-Z0-9:]+%/
+    scope: "variable",
+    match: /%[_a-zA-Z0-9:]+%/
   };
 
+  // A unicode escape sequence, e.g. `\u0041`.
   const ESCAPE_SEQUENCE_UNICODE = {
-    className: 'symbol',
-    begin: /\\u[a-fA-F0-9]{4}/
+    scope: "symbol",
+    match: /\\u[a-fA-F0-9]{4}/
   };
 
+  // An escape sequence, e.g. `\n` or `\%`.
   const ESCAPE_SEQUENCE = {
-    className: 'symbol',
-    begin: /\\[\\nt$%,()]/
+    scope: "symbol",
+    match: /\\[\\nt$%,()]/
   };
 
   return {
-    name: 'Tagger Script',
+    name: "Tagger Script",
     contains: [
       NOOP,
       FUNCTION,

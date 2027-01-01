@@ -1,0 +1,10 @@
+Business Need: Publish a report
+  @draft @report
+  Scenario Outline: Publish "<format>" for <team>
+    * I select "<format>" for <team>
+    Given I have an empty label ""
+    GivenName is not a step
+    *nospace is not a step
+    Scenario without a colon
+    * I load these options
+      | <format> || <team> |

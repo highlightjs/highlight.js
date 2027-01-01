@@ -1,0 +1,4 @@
+   % echo ready
+    % echo not a prompt
+echo /path/to/home > t.exe
+>foo

@@ -1,0 +1,3 @@
+<span class="hljs-keyword">delete</span> <span class="hljs-keyword">from</span> quote
+<span class="hljs-keyword">update</span> price <span class="hljs-keyword">by</span> sym <span class="hljs-keyword">from</span> trade
+<span class="hljs-keyword">do</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span> <span class="hljs-keyword">while</span> <span class="hljs-number">4</span> <span class="hljs-number">5</span>

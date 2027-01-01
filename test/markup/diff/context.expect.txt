@@ -1,0 +1,11 @@
+<span class="hljs-comment">*** before</span>
+<span class="hljs-comment">--- after</span>
+<span class="hljs-comment">***************</span>
+<span class="hljs-meta">*** 1,3 ****</span>
+  first
+<span class="hljs-addition">! before</span>
+  third
+<span class="hljs-meta">--- 1,3 ----</span>
+  first
+<span class="hljs-addition">! after</span>
+  third

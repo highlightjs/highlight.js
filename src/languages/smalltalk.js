@@ -1,65 +1,77 @@
 /*
 Language: Smalltalk
 Description: Smalltalk is an object-oriented, dynamically typed reflective programming language.
-Author: Vladimir Gubarkov <xonixx@gmail.com>
 Website: https://en.wikipedia.org/wiki/Smalltalk
 Category: system
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
-  const VAR_IDENT_RE = '[a-z][a-zA-Z0-9_]*';
-  const CHAR = {
-    className: 'string',
-    begin: '\\$.{1}'
+  const regex = hljs.regex;
+  const VARIABLE_IDENTIFIER_RE = /[a-z][a-zA-Z0-9_]*/;
+
+  // A single character literal, e.g. `$@`.
+  const CHARACTER_LITERAL = {
+    scope: "string",
+    match: /\$.{1}/
   };
+
+  // A symbol literal, e.g. `#hello`.
   const SYMBOL = {
-    className: 'symbol',
-    begin: '#' + hljs.UNDERSCORE_IDENT_RE
+    scope: "symbol",
+    match: regex.concat(/#/, hljs.UNDERSCORE_IDENT_RE)
   };
+
+  // A type name starting with a capital letter.
+  const TYPE = {
+    scope: "type",
+    match: /\b[A-Z][A-Za-z0-9_]*/
+  };
+
+  // A keyword argument label, e.g. `method:`.
+  const KEYWORD_LABEL = {
+    match: regex.concat(VARIABLE_IDENTIFIER_RE, /:/)
+  };
+
+  // A temporary-variable block, e.g. `| var1 var2 |`. Unscoped, so
+  // the names inside do not match keywords.
+  const TEMPORARY_VARIABLES = {
+    match: /\|[ ]*[a-z][a-zA-Z0-9_]*([ ]+[a-z][a-zA-Z0-9_]*)*[ ]*\|/
+  };
+
+  // An array literal, e.g. `#('123' 123.345 #hello)`.
+  const ARRAY = {
+    begin: /#\(/,
+    end: /\)/,
+    contains: [
+      hljs.modes.SINGLE_QUOTED_STRING,
+      CHARACTER_LITERAL,
+      hljs.modes.C_NUMBER,
+      SYMBOL
+    ]
+  };
+
   return {
-    name: 'Smalltalk',
-    aliases: [ 'st' ],
+    name: "Smalltalk",
+    aliases: [ "st" ],
     keywords: [
+      "false",
+      "nil",
       "self",
       "super",
-      "nil",
-      "true",
-      "false",
-      "thisContext"
+      "thisContext",
+      "true"
     ],
     contains: [
-      hljs.COMMENT('"', '"'),
-      hljs.APOS_STRING_MODE,
-      {
-        className: 'type',
-        begin: '\\b[A-Z][A-Za-z0-9_]*',
-      },
-      {
-        begin: VAR_IDENT_RE + ':',
-      },
-      hljs.C_NUMBER_MODE,
+      hljs.COMMENT(/"/, /"/),
+      hljs.modes.SINGLE_QUOTED_STRING,
+      TYPE,
+      KEYWORD_LABEL,
+      hljs.modes.C_NUMBER,
       SYMBOL,
-      CHAR,
-      {
-        // This looks more complicated than needed to avoid combinatorial
-        // explosion under V8. It effectively means `| var1 var2 ... |` with
-        // whitespace adjacent to `|` being optional.
-        begin: '\\|[ ]*' + VAR_IDENT_RE + '([ ]+' + VAR_IDENT_RE + ')*[ ]*\\|',
-        returnBegin: true,
-        end: /\|/,
-        illegal: /\S/,
-        contains: [ { begin: '(\\|[ ]*)?' + VAR_IDENT_RE } ]
-      },
-      {
-        begin: '#\\(',
-        end: '\\)',
-        contains: [
-          hljs.APOS_STRING_MODE,
-          CHAR,
-          hljs.C_NUMBER_MODE,
-          SYMBOL
-        ]
-      }
+      CHARACTER_LITERAL,
+      TEMPORARY_VARIABLES,
+      ARRAY
     ]
   };
 }

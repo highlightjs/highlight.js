@@ -1,0 +1,8 @@
+<span class="hljs-meta prompt_">user=&gt;</span>
+<span class="hljs-meta prompt_">=&gt;</span>
+<span class="hljs-meta prompt_">	#_=&gt;</span>
+user= &gt; (+ 1 2)
+ user=&gt; (+ 1 2)
+printed user=&gt; (+ 1 2)
+<span class="hljs-meta prompt_">user=&gt;</span><span class="language-clojure"> <span class="hljs-comment">; =&gt; is part of this comment</span></span>
+nil

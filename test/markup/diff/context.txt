@@ -1,0 +1,11 @@
+*** before
+--- after
+***************
+*** 1,3 ****
+  first
+! before
+  third
+--- 1,3 ----
+  first
+! after
+  third

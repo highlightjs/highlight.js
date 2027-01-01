@@ -1,0 +1,10 @@
+#
+;
+    /* block comment */
+    .ascii "", "a#b", 'x'
+    .2byte 0x2A
+1:  ADD.S $f0, $f2, $f4
+    b 1b
+    j |target|
+    nop ; trailing comment
+    nop#adjacent comment

@@ -1,0 +1,10 @@
+app.math-tools=> (map inc [1 2])
+(2 3)
+=> (println "")
+
+nil
+app.math-tools=> (let [value
+                 #_=> (inc 2)] value)
+3
+app.math-tools=>(str "=>")
+"=>"

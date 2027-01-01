@@ -43,7 +43,7 @@ export default function(hljs) {
   const AT_KEYWORDS = {
     $pattern: /[a-z-]+/,
     keyword: AT_MODIFIERS,
-    attribute: css.MEDIA_FEATURES.join(" ")
+    attribute: css.MEDIA_FEATURES
   };
 
   const PARENS_MODE = {
