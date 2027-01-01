@@ -1,0 +1,18 @@
+@scope (details:open, .toggle:state(on)) to ([popover]:popover-open, dialog:modal) {
+  .card { color: red; }
+}
+
+@scope (:is(details:open, .toggle:state(on))) to (:where([popover]:popover-open, dialog:modal)) {
+  .card { opacity: 1; }
+}
+
+@scope (details::details-content, .card::before, .card:before) { }
+
+@scope (.card:open-menu, .card:popover-opened, .card:modal-dialog, .card:stateful(on), .card:state) { }
+
+@scope (details::open, dialog::modal, [popover]::popover-open, .toggle::state(on)) { }
+
+$flag: on;
+@scope (.toggle:state(#{$flag})) to (.panel:popover-open) {
+  .card { color: red; }
+}

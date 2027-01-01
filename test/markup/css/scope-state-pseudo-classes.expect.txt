@@ -1,0 +1,13 @@
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-tag">details</span><span class="hljs-selector-pseudo">:open</span>, <span class="hljs-selector-class">.toggle</span><span class="hljs-selector-pseudo">:state</span>(on)) <span class="hljs-keyword">to</span> (<span class="hljs-selector-attr">[popover]</span><span class="hljs-selector-pseudo">:popover-open</span>, dialog<span class="hljs-selector-pseudo">:modal</span>) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">color</span>: red; }
+}
+
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-pseudo">:is</span>(details<span class="hljs-selector-pseudo">:open</span>, <span class="hljs-selector-class">.toggle</span><span class="hljs-selector-pseudo">:state</span>(on))) <span class="hljs-keyword">to</span> (<span class="hljs-selector-pseudo">:where</span>(<span class="hljs-selector-attr">[popover]</span><span class="hljs-selector-pseudo">:popover-open</span>, dialog<span class="hljs-selector-pseudo">:modal</span>)) {
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>; }
+}
+
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-tag">details</span><span class="hljs-selector-pseudo">::details-content</span>, <span class="hljs-selector-class">.card</span><span class="hljs-selector-pseudo">::before</span>, <span class="hljs-selector-class">.card</span><span class="hljs-selector-pseudo">:before</span>) { }
+
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-class">.card</span>:open-menu, <span class="hljs-selector-class">.card</span>:popover-opened, <span class="hljs-selector-class">.card</span>:modal-dialog, <span class="hljs-selector-class">.card</span>:stateful(on), <span class="hljs-selector-class">.card</span>:state) { }
+
+<span class="hljs-keyword">@scope</span> (<span class="hljs-selector-tag">details</span>::open, dialog::modal, <span class="hljs-selector-attr">[popover]</span>::popover-open, <span class="hljs-selector-class">.toggle</span>::state(on)) { }
