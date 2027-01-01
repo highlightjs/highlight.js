@@ -1,0 +1,21 @@
+enum Suit: string implements HasLabel, HasColor {
+    case Hearts = 'H';
+}
+enum Level: INT {}
+enum Plain {}
+
+// comments in the header
+enum Suit /* notes: string { */ : int {}
+enum Suit: /* notes: int */ string {}
+enum Suit // notes: string {
+    : /* notes */ int # notes
+{
+}
+final class Hand /* notes: string */ extends Cards // notes
+{
+}
+
+// not a backing type, and not an enum
+enum Suit: integer {}
+$table->enum('suit', ['hearts'])->default('hearts');
+$schema = Schema::enum(Suit::class);

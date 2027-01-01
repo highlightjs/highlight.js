@@ -103,3 +103,14 @@ DB::<span class="hljs-title function_ invoke__">transaction</span>(<span class="
 <span class="hljs-keyword">abstract</span> <span class="hljs-keyword">public</span> <span class="hljs-built_in">static</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">make</span>(<span class="hljs-params"><span class="hljs-keyword">int</span>|<span class="hljs-keyword">string</span> <span class="hljs-variable">$id</span></span>): ?<span class="hljs-built_in">static</span>;
 <span class="hljs-variable">$first</span> = <span class="hljs-keyword">fn</span>(<span class="hljs-params"><span class="hljs-keyword">array</span> <span class="hljs-variable">$items</span></span>): <span class="hljs-keyword">int</span>|<span class="hljs-keyword">string</span>|<span class="hljs-literal">null</span> =&gt; <span class="hljs-variable">$items</span>[<span class="hljs-number">0</span>] ?? <span class="hljs-literal">null</span>;
 <span class="hljs-variable">$find</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params"><span class="hljs-keyword">int</span> <span class="hljs-variable">$id</span></span>) <span class="hljs-keyword">use</span> (<span class="hljs-params"><span class="hljs-variable">$users</span></span>): ?User { <span class="hljs-keyword">return</span> <span class="hljs-variable">$users</span>[<span class="hljs-variable">$id</span>]; };
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">commented</span>(<span class="hljs-params"></span>): <span class="hljs-comment">/* return string or null */</span> ?<span class="hljs-keyword">string</span> {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">commented</span>(<span class="hljs-params"></span>) <span class="hljs-comment">// return string {</span>
+    : <span class="hljs-built_in">static</span>|<span class="hljs-literal">null</span> <span class="hljs-comment"># or int</span>
+{}
+
+<span class="hljs-comment">/**
+ * A qualified or longer name is not a keyword
+ */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">qualified</span>(<span class="hljs-params"></span>): \Vendor\Exception|\Vendor\match\Value {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">qualified</span>(<span class="hljs-params"></span>): namespace\string|\<span class="hljs-built_in">Exception</span> {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">longer</span>(<span class="hljs-params"></span>): stringé|éstring|string2 {}

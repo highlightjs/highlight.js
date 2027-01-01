@@ -327,6 +327,27 @@ export default function(hljs) {
     built_in: BUILT_INS,
   };
 
+  // The type after a parameter list. A qualified name (`\Vendor\match\Value`)
+  // is looked up as one word, so that no part of it is taken for a keyword.
+  const RETURN_TYPE_KEYWORDS = {
+    $pattern: /[a-zA-Z_\x7f-\uffff][\w\x7f-\uffff]*(?:\\[a-zA-Z_\x7f-\uffff][\w\x7f-\uffff]*)*/,
+    keyword: [
+      "array",
+      "bool",
+      "callable",
+      "float",
+      "int",
+      "iterable",
+      "mixed",
+      "never",
+      "object",
+      "string",
+      "void"
+    ],
+    literal: dualCase(LITERALS),
+    built_in: BUILT_INS
+  };
+
   /**
    * @param {string[]} items */
   const normalizeKeywords = (items) => {
@@ -521,9 +542,12 @@ export default function(hljs) {
     ],
     end: /[;{]/,
     excludeEnd: true,
-    keywords: KEYWORDS, // for the return type, `: ?array`
+    keywords: RETURN_TYPE_KEYWORDS,
     illegal: '[$%\\[]',
     contains: [
+      hljs.C_BLOCK_COMMENT_MODE,
+      C_LINE_COMMENT_MODE,
+      HASH_COMMENT_MODE,
       { match: /\buse\b/, scope: "keyword" },
       {
         begin: '=>', // No markup; this ends the parent mode
@@ -563,6 +587,30 @@ export default function(hljs) {
     })
   });
   PARAMS_MODE.contains.push(PARAMS_FUNCTION_DECLARATION);
+
+  const CLASS_HEADER_CONTAINS = [
+    hljs.C_BLOCK_COMMENT_MODE,
+    C_LINE_COMMENT_MODE,
+    HASH_COMMENT_MODE,
+    { beginKeywords: 'extends implements' },
+    hljs.UNDERSCORE_TITLE_MODE
+  ];
+  const ENUM_BACKING_TYPE = {
+    begin: /:/,
+    endsWithParent: true,
+    excludeEnd: true,
+    illegal: /[($"]/,
+    contains: [
+      hljs.C_BLOCK_COMMENT_MODE,
+      C_LINE_COMMENT_MODE,
+      HASH_COMMENT_MODE,
+      {
+        scope: 'keyword',
+        match: /(?<![\w\x7f-\uffff\\])(?:[iI][nN][tT]|[sS][tT][rR][iI][nN][gG])(?![\w\x7f-\uffff\\])/,
+        endsParent: true
+      }
+    ]
+  };
 
   return {
     case_insensitive: false,
@@ -621,25 +669,23 @@ export default function(hljs) {
         scope: 'class',
         variants: [
           {
-            beginKeywords: "enum",
-            illegal: /[($"]/
+            // `enum` is a plain name unless another name follows, `->enum('a')`
+            begin: /\benum(?=\s+[a-zA-Z_\x7f-\uffff]|\s*(?:\/[*/]|#))/,
+            keywords: "enum",
+            illegal: /[($"]/,
+            contains: [
+              ENUM_BACKING_TYPE,
+              ...CLASS_HEADER_CONTAINS
+            ]
           },
           {
             beginKeywords: "class interface trait",
-            illegal: /[:($"]/
+            illegal: /[:($"]/,
+            contains: CLASS_HEADER_CONTAINS
           }
         ],
         end: /\{/,
-        excludeEnd: true,
-        contains: [
-          { beginKeywords: 'extends implements' },
-          {
-            // the backing type of an enum
-            match: /(?<=:\s*)(int|string)\b/,
-            scope: 'keyword'
-          },
-          hljs.UNDERSCORE_TITLE_MODE
-        ]
+        excludeEnd: true
       },
       // both use and namespace still use "old style" rules (vs multi-match)
       // because the namespace name can include `\` and we still want each
