@@ -1,0 +1,23 @@
+cat <<'EOF'
+It's $HOME, not expanded; echo is no command
+EOF
+echo done
+
+cat <<"EOF" > out.txt && echo queued
+don't touch "this
+	EOF is not the end
+EOF
+cat <<\EOF | sort
+$x
+EOF
+cat <<-'EOF'
+	$x
+	EOF
+cat <<'END OF FILE'
+EOF
+END OF FILE
+cat <<END-OF
+it's
+END
+END-OF
+echo done
