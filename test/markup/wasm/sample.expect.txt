@@ -243,24 +243,24 @@
   <span class="hljs-comment">;; Structs can only be returned by reference</span>
   <span class="hljs-punctuation">(</span><span class="hljs-keyword">func</span> <span class="hljs-title function_">$sum_struct_create</span>
         <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$sum_struct_ptr</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
-        <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$a</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
-        <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$b</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
+        <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$var$a</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
+        <span class="hljs-punctuation">(</span><span class="hljs-keyword">param</span> <span class="hljs-variable">$var$b</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
     <span class="hljs-comment">;; c// sum_struct_ptr-&gt;a = a;</span>
     <span class="hljs-punctuation">(</span><span class="hljs-keyword">i32.store</span>
       <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$sum_struct_ptr</span><span class="hljs-punctuation">)</span>
-      <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$a</span><span class="hljs-punctuation">)</span>
+      <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$var$a</span><span class="hljs-punctuation">)</span>
     <span class="hljs-punctuation">)</span>
 
     <span class="hljs-comment">;; c// sum_struct_ptr-&gt;b = b;</span>
     <span class="hljs-punctuation">(</span><span class="hljs-keyword">i32.store</span> <span class="hljs-keyword">offset</span><span class="hljs-operator">=</span><span class="hljs-number">4</span>
       <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$sum_struct_ptr</span><span class="hljs-punctuation">)</span>
-      <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$b</span><span class="hljs-punctuation">)</span>
+      <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$var$b</span><span class="hljs-punctuation">)</span>
     <span class="hljs-punctuation">)</span>
   <span class="hljs-punctuation">)</span>
 
   <span class="hljs-punctuation">(</span><span class="hljs-keyword">func</span> <span class="hljs-title function_">$sum_local</span> <span class="hljs-punctuation">(</span><span class="hljs-keyword">result</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
-    <span class="hljs-punctuation">(</span><span class="hljs-keyword">local</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$sum_struct</span><span class="hljs-variable">$a</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
-    <span class="hljs-punctuation">(</span><span class="hljs-keyword">local</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$sum_struct</span><span class="hljs-variable">$b</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">local</span> <span class="hljs-variable">$var$sum_struct$a</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">local</span> <span class="hljs-variable">$var$sum_struct$b</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
     <span class="hljs-punctuation">(</span><span class="hljs-keyword">local</span> <span class="hljs-variable">$local_memstack_ptr</span> <span class="hljs-type">i32</span><span class="hljs-punctuation">)</span>
 
     <span class="hljs-comment">;; reserve memstack space</span>
@@ -279,10 +279,10 @@
     <span class="hljs-punctuation">)</span>
 
     <span class="hljs-comment">;; retrieve values from struct</span>
-    <span class="hljs-punctuation">(</span><span class="hljs-keyword">set_local</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$sum_struct</span><span class="hljs-variable">$a</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">set_local</span> <span class="hljs-variable">$var$sum_struct$a</span>
       <span class="hljs-punctuation">(</span><span class="hljs-keyword">i32.load</span> <span class="hljs-keyword">offset</span><span class="hljs-operator">=</span><span class="hljs-number">0</span> <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$local_memstack_ptr</span><span class="hljs-punctuation">))</span>
     <span class="hljs-punctuation">)</span>
-    <span class="hljs-punctuation">(</span><span class="hljs-keyword">set_local</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$sum_struct</span><span class="hljs-variable">$b</span>
+    <span class="hljs-punctuation">(</span><span class="hljs-keyword">set_local</span> <span class="hljs-variable">$var$sum_struct$b</span>
       <span class="hljs-punctuation">(</span><span class="hljs-keyword">i32.load</span> <span class="hljs-keyword">offset</span><span class="hljs-operator">=</span><span class="hljs-number">4</span> <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$local_memstack_ptr</span><span class="hljs-punctuation">))</span>
     <span class="hljs-punctuation">)</span>
 
@@ -295,8 +295,8 @@
     <span class="hljs-punctuation">)</span>
 
     <span class="hljs-punctuation">(</span><span class="hljs-keyword">i32.add</span>
-      <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$sum_struct</span><span class="hljs-variable">$a</span><span class="hljs-punctuation">)</span>
-      <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$var</span><span class="hljs-variable">$sum_struct</span><span class="hljs-variable">$b</span><span class="hljs-punctuation">)</span>
+      <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$var$sum_struct$a</span><span class="hljs-punctuation">)</span>
+      <span class="hljs-punctuation">(</span><span class="hljs-keyword">get_local</span> <span class="hljs-variable">$var$sum_struct$b</span><span class="hljs-punctuation">)</span>
     <span class="hljs-punctuation">)</span>
   <span class="hljs-punctuation">)</span>
   <span class="hljs-punctuation">(</span><span class="hljs-keyword">export</span> <span class="hljs-string">&quot;sum_local&quot;</span> <span class="hljs-punctuation">(</span><span class="hljs-keyword">func</span> <span class="hljs-title function_">$sum_local</span><span class="hljs-punctuation">))</span>

@@ -12,3 +12,10 @@
 b = <span class="hljs-built_in">cos</span>(a) + <span class="hljs-built_in">cosh</span>(a);
 bar_matrix = [ <span class="hljs-string">&quot;Hello&quot;</span>, <span class="hljs-string">&quot;world&quot;</span> ];
 foo_matrix = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>; <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>];
+x = B /A&#x27;
+y = B /A.&#x27;
+a = <span class="hljs-string">&#x27;He said:&#x27;&#x27;Good&#x27;&#x27;&#x27;</span>;
+b = <span class="hljs-string">&quot;He said:&quot;&quot;Very Good&quot;&quot;&quot;</span>;
+a = <span class="hljs-string">&quot;C:\\data&quot;</span>; b = <span class="hljs-built_in">cos</span>(<span class="hljs-number">1</span>);
+a = <span class="hljs-string">&quot;x&#x27;&#x27;&quot;</span>; b = <span class="hljs-built_in">cos</span>(<span class="hljs-number">1</span>);
+a = <span class="hljs-string">&#x27;x&quot;&quot;&#x27;</span>; b = <span class="hljs-built_in">cos</span>(<span class="hljs-number">1</span>);

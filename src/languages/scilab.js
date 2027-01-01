@@ -1,68 +1,194 @@
 /*
 Language: Scilab
-Author: Sylvestre Ledru <sylvestre.ledru@scilab-enterprises.com>
 Origin: matlab.js
 Description: Scilab is a port from Matlab
 Website: https://www.scilab.org
 Category: scientific
 */
 
+/** @type LanguageFn */
 export default function(hljs) {
+  // Any pair of adjacent quotes (doubled or mixed) is string content
+  // in both quote modes, per the Scilab lexer; backslashes are literal.
+  const QUOTE_PAIR = {
+    match: /["']{2}/
+  };
+
+  // A single-quoted string, e.g. `'text'`.
+  const SINGLE_QUOTED_STRING = {
+    scope: "string",
+    begin: /'/,
+    end: /'/,
+    contains: [ QUOTE_PAIR ]
+  };
+
+  // A double-quoted string, e.g. `"text"`.
+  const DOUBLE_QUOTED_STRING = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
+    contains: [ QUOTE_PAIR ]
+  };
+
   const COMMON_CONTAINS = [
-    hljs.C_NUMBER_MODE,
-    {
-      className: 'string',
-      begin: '\'|\"',
-      end: '\'|\"',
-      contains: [
-        hljs.BACKSLASH_ESCAPE,
-        { begin: '\'\'' }
-      ]
-    }
+    hljs.modes.C_NUMBER,
+    SINGLE_QUOTED_STRING,
+    DOUBLE_QUOTED_STRING
   ];
 
+  // A function declaration, e.g. `function y = f(x)`.
+  const FUNCTION = {
+    beginKeywords: "function",
+    end: /$/,
+    contains: [
+      hljs.inherit(hljs.modes.UNDERSCORE_TITLE, { scope: "title.function" }),
+      {
+        scope: "params",
+        begin: /\(/,
+        end: /\)/
+      }
+    ]
+  };
+
+  // An identifier followed by trailing punctuation, e.g. `A'` or `x.`.
+  const SUFFIXED_IDENTIFIER = {
+    match: /\b[a-zA-Z_][a-zA-Z_0-9]*[\.']+/
+  };
+
+  // A bracketed block, e.g. `[1, 2]`.
+  const BRACKET = {
+    begin: /\[/,
+    end: /\][\.']*/,
+    contains: COMMON_CONTAINS
+  };
+
   return {
-    name: 'Scilab',
-    aliases: [ 'sci' ],
+    name: "Scilab",
+    aliases: [ "sci" ],
     keywords: {
       $pattern: /%?\w+/,
-      keyword: 'abort break case clear catch continue do elseif else endfunction end for function '
-        + 'global if pause return resume select try then while',
-      literal:
-        '%f %F %t %T %pi %eps %inf %nan %e %i %z %s',
-      built_in: // Scilab has more than 2000 functions. Just list the most commons
-       'abs and acos asin atan ceil cd chdir clearglobal cosh cos cumprod deff disp error '
-       + 'exec execstr exists exp eye gettext floor fprintf fread fsolve imag isdef isempty '
-       + 'isinfisnan isvector lasterror length load linspace list listfiles log10 log2 log '
-       + 'max min msprintf mclose mopen ones or pathconvert poly printf prod pwd rand real '
-       + 'round sinh sin size gsort sprintf sqrt strcat strcmps tring sum system tanh tan '
-       + 'type typename warning zeros matrix'
+      keyword: [
+        "abort",
+        "break",
+        "case",
+        "catch",
+        "clear",
+        "continue",
+        "do",
+        "else",
+        "elseif",
+        "end",
+        "endfunction",
+        "for",
+        "function",
+        "global",
+        "if",
+        "pause",
+        "resume",
+        "return",
+        "select",
+        "then",
+        "try",
+        "while"
+      ],
+      literal: [
+        "%e",
+        "%eps",
+        "%F",
+        "%f",
+        "%i",
+        "%inf",
+        "%nan",
+        "%pi",
+        "%s",
+        "%T",
+        "%t",
+        "%z"
+      ],
+      built_in: [
+        // Scilab has more than 2000 functions. Just list the most commons
+        "abs",
+        "acos",
+        "and",
+        "asin",
+        "atan",
+        "cd",
+        "ceil",
+        "chdir",
+        "clearglobal",
+        "cos",
+        "cosh",
+        "cumprod",
+        "deff",
+        "disp",
+        "error",
+        "exec",
+        "execstr",
+        "exists",
+        "exp",
+        "eye",
+        "floor",
+        "fprintf",
+        "fread",
+        "fsolve",
+        "gettext",
+        "gsort",
+        "imag",
+        "isdef",
+        "isempty",
+        "isinfisnan",
+        "isvector",
+        "lasterror",
+        "length",
+        "linspace",
+        "list",
+        "listfiles",
+        "load",
+        "log",
+        "log10",
+        "log2",
+        "matrix",
+        "max",
+        "mclose",
+        "min",
+        "mopen",
+        "msprintf",
+        "ones",
+        "or",
+        "pathconvert",
+        "poly",
+        "printf",
+        "prod",
+        "pwd",
+        "rand",
+        "real",
+        "round",
+        "sin",
+        "sinh",
+        "size",
+        "sprintf",
+        "sqrt",
+        "strcat",
+        "strcmps",
+        "sum",
+        "system",
+        "tan",
+        "tanh",
+        "tring",
+        "type",
+        "typename",
+        "warning",
+        "zeros"
+      ]
     },
-    illegal: '("|#|/\\*|\\s+/\\w+)',
     contains: [
-      {
-        beginKeywords: 'function',
-        end: '$',
-        contains: [
-          hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.function" }),
-          {
-            className: 'params',
-            begin: '\\(',
-            end: '\\)'
-          }
-        ]
-      },
-      // seems to be a guard against [ident]' or [ident].
-      // perhaps to prevent attributes from flagging as keywords?
-      {
-        begin: '\\b[a-zA-Z_][a-zA-Z_0-9]*[\\.\']+',
-      },
-      {
-        begin: '\\[',
-        end: '\\][\\.\']*',
-        contains: COMMON_CONTAINS
-      },
-      hljs.C_LINE_COMMENT_MODE,
+      FUNCTION,
+      // Guard: swallow [ident]' or [ident]. here, before keyword
+      // matching, so attribute/transpose suffixes do not flag as
+      // keywords.
+      SUFFIXED_IDENTIFIER,
+      BRACKET,
+      hljs.modes.C_LINE_COMMENT,
       ...COMMON_CONTAINS
     ]
   };

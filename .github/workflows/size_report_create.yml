@@ -6,6 +6,12 @@ on:
 permissions:
   contents: read
 
+# Cancel superseded runs when a new push lands on the same PR, so a
+# burst of commits produces one finished report instead of one per push.
+concurrency:
+  group: size-report-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   run:
     runs-on: ubuntu-latest

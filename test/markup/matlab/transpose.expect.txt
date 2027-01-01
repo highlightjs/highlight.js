@@ -38,3 +38,7 @@ s3 = ([<span class="hljs-string">&quot;abc&quot;</span>, <span class="hljs-strin
 s4 = <span class="hljs-string">&quot;abc&quot;</span>!;               <span class="hljs-comment">% transpose a quoted string</span>
 
 b = <span class="hljs-built_in">true</span>&#x27; + <span class="hljs-built_in">false</span>&#x27;;        <span class="hljs-comment">% boolean constants</span>
+y = <span class="hljs-built_in">pi</span>.*x;
+y = x(<span class="hljs-keyword">end</span>.*<span class="hljs-number">2</span>);
+z = A.&#x27;;
+w = x(<span class="hljs-keyword">end</span>).&#x27;;

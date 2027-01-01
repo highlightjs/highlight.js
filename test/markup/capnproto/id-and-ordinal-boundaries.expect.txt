@@ -1,0 +1,10 @@
+<span class="hljs-meta">@0xdeadbeefdeadbeef;</span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Example</span> {
+  label <span class="hljs-symbol">@0</span> :<span class="hljs-type">Text</span> = <span class="hljs-string">&quot;&quot;</span>;
+}
+
+<span class="hljs-comment"># Malformed tokens: short ID, non-hex ID, and ordinal without a word boundary.</span>
+@<span class="hljs-number">0</span>xdeadbeefdeadbee;
+<span class="hljs-meta">@0xdeadbeefdeadbeeg;</span>
+field @<span class="hljs-number">1</span>x :<span class="hljs-type">Text</span>;

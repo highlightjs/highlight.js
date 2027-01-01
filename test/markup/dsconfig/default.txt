@@ -22,3 +22,4 @@ dsconfig set-access-control-handler-prop \
  --remove global-aci:'(target="ldap:///cn=alerts")(targetattr="*")(version 3.0; acl "Allow access to the alerts tree by cn=admin,c=us"; allow(all) groupdn="ldap:///cn=directory administrators,ou=groups,c=us";)'
 # No continuation
 dsconfig delete-log-publisher --publisher-name "File-Based Error Logger"
+dsconfig --hostname=server.example.com --set=db-cache-percent:40

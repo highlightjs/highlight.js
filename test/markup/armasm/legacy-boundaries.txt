@@ -1,0 +1,14 @@
+# line-start comment
+    # indented comment
+entry:
+    MOVNE r0, #0b101
+    mov r1, #12 @ immediate, not a comment
+    ldr r2, =message
+    .ascii "a;@#" /* block comment */
+    .byte 'A', 7
+message DCB "ok", 0 ; ARM label and directive
+|handler| PROC
+    bx lr
+    ENDP
+
+    addendum r0, #0x
