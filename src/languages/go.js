@@ -118,6 +118,13 @@ export default function(hljs) {
   // own line it is indented and gofmt writes `func(`, without the space
   const METHOD_START_RE = /(?<=^func\s*|^[ \t]+func\s+)/;
   const RECEIVER = hljs.inherit(PARAMS, {
+    // Unnamed value receivers (`func (R) M()`) and function-type
+    // conversions (`func(int) T(x)`) look identical locally: a single
+    // type in parentheses, then a name, then `(`. Only the surrounding
+    // program can tell them apart, and a single-pass highlighter has no
+    // symbol table, so this accepts the receiver reading. Unnamed
+    // receivers occur more often in Go than function-type conversions,
+    // which are left highlighted as if they were methods.
     begin: regex.concat(METHOD_START_RE, /\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func(?![\p{L}\p{Nd}_]))/u, IDENT_RE, /\s*\(/))),
     endsParent: false
   });
