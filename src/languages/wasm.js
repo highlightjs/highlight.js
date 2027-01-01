@@ -171,7 +171,7 @@ export default function(hljs) {
 
   const NUMERIC_INSTRUCTION = {
     scope: "keyword",
-    match: concat(/\b[if](?:32|64)\./, either(
+    match: concat("(?<!", IDENTIFIER_CHARACTER, ")", /[if](?:32|64)\./, either(
       /abs/,
       /add/,
       /ceil/,
@@ -217,13 +217,13 @@ export default function(hljs) {
       /demote_f64/,
       /promote_f32/,
       /reinterpret_[fi](?:32|64)/
-    ), /(?![\w.])/)
+    ), concat("(?!", IDENTIFIER_CHARACTER, ")"))
   };
 
   // Vector instructions, grouped by lane shape per the reference lexer.
   const VECTOR_V128 = {
     scope: "keyword",
-    match: concat(/\bv128\./, either(
+    match: concat("(?<!", IDENTIFIER_CHARACTER, ")", /v128\./, either(
       /and/,
       /andnot/,
       /any_true/,
@@ -254,12 +254,12 @@ export default function(hljs) {
       /store64_lane/,
       /store8_lane/,
       /xor/
-    ), /(?![\w.])/)
+    ), concat("(?!", IDENTIFIER_CHARACTER, ")"))
   };
 
   const VECTOR_I8X16 = {
     scope: "keyword",
-    match: concat(/\bi8x16\./, either(
+    match: concat("(?<!", IDENTIFIER_CHARACTER, ")", /i8x16\./, either(
       /abs/,
       /add/,
       /add_sat_s/,
@@ -299,12 +299,12 @@ export default function(hljs) {
       /sub_sat_s/,
       /sub_sat_u/,
       /swizzle/
-    ), /(?![\w.])/)
+    ), concat("(?!", IDENTIFIER_CHARACTER, ")"))
   };
 
   const VECTOR_I16X8 = {
     scope: "keyword",
-    match: concat(/\bi16x8\./, either(
+    match: concat("(?<!", IDENTIFIER_CHARACTER, ")", /i16x8\./, either(
       /abs/,
       /add/,
       /add_sat_s/,
@@ -354,12 +354,12 @@ export default function(hljs) {
       /sub/,
       /sub_sat_s/,
       /sub_sat_u/
-    ), /(?![\w.])/)
+    ), concat("(?!", IDENTIFIER_CHARACTER, ")"))
   };
 
   const VECTOR_I32X4 = {
     scope: "keyword",
-    match: concat(/\bi32x4\./, either(
+    match: concat("(?<!", IDENTIFIER_CHARACTER, ")", /i32x4\./, either(
       /abs/,
       /add/,
       /all_true/,
@@ -408,12 +408,12 @@ export default function(hljs) {
       /trunc_sat_f32x4_u/,
       /trunc_sat_f64x2_s_zero/,
       /trunc_sat_f64x2_u_zero/
-    ), /(?![\w.])/)
+    ), concat("(?!", IDENTIFIER_CHARACTER, ")"))
   };
 
   const VECTOR_I64X2 = {
     scope: "keyword",
-    match: concat(/\bi64x2\./, either(
+    match: concat("(?<!", IDENTIFIER_CHARACTER, ")", /i64x2\./, either(
       /abs/,
       /add/,
       /all_true/,
@@ -442,12 +442,12 @@ export default function(hljs) {
       /shr_u/,
       /splat/,
       /sub/
-    ), /(?![\w.])/)
+    ), concat("(?!", IDENTIFIER_CHARACTER, ")"))
   };
 
   const VECTOR_F32X4 = {
     scope: "keyword",
-    match: concat(/\bf32x4\./, either(
+    match: concat("(?<!", IDENTIFIER_CHARACTER, ")", /f32x4\./, either(
       /abs/,
       /add/,
       /ceil/,
@@ -479,12 +479,12 @@ export default function(hljs) {
       /sqrt/,
       /sub/,
       /trunc/
-    ), /(?![\w.])/)
+    ), concat("(?!", IDENTIFIER_CHARACTER, ")"))
   };
 
   const VECTOR_F64X2 = {
     scope: "keyword",
-    match: concat(/\bf64x2\./, either(
+    match: concat("(?<!", IDENTIFIER_CHARACTER, ")", /f64x2\./, either(
       /abs/,
       /add/,
       /ceil/,
@@ -516,7 +516,7 @@ export default function(hljs) {
       /sqrt/,
       /sub/,
       /trunc/
-    ), /(?![\w.])/)
+    ), concat("(?!", IDENTIFIER_CHARACTER, ")"))
   };
 
 
