@@ -6,129 +6,155 @@ Category: web, common
 Audit: 2020
 */
 
+const KEYWORDS = [
+  "anyfunc",
+  "block",
+  "br",
+  "br_if",
+  "br_table",
+  "call",
+  "call_indirect",
+  "data",
+  "drop",
+  "elem",
+  "else",
+  "end",
+  "export",
+  "func",
+  "get_global",
+  "get_local",
+  "global",
+  "global.get",
+  "global.set",
+  "if",
+  "import",
+  "local",
+  "local.get",
+  "local.set",
+  "local.tee",
+  "loop",
+  "memory",
+  "memory.grow",
+  "memory.size",
+  "module",
+  "mut",
+  "nop",
+  "offset",
+  "param",
+  "result",
+  "return",
+  "select",
+  "set_global",
+  "set_local",
+  "start",
+  "table",
+  "tee_local",
+  "then",
+  "type",
+  "unreachable"
+];
+
+const IDENTIFIER_CHARACTER = /[\w!#$%&'*+./:<=>?@\\^`|~-]/;
+const QUOTED_NAME = /"(?:[^"\\\n]|\\[^\n])*"/;
+const DECIMAL_DIGITS = /\d(?:_?\d)*/;
+const HEX_DIGITS = /[\da-fA-F](?:_?[\da-fA-F])*/;
+const VARIABLE = {
+  scope: "variable",
+  match: /\$\w+/
+};
+const PARENTHESES = {
+  scope: "punctuation",
+  match: /(?:\((?!;)|\))+/
+};
+const TYPE = {
+  scope: "type",
+  // Leave dotted instruction names for NUMERIC_INSTRUCTION.
+  match: /\b[if](?:32|64)\b(?!\.)/
+};
+
 /** @type LanguageFn */
 export default function(hljs) {
-  const regex = hljs.regex;
-  const BLOCK_COMMENT = hljs.COMMENT(/\(;/, /;\)/);
-  BLOCK_COMMENT.contains.push("self");
-  const LINE_COMMENT = hljs.COMMENT(/;;/, /$/);
+  const { modes, regex } = hljs;
+  const { concat, either, optional } = regex;
+  const BLOCK_COMMENT = modes.COMMENT(/\(;/, /;\)/, { contains: ["self"] });
+  const LINE_COMMENT = modes.COMMENT(/;;/, /$/);
+  const BARE_IDENTIFIER = concat(IDENTIFIER_CHARACTER, "+");
+  const IDENTIFIER = either(BARE_IDENTIFIER, QUOTED_NAME);
+  const TOKEN_START = concat("(?<!", IDENTIFIER_CHARACTER, ")");
 
-  const KWS = [
-    "anyfunc",
-    "block",
-    "br",
-    "br_if",
-    "br_table",
-    "call",
-    "call_indirect",
-    "data",
-    "drop",
-    "elem",
-    "else",
-    "end",
-    "export",
-    "func",
-    "global.get",
-    "global.set",
-    "local.get",
-    "local.set",
-    "local.tee",
-    "get_global",
-    "get_local",
-    "global",
-    "if",
-    "import",
-    "local",
-    "loop",
-    "memory",
-    "memory.grow",
-    "memory.size",
-    "module",
-    "mut",
-    "nop",
-    "offset",
-    "param",
-    "result",
-    "return",
-    "select",
-    "set_global",
-    "set_local",
-    "start",
-    "table",
-    "tee_local",
-    "then",
-    "type",
-    "unreachable"
-  ];
-
+  // A WAT annotation is an extension directive. Scope its name and leave its
+  // arguments in the regular token stream.
+  const ANNOTATION = {
+    scope: "meta.preprocessor",
+    match: concat(/(?<=\()@/, IDENTIFIER)
+  };
   const FUNCTION_REFERENCE = {
-    begin: [
-      /(?:func|call|call_indirect)/,
-      /\s+/,
-      /\$[^\s)]+/
+    match: [
+      concat(TOKEN_START, /(?:func|call(?:_indirect)?)/),
+      /[ \t\n]+/,
+      concat(/\$/, IDENTIFIER)
     ],
-    className: {
+    scope: {
       1: "keyword",
       3: "title.function"
     }
   };
 
-  const ARGUMENT = {
-    className: "variable",
-    begin: /\$[\w_]+/
-  };
-
-  const PARENS = {
-    match: /(\((?!;)|\))+/,
-    className: "punctuation",
-  };
-
+  const EXPONENT = concat(/[+-]?/, DECIMAL_DIGITS);
+  const DECIMAL = concat(
+    DECIMAL_DIGITS, optional(concat(/\./, optional(DECIMAL_DIGITS))), optional(concat(/[eE]/, EXPONENT))
+  );
+  const HEXADECIMAL = concat(
+    /0x/, HEX_DIGITS, optional(concat(/\./, optional(HEX_DIGITS))), optional(concat(/[pP]/, EXPONENT))
+  );
+  const SPECIAL_FLOAT = either(/inf/, concat(/nan/, optional(concat(/:0x/, HEX_DIGITS))));
   const NUMBER = {
-    className: "number",
-    // borrowed from Prism, TODO: split out into variants
-    match: /[+-]?\b(?:\d(?:_?\d)*(?:\.\d(?:_?\d)*)?(?:[eE][+-]?\d(?:_?\d)*)?|0x[\da-fA-F](?:_?[\da-fA-F])*(?:\.[\da-fA-F](?:_?[\da-fA-D])*)?(?:[pP][+-]?\d(?:_?\d)*)?)\b|\binf\b|\bnan(?::0x[\da-fA-F](?:_?[\da-fA-D])*)?\b/
+    scope: "number",
+    match: concat(/(?<![\w.])[+-]?/, either(HEXADECIMAL, DECIMAL, SPECIAL_FLOAT), /(?![\w.])/)
   };
 
-  const TYPE = {
-    // look-ahead prevents us from gobbling up opcodes
-    match: /(i32|i64|f32|f64)(?!\.)/,
-    className: "type"
+  const NUMERIC_INSTRUCTION = {
+    scope: "keyword",
+    match: concat(/\b[if](?:32|64)\./, either(
+      /abs|add|ceil|const|copysign|div(?:_[su])?|floor|max|min|mul|nearest|neg?|sqrt|sub/,
+      /eqz?|(?:ge|gt|le|lt)(?:_[su])?/,
+      /and|clz|ctz|or|popcnt|rem_[su]|rot[lr]|shl|shr_[su]|xor/,
+      /load(?:(?:8|16|32)_[su])?|store(?:8|16|32)?/,
+      // Older text formats use slash-separated type conversions.
+      /convert_[su]\/i(?:32|64)|demote\/f64|extend_[su]\/i32|promote\/f32/,
+      /reinterpret\/[fi](?:32|64)|trunc(?:_[su]\/f(?:32|64))?|wrap\/i64/
+    ), /\b/)
   };
 
-  const MATH_OPERATIONS = {
-    className: "keyword",
-    // borrowed from Prism, TODO: split out into variants
-    match: /\b(f32|f64|i32|i64)(?:\.(?:abs|add|and|ceil|clz|const|convert_[su]\/i(?:32|64)|copysign|ctz|demote\/f64|div(?:_[su])?|eqz?|extend_[su]\/i32|floor|ge(?:_[su])?|gt(?:_[su])?|le(?:_[su])?|load(?:(?:8|16|32)_[su])?|lt(?:_[su])?|max|min|mul|nearest|neg?|or|popcnt|promote\/f32|reinterpret\/[fi](?:32|64)|rem_[su]|rot[lr]|shl|shr_[su]|store(?:8|16|32)?|sqrt|sub|trunc(?:_[su]\/f(?:32|64))?|wrap\/i64|xor))\b/
-  };
-
-  const OFFSET_ALIGN = {
+  const MEMORY_ATTRIBUTE = {
     match: [
-      /(?:offset|align)/,
-      /\s*/,
+      concat(TOKEN_START, /(?:offset|align)/),
+      /[ \t]*/,
       /=/
     ],
-    className: {
+    scope: {
       1: "keyword",
       3: "operator"
     }
   };
 
   return {
-    name: 'WebAssembly',
+    name: "WebAssembly",
     keywords: {
-      $pattern: /[\w.]+/,
-      keyword: KWS
+      $pattern: BARE_IDENTIFIER,
+      keyword: KEYWORDS
     },
     contains: [
       LINE_COMMENT,
       BLOCK_COMMENT,
-      OFFSET_ALIGN,
-      ARGUMENT,
-      PARENS,
+      MEMORY_ATTRIBUTE,
+      VARIABLE,
+      PARENTHESES,
+      ANNOTATION,
       FUNCTION_REFERENCE,
-      hljs.QUOTE_STRING_MODE,
+      modes.DOUBLE_QUOTED_STRING,
       TYPE,
-      MATH_OPERATIONS,
+      NUMERIC_INSTRUCTION,
       NUMBER
     ]
   };

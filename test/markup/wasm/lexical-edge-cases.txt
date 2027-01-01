@@ -1,0 +1,18 @@
+(module
+  ;; Empty and escaped strings; Unicode is allowed inside strings and comments.
+  (memory 1)
+  (data (i32.const 0) "" "café \"(; not a comment ;)\" \00")
+  (@tool "notes" (nested (@"more notes" "")))
+  (; outer (; inner (; λ ;) ;) resumed ;)
+  (func $load-byte (param $address i32) (result i32)
+    (i32.load8_u offset=0x1_F align=1 (local.get $address)))
+  (func $"read café" (result i32)
+    (call $load-byte(; adjacent comment ;) (i32.const +1_024)))
+  (func (export "") (result i32)
+    (call
+      $"read café"))
+  (global f32 (f32.const -inf))
+  (global f32 (f32.const +nan:0xA_F))
+  (global f64 (f64.const -0x1.A_Fp-2))
+  (global f64 (f64.const 2.e+1))
+  (global f64 (f64.const 0xA.p0)))
