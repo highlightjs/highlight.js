@@ -229,7 +229,13 @@ export default function(hljs) {
   // whose bare-decimal variant would otherwise consume the digit.
   const NUMERIC_DIRECTIVE = {
     scope: "meta",
-    match: /\.(?:2|4|8)byte\b/
+    variants: [
+      // Line start (after indent) only; the negative lookahead keeps
+      // labels like `.2byte:` and `.4byte.local:` in SYMBOL.
+      { match: /^[ \t]*\.(?:2|4|8)byte(?![\w.:])/ },
+      // After a label on the same line, e.g. `entry: .8byte 12`.
+      { match: /(?<=:[ \t]*)\.(?:2|4|8)byte(?![\w.:])/ }
+    ]
   };
 
   const NUMBER = {
