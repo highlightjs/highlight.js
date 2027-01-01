@@ -1,0 +1,36 @@
+<span class="hljs-keyword">match</span> command.<span class="hljs-title function_ invoke__">split</span>():
+    <span class="hljs-keyword">case</span> [<span class="hljs-string">&quot;go&quot;</span>, direction] <span class="hljs-keyword">if</span> direction <span class="hljs-keyword">in</span> exits:
+        <span class="hljs-keyword">pass</span>
+    <span class="hljs-keyword">case</span> {<span class="hljs-string">&quot;x&quot;</span>: <span class="hljs-number">1</span>} | <span class="hljs-literal">None</span>: <span class="hljs-keyword">pass</span>
+    <span class="hljs-keyword">case</span> -<span class="hljs-number">1</span> | <span class="hljs-number">.5</span>: <span class="hljs-keyword">pass</span>
+    <span class="hljs-keyword">case</span> _:
+        <span class="hljs-keyword">pass</span>
+
+<span class="hljs-keyword">match</span>(point):
+    <span class="hljs-keyword">case</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>): <span class="hljs-keyword">return</span>
+    <span class="hljs-keyword">case</span>[x]: <span class="hljs-keyword">return</span>
+
+<span class="hljs-keyword">match</span> -x:
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;a&quot;</span>: <span class="hljs-keyword">pass</span>
+
+<span class="hljs-meta prompt_">&gt;&gt;&gt; </span><span class="hljs-keyword">match</span> x:
+<span class="hljs-meta prompt_">... </span>    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>: <span class="hljs-keyword">pass</span>
+
+<span class="hljs-keyword">lazy</span> <span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">lazy</span> <span class="hljs-keyword">from</span> json <span class="hljs-keyword">import</span> loads
+
+match = re.<span class="hljs-title function_ invoke__">match</span>(pattern, text)
+<span class="hljs-keyword">if</span> match:
+    <span class="hljs-built_in">print</span>(match.<span class="hljs-title function_ invoke__">group</span>(<span class="hljs-number">1</span>), match[<span class="hljs-number">2</span>])
+    <span class="hljs-keyword">return</span> match
+match += <span class="hljs-number">1</span>
+match.<span class="hljs-title function_ invoke__">end</span>()
+match[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>
+match(text)
+case = case <span class="hljs-keyword">or</span> <span class="hljs-string">&quot;lower&quot;</span>
+case <span class="hljs-keyword">in</span> cases
+<span class="hljs-keyword">with</span> pytest.<span class="hljs-title function_ invoke__">raises</span>(ValueError, match=<span class="hljs-string">&quot;bad&quot;</span>): <span class="hljs-keyword">pass</span>
+relationship(<span class="hljs-string">&quot;Item&quot;</span>, lazy=<span class="hljs-literal">True</span>)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">match, case=<span class="hljs-literal">None</span>, lazy=<span class="hljs-literal">False</span></span>): <span class="hljs-keyword">pass</span>
+matches, cases = <span class="hljs-number">1</span>, <span class="hljs-number">2</span>
+
