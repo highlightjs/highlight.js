@@ -121,7 +121,8 @@ export default function(hljs) {
   // unquoted pattern as one word, leaving expansions like $((...)) alone.
   const REGEX_TEST = {
     match: regex.concat(
-      regex.concat(PRECEDING_WS, /=~[ \t]+(?![#<>&|;])/),
+      PRECEDING_WS,
+      /=~[ \t]+(?![#<>&|;])/,
       REGEX_BODY,
       /(?=\s+(?:\]\]|\)|&&|\|\|))/
     )
@@ -434,44 +435,58 @@ export default function(hljs) {
     scope: { 2: "operator" }
   };
 
+  const keywords = {
+    $pattern: /\b[a-z][a-z0-9._-]+\b/,
+    keyword: KEYWORDS,
+    literal: LITERALS,
+    built_in: [
+      ...SHELL_BUILT_INS,
+      ...BASH_BUILT_INS,
+      // Shell modifiers
+      "set",
+      "shopt",
+      ...ZSH_BUILT_INS,
+      ...GNU_CORE_UTILS
+    ]
+  };
+  const shellModes = [
+    FUNCTION,
+    ARITHMETIC,
+    COMMENT,
+    COMPARISON,
+    BASH_ARGUMENTS,
+    HERE_STRING,
+    HERE_DOC,
+    PATH_MODE,
+    QUOTE_STRING,
+    ESCAPED_QUOTE,
+    ANSI_C_STRING,
+    APOS_STRING,
+    ESCAPED_APOS,
+    VAR
+  ];
+  // Look for [[ in common command positions, not as an ordinary argument.
+  // Reuse the shell modes so quoted or expanded text does not close the test.
+  const CONDITIONAL = {
+    // Check the prefix after matching [[, without consuming its keywords.
+    begin: /\[\[(?=[ \t\n(])(?<=(?:^|(?<!\\)[;&|(])[ \t]*(?:(?:if|elif|while|until|then|else|do|!|\{)[ \t]+)*\[\[)/,
+    end: /[ \t\n)]\]\](?=$|[ \t\n;&|)<>])/,
+    keywords,
+    contains: [ REGEX_TEST, ...shellModes ]
+  };
+
   return {
     name: 'Bash',
     aliases: [
       'sh',
       'zsh'
     ],
-    keywords: {
-      $pattern: /\b[a-z][a-z0-9._-]+\b/,
-      keyword: KEYWORDS,
-      literal: LITERALS,
-      built_in: [
-        ...SHELL_BUILT_INS,
-        ...BASH_BUILT_INS,
-        // Shell modifiers
-        "set",
-        "shopt",
-        ...ZSH_BUILT_INS,
-        ...GNU_CORE_UTILS
-      ]
-    },
+    keywords,
     contains: [
       KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang
-      FUNCTION,
-      REGEX_TEST,
-      ARITHMETIC,
-      COMMENT,
-      COMPARISON,
-      BASH_ARGUMENTS,
-      HERE_STRING,
-      HERE_DOC,
-      PATH_MODE,
-      QUOTE_STRING,
-      ESCAPED_QUOTE,
-      ANSI_C_STRING,
-      APOS_STRING,
-      ESCAPED_APOS,
-      VAR
+      CONDITIONAL,
+      ...shellModes
     ]
   };
 }

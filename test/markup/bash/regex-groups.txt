@@ -9,6 +9,11 @@ fi
 [[ $n =~ $((1 << 3)) ]] && echo ok
 (( mask = 1 << 4 ))
 [[ $mask -eq 16 ]] && echo "$mask"
+[[ "]]" =~ ^((echo)|printf)$ ]]; echo matched
+echo =~ foo;echo && echo hi
+echo =~ foo|echo && echo hi
+echo [[ =~ foo|echo && echo hi
+set =~ -x && echo done
 echo =~ foo&&echo && echo hi
 cat =~ file<<EOF && echo ok
 $var
