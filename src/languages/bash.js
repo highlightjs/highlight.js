@@ -442,47 +442,44 @@ export default function(hljs) {
   ];
 
   // Heredoc with nothing else on the opening line keeps delimiter and body in
-  // one string span; when commands/redirects/comments follow on the same line,
+  // one string span.
+  const HERE_DOC = {
+    begin: /<<-?[ \t]*(?=\w+[ \t]*(?:\n|$))/,
+    starts: {
+      contains: [
+        hljs.END_SAME_AS_BEGIN({
+          begin: /(\w+)/,
+          end: /^[ \t]*(\w+)$/,
+          scope: 'string'
+        })
+      ]
+    }
+  };
+  // Heredoc with commands/redirects/comments following on the opening line:
   // highlight the rest of that command line before entering the heredoc body.
   let heredocDelimiter = "";
-  const HERE_DOC = {
-    variants: [
-      {
-        begin: /<<-?[ \t]*(?=\w+[ \t]*(?:\n|$))/,
-        starts: {
-          contains: [
-            hljs.END_SAME_AS_BEGIN({
-              begin: /(\w+)/,
-              end: /^[ \t]*(\w+)$/,
-              scope: 'string'
-            })
-          ]
-        }
-      },
-      {
-        begin: [ /<<-?[ \t]*/, /\w+/ ],
-        beginScope: { 2: 'string' },
-        end: /\n/,
-        keywords: BASH_KEYWORDS,
-        contains: [
-          { match: /\\\\/ },
-          { match: /\\\n/ },
-          ...COMMAND_LINE_MODES
-        ],
-        /** @type {import('highlight.js').ModeCallback} */
-        'on:begin': (m) => {
-          heredocDelimiter = m[2];
-        },
-        starts: {
-          scope: 'string',
-          end: /^[ \t]*(\w+)$/,
-          /** @type {import('highlight.js').ModeCallback} */
-          'on:end': (m, resp) => {
-            if (heredocDelimiter !== m[1]) resp.ignoreMatch();
-          }
-        }
+  const HERE_DOC_TRAILING = {
+    begin: [ /<<-?[ \t]*/, /\w+/ ],
+    beginScope: { 2: 'string' },
+    end: /\n/,
+    keywords: BASH_KEYWORDS,
+    contains: [
+      { match: /\\\\/ },
+      { match: /\\\n/ },
+      ...COMMAND_LINE_MODES
+    ],
+    /** @type {import('highlight.js').ModeCallback} */
+    'on:begin': (m) => {
+      heredocDelimiter = m[2];
+    },
+    starts: {
+      scope: 'string',
+      end: /^[ \t]*(\w+)$/,
+      /** @type {import('highlight.js').ModeCallback} */
+      'on:end': (m, resp) => {
+        if (heredocDelimiter !== m[1]) resp.ignoreMatch();
       }
-    ]
+    }
   };
 
   return {
@@ -502,6 +499,7 @@ export default function(hljs) {
       bashArguments(),
       HERE_STRING,
       HERE_DOC,
+      HERE_DOC_TRAILING,
       PATH_MODE,
       QUOTE_STRING,
       ESCAPED_QUOTE,
