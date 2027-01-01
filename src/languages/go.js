@@ -111,8 +111,9 @@ export default function(hljs) {
     end: /\)/,
     endsParent: true,
     keywords: KEYWORDS,
-    illegal: /["']/,
-    contains: [ NESTED_PARENS, ...COMMENTS ]
+    // Strings are consumed as units so a `(` inside one (a struct tag
+    // in a direct parameter) does not open a nested group of its own.
+    contains: [ hljs.QUOTE_STRING_MODE, hljs.APOS_STRING_MODE, { begin: '`', end: '`' }, NESTED_PARENS, ...COMMENTS ]
   };
   // the `[K comparable, V any]` of a generic function
   const TYPE_PARAMS = {
@@ -126,8 +127,7 @@ export default function(hljs) {
   // a method's receiver, ie the `(c *exec.Cmd)` of `func (c *exec.Cmd) Run()` -
   // it must not end the function mode, otherwise the method name that follows
   // it is never seen; only a parenthesized group directly followed by
-  // `name(` or `name[T any](` qualifies, so a plain function's argument list
-  // is unaffected
+  // `name(` qualifies, so a plain function's argument list is unaffected
   const RECEIVER = hljs.inherit(PARAMS, {
     begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/)),
     endsParent: false
