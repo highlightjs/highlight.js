@@ -19,3 +19,11 @@ schema.default('');
 class R {
   async delete(id) {}
 }
+p.catch(f);
+function* gen() { yield (x); }
+const f = async() => 1;
+
+// left as they were: methods in "standard" style
+delete (x);
+with (x) {}
+do (x);
