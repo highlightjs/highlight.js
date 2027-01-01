@@ -20,3 +20,8 @@ cat <<-EOF | \
 cat <<EOF # comment after delimiter
 body
 EOF
+
+cat <<EOF | cat
+--flag value
+EOF
+echo after

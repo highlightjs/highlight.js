@@ -132,10 +132,10 @@ export default function(hljs) {
     begin: /\b\w+(?=\s*\(\s*\)\s*\{)/
   };
 
-  const BASH_ARGUMENTS = {
-    match: [ /\s/, /-{1,2}[\w-]+/ ],
+  const bashArguments = (whitespace = /\s/) => ({
+    match: [ whitespace, /-{1,2}[\w-]+/ ],
     scope: { 2: "attr" }
-  };
+  });
 
   const KEYWORDS = [
     "if",
@@ -403,7 +403,7 @@ export default function(hljs) {
     // flags — scope them `operator` everywhere. Consumes leading HORIZONTAL
     // whitespace ([ \t], NOT \s — a \s+ run across blank lines backtracks
     // O(n²) and trips the blank-lines-backtracking guard) so it ties with
-    // BASH_ARGUMENTS at the same match position and (being ordered before it
+    // bashArguments at the same match position and (being ordered before it
     // in `contains`) wins the tie; `(?![\w-])` keeps `-equal`/`-eq-foo` out.
     match: [/[ \t]+/, regex.concat(regex.either(...COMPARISONS), /(?![\w-])/)],
     scope: { 2: "operator" }
@@ -429,7 +429,8 @@ export default function(hljs) {
     ARITHMETIC,
     COMMENT,
     COMPARISON,
-    BASH_ARGUMENTS,
+    // Leave the newline to the heredoc opener's end rule.
+    bashArguments(/[ \t]/),
     HERE_STRING,
     PATH_MODE,
     QUOTE_STRING,
@@ -498,7 +499,7 @@ export default function(hljs) {
       ARITHMETIC,
       COMMENT,
       COMPARISON,
-      BASH_ARGUMENTS,
+      bashArguments(),
       HERE_STRING,
       HERE_DOC,
       PATH_MODE,
