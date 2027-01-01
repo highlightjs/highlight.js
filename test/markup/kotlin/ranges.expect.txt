@@ -4,3 +4,9 @@
 <span class="hljs-keyword">val</span> half = <span class="hljs-number">.5f</span>..<span class="hljs-number">1.5f</span>
 <span class="hljs-keyword">val</span> grade = <span class="hljs-keyword">when</span> (score) { <span class="hljs-keyword">in</span> <span class="hljs-number">90</span>..<span class="hljs-number">100</span> -&gt; <span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-keyword">else</span> -&gt; <span class="hljs-string">&#x27;B&#x27;</span> }
 <span class="hljs-keyword">val</span> gap = <span class="hljs-number">8</span>.dp + <span class="hljs-number">1.5</span>.dp + <span class="hljs-number">2</span>.times(<span class="hljs-number">3</span>)
+<span class="hljs-keyword">val</span> bareDot = <span class="hljs-number">1.</span>
+<span class="hljs-keyword">val</span> bareDotF = <span class="hljs-number">1.f</span>
+<span class="hljs-keyword">val</span> member = <span class="hljs-number">8</span>.dp
+<span class="hljs-keyword">val</span> subst = <span class="hljs-string">&quot;<span class="hljs-subst">${<span class="hljs-number">8</span>.dp}</span>&quot;</span>
+<span class="hljs-keyword">fun</span> <span class="hljs-title function_">f</span><span class="hljs-params">(n: <span class="hljs-type">Int</span> = <span class="hljs-number">8</span>.dp)</span> {}
+
