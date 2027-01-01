@@ -29,9 +29,23 @@ export default function(hljs) {
     scope: "variable",
     match: IDENTIFIER_RE
   };
+  const OPERATORS = [
+    /\+/,
+    /-/,
+    /\*/,
+    /\//,
+    /%/,
+    /==/,
+    /=/,
+    /!/,
+    />/,
+    /</,
+    /&&/,
+    /\|\|/
+  ];
   const OPERATOR = {
     scope: "operator",
-    match: /[+*/%]|==|[=!><-]|&&|\|\|/
+    match: regex.either(...OPERATORS)
   };
 
   const PARAMETERS = {
