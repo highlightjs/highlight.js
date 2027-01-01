@@ -447,7 +447,13 @@ export default function(hljs) {
     },
     contains: [
       hljs.QUOTE_STRING_MODE,
-      hljs.COMMENT('\\(\\*', '\\*\\)'),
+      hljs.COMMENT('\\(\\*', '\\*\\)', {
+        contains: [
+          'self',
+          // delimiters inside strings do not count
+          { begin: '"', end: '"' }
+        ]
+      }),
       hljs.C_NUMBER_MODE,
       {
         className: 'type',
