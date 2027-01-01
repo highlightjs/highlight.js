@@ -490,9 +490,11 @@ export default function(hljs) {
   };
   // Heredoc with commands/redirects/comments following on the opening line:
   // highlight the rest of that command line before entering the heredoc body.
+  // Also covers delimiters that are quoted (`<<'EOF'`, `<<"EOF"`, `<<\EOF`) or
+  // hold other characters (`<<END-OF`), with or without anything after them.
   let heredocDelimiter = "";
   const HERE_DOC_TRAILING = {
-    begin: [ /<<-?[ \t]*/, /\w+/ ],
+    begin: [ /<<-?[ \t]*/, /'[^'\n]+'|"[^"\n]+"|\\?\w[\w.-]*/ ],
     beginScope: { 2: 'string' },
     end: /\n/,
     keywords: BASH_KEYWORDS,
@@ -504,11 +506,12 @@ export default function(hljs) {
     ],
     /** @type {import('highlight.js').ModeCallback} */
     'on:begin': (m) => {
-      heredocDelimiter = m[2];
+      // the closing line never repeats the quotes or the backslash
+      heredocDelimiter = m[2].replace(/^\\|^(['"])(.*)\1$/, "$2");
     },
     starts: {
       scope: 'string',
-      end: /^[ \t]*(\w+)$/,
+      end: /^[ \t]*(\S.*)$/,
       /** @type {import('highlight.js').ModeCallback} */
       'on:end': (m, resp) => {
         if (heredocDelimiter !== m[1]) resp.ignoreMatch();

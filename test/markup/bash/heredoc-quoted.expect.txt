@@ -1,0 +1,24 @@
+<span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">&#x27;EOF&#x27;</span>
+<span class="hljs-string">It&#x27;s $HOME, not expanded; echo is no command
+EOF</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-keyword">done</span>
+
+<span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">&quot;EOF&quot;</span> &gt; out.txt &amp;&amp; <span class="hljs-built_in">echo</span> queued
+<span class="hljs-string">don&#x27;t touch &quot;this
+	EOF is not the end
+EOF</span>
+<span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">\EOF</span> | <span class="hljs-built_in">sort</span>
+<span class="hljs-string">$x
+EOF</span>
+<span class="hljs-built_in">cat</span> &lt;&lt;-<span class="hljs-string">&#x27;EOF&#x27;</span>
+<span class="hljs-string">	$x
+	EOF</span>
+<span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">&#x27;END OF FILE&#x27;</span>
+<span class="hljs-string">EOF
+END OF FILE</span>
+<span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">END-OF</span>
+<span class="hljs-string">it&#x27;s
+END
+END-OF</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-keyword">done</span>
+
