@@ -8,6 +8,9 @@
 <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Spaced</span><span class="hljs-comment"> /* notes */</span> : <span class="hljs-keyword">STRING</span> {}
 <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Spaced</span>:<span class="hljs-comment"> /* notes */</span> <span class="hljs-keyword">INT</span> {}
 <span class="hljs-keyword">enum</span><span class="hljs-comment"> /* notes */ </span><span class="hljs-title class_">Suit</span>: <span class="hljs-keyword">int</span> {}
+<span class="hljs-keyword">enum</span><span class="hljs-comment"> /* notes */
+    </span><span class="hljs-title class_">Suit</span>: <span class="hljs-keyword">int</span> {}
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Suit</span> :<span class="hljs-comment"> /* notes */</span> <span class="hljs-keyword">INT</span> {}
 <span class="hljs-keyword">enum</span><span class="hljs-comment"> // notes
     </span><span class="hljs-title class_">Suit</span>: <span class="hljs-keyword">string</span> {}
 

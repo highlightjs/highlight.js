@@ -582,21 +582,22 @@ export default function(hljs) {
   const ENUM_COMMENT_RE = /\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)/;
   // One comment between `enum` and its name. Repeated comments are
   // purposely not supported: they fall back to the plain keyword rule.
-  const ENUM_NAME_COMMENT = /(?:\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*(?:\n|$))[ \t]*)?/;
+  const ENUM_NAME_COMMENT = /(?:\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*(?:\n|$))(?:[ \t]*\n[ \t]*|[ \t]*))?/;
   const ENUM_DECLARATION = { variants: [
     {
       match: [
-        /\benum/,
+        /(?<![\w\\>:\-])\benum/,
         ENUM_NAME_COMMENT,
         HEADER_NAME_RE,
-        /:\s*/,
+        /\s*:/,
+        /\s*/,
         ENUM_TYPE_RE
       ],
-      scope: { 1: "keyword", 2: "comment", 3: "title.class", 5: "keyword" }
+      scope: { 1: "keyword", 2: "comment", 3: "title.class", 6: "keyword" }
     },
     {
       match: [
-        /\benum/,
+        /(?<![\w\\>:\-])\benum/,
         ENUM_NAME_COMMENT,
         HEADER_NAME_RE
       ],
@@ -604,7 +605,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /\benum/,
+        /(?<![\w\\>:\-])\benum/,
         /\s+/,
         HEADER_NAME_RE,
         ENUM_COMMENT_RE,
@@ -616,10 +617,10 @@ export default function(hljs) {
     },
     {
       match: [
-        /\benum/,
+        /(?<![\w\\>:\-])\benum/,
         /\s+/,
         HEADER_NAME_RE,
-        /:/,
+        /\s*:/,
         ENUM_COMMENT_RE,
         /\s*/,
         ENUM_TYPE_RE
@@ -628,7 +629,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /\benum/,
+        /(?<![\w\\>:\-])\benum/,
         /\s+/,
         HEADER_NAME_RE,
         ENUM_COMMENT_RE,
@@ -641,7 +642,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /\benum/,
+        /(?<![\w\\>:\-])\benum/,
         /\s+/,
         HEADER_NAME_RE,
         /\s*:/,
@@ -652,7 +653,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /\benum/,
+        /(?<![\w\\>:\-])\benum/,
         /\s+/,
         HEADER_NAME_RE,
         /:\s*/,
@@ -662,7 +663,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /\benum/,
+        /(?<![\w\\>:\-])\benum/,
         /\s+/,
         HEADER_NAME_RE
       ],
@@ -673,9 +674,9 @@ export default function(hljs) {
   // A mode (not a multi-match) so qualified names, line breaks, and
   // comments in the list all keep title.class scope per name segment.
   const INHERITANCE = {
-    begin: /\b(extends|implements)/,
+    begin: /(?<![\w\\>:\-])\b(extends|implements)/,
     keywords: "extends implements",
-    end: /(?=\{)/,
+    end: /(?=\{|;)/,
     excludeEnd: true,
     contains: [
       hljs.C_BLOCK_COMMENT_MODE,

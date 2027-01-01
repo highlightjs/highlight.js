@@ -8,6 +8,9 @@ enum Spaced : INT {}
 enum Spaced /* notes */ : STRING {}
 enum Spaced: /* notes */ INT {}
 enum /* notes */ Suit: int {}
+enum /* notes */
+    Suit: int {}
+enum Suit : /* notes */ INT {}
 enum // notes
     Suit: string {}
 
