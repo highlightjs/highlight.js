@@ -373,12 +373,8 @@ const HighlightJS = function() {
         return;
       }
 
-<<<<<<< HEAD
       const continuations = continuationMapForCurrentMode(subLanguage);
-      const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage]);
-=======
       const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage], _priv_context);
->>>>>>> origin/feat/match-priv-context
       continuations[subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       emitter.__addSublanguage(result._emitter, result.language);
     }
