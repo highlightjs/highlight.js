@@ -2,3 +2,5 @@ for my $i (1..10) { print $i; }
 my @letters = @names[0..25];
 my @years = (1990..2026);
 my $half = .50;
+my @values = (0..0.25);
+my @list = (0...0.25);
