@@ -8,6 +8,14 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  // A prompt such as ">>> " already consumed its trailing space.
+  // Check the preceding code point without consuming it or using lookbehind.
+  /** @type {import('highlight.js').ModeCallback} */
+  const rejectAfterIdent = ({ input, index }, response) => {
+    if (!index || !input || input.charCodeAt(index - 1) < 128) return;
+    const before = input.slice(Math.max(0, index - 2), index);
+    if (/\p{XID_Continue}$/u.test(before)) response.ignoreMatch();
+  };
   const IMPORT_KEYWORD = /import(?!\p{XID_Continue})/u;
   const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
   const IMPORT_FROM = regex.concat(
@@ -490,14 +498,16 @@ export default function(hljs) {
       {
         // very common convention
         scope: 'variable.language',
-        match: /\bself\b/
+        match: /\bself(?!\p{XID_Continue})/u,
+        "on:begin": rejectAfterIdent
       },
       {
-        // eat "if" prior to string so that it won't accidentally be
-        // labeled as an f-string
-        beginKeywords: "if"
+        // eat "if" and "or" prior to string so that they won't accidentally be
+        // labeled as f-strings (`if"..."`) or raw strings (`or"..."`)
+        match: /\b(?:if|or)(?!\p{XID_Continue})/u,
+        scope: "keyword",
+        "on:begin": rejectAfterIdent
       },
-      { match: /\bor\b/, scope: "keyword" },
       {
         // Only enter import mode for `from` followed by a module and `import`.
         // Leave `yield from` and `raise ... from` in expression mode.
@@ -505,14 +515,7 @@ export default function(hljs) {
           regex.concat(/\b/, IMPORT_KEYWORD),
           regex.concat(/\bfrom(?!\p{XID_Continue})/u, regex.lookahead(IMPORT_FROM))
         ),
-        // A prompt such as ">>> " already consumed its trailing space.
-        // Check the preceding code point without consuming it or using lookbehind.
-        /** @type {import('highlight.js').ModeCallback} */
-        "on:begin": ({ input, index }, response) => {
-          if (!index || !input || input.charCodeAt(index - 1) < 128) return;
-          const before = input.slice(Math.max(0, index - 2), index);
-          if (/\p{XID_Continue}$/u.test(before)) response.ignoreMatch();
-        },
+        "on:begin": rejectAfterIdent,
         end: /$/,
         keywords: { $pattern: IDENT_RE, keyword: "from import as" },
         contains: [ hljs.HASH_COMMENT_MODE ]
@@ -544,12 +547,13 @@ export default function(hljs) {
           /\btype/,
           regex.lookahead(regex.concat(
             /[ \t]+/,
-            `(?!(?:${RESERVED_WORDS.join('|')})\\b)`,
+            `(?!(?:${RESERVED_WORDS.join('|')})(?!\\p{XID_Continue}))`,
             IDENT_RE,
             /[ \t]*(?:\[|=(?!=))/
           ))
         ),
-        scope: "keyword"
+        scope: "keyword",
+        "on:begin": rejectAfterIdent
       },
       STRING,
       COMMENT_TYPE,
@@ -563,6 +567,7 @@ export default function(hljs) {
           1: "keyword",
           3: "title.function"
         },
+        "on:begin": rejectAfterIdent,
         // `BRACKETS` consumes a PEP 695 type parameter list (`def f[T](x)`)
         // so the parameter list after it is still highlighted.
         contains: [
@@ -581,6 +586,7 @@ export default function(hljs) {
           1: "keyword",
           3: "title.class"
         },
+        "on:begin": rejectAfterIdent,
         contains: [
           BRACKETS,
           {
@@ -611,7 +617,8 @@ export default function(hljs) {
           1: "keyword",
           3: "title.class",
           6: "title.class.inherited",
-        }
+        },
+        "on:begin": rejectAfterIdent
       },
       {
         scope: 'meta.annotation',
