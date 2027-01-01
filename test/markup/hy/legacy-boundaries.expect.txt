@@ -1,0 +1,11 @@
+(<span class="hljs-name"><span class="hljs-built_in">defn</span></span> label [<span class="hljs-comment">^str</span> text] (<span class="hljs-name"><span class="hljs-built_in">print</span></span> text))
+<span class="hljs-comment">^{:tag str}</span> value
+[[] {} () {<span class="hljs-symbol">:name</span> <span class="hljs-string">&quot;&quot;</span> <span class="hljs-symbol">:values</span> [<span class="hljs-literal">True</span> <span class="hljs-literal">False</span> <span class="hljs-literal">None</span> <span class="hljs-literal">nil</span> <span class="hljs-literal">true</span> <span class="hljs-literal">false</span> <span class="hljs-number">-12</span> <span class="hljs-number">+3.5</span>]}]
+(<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-number">1</span> <span class="hljs-number">2</span>)
+(/ <span class="hljs-number">4</span> <span class="hljs-number">2</span>)
+(<span class="hljs-comment">comment</span>)
+(<span class="hljs-comment">comment</span><span class="hljs-name">ary</span> <span class="hljs-number">3</span>)
+(<span class="hljs-name"><span class="hljs-built_in">print</span></span> <span class="hljs-string">&quot;escaped \&quot;quote\&quot;&quot;</span>
+       <span class="hljs-string">&quot;first line
+second line&quot;</span>)
+([<span class="hljs-number">1</span> <span class="hljs-number">2</span>})
