@@ -1,0 +1,35 @@
+match command.split():
+    case ["go", direction] if direction in exits:
+        pass
+    case {"x": 1} | None: pass
+    case -1 | .5: pass
+    case _:
+        pass
+
+match(point):
+    case(0, 0): return
+    case[x]: return
+
+match -x:
+    case "a": pass
+
+>>> match x:
+...     case 1: pass
+
+lazy import json
+lazy from json import loads
+
+match = re.match(pattern, text)
+if match:
+    print(match.group(1), match[2])
+    return match
+match += 1
+match.end()
+match[0] = 1
+match(text)
+case = case or "lower"
+case in cases
+with pytest.raises(ValueError, match="bad"): pass
+relationship("Item", lazy=True)
+def find(match, case=None, lazy=False): pass
+matches, cases = 1, 2
