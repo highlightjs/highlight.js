@@ -1,0 +1,5 @@
+#| outer #| inner |# still a comment: (defun a ()) |#
+(defun b () #| inline |# 2)
+
+'(a #| outer #| inner |# ) still |# 123)
+(#| before #| inner |# tail |# defun b () 2)

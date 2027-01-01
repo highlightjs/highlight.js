@@ -1,0 +1,4 @@
+ProcedureCDLL.i Foo()
+DeclareCDLL.i Foo()
+Procedure ProcedureInit()
+Declare Declare_Init

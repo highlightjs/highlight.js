@@ -84,7 +84,7 @@ export default function(hljs) {
       ';',
       '$'
     ),
-    hljs.COMMENT('#\\|', '\\|#')
+    hljs.COMMENT('#\\|', '\\|#', { contains: [ 'self' ] })
   ];
 
   const IDENT = {
@@ -110,6 +110,7 @@ export default function(hljs) {
         begin: '\\(',
         end: '\\)',
         contains: [
+          ...COMMENT_MODES,
           'self',
           LITERAL,
           STRING,

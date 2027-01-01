@@ -1,96 +1,186 @@
 /*
 Language: PureBASIC
 Author: Tristano Ajmone <tajmone@gmail.com>
-Description: Syntax highlighting for PureBASIC (v.5.00-5.60). No inline ASM highlighting. (v.1.2, May 2017)
-Credits: I've taken inspiration from the PureBasic language file for GeSHi, created by Gustavo Julio Fiorenza (GuShH).
+Description: Syntax highlighting for PureBASIC (v.5.00-5.60). No inline ASM highlighting.
 Website: https://www.purebasic.com
 Category: system
 */
 
-// Base deafult colors in PB IDE: background: #FFFFDF; foreground: #000000;
+// Keywords from all versions of PureBASIC 5.00 upward. Sorted alphabetically.
+const KEYWORDS = [
+    "Align",
+    "And",
+    "Array",
+    "As",
+    "Break",
+    "CallDebugger",
+    "Case",
+    "CompilerCase",
+    "CompilerDefault",
+    "CompilerElse",
+    "CompilerElseIf",
+    "CompilerEndIf",
+    "CompilerEndSelect",
+    "CompilerError",
+    "CompilerIf",
+    "CompilerSelect",
+    "CompilerWarning",
+    "Continue",
+    "Data",
+    "DataSection",
+    "Debug",
+    "DebugLevel",
+    "Declare",
+    "DeclareC",
+    "DeclareCDLL",
+    "DeclareDLL",
+    "DeclareModule",
+    "Default",
+    "Define",
+    "Dim",
+    "DisableASM",
+    "DisableDebugger",
+    "DisableExplicit",
+    "Else",
+    "ElseIf",
+    "EnableASM",
+    "EnableDebugger",
+    "EnableExplicit",
+    "End",
+    "EndDataSection",
+    "EndDeclareModule",
+    "EndEnumeration",
+    "EndIf",
+    "EndImport",
+    "EndInterface",
+    "EndMacro",
+    "EndModule",
+    "EndProcedure",
+    "EndSelect",
+    "EndStructure",
+    "EndStructureUnion",
+    "EndWith",
+    "Enumeration",
+    "EnumerationBinary",
+    "Extends",
+    "FakeReturn",
+    "For",
+    "ForEach",
+    "ForEver",
+    "Global",
+    "Gosub",
+    "Goto",
+    "If",
+    "Import",
+    "ImportC",
+    "IncludeBinary",
+    "IncludeFile",
+    "IncludePath",
+    "Interface",
+    "List",
+    "Macro",
+    "MacroExpandedCount",
+    "Map",
+    "Module",
+    "NewList",
+    "NewMap",
+    "Next",
+    "Not",
+    "Or",
+    "Procedure",
+    "ProcedureC",
+    "ProcedureCDLL",
+    "ProcedureDLL",
+    "ProcedureReturn",
+    "Protected",
+    "Prototype",
+    "PrototypeC",
+    "ReDim",
+    "Read",
+    "Repeat",
+    "Restore",
+    "Return",
+    "Runtime",
+    "Select",
+    "Shared",
+    "Static",
+    "Step",
+    "Structure",
+    "StructureUnion",
+    "Swap",
+    "Threaded",
+    "To",
+    "UndefineMacro",
+    "Until",
+    "UnuseModule",
+    "UseModule",
+    "Wend",
+    "While",
+    "With",
+    "XIncludeFile",
+    "XOr"
+];
 
+/** @type LanguageFn */
 export default function(hljs) {
-  const STRINGS = { // PB IDE color: #0080FF (Azure Radiance)
-    className: 'string',
-    begin: '(~)?"',
-    end: '"',
-    illegal: '\\n'
+  const COMMENT = hljs.modes.COMMENT(/;/, /$/);
+
+  // PureBASIC strings are double-quoted and allow a leading ~ to mark an
+  // escaped string. `contains: []` preserves the grammar's current
+  // behavior: the whole string is one span, with no escape handling.
+  const STRING = hljs.inherit(hljs.modes.DOUBLE_QUOTED_STRING, {
+    begin: /(~)?"/,
+    contains: []
+  });
+
+  // Constants such as #Constant_One or #Empty$, in the form "#" followed by
+  // a letter or underscore, then letters, digits or underscores, with an
+  // optional trailing "$".
+  const CONSTANT = {
+    scope: "symbol",
+    match: /#[a-zA-Z_]\w*\$?/
   };
-  const CONSTANTS = { // PB IDE color: #924B72 (Cannon Pink)
-    //  "#" + a letter or underscore + letters, digits or underscores + (optional) "$"
-    className: 'symbol',
-    begin: '#[a-zA-Z_]\\w*\\$?'
+
+  const PROCEDURE_KEYWORD = {
+    scope: "keyword",
+    match: /\b(Procedure|Declare)(C|CDLL|DLL)?\b/
+  };
+
+  const PROCEDURE_RETURN_TYPE = {
+    scope: "type",
+    match: /\.\w*/
+  };
+
+  const PROCEDURE_NAME = hljs.inherit(hljs.modes.UNDERSCORE_TITLE, {
+    scope: "title.function"
+  });
+
+  // Procedure and Declare headers, such as "Procedure.s Attach(" or
+  // "DeclareDLL Name(". The lookahead end stops before the opening
+  // parenthesis, leaving it for the surrounding text.
+  const PROCEDURE_DEFINITION = {
+    begin: /\b(Procedure|Declare)(C|CDLL|DLL)?\b/,
+    end: /(?=\()/,
+    returnBegin: true,
+    contains: [
+      PROCEDURE_KEYWORD,
+      PROCEDURE_RETURN_TYPE,
+      PROCEDURE_NAME
+    ]
   };
 
   return {
-    name: 'PureBASIC',
+    name: "PureBASIC",
     aliases: [
-      'pb',
-      'pbi'
+      "pb",
+      "pbi"
     ],
-    keywords: // PB IDE color: #006666 (Blue Stone) + Bold
-      // Keywords from all version of PureBASIC 5.00 upward ...
-      'Align And Array As Break CallDebugger Case CompilerCase CompilerDefault '
-      + 'CompilerElse CompilerElseIf CompilerEndIf CompilerEndSelect CompilerError '
-      + 'CompilerIf CompilerSelect CompilerWarning Continue Data DataSection Debug '
-      + 'DebugLevel Declare DeclareC DeclareCDLL DeclareDLL DeclareModule Default '
-      + 'Define Dim DisableASM DisableDebugger DisableExplicit Else ElseIf EnableASM '
-      + 'EnableDebugger EnableExplicit End EndDataSection EndDeclareModule EndEnumeration '
-      + 'EndIf EndImport EndInterface EndMacro EndModule EndProcedure EndSelect '
-      + 'EndStructure EndStructureUnion EndWith Enumeration EnumerationBinary Extends '
-      + 'FakeReturn For ForEach ForEver Global Gosub Goto If Import ImportC '
-      + 'IncludeBinary IncludeFile IncludePath Interface List Macro MacroExpandedCount '
-      + 'Map Module NewList NewMap Next Not Or Procedure ProcedureC '
-      + 'ProcedureCDLL ProcedureDLL ProcedureReturn Protected Prototype PrototypeC ReDim '
-      + 'Read Repeat Restore Return Runtime Select Shared Static Step Structure '
-      + 'StructureUnion Swap Threaded To UndefineMacro Until Until  UnuseModule '
-      + 'UseModule Wend While With XIncludeFile XOr',
+    keywords: KEYWORDS,
     contains: [
-      // COMMENTS | PB IDE color: #00AAAA (Persian Green)
-      hljs.COMMENT(';', '$'),
-
-      { // PROCEDURES DEFINITIONS
-        begin: '\\b(Procedure|Declare)(C|CDLL|DLL)?\\b',
-        end: '\\(',
-        excludeEnd: true,
-        returnBegin: true,
-        contains: [
-          { // PROCEDURE KEYWORDS | PB IDE color: #006666 (Blue Stone) + Bold
-            className: 'keyword',
-            begin: '(Procedure|Declare)(C|CDLL|DLL)?'
-          },
-          { // PROCEDURE RETURN TYPE SETTING | PB IDE color: #000000 (Black)
-            className: 'type',
-            begin: '\\.\\w*'
-          },
-          // PROCEDURE NAME | PB IDE color: #006666 (Blue Stone)
-          hljs.inherit(hljs.UNDERSCORE_TITLE_MODE , { scope: "title.function" })
-        ]
-      },
-      STRINGS,
-      CONSTANTS
+      COMMENT,
+      PROCEDURE_DEFINITION,
+      STRING,
+      CONSTANT
     ]
   };
 }
-
-/*  ==============================================================================
-                                      CHANGELOG
-    ==============================================================================
-    - v.1.2 (2017-05-12)
-        -- BUG-FIX: Some keywords were accidentally joyned together. Now fixed.
-    - v.1.1 (2017-04-30)
-        -- Updated to PureBASIC 5.60.
-        -- Keywords list now built by extracting them from the PureBASIC SDK's
-           "SyntaxHilighting.dll" (from each PureBASIC version). Tokens from each
-           version are added to the list, and renamed or removed tokens are kept
-           for the sake of covering all versions of the language from PureBASIC
-           v5.00 upward. (NOTE: currently, there are no renamed or deprecated
-           tokens in the keywords list). For more info, see:
-           -- http://www.purebasic.fr/english/viewtopic.php?&p=506269
-           -- https://github.com/tajmone/purebasic-archives/tree/master/syntax-highlighting/guidelines
-    - v.1.0 (April 2016)
-        -- First release
-        -- Keywords list taken and adapted from GuShH's (Gustavo Julio Fiorenza)
-           PureBasic language file for GeSHi:
-           -- https://github.com/easybook/geshi/blob/master/geshi/purebasic.php
-*/

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name[sr@latin]=Primer
+Comment=Application2 Application
+Exec=/usr/bin/myapp "say \"hello\"" %f
+Icon=
+
+[Desktop Action]
+[Desktop Action Open_File-2]
+[Desktop Action
+ Open]

@@ -1,0 +1,25 @@
+Feature: Escapes
+  Scenario: table cells
+    Given the following users exist:
+      | name | note |
+      | a\|b | line1\nline2 |
+      | c\\d | plain |
+Feature: Escapes
+  Scenario: table cells
+    Given the following users exist:
+      | name | note |
+      | a\|b | line1\nline2 |
+      | c\\d | plain |
+      | C:\temp | \d+ |
+      | <a\|b> | <a\\b> |
+Feature: Bare less-than
+  Scenario: comparison
+    Given the following readings:
+      | value | status |
+      | < 10 | low |
+      | <two words> | plain |
+    Then the reading is < 4
+Feature: Empty placeholder
+  Scenario: angle brackets
+    Given the following:
+      | < > | <> |

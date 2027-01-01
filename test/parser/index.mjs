@@ -1,6 +1,7 @@
 'use strict';
 
 import lookAheadEndMatchers from './look-ahead-end-matchers.mjs';
+import endMatchContext from "./end-match-context.mjs";
 import resumeScan from './resume-scan.mjs';
 import reuseEndsWithParent from './reuse-endsWithParent.mjs';
 import shouldNotDestroyData from './should-not-destroyData.mjs';
@@ -22,6 +23,7 @@ import javaAnnotationLiterals from './java-annotation-literals.mjs';
 
 describe('hljs', function() {
   describe('look-ahead end matchers', lookAheadEndMatchers.bind(this));
+  describe("end match context", endMatchContext.bind(this));
   describe('Java annotation literals', javaAnnotationLiterals.bind(this));
   describe('resume scanning', resumeScan.bind(this));
   describe('ends with parent', reuseEndsWithParent.bind(this));

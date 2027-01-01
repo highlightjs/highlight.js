@@ -1,54 +1,101 @@
 /*
- Language: JBoss CLI
- Author: Raphaël Parrëe <rparree@edc4it.com>
- Description: language definition jboss cli
- Website: https://docs.jboss.org/author/display/WFLY/Command+Line+Interface
- Category: config
- */
+Language: JBoss CLI
+Description: language definition jboss cli
+Website: https://docs.jboss.org/author/display/WFLY/Command+Line+Interface
+Category: config
+*/
 
+/** @type LanguageFn */
 export default function(hljs) {
+  // A `name=value` pair inside a parameter block: only the name scopes.
   const PARAM = {
-    begin: /[\w-]+ *=/,
-    returnBegin: true,
-    contains: [
-      {
-        className: 'attr',
-        begin: /[\w-]+/
-      }
-    ]
+    match: [
+      /[\w-]+/,
+      / *=/
+    ],
+    beginScope: {
+      1: "attr"
+    }
   };
+
+  // A parenthesized parameter block, e.g. `(code=UsersRoles, ...)`.
   const PARAMSBLOCK = {
-    className: 'params',
+    scope: "params",
     begin: /\(/,
     end: /\)/,
-    contains: [ PARAM ],
+    contains: [ PARAM ]
   };
+
+  // An operation like `:add` or `:remove` on a resource address.
   const OPERATION = {
-    className: 'function',
-    begin: /:[\w\-.]+/,
+    scope: "function",
+    match: /:[\w\-.]+/
   };
+
+  // A resource address, e.g. `/subsystem=security/...` or `./foo=bar`.
   const PATH = {
-    className: 'string',
-    begin: /\B([\/.])[\w\-.\/=]+/
+    scope: "string",
+    match: /\B([\/.])[\w\-.\/=]+/
   };
+
+  // A long flag like `--queue-address=myQueue`.
   const COMMAND_PARAMS = {
-    className: 'params',
-    begin: /--[\w\-=\/]+/
+    scope: "params",
+    match: /--[\w\-=\/]+/
   };
+
   return {
-    name: 'JBoss CLI',
-    aliases: [ 'wildfly-cli' ],
+    name: "JBoss CLI",
+    aliases: [ "wildfly-cli" ],
     keywords: {
-      $pattern: '[a-z\-]+',
-      keyword: 'alias batch cd clear command connect connection-factory connection-info data-source deploy '
-      + 'deployment-info deployment-overlay echo echo-dmr help history if jdbc-driver-info jms-queue|20 jms-topic|20 ls '
-      + 'patch pwd quit read-attribute read-operation reload rollout-plan run-batch set shutdown try unalias '
-      + 'undeploy unset version xa-data-source', // module
-      literal: 'true false'
+      $pattern: /[a-z\-]+/,
+      keyword: [
+        "alias",
+        "batch",
+        "cd",
+        "clear",
+        "command",
+        "connect",
+        "connection-factory",
+        "connection-info",
+        "data-source",
+        "deploy",
+        "deployment-info",
+        "deployment-overlay",
+        "echo",
+        "echo-dmr",
+        "help",
+        "history",
+        "if",
+        "jdbc-driver-info",
+        "jms-queue",
+        "jms-topic",
+        "ls",
+        "patch",
+        "pwd",
+        "quit",
+        "read-attribute",
+        "read-operation",
+        "reload",
+        "rollout-plan",
+        "run-batch",
+        "set",
+        "shutdown",
+        "try",
+        "unalias",
+        "undeploy",
+        "unset",
+        "version",
+        "xa-data-source"
+      ],
+      literal: [
+        "true",
+        "false"
+      ]
     },
     contains: [
-      hljs.HASH_COMMENT_MODE,
-      hljs.QUOTE_STRING_MODE,
+      hljs.modes.HASH_COMMENT,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       COMMAND_PARAMS,
       OPERATION,
       PATH,

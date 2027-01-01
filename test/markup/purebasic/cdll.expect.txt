@@ -1,0 +1,4 @@
+<span class="hljs-keyword">ProcedureCDLL</span><span class="hljs-type">.i</span> <span class="hljs-title function_">Foo</span>()
+<span class="hljs-keyword">DeclareCDLL</span><span class="hljs-type">.i</span> <span class="hljs-title function_">Foo</span>()
+<span class="hljs-keyword">Procedure</span> <span class="hljs-title function_">ProcedureInit</span>()
+<span class="hljs-keyword">Declare</span> <span class="hljs-title function_">Declare_Init</span>

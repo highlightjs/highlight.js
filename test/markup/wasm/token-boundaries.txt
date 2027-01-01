@@ -1,0 +1,9 @@
+;; Malformed tokens should not be mistaken for a function head or annotation.
+(recall $target)
+(my-func $target)
+( @custom "plain @name")
+(@)
+(i32.const 1__2)
+(i32.const 0x_Q)
+(i32.load misalign=4)
+(FUNC $target)
