@@ -6,91 +6,96 @@ Website: https://capnproto.org/capnp-tool.html
 Category: protocols
 */
 
+const FILE_ID = {
+  scope: "meta",
+  match: /@0x[\w\d]{16};/
+};
+const ORDINAL = {
+  scope: "symbol",
+  match: /@\d+\b/
+};
+
 /** @type LanguageFn */
 export default function(hljs) {
   const KEYWORDS = [
-    "struct",
+    "annotation",
+    "as",
+    "const",
     "enum",
-    "interface",
-    "union",
+    "extends",
+    "fixed",
+    "from",
     "group",
     "import",
-    "using",
-    "const",
-    "annotation",
-    "extends",
     "in",
+    "interface",
     "of",
     "on",
-    "as",
-    "with",
-    "from",
-    "fixed"
+    "struct",
+    "union",
+    "using",
+    "with"
   ];
   const TYPES = [
-    "Void",
+    "AnyPointer",
+    "AnyStruct",
     "Bool",
-    "Int8",
+    "Capability",
+    "Data",
+    "Float32",
+    "Float64",
     "Int16",
     "Int32",
     "Int64",
-    "UInt8",
+    "Int8",
+    "List",
+    "Text",
     "UInt16",
     "UInt32",
     "UInt64",
-    "Float32",
-    "Float64",
-    "Text",
-    "Data",
-    "AnyPointer",
-    "AnyStruct",
-    "Capability",
-    "List"
+    "UInt8",
+    "Void"
   ];
   const LITERALS = [
-    "true",
-    "false"
+    "false",
+    "true"
   ];
+  const TYPE_DECLARATION = {
+    match: [
+      /(struct|enum|interface)/,
+      /\s+/,
+      hljs.IDENT_RE
+    ]
+  };
+  const INHERITANCE = {
+    match: [
+      /extends/,
+      /\s*\(/,
+      hljs.IDENT_RE,
+      /\s*\)/
+    ]
+  };
   const CLASS_DEFINITION = {
-    variants: [
-      { match: [
-        /(struct|enum|interface)/,
-        /\s+/,
-        hljs.IDENT_RE
-      ] },
-      { match: [
-        /extends/,
-        /\s*\(/,
-        hljs.IDENT_RE,
-        /\s*\)/
-      ] }
-    ],
+    variants: [TYPE_DECLARATION, INHERITANCE],
     scope: {
       1: "keyword",
       3: "title.class"
     }
   };
   return {
-    name: 'Cap’n Proto',
-    aliases: [ 'capnp' ],
+    name: "Cap’n Proto",
+    aliases: ["capnp"],
     keywords: {
       keyword: KEYWORDS,
       type: TYPES,
       literal: LITERALS
     },
     contains: [
-      hljs.QUOTE_STRING_MODE,
-      hljs.NUMBER_MODE,
-      hljs.HASH_COMMENT_MODE,
-      {
-        className: 'meta',
-        begin: /@0x[\w\d]{16};/,
-        illegal: /\n/
-      },
-      {
-        className: 'symbol',
-        begin: /@\d+\b/
-      },
+      hljs.modes.DOUBLE_QUOTED_STRING,
+      hljs.modes.NUMBER,
+      hljs.modes.HASH_COMMENT,
+      FILE_ID,
+      ORDINAL,
       CLASS_DEFINITION
     ]
   };
