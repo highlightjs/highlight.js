@@ -1,0 +1,8 @@
+<span class="hljs-meta prompt_">julia&gt;</span><span class="language-julia"><span class="hljs-keyword">begin</span>
+      <span class="hljs-number">1</span> + <span class="hljs-number">2</span>
+      <span class="hljs-keyword">end</span>
+</span>     3
+<span class="hljs-meta prompt_">julia&gt;</span><span class="language-julia"><span class="hljs-number">1</span> + <span class="hljs-number">2</span>
+</span><span class="hljs-meta prompt_">julia&gt;</span><span class="language-julia"> <span class="hljs-number">4</span> + <span class="hljs-number">5</span>
+</span>9
+ julia&gt; 6 + 7

@@ -1,0 +1,11 @@
+FROM golang:alpine AS add
+
+FROM alpine AS run
+
+ENV CMD=server
+ARG shell
+
+ONBUILD RUN echo "built"
+onbuild copy . /app
+  RUN echo "indented"
+USER app

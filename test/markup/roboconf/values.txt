@@ -1,0 +1,22 @@
+Tomcat {
+	installer: puppet;
+	exports: message = "This is a complex value ;;";
+	exports: ip, port = 8080;
+	checked: true;
+}
+
+instance of Tomcat {
+	name: Tomcat;
+	count: 5;
+	port: 11000;
+	welcome_message: "We can insert several semicolons ;; on the same line.";
+}
+Negative {
+	children: Child-2;
+	imports: false-worker.port (optional);
+	exports: true = 8080, endpoint = 192.168.1.1;
+	exports: true, false;
+	version: v2.5;
+	count: 3
+	checked: true
+}

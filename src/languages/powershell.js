@@ -74,6 +74,7 @@ export default function(hljs) {
     begin: '`[\\s\\S]',
   };
 
+  const VARIABLE_NAME = /\$\w[\w:]*/;
   const VAR = {
     className: 'variable',
     variants: [
@@ -82,7 +83,7 @@ export default function(hljs) {
         className: 'keyword',
         begin: /\$this/
       },
-      { begin: /\$[\w\d][\w\d_:]*/ }
+      { begin: VARIABLE_NAME }
     ]
   };
 
@@ -107,6 +108,31 @@ export default function(hljs) {
       MULTIPLIER,
       /\b/
     ),
+  };
+  // Limit signed numbers to simple assignments at the start of a line.
+  // In command arguments such as `git log -1`, keep the existing flag scope.
+  // A trailing backtick or comma continues the previous command, so the
+  // next line is still an argument, not an assignment.
+  const NEGATIVE_ASSIGNMENT_NUMBER = {
+    scope: "number",
+    match: hljs.regex.concat(
+      // Not a backtick-continued command: the previous line must not end
+      // in a backtick that is not inside a comment. The inner lookbehind
+      // only counts a `#` as a comment marker at line start or after
+      // whitespace or `;`, so `"a#b"` does not mask a real continuation.
+      "(?<!(?<!(?:^|[ \\t;])#[^\\n]*)`\\n[^\\n]*=[ \\t]*)",
+      // Not a comma-continued command: the previous line must not end
+      // in a comma, allowing intervening comment/blank lines. The inner
+      // lookbehind applies the same comment-marker rule as above, so a
+      // comma inside a comment does not suppress a fresh assignment.
+      "(?<!(?<!(?:^|[ \\t;])#[^\\n]*),[ \\t]*(?:#[^\\n]*)?(?:\\n[ \\t]*(?:#[^\\n]*)?)*\\n[^\\n]*=[ \\t]*)",
+      // Line start, a variable name, and `=` — a simple assignment.
+      "(?<=^[ \\t]*",
+      VARIABLE_NAME,
+      "[ \\t]*=[ \\t]*)",
+      /-/,
+      NUMBER.match
+    )
   };
 
   const QUOTE_STRING = {
@@ -305,6 +331,7 @@ export default function(hljs) {
     PS_METHODS,
     PS_COMMENT,
     BACKTICK_ESCAPE,
+    NEGATIVE_ASSIGNMENT_NUMBER,
     NUMBER,
     QUOTE_STRING,
     APOS_STRING,

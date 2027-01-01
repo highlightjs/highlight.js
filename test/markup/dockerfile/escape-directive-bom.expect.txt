@@ -1,0 +1,8 @@
+﻿<span class="hljs-comment"># escape=`</span>
+
+<span class="hljs-keyword">FROM</span> mcr.microsoft.com/windows/servercore:ltsc2025
+
+<span class="hljs-keyword">RUN</span><span class="language-bash"> powershell <span class="hljs-attr">-Command</span> <span class="hljs-string">&quot; `
+        Get-ChildItem `
+        C:\Windows&quot;</span></span>
+

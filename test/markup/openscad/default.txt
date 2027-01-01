@@ -13,3 +13,17 @@ module foobar(){
 foobar();
 #cube ([5,5,5]);
 echo("done");
+include<shapes.scad>
+use	<lib.scad>
+includeCount = 7;
+include
+use
+if (abuse<3) cube(1);
+sphere(2);
+include
+<file.scad>
+use
+<other.scad>
+if ($use<3) cube(1);
+if (éuse<3) cube(1); sphere(2);
+if (éuse<3) cube(1); sphere(2);

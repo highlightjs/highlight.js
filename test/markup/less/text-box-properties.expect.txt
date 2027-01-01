@@ -1,0 +1,6 @@
+<span class="hljs-selector-class">.text-box</span> {
+  <span class="hljs-attribute">text-box</span>: trim-both cap alphabetic;
+  <span class="hljs-attribute">text-box-edge</span>: cap alphabetic;
+  <span class="hljs-attribute">text-box-trim</span>: trim-start;
+  <span class="hljs-attr">--text-box</span>: normal;
+}

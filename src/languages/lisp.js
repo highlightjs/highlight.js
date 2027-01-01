@@ -32,6 +32,7 @@ export default function(hljs) {
   const COMMENT = hljs.COMMENT(
     ';', '$'
   );
+  const BLOCK_COMMENT = hljs.COMMENT(/#\|/, /\|#/, { contains: [ 'self' ] });
   const VARIABLE = {
     scope: 'variable',
     match: /\*[^\s()*]+\*/
@@ -48,6 +49,7 @@ export default function(hljs) {
     begin: '\\(',
     end: '\\)',
     contains: [
+      BLOCK_COMMENT,
       'self',
       LITERAL,
       STRING,
@@ -57,6 +59,7 @@ export default function(hljs) {
   };
   const QUOTED = {
     contains: [
+      BLOCK_COMMENT,
       NUMBER,
       STRING,
       VARIABLE,
@@ -89,6 +92,7 @@ export default function(hljs) {
     endsWithParent: true,
   };
   LIST.contains = [
+    BLOCK_COMMENT,
     {
       className: 'name',
       variants: [
@@ -108,6 +112,7 @@ export default function(hljs) {
     NUMBER,
     STRING,
     COMMENT,
+    BLOCK_COMMENT,
     VARIABLE,
     KEYWORD,
     MEC,
@@ -123,6 +128,7 @@ export default function(hljs) {
       LITERAL,
       STRING,
       COMMENT,
+      BLOCK_COMMENT,
       QUOTED,
       QUOTED_ATOM,
       LIST,

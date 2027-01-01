@@ -1,0 +1,9 @@
+<span class="hljs-comment">;; Malformed tokens should not be mistaken for a function head or annotation.</span>
+<span class="hljs-punctuation">(</span>recall <span class="hljs-variable">$target</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">(</span>my-func <span class="hljs-variable">$target</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">(</span> @custom <span class="hljs-string">&quot;plain @name&quot;</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">(</span>@<span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">(</span><span class="hljs-keyword">i32.const</span> 1__2<span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">(</span><span class="hljs-keyword">i32.const</span> 0x_Q<span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">(</span><span class="hljs-keyword">i32.load</span> misalign=<span class="hljs-number">4</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">(</span>FUNC <span class="hljs-variable">$target</span><span class="hljs-punctuation">)</span>

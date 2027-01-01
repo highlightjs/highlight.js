@@ -1,0 +1,34 @@
+-- no `where`
+instance Exception ParseError
+
+render :: Int -> String
+render n = if n == 0 then "zero" else show n
+
+instance NFData Token
+instance (Show a, Typeable a)
+  => Exception (Failure a)
+class (Monad m, MonadIO m) => MonadApp m
+type Name = String
+
+parse s = case s of
+  "" -> Left "empty"
+  _ -> Right 1
+
+-- with `where`
+class Monad m => MonadLog m where
+  logLine :: String -> m ()
+
+instance
+  Show a
+  => Pretty (Tree a)
+  where
+  pretty _ = "tree"
+
+instance Pretty Somewhere where
+  pretty _ = "somewhere"
+
+-- pragmas
+instance {-# OVERLAPPING #-} Pretty String where
+  pretty = id
+instance {-# OVERLAPPABLE #-} Show a => Pretty a where
+  pretty = show

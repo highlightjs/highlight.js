@@ -9,7 +9,7 @@ Audit: 2020
 /** @type LanguageFn */
 export default function(hljs) {
   const regex = hljs.regex;
-  const IDENT = /^[a-zA-Z][a-zA-Z0-9-]*/;
+  const IDENT = /[a-zA-Z][a-zA-Z0-9-]*/;
 
   const KEYWORDS = [
     "ALPHA",
@@ -30,7 +30,16 @@ export default function(hljs) {
     "WSP"
   ];
 
-  const COMMENT = hljs.COMMENT(/;/, /$/);
+  const COMMENT = hljs.modes.COMMENT(/;/, /$/);
+
+  // Prose values in <...> per RFC 5234 §4 are plain text: no nested modes,
+  // so operators inside them stay unscoped. Ending at > or end of line
+  // keeps an unterminated < from swallowing the following rule.
+  const PROSE_VALUE = {
+    scope: "meta",
+    begin: /</,
+    end: />|$/
+  };
 
   const TERMINAL_BINARY = {
     scope: "symbol",
@@ -52,9 +61,26 @@ export default function(hljs) {
     match: /%[si](?=".*")/
   };
 
+  // Structural operators define ABNF's semantics but currently render unstyled.
+  const REPETITION = {
+    scope: "operator",
+    match: /\*/
+  };
+
+  const ALTERNATION = {
+    scope: "operator",
+    match: /\//
+  };
+
+  const GROUPING = {
+    scope: "punctuation",
+    match: /[()\[\]]/
+  };
+
   const RULE_DECLARATION = {
     scope: "attribute",
-    match: regex.concat(IDENT, /(?=\s*=)/)
+    // Rule names start at column 0 per RFC 5234 §3.1; indented lines are continuations.
+    match: regex.concat(/^/, IDENT, /(?=\s*=)/)
   };
 
   const ASSIGNMENT = {
@@ -64,18 +90,21 @@ export default function(hljs) {
 
   return {
     name: 'Augmented Backus-Naur Form',
-    illegal: /[!@#$^&',?+~`|:]/,
     keywords: KEYWORDS,
     contains: [
       ASSIGNMENT,
       RULE_DECLARATION,
       COMMENT,
+      PROSE_VALUE,       // Protects <...> prose from operator/punctuation scoping per RFC 5234 §4
       TERMINAL_BINARY,
       TERMINAL_DECIMAL,
       TERMINAL_HEXADECIMAL,
       CASE_SENSITIVITY,
-      hljs.QUOTE_STRING_MODE,
-      hljs.NUMBER_MODE
+      REPETITION,
+      ALTERNATION,
+      GROUPING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
+      hljs.modes.NUMBER
     ]
   };
 }

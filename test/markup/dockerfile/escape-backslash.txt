@@ -1,0 +1,24 @@
+# a backtick is an ordinary character without the escape directive
+FROM debian:stable-slim
+
+RUN echo "one" # not the escape character: `
+USER app
+RUN echo "two" `
+USER app
+RUN echo `date`
+USER app
+
+# a doubled backslash is not a continuation
+COPY app.conf C:\\
+USER app
+COPY app.conf C:\\  
+USER app
+RUN echo "three" && \
+\
+    echo "four"
+USER app
+
+# too late for a directive
+# escape=`
+RUN echo "five" `
+USER app

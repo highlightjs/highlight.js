@@ -1,0 +1,10 @@
+<span class="hljs-keyword">Business Need</span><span class="hljs-punctuation">:</span> Publish a report
+  <span class="hljs-meta annotation_">@draft @report</span>
+  <span class="hljs-keyword">Scenario Outline</span><span class="hljs-punctuation">:</span> Publish <span class="hljs-string">&quot;&lt;format&gt;&quot;</span> for <span class="hljs-variable">&lt;team&gt;</span>
+    <span class="hljs-keyword">*</span> I select <span class="hljs-string">&quot;&lt;format&gt;&quot;</span> for <span class="hljs-variable">&lt;team&gt;</span>
+    <span class="hljs-keyword">Given</span> I have an empty label <span class="hljs-string">&quot;&quot;</span>
+    GivenName is not a step
+    *nospace is not a step
+    Scenario without a colon
+    <span class="hljs-keyword">*</span> I load these options
+      |<span class="hljs-string"> </span><span class="hljs-variable">&lt;format&gt;</span><span class="hljs-string"> </span>||<span class="hljs-string"> </span><span class="hljs-variable">&lt;team&gt;</span><span class="hljs-string"> </span>|

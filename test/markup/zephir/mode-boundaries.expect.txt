@@ -1,0 +1,21 @@
+<span class="hljs-keyword">namespace</span> <span class="hljs-title class_">Example</span>\<span class="hljs-title class_">Fixtures</span>;
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Reader</span>
+{
+    <span class="hljs-comment">/** <span class="hljs-doctag">@return</span> string */</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">read</span><span class="hljs-params">(<span class="hljs-keyword">string</span> label = <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-keyword">int</span> mask = <span class="hljs-number">0b101</span>)</span>;
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ExampleReader</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Reader</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">read</span><span class="hljs-params">(<span class="hljs-keyword">string</span> label = <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-keyword">int</span> mask = <span class="hljs-number">0b101</span>)</span>
+    {
+        <span class="hljs-keyword">var</span> message;
+        <span class="hljs-keyword">let</span> message = <span class="hljs-string">&lt;&lt;&lt;TEXT
+function fake() { return &quot;not code&quot;; }
+TEXT;</span>
+        <span class="hljs-keyword">echo</span> <span class="hljs-string">&#x27;it\&#x27;s text&#x27;</span>;
+        <span class="hljs-keyword">echo</span> this-&gt;empty();
+        <span class="hljs-keyword">return</span> message;
+    }
+}

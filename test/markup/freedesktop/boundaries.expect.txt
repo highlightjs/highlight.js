@@ -1,0 +1,10 @@
+<span class="hljs-section">[Desktop Entry]</span>
+<span class="hljs-attr">Name[sr@latin]</span><span class="hljs-operator">=</span>Primer
+<span class="hljs-attr">Comment</span><span class="hljs-operator">=</span>Application2 <span class="hljs-literal">Application</span>
+<span class="hljs-attr">Exec</span><span class="hljs-operator">=</span>/usr/bin/myapp <span class="hljs-string">&quot;say \&quot;hello\&quot;&quot;</span> <span class="hljs-variable">%f</span>
+<span class="hljs-attr">Icon</span><span class="hljs-operator">=</span>
+
+[Desktop Action]
+<span class="hljs-section">[Desktop Action Open_File-2]</span>
+<span class="hljs-section">[Desktop Action
+ Open]</span>

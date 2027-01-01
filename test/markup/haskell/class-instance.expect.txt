@@ -1,0 +1,34 @@
+<span class="hljs-comment">-- no `where`</span>
+<span class="hljs-keyword">instance</span> <span class="hljs-type">Exception</span> <span class="hljs-type">ParseError</span>
+
+<span class="hljs-title">render</span> :: <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">String</span>
+<span class="hljs-title">render</span> n = <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span> <span class="hljs-keyword">then</span> <span class="hljs-string">&quot;zero&quot;</span> <span class="hljs-keyword">else</span> show n
+
+<span class="hljs-keyword">instance</span> <span class="hljs-type">NFData</span> <span class="hljs-type">Token</span>
+<span class="hljs-keyword">instance</span> (<span class="hljs-type">Show</span> <span class="hljs-title">a</span>, <span class="hljs-type">Typeable</span> <span class="hljs-title">a</span>)
+  =&gt; <span class="hljs-type">Exception</span> (<span class="hljs-type">Failure</span> <span class="hljs-title">a</span>)
+<span class="hljs-keyword">class</span> (<span class="hljs-type">Monad</span> <span class="hljs-title">m</span>, <span class="hljs-type">MonadIO</span> <span class="hljs-title">m</span>) =&gt; <span class="hljs-type">MonadApp</span> m
+<span class="hljs-keyword">type</span> <span class="hljs-type">Name</span> = <span class="hljs-type">String</span>
+
+<span class="hljs-title">parse</span> s = <span class="hljs-keyword">case</span> s <span class="hljs-keyword">of</span>
+  <span class="hljs-string">&quot;&quot;</span> -&gt; <span class="hljs-type">Left</span> <span class="hljs-string">&quot;empty&quot;</span>
+  _ -&gt; <span class="hljs-type">Right</span> <span class="hljs-number">1</span>
+
+<span class="hljs-comment">-- with `where`</span>
+<span class="hljs-keyword">class</span> <span class="hljs-type">Monad</span> m =&gt; <span class="hljs-type">MonadLog</span> m <span class="hljs-keyword">where</span>
+  logLine :: <span class="hljs-type">String</span> -&gt; m ()
+
+<span class="hljs-keyword">instance</span>
+  <span class="hljs-type">Show</span> a
+  =&gt; <span class="hljs-type">Pretty</span> (<span class="hljs-type">Tree</span> <span class="hljs-title">a</span>)
+  <span class="hljs-keyword">where</span>
+  pretty _ = <span class="hljs-string">&quot;tree&quot;</span>
+
+<span class="hljs-keyword">instance</span> <span class="hljs-type">Pretty</span> <span class="hljs-type">Somewhere</span> <span class="hljs-keyword">where</span>
+  pretty _ = <span class="hljs-string">&quot;somewhere&quot;</span>
+
+<span class="hljs-comment">-- pragmas</span>
+<span class="hljs-keyword">instance</span> <span class="hljs-meta preprocessor_">{-# OVERLAPPING #-}</span> <span class="hljs-type">Pretty</span> <span class="hljs-type">String</span> <span class="hljs-keyword">where</span>
+  pretty = id
+<span class="hljs-keyword">instance</span> <span class="hljs-meta preprocessor_">{-# OVERLAPPABLE #-}</span> <span class="hljs-type">Show</span> a =&gt; <span class="hljs-type">Pretty</span> a <span class="hljs-keyword">where</span>
+  pretty = show

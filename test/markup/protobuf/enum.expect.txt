@@ -1,0 +1,6 @@
+<span class="hljs-keyword">enum </span><span class="hljs-title class_">Hash</span> {
+  <span class="hljs-variable constant_">MD_NONE</span> = <span class="hljs-number">0</span>;
+  <span class="hljs-variable constant_">SHA256</span> = <span class="hljs-number">1</span>;
+  <span class="hljs-variable constant_">HTTP_2</span> = <span class="hljs-number">2</span>;
+  <span class="hljs-variable constant_">_V1BETA1</span> = <span class="hljs-number">3</span>;
+}

@@ -1,0 +1,9 @@
+#[ outer #[ inner ]# still
+a comment: let a = 1 ]#
+let b = 2
+##[ docs with a #[ nested ]# comment ]##
+let c = 3 # line comment
+##[ use #[ to open and ]# to close ]##
+let d = 4
+##[ or only #[ to open ]##
+let e = 5

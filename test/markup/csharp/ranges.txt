@@ -1,0 +1,5 @@
+var middle = words[1..4];
+var first = words[..4];
+var last = words[6..];
+var tail = words[^2..^0];
+var ratio = 1.5 + .5;

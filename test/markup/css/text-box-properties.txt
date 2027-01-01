@@ -1,0 +1,6 @@
+.text-box {
+  text-box: trim-both cap alphabetic;
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-start;
+  --text-box: normal;
+}

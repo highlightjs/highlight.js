@@ -10,3 +10,24 @@ _print = <span class="hljs-number">3</span>
 Trueé = <span class="hljs-number">4</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">example</span>():
     <span class="hljs-keyword">return</span> <span class="hljs-built_in">print</span>(<span class="hljs-literal">True</span>)
+orée = <span class="hljs-number">1</span>
+变量or结果 = <span class="hljs-number">2</span>
+变量or = <span class="hljs-number">3</span>
+变量self值 = <span class="hljs-number">4</span>
+self中文 = <span class="hljs-number">5</span>
+变量self = <span class="hljs-number">6</span>
+变量if条件 = <span class="hljs-number">7</span>
+if中文 = <span class="hljs-number">8</span>
+变量if = <span class="hljs-number">9</span>
+𐐀self = 𐐀or = 𐐀if = <span class="hljs-number">10</span>
+<span class="hljs-keyword">type</span> orée = <span class="hljs-built_in">int</span>
+<span class="hljs-keyword">type</span> if中文[T] = <span class="hljs-built_in">list</span>[T]
+<span class="hljs-keyword">type</span> nonlocal中文 = <span class="hljs-built_in">str</span>
+中文type Foo = <span class="hljs-built_in">int</span>
+a = 中文def
+b = <span class="hljs-number">1</span>
+c = 中文class
+Box[<span class="hljs-built_in">int</span>]
+d = 𐐀class
+Base(<span class="hljs-built_in">object</span>)
+<span class="hljs-meta prompt_">&gt;&gt;&gt; </span><span class="hljs-keyword">if</span><span class="hljs-string">&quot;ok&quot;</span> <span class="hljs-keyword">or</span><span class="hljs-string">&quot;alt&quot;</span>: <span class="hljs-variable language_">self</span>.<span class="hljs-property">value</span> = <span class="hljs-number">1</span>

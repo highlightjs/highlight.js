@@ -19,237 +19,244 @@ Description: Ada is a general-purpose programming language that has great suppor
 
 /** @type LanguageFn */
 export default function(hljs) {
-  // Regular expression for Ada numeric literals.
-  // stolen form the VHDL highlighter
+  const regex = hljs.regex;
+  // Digit runs may be separated by single underscores (ARM 2.4.1/2.4.2);
+  // \d(?:_?\d)* rejects invalid forms like 1__2 or trailing 42_.
+  const INTEGER_RE = /\d(?:_?\d)*/;
 
-  // Decimal literal:
-  const INTEGER_RE = '\\d(_|\\d)*';
-  const EXPONENT_RE = '[eE][-+]?' + INTEGER_RE;
-  const DECIMAL_LITERAL_RE = INTEGER_RE + '(\\.' + INTEGER_RE + ')?' + '(' + EXPONENT_RE + ')?';
+  // Exponent numeral must start with a digit (ARM 2.4.2), separators allowed
+  // within it, e.g. 1e5_3
+  const EXPONENT_RE = /[eE][-+]?\d(?:_?\d)*/;
 
-  // Based literal:
-  const BASED_INTEGER_RE = '\\w+';
-  const BASED_LITERAL_RE = INTEGER_RE + '#' + BASED_INTEGER_RE + '(\\.' + BASED_INTEGER_RE + ')?' + '#' + '(' + EXPONENT_RE + ')?';
+  // Ada 2022 §2.3 identifiers: Unicode letters/number letters, combining
+  // marks, digits, and connector punctuation (including '_').
+  const IDENT_RE = /[\p{L}\p{Nl}_][\p{L}\p{M}\p{N}\p{Nl}\p{Pc}]*/u;
 
-  const NUMBER_RE = '\\b(' + BASED_LITERAL_RE + '|' + DECIMAL_LITERAL_RE + ')';
+  // Qualified names such as Foo.Bar.Baz
+  const DOTTED_IDENT_RE = regex.concat(IDENT_RE, '(?:\\.', IDENT_RE, ')*');
 
-  // Identifier regex
-  const ID_REGEX = '[A-Za-z](_?[A-Za-z0-9.])*';
+  // Decimal literal: integer part, optional fraction, optional exponent
+  const DECIMAL_RE = `${INTEGER_RE.source}(?:\\.\\d(?:_?\\d)*)?(?:${EXPONENT_RE.source})?`;
 
-  // bad chars, only allowed in literals
-  const BAD_CHARS = `\\{\\}%#'"`;
+  // Based-integer mantissa/fraction allow word characters (permissive:
+  // rejecting invalid digits here is not the grammar's job)
+  const BASED_INTEGER_RE = /[\w]+/;
+  const BASED_FRACTION_PART = "(?:\\.([\\w]+))?";
+  const BASED_EXPONENT_PART = `(?:${EXPONENT_RE.source})?`;
 
-  // Ada doesn't have block comments, only line comments
-  const COMMENTS = hljs.COMMENT('--', '$');
+  // Complete based-literal: base_number#value[.fraction][#exponent]
+  const BASED_RE = `(?:${INTEGER_RE.source}#${BASED_INTEGER_RE.source}${BASED_FRACTION_PART}#${BASED_EXPONENT_PART})`;
 
-  // variable declarations of the form
-  // Foo : Bar := Baz;
-  // where only Bar will be highlighted
-  const VAR_DECLS = {
-    // TODO: These spaces are not required by the Ada syntax
-    // however, I have yet to see handwritten Ada code where
-    // someone does not put spaces around :
-    begin: '\\s+:\\s+',
-    end: '\\s*(:=|;|\\)|=>|$)',
-    // endsWithParent: true,
-    // returnBegin: true,
-    illegal: BAD_CHARS,
+  // Full numeric matcher supporting both decimal and based formats
+  const NUMBER_RE = `\\b(${BASED_RE}|${DECIMAL_RE})`;
+
+
+
+  // Line comments (Ada doesn't have block comments)
+  const COMMENTS = hljs.modes.COMMENT('--', '$');
+
+  // Variable declarations of the form Foo : Bar := Baz; where only Bar is highlighted
+  const VARIABLE_DECLARATIONS = {
+    begin: /\s+:\s+/,
+    end: /\s*(:=|;|\)|=>|$)/,
     contains: [
       {
-        // workaround to avoid highlighting
-        // named loops and declare blocks
+        // Workaround to avoid highlighting named loops and declare blocks
         beginKeywords: 'loop for declare others',
         endsParent: true
       },
       {
-        // properly highlight all modifiers
-        className: 'keyword',
+        // Highlight all modifiers with proper scope
+        scope: "keyword",
         beginKeywords: 'not null constant access function procedure in out aliased exception'
       },
       {
-        className: 'type',
-        begin: ID_REGEX,
+        scope: "type",
+        begin: DOTTED_IDENT_RE,
         endsParent: true,
       }
     ]
   };
 
+  // Keywords sorted alphabetically for easier maintenance/diffing (no semantic groupings present)
   const KEYWORDS = [
     "abort",
-    "else",
-    "new",
-    "return",
     "abs",
-    "elsif",
-    "not",
-    "reverse",
     "abstract",
-    "end",
     "accept",
-    "entry",
-    "select",
     "access",
-    "exception",
-    "of",
-    "separate",
     "aliased",
-    "exit",
-    "or",
-    "some",
     "all",
-    "others",
-    "subtype",
     "and",
-    "for",
-    "out",
-    "synchronized",
     "array",
-    "function",
-    "overriding",
     "at",
-    "tagged",
-    "generic",
-    "package",
-    "task",
     "begin",
-    "goto",
-    "pragma",
-    "terminate",
     "body",
-    "private",
-    "then",
-    "if",
-    "procedure",
-    "type",
     "case",
-    "in",
-    "protected",
     "constant",
+    "declare",
+    "delay",
+    "delta",
+    "digits",
+    "do",
+    "else",
+    "elsif",
+    "end",
+    "entry",
+    "exception",
+    "exit",
+    "for",
+    "function",
+    "generic",
+    "goto",
+    "if",
+    "in",
     "interface",
     "is",
-    "raise",
-    "use",
-    "declare",
-    "range",
-    "delay",
     "limited",
-    "record",
-    "when",
-    "delta",
     "loop",
-    "rem",
-    "while",
-    "digits",
-    "renames",
-    "with",
-    "do",
     "mod",
+    "new",
+    "not",
+    "of",
+    "or",
+    "others",
+    "out",
+    "overriding",
+    "package",
+    "parallel",
+    "pragma",
+    "private",
+    "procedure",
+    "protected",
+    "raise",
+    "range",
+    "record",
+    "rem",
+    "renames",
     "requeue",
-    "xor",
-    "parallel"
+    "return",
+    "reverse",
+    "select",
+    "separate",
+    "some",
+    "subtype",
+    "synchronized",
+    "tagged",
+    "task",
+    "terminate",
+    "then",
+    "type",
+    "use",
+    "when",
+    "while",
+    "with",
+    "xor"
   ];
 
+  const LITERALS = ["True", "False"];
+
+  // String literals "foobar" with escaped quotes inside
+  const STRING = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
+    contains: [{ begin: /""/ }]
+  };
+
+  // Character literals '' containing exactly one char
+  const CHARACTER_LITERAL = {
+    scope: "string",
+    match: /'.'/
+  };
+
+  // Numeric literals supporting both decimal and based-format syntax
+  const NUMBER = {
+    scope: "number",
+    match: NUMBER_RE
+  };
+
+  // Attributes like 'Attribute_Name
+  const ATTRIBUTE = {
+    scope: "symbol",
+    match: regex.concat(/'/, DOTTED_IDENT_RE)
+  };
+
+  // Package definition (possibly generic/private), scoped as title until 'is' or newline
+  const PACKAGE_DECLARATION = {
+    scope: "title",
+    begin: /\b(?:with\s+)?(?:private\s+)?package\s+(?:body\s+)?/,
+    end: /(is|$)/,
+    keywords: ["package", "body"],  // Fixed: use array instead of space-separated string
+    // Need both exclusions: begin captures leading optional words, 
+    // end stops before 'is' keyword which should remain visible
+    excludeBegin: true,
+    excludeEnd: true
+  };
+
+  // Function/procedure declaration/definition (possibly overriding/generic)
+  const FUNCTION_DECLARATION = {
+    begin: /(\b(with|overriding)\s+)?\b(function|procedure)\s+/,
+    end: /(\bis|\bwith|\brenames|\)\s*;)/,
+    keywords: ["overriding", "function", "procedure", "with", "is", "renames", "return"],  // Fixed: use array
+    // Need returnBegin: re-match 'function' keyword so title mode matches only once per occurrence
+    returnBegin: true,
+    contains: [
+      COMMENTS,
+      {
+        // Name of function/procedure (excluded boundaries preserve clean scope)
+        scope: "title",
+        begin: /(\bwith\s+)?\b(function|procedure)\s+/,
+        end: /(\(|\s+|$)/,
+        // Need both exclusions: begin captures leading optional words ("with"), 
+        // end stops before parenthesis/whitespace that starts parameters—not part of title name itself
+        excludeBegin: true,
+        excludeEnd: true
+      },
+      VARIABLE_DECLARATIONS,
+      {
+        // Return type annotation after 'return' keyword
+        scope: "type",
+        begin: /\breturn\s+/,
+        end: /(\s+|;|$)/,
+        keywords: ["return"],  // Fixed: use array instead of space-separated string
+        // Need both exclusions: begin captures only leading whitespace/keyword without 
+        // matching actual return type name; end stops before space/semicolon/newline—not part of type itself
+        excludeBegin: true,
+        excludeEnd: true,
+        // Ends parent context since return type completes function signature parsing
+        endsParent: true
+      }
+    ]
+  };
+
+  // Type declarations (subtypes use same pattern) - simplified via multi-match per AGENTS.md guidance
+  const TYPE_DECLARATION = {
+    match: [/\b(sub)?type\b/, /\s+/, IDENT_RE],
+    scope: {
+      1: "keyword",
+      3: "type"
+    }
+  };
+
   return {
-    name: 'Ada',
+    name: "Ada",
     case_insensitive: true,
+    unicodeRegex: true,
     keywords: {
       keyword: KEYWORDS,
-      literal: [
-        "True",
-        "False"
-      ]
+      literal: LITERALS
     },
     contains: [
       COMMENTS,
-      // strings "foobar"
-      {
-        className: 'string',
-        begin: /"/,
-        end: /"/,
-        contains: [
-          {
-            begin: /""/,
-          }
-        ]
-      },
-      // characters ''
-      {
-        // character literals always contain one char
-        className: 'string',
-        begin: /'.'/
-      },
-      {
-        // number literals
-        className: 'number',
-        begin: NUMBER_RE,
-      },
-      {
-        // Attributes
-        className: 'symbol',
-        begin: "'" + ID_REGEX
-      },
-      {
-        // package definition, maybe inside generic
-        className: 'title',
-        begin: '(\\bwith\\s+)?(\\bprivate\\s+)?\\bpackage\\s+(\\bbody\\s+)?',
-        end: '(is|$)',
-        keywords: 'package body',
-        excludeBegin: true,
-        excludeEnd: true,
-        illegal: BAD_CHARS
-      },
-      {
-        // function/procedure declaration/definition
-        // maybe inside generic
-        begin: '(\\b(with|overriding)\\s+)?\\b(function|procedure)\\s+',
-        end: '(\\bis|\\bwith|\\brenames|\\)\\s*;)',
-        keywords: 'overriding function procedure with is renames return',
-        // we need to re-match the 'function' keyword, so that
-        // the title mode below matches only exactly once
-        returnBegin: true,
-        contains:
-                [
-                  COMMENTS,
-                  {
-                    // name of the function/procedure
-                    className: 'title',
-                    begin: '(\\bwith\\s+)?\\b(function|procedure)\\s+',
-                    end: '(\\(|\\s+|$)',
-                    excludeBegin: true,
-                    excludeEnd: true,
-                    illegal: BAD_CHARS
-                  },
-                  // 'self'
-                  // // parameter types
-                  VAR_DECLS,
-                  {
-                    // return type
-                    className: 'type',
-                    begin: '\\breturn\\s+',
-                    end: '(\\s+|;|$)',
-                    keywords: 'return',
-                    excludeBegin: true,
-                    excludeEnd: true,
-                    // we are done with functions
-                    endsParent: true,
-                    illegal: BAD_CHARS
-
-                  }
-                ]
-      },
-      {
-        // new type declarations
-        // maybe inside generic
-        className: 'type',
-        begin: '\\b(sub)?type\\s+',
-        end: '\\s+',
-        keywords: 'type',
-        excludeBegin: true,
-        illegal: BAD_CHARS
-      },
-
-      // see comment above the definition
-      VAR_DECLS
+      STRING,
+      CHARACTER_LITERAL,
+      NUMBER,
+      ATTRIBUTE,
+      PACKAGE_DECLARATION,
+      FUNCTION_DECLARATION,
+      TYPE_DECLARATION,
+      VARIABLE_DECLARATIONS
     ]
   };
 }
