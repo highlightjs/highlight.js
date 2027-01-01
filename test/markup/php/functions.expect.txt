@@ -14,7 +14,7 @@
     });
 }
 
-DB::<span class="hljs-title function_ invoke__">transaction</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) <span class="hljs-keyword">use</span> (<span class="hljs-params"><span class="hljs-variable">$user</span></span>): void {
+DB::<span class="hljs-title function_ invoke__">transaction</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) <span class="hljs-keyword">use</span> (<span class="hljs-params"><span class="hljs-variable">$user</span></span>): <span class="hljs-keyword">void</span> {
     <span class="hljs-keyword">if</span> (<span class="hljs-built_in">static</span>::<span class="hljs-variable">$currentMutator</span> !== <span class="hljs-literal">null</span>) {
         <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LoggingMutatorException</span>(<span class="hljs-string">&#x27;Already in a mutation; nested mutations are not supported.&#x27;</span>);
     }
@@ -34,7 +34,7 @@ DB::<span class="hljs-title function_ invoke__">transaction</span>(<span class="
 <span class="hljs-comment">/**
  * Function declaration
  */</span>
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">testMe</span>(<span class="hljs-params"><span class="hljs-keyword">string</span>|<span class="hljs-keyword">int</span> <span class="hljs-variable">$name</span></span>): int
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">testMe</span>(<span class="hljs-params"><span class="hljs-keyword">string</span>|<span class="hljs-keyword">int</span> <span class="hljs-variable">$name</span></span>): <span class="hljs-keyword">int</span>
 {
     <span class="hljs-keyword">if</span> (<span class="hljs-keyword">empty</span>(<span class="hljs-variable">$name</span>)) {
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
@@ -96,3 +96,25 @@ DB::<span class="hljs-title function_ invoke__">transaction</span>(<span class="
     <span class="hljs-keyword">yield</span>(<span class="hljs-variable">$value</span>);
     <span class="hljs-keyword">yield</span> <span class="hljs-keyword">from</span> <span class="hljs-title function_ invoke__">inner</span>();
 }
+
+<span class="hljs-comment">/**
+ * Return types
+ */</span>
+<span class="hljs-keyword">abstract</span> <span class="hljs-keyword">public</span> <span class="hljs-built_in">static</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">make</span>(<span class="hljs-params"><span class="hljs-keyword">int</span>|<span class="hljs-keyword">string</span> <span class="hljs-variable">$id</span></span>): ?<span class="hljs-built_in">static</span>;
+<span class="hljs-variable">$first</span> = <span class="hljs-keyword">fn</span>(<span class="hljs-params"><span class="hljs-keyword">array</span> <span class="hljs-variable">$items</span></span>): <span class="hljs-keyword">int</span>|<span class="hljs-keyword">string</span>|<span class="hljs-literal">null</span> =&gt; <span class="hljs-variable">$items</span>[<span class="hljs-number">0</span>] ?? <span class="hljs-literal">null</span>;
+<span class="hljs-variable">$find</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params"><span class="hljs-keyword">int</span> <span class="hljs-variable">$id</span></span>) <span class="hljs-keyword">use</span> (<span class="hljs-params"><span class="hljs-variable">$users</span></span>): ?User { <span class="hljs-keyword">return</span> <span class="hljs-variable">$users</span>[<span class="hljs-variable">$id</span>]; };
+<span class="hljs-variable">$capture</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) <span class="hljs-keyword">use</span> <span class="hljs-comment">/* capture */</span> (<span class="hljs-params"><span class="hljs-variable">$user</span></span>): <span class="hljs-keyword">void</span> {};
+<span class="hljs-variable">$capture</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) <span class="hljs-keyword">use</span> <span class="hljs-comment">// capture</span>
+    (<span class="hljs-params"><span class="hljs-variable">$user</span></span>): <span class="hljs-keyword">void</span> {};
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">commented</span>(<span class="hljs-params"></span>): <span class="hljs-comment">/* return string or null */</span> ?<span class="hljs-keyword">string</span> {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">commented</span>(<span class="hljs-params"></span>) <span class="hljs-comment">// return string {</span>
+    : <span class="hljs-built_in">static</span>|<span class="hljs-literal">null</span> <span class="hljs-comment"># or int</span>
+{}
+
+<span class="hljs-comment">/**
+ * A qualified or longer name is not a keyword
+ */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">qualified</span>(<span class="hljs-params"></span>): \Vendor\Exception|\Vendor\match\Value {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">qualified</span>(<span class="hljs-params"></span>): namespace\string|\<span class="hljs-built_in">Exception</span> {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">longer</span>(<span class="hljs-params"></span>): stringé|éstring|string2 {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">qualified</span>(<span class="hljs-params"></span>): \Vendor\use\Exception {}
