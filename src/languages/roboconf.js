@@ -31,12 +31,12 @@ const NUMBER = {
   // A complete scalar token in value position: not part of an identifier
   // (Child-2, portAJP) and followed only by a list/property terminator,
   // so an export name such as `true = 8080` is not treated as a scalar.
-  match: /(?<![A-Za-z0-9_-])\d+(?:\.\d+)*(?=\s*(?:;|,))/
+  match: /(?<![A-Za-z0-9_.-])\d+(?:\.\d+)*(?=\s*(?:;|,|$))/
 };
 
 const BOOLEAN = {
   scope: "literal",
-  match: /(?<![A-Za-z0-9_-])(?:true|false)(?=\s*(?:;|,))/
+  match: /(?<![A-Za-z0-9_.-])(?:true|false)(?=\s*(?:;|,|$))/
 };
 
 const PROPERTY_VALUE = {

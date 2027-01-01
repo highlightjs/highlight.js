@@ -16,3 +16,6 @@ Negative {
 	imports: false-worker.port (optional);
 	exports: true = 8080, endpoint = 192.168.1.1;
 }
+version: v2.5;
+count: 3
+checked: true
