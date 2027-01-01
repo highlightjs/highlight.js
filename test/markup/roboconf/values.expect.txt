@@ -1,0 +1,14 @@
+Tomcat {
+	<span class="hljs-attribute">installer</span>: puppet;
+	<span class="hljs-attribute">exports</span>: message = <span class="hljs-string">&quot;This is a complex value ;;&quot;</span>;
+	<span class="hljs-attribute">exports</span>: ip, port = <span class="hljs-number">8080</span>;
+	<span class="hljs-attribute">checked</span>: <span class="hljs-literal">true</span>;
+}
+
+<span class="hljs-keyword">instance</span> <span class="hljs-keyword">of</span> Tomcat {
+	<span class="hljs-attribute">name</span>: Tomcat;
+	<span class="hljs-attribute">count</span>: <span class="hljs-number">5</span>;
+	<span class="hljs-attribute">port</span>: <span class="hljs-number">11000</span>;
+	<span class="hljs-attribute">welcome_message</span>: <span class="hljs-string">&quot;We can insert several semicolons ;; on the same line.&quot;</span>;
+}
+

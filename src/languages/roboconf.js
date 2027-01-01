@@ -18,9 +18,28 @@ const OPTIONAL = {
   match: /\(optional\)/
 };
 
+const STRING = {
+  scope: "string",
+  begin: /"/,
+  end: /"/
+};
+
+const NUMBER = {
+  scope: "number",
+  match: /\b\d+(?:\.\d+)?\b/
+};
+
+const BOOLEAN = {
+  scope: "literal",
+  match: /\b(?:true|false)\b/
+};
+
 const PROPERTY_VALUE = {
   end: /;/,
   contains: [
+    STRING,
+    NUMBER,
+    BOOLEAN,
     VARIABLE,
     OPTIONAL
   ]
