@@ -54,8 +54,6 @@ export default function(hljs) {
       /!\d+/
     )
   };
-  // Keep the existing empty-comment match ahead of the general line comment.
-  const EMPTY_LINE_COMMENT = hljs.modes.COMMENT(/;\s*$/, null);
   const LINE_COMMENT = hljs.modes.COMMENT(/;/, /$/);
   const CHARACTER_ESCAPE = {
     scope: "char.escape",
@@ -312,7 +310,6 @@ export default function(hljs) {
     },
     contains: [
       TYPE,
-      EMPTY_LINE_COMMENT,
       LINE_COMMENT,
       hljs.modes.C_BLOCK_COMMENT,
       STRING,
