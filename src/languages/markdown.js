@@ -73,7 +73,7 @@ export default function(hljs) {
       // text, so every source byte is still emitted exactly once.
       // Review finding: pv2cpa on #4691, 2026-12-16.
       const emitMappedBody = (logical, segs) => {
-        const res = hljs.highlight(logical, { language: fencedLang, ignoreIllegals: true });
+        const res = hljs.highlight(logical, { language: fencedLang});
 
         // flatten the result tree into ordered text leaves with their scope paths
         const leaves = [];
@@ -158,7 +158,7 @@ export default function(hljs) {
             // fallback: previous raw-slice behavior if mapping did not tile
             flush(fencedBodyStart);
             const slice = code.slice(fencedBodyStart, bodyEnd);
-            const res = hljs.highlight(slice, { language: fencedLang, ignoreIllegals: true });
+            const res = hljs.highlight(slice, { language: fencedLang});
             emitter.__addSublanguage(res._emitter, fencedLang);
             pos = bodyEnd;
           }
@@ -200,7 +200,7 @@ export default function(hljs) {
           if (hljs.getLanguage('xml')) {
             flush(token.start.offset);
             const slice = code.slice(token.start.offset, token.end.offset);
-            const res = hljs.highlight(slice, { language: 'xml', ignoreIllegals: true });
+            const res = hljs.highlight(slice, { language: 'xml'});
             emitter.__addSublanguage(res._emitter, 'xml');
             pos = token.end.offset;
           }

@@ -335,7 +335,7 @@ const result = hljs.highlight(code, { language: 'javascript' });
 
 Built-in grammars that relied on detection for embedded content no longer highlight it:
 
-- `http`: message bodies after the blank line are plain text.
+- `http`: message bodies after the blank line are no longer highlighted by content sniffing; beta.2 highlights them only when a `Content-Type` header selects JSON or XML (see #4948), otherwise plain text.
 - `pgsql`: `$$...$$` / `$tag$...$tag$` bodies are plain text.
 
 Before (v11):

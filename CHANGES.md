@@ -51,7 +51,7 @@ Grammars:
 - bash: comparisons scoped as operators (60b4a28e); DOS grammar cleanup (bab65547)
 - misc: crmsh types scoped as `type` (6d968c0f); anglescript generics unwrapped from `keyword` with built-ins as `types` (686a3b41, 0e72feb8); arcade attr rule and cruft cleanup (00b308a8, 53404c9e, 0a3ba658); profile improvements (f18616f7); llvm switched to `title.function` (39addaf1); nsis escape-character ordering (3dd983ba); pgsql no longer uses `subLanguage` (8e441467); http dropped its previous `subLanguage` handling (0bb678c0), replaced in beta.2 by Content-Type-based body highlighting (#4948); Rocq fixture migration completed (d6f7ab61)
 
-Since beta.1 (rough):
+Since beta.1:
 
 - core: `match._priv_context` per-parse context (#4947) and HTTP bodies highlighted by Content-Type, JSON/XML only, no body sniffing (#4948)
 - markdown: replaced with a micromark-based grammar (#4691)

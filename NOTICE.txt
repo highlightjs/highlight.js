@@ -1,1 +1,12 @@
 This project includes material Copyright (c) 2025, Oracle and/or its affiliates.
+
+The markdown grammar bundles micromark (MIT) and its runtime dependencies:
+micromark, micromark-core-commonmark, micromark-factory-space,
+micromark-util-character, micromark-util-chunked,
+micromark-util-combine-extensions, micromark-util-decode-numeric-character-reference,
+micromark-util-edit-map, micromark-util-encode,
+micromark-util-normalize-identifier, micromark-util-resolve-all,
+micromark-util-sanitize-uri, micromark-util-subtokenize,
+micromark-util-symbol, micromark-util-types, decode-named-character-reference,
+devlop, debug, and @types/debug. Each is distributed under the MIT License;
+see the `license` file in each package for its copyright and permission notice.
