@@ -6,265 +6,28 @@ Website: https://daringfireball.net/projects/markdown/
 Category: common, markup
 */
 
+import { parse, preprocess, postprocess } from 'micromark';
+
+const SCOPE_MAP = {
+  atxHeading: 'section',
+  setextHeading: 'section',
+  strong: 'strong',
+  emphasis: 'emphasis',
+  codeText: 'code',
+  codeFenced: 'code',
+  codeIndented: 'code',
+  blockQuote: 'quote',
+  labelText: 'string',
+  resourceDestinationString: 'link',
+  referenceString: 'symbol',
+  definitionLabelString: 'symbol',
+  definitionDestinationString: 'link',
+  autolinkProtocol: 'link',
+  autolinkEmail: 'link',
+  characterReference: 'literal'
+};
+
 export default function(hljs) {
-  const INLINE_HTML = {
-    begin: /<\/?[A-Za-z_]/,
-    end: '>',
-    subLanguage: 'xml',
-  };
-  // https://spec.commonmark.org/0.31.2/#thematic-breaks
-  // three or more `-`, `*` or `_`, all the same character, optionally
-  // separated and followed by spaces or tabs, and nothing else on the line
-  const HORIZONTAL_RULE = { match: /^ {0,3}([-*_])[ \t]*(?:\1[ \t]*){2,}$/ };
-  const CODE = {
-    className: 'code',
-    variants: [
-      // TODO: fix to allow these to work with sublanguage also
-      // Per CommonMark §4.5, a closing fence must be at least as long (>=) as
-      // the opening fence; shorter fences inside are content, longer ones close it.
-      {
-        begin: /(`{3,})(?=[^`])/,
-        end: /(`{3,})[ ]*/,
-        'on:begin': (m, resp) => { resp.data._beginLen = m[1].length; },
-        'on:end': (m, resp) => { if (m[1].length < resp.data._beginLen) resp.ignoreMatch(); }
-      },
-      {
-        begin: /(~{3,})(?=[^~])/,
-        end: /(~{3,})[ ]*/,
-        'on:begin': (m, resp) => { resp.data._beginLen = m[1].length; },
-        'on:end': (m, resp) => { if (m[1].length < resp.data._beginLen) resp.ignoreMatch(); }
-      },
-      // needed to allow markdown as a sublanguage to work
-      {
-        begin: '```',
-        end: '```+[ ]*$'
-      },
-      {
-        begin: '~~~',
-        end: '~~~+[ ]*$'
-      },
-      { begin: '`.+?`' },
-      {
-        begin: '(?=^( {4}|\\t))',
-        // use contains to gobble up multiple lines to allow the block to be whatever size
-        // but only have a single open/close tag vs one per line
-        contains: [
-          {
-            begin: '^( {4}|\\t)',
-            end: '(\\n)$'
-          }
-        ],
-      }
-    ]
-  };
-  const LIST = {
-    className: 'bullet',
-    begin: '^[ \t]*([*+-]|(\\d+\\.))(?=\\s+)',
-    end: '\\s+',
-    excludeEnd: true
-  };
-  const LINK_REFERENCE = {
-    begin: /^\[[^\n]+\]:/,
-    returnBegin: true,
-    contains: [
-      {
-        className: 'symbol',
-        begin: /\[/,
-        end: /\]/,
-        excludeBegin: true,
-        excludeEnd: true
-      },
-      {
-        className: 'link',
-        begin: /:\s*/,
-        end: /$/,
-        excludeBegin: true
-      }
-    ]
-  };
-  // The modes below consume the actual link. To decide whether to enter
-  // them, scan once per line for the last complete separator of each kind.
-  // Every earlier opening bracket can reuse those positions (#4631).
-  const scheme = /(?:(?:data|javascript|mailto):|[A-Za-z][A-Za-z0-9+.-]*:\/\/)/y;
-  function scanLinks(text, start) {
-    const last = {
-      reference: -1,
-      absolute: -1,
-      relative: -1,
-      any: -1
-    };
-    const pending = Object.assign({}, last);
-    let end = start;
-    for (; end < text.length && !/[\n\r\u2028\u2029]/.test(text[end]); end++) {
-      if (text[end] === ']') {
-        last.reference = pending.reference;
-        if (text[end + 1] === '[') pending.reference = end;
-        if (text[end + 1] !== '(') continue;
-        pending.any = end;
-        scheme.lastIndex = end + 2;
-        if (scheme.test(text)) pending.absolute = end;
-        if (/[./?&#]/.test(text[end + 2])) pending.relative = end;
-      } else if (text[end] === ')') {
-        last.any = pending.any;
-        last.absolute = pending.absolute;
-        last.relative = pending.relative;
-      }
-    }
-    return {
-      start,
-      end,
-      last
-    };
-  }
-
-  // Variants share mode data. Compiled modes outlive a highlight call, so
-  // positions are valid only for the same input and scanned line.
-  const linkData = {};
-  function linkVariant(kind) {
-    return {
-      data: linkData,
-      begin: /\[/,
-      'on:begin': (match, response) => {
-        const { index } = match;
-        const { data } = response;
-        if (data.input !== match.input || index < data.line.start || index >= data.line.end) {
-          data.line = scanLinks(match.input, index);
-          data.input = match.input;
-        }
-        const { last } = data.line;
-        // Only the catch-all variant accepts empty text.
-        if (last[kind] < index + (kind === 'any' ? 1 : 2)) response.ignoreMatch();
-      }
-    };
-  }
-
-  // Keep the resumed matcher at this position when all variants decline.
-  const PLAIN_BRACKET = {
-    match: /\[/,
-  };
-  const LINK = {
-    variants: [
-      linkVariant('reference'),
-      linkVariant('absolute'),
-      linkVariant('relative'),
-      linkVariant('any')
-    ],
-    returnBegin: true,
-    contains: [
-      // empty strings for alt or link text
-      { match: /\[(?=\])/ },
-      {
-        className: 'string',
-        begin: '\\[',
-        end: '\\]',
-        excludeBegin: true,
-        returnEnd: true
-      },
-      {
-        className: 'link',
-        begin: '\\]\\(',
-        end: '\\)',
-        excludeBegin: true,
-        excludeEnd: true
-      },
-      {
-        className: 'symbol',
-        begin: '\\]\\[',
-        end: '\\]',
-        excludeBegin: true,
-        excludeEnd: true
-      }
-    ]
-  };
-  const BOLD = {
-    className: 'strong',
-    contains: [], // defined later
-    variants: [
-      {
-        begin: /_{2}(?!\s)/,
-        end: /_{2}/
-      },
-      {
-        begin: /\*{2}(?!\s)/,
-        end: /\*{2}/
-      }
-    ]
-  };
-  const ITALIC = {
-    className: 'emphasis',
-    contains: [], // defined later
-    variants: [
-      {
-        begin: /\*(?![*\s])/,
-        end: /\*/
-      },
-      {
-        begin: /_(?![_\s])/,
-        end: /_/,
-      }
-    ]
-  };
-
-  // 3 level deep nesting is not allowed because it would create confusion
-  // in cases like `***testing***` because where we don't know if the last
-  // `***` is starting a new bold/italic or finishing the last one
-  const BOLD_WITHOUT_ITALIC = hljs.inherit(BOLD, { contains: [] });
-  const ITALIC_WITHOUT_BOLD = hljs.inherit(ITALIC, { contains: [] });
-  BOLD.contains.push(ITALIC_WITHOUT_BOLD);
-  ITALIC.contains.push(BOLD_WITHOUT_ITALIC);
-
-  let CONTAINABLE = [
-    INLINE_HTML,
-    LINK,
-    PLAIN_BRACKET
-  ];
-
-  [
-    BOLD,
-    ITALIC,
-    BOLD_WITHOUT_ITALIC,
-    ITALIC_WITHOUT_BOLD
-  ].forEach(m => {
-    m.contains = m.contains.concat(CONTAINABLE);
-  });
-
-  CONTAINABLE = CONTAINABLE.concat(BOLD, ITALIC);
-
-  const HEADER = {
-    className: 'section',
-    variants: [
-      {
-        begin: '^#{1,6}',
-        end: '$',
-        contains: CONTAINABLE
-      },
-      {
-        begin: '(?=^.+?\\n[=-]{2,}$)',
-        contains: [
-          { begin: '^[=-]*$' },
-          {
-            begin: '^',
-            end: "\\n",
-            contains: CONTAINABLE
-          }
-        ]
-      }
-    ]
-  };
-
-  const BLOCKQUOTE = {
-    className: 'quote',
-    begin: '^>\\s+',
-    contains: CONTAINABLE,
-    end: '$'
-  };
-
-  const ENTITY = {
-    // https://spec.commonmark.org/0.31.2/#entity-references
-    scope: 'literal',
-    match: /&([a-zA-Z0-9]+|#[0-9]{1,7}|#[Xx][0-9a-fA-F]{1,6});/
-  };
-
   return {
     name: 'Markdown',
     aliases: [
@@ -272,21 +35,202 @@ export default function(hljs) {
       'mkdown',
       'mkd'
     ],
-    contains: [
-      HEADER,
-      INLINE_HTML,
-      LIST,
-      // must come before BOLD/ITALIC so that a `***` or `___` thematic break
-      // isn't mistaken for the start of bold text
-      HORIZONTAL_RULE,
-      BOLD,
-      ITALIC,
-      BLOCKQUOTE,
-      CODE,
-      LINK,
-      LINK_REFERENCE,
-      PLAIN_BRACKET,
-      ENTITY
-    ]
+    __emitTokens(code, emitter) {
+      // Micromark's preprocess() drops a single leading BOM internally but
+      // reports token offsets against the original string, so keeping the BOM
+      // in `code` shifted every slice boundary by one character (#4691
+      // review, pv2cpa). Strip it before parsing and emit it once as plain
+      // text so no byte is lost. Cores that normalize input already leave no
+      // BOM here, making this a harmless no-op there.
+      if (code.charCodeAt(0) === 0xFEFF) {
+        emitter.addText('\uFEFF');
+        code = code.slice(1);
+      }
+      const chunks = preprocess()(code, undefined, true);
+      const events = postprocess(parse().document().write(chunks));
+
+      let pos = 0;
+      const flush = (to) => {
+        if (to > pos) {
+          emitter.addText(code.slice(pos, to));
+          pos = to;
+        }
+      };
+
+      let fencedLang = null;
+      let fencedBodyStart = -1;
+      // source ranges of the codeFlowValue chunks inside the current fence body
+      let bodySegs = [];
+
+      // Highlight the fence body from micromark's PARSED content, not a raw
+      // source slice: inside lists/quotes the raw slice still carries the
+      // container's structural whitespace (list indent, "> " prefix), whose
+      // leading spaces defeat line-anchored rules in the sub-language (e.g.
+      // diff's ^[-+] never matches "  -old"). Instead we rebuild the logical
+      // (dedented) body from the codeFlowValue chunks, highlight that as one
+      // block, then map each scoped range back onto its original source
+      // position. Structural whitespace between chunks is flushed as plain
+      // text, so every source byte is still emitted exactly once.
+      // Review finding: pv2cpa on #4691, 2026-12-16.
+      const emitMappedBody = (logical, segs) => {
+        const res = hljs.highlight(logical, { language: fencedLang, ignoreIllegals: true });
+
+        // flatten the result tree into ordered text leaves with their scope paths
+        const leaves = [];
+        let total = 0;
+        const walk = (node, path) => {
+          if (typeof node === 'string') {
+            leaves.push({ start: total, end: total + node.length, path });
+            total += node.length;
+            return;
+          }
+          const next = node.scope ? [...path, node.scope] : path;
+          for (const child of node.children || []) walk(child, next);
+        };
+        walk(res._emitter.root, [`language:${fencedLang}`]);
+        if (total !== logical.length) return false;
+
+        // split each leaf's logical range at chunk boundaries; separators
+        // (the "\n" we joined with, plus any structural runs) map to nothing
+        // and are skipped here - flush() covers them as plain text
+        const portions = [];
+        for (const leaf of leaves) {
+          for (let i = 0; i < segs.length; i++) {
+            const lo = Math.max(leaf.start, segs[i].logicalStart);
+            const hi = Math.min(leaf.end, segs[i].logicalEnd);
+            if (hi > lo) {
+              portions.push({
+                srcStart: segs[i].start + (lo - segs[i].logicalStart),
+                srcEnd: segs[i].start + (hi - segs[i].logicalStart),
+                path: leaf.path
+              });
+            }
+          }
+        }
+
+        // replay left-to-right; close every scope we opened before flushing a
+        // structural gap, so container whitespace never lands inside a styled
+        // range, then reopen the target path for the portion's text
+        let cur = [];
+        for (const p of portions) {
+          if (p.srcEnd <= p.srcStart) continue;
+          while (cur.length) { emitter.endScope(); cur.pop(); }
+          if (p.srcStart > pos) flush(p.srcStart);
+          for (const s of p.path) { emitter.startScope(s); cur.push(s); }
+          emitter.addText(code.slice(p.srcStart, p.srcEnd));
+          pos = p.srcEnd;
+        }
+        while (cur.length) { emitter.endScope(); cur.pop(); }
+        return true;
+      };
+
+      const emitFencedBody = (bodyEnd) => {
+        if (!fencedLang || fencedBodyStart === -1) return;
+        if (bodyEnd > fencedBodyStart) {
+          const segs = [];
+          let logical = '';
+          for (const s of bodySegs) {
+            if (logical) logical += '\n';
+            logical += code.slice(s.start, s.end);
+            segs.push({ start: s.start, end: s.end, logicalStart: logical.length - (s.end - s.start), logicalEnd: logical.length });
+          }
+          // A plain top-level fence needs no remapping: every gap between
+          // parsed content chunks is then just the line ending itself. Only
+          // container-nested fences (list indent, quote prefix) carry extra
+          // structural whitespace into those gaps, and only those take the
+          // value-mapping path below.
+          let structural = false;
+          let cursor = fencedBodyStart;
+          for (const s of bodySegs) {
+            const gap = code.slice(cursor, s.start);
+            if (gap !== '' && gap !== '\n' && gap !== '\r\n') { structural = true; break; }
+            cursor = s.end;
+          }
+          if (!structural) {
+            const tail = code.slice(cursor, bodyEnd);
+            structural = !(tail === '' || tail === '\n' || tail === '\r\n');
+          }
+          const mapped = segs.length > 0 && structural && emitMappedBody(logical, segs);
+          if (mapped) {
+            // cover whatever structural text remains before the closing fence
+            flush(bodyEnd);
+          } else {
+            // fallback: previous raw-slice behavior if mapping did not tile
+            flush(fencedBodyStart);
+            const slice = code.slice(fencedBodyStart, bodyEnd);
+            const res = hljs.highlight(slice, { language: fencedLang, ignoreIllegals: true });
+            emitter.__addSublanguage(res._emitter, fencedLang);
+            pos = bodyEnd;
+          }
+        }
+        fencedLang = null;
+        fencedBodyStart = -1;
+        bodySegs = [];
+      };
+
+      for (const [kind, token] of events) {
+        if (token.start.offset === token.end.offset) continue;
+
+        if (token.type === 'codeFenced') {
+          if (kind === 'enter') {
+            fencedLang = null;
+            fencedBodyStart = -1;
+            bodySegs = [];
+          } else {
+            emitFencedBody(token.end.offset);
+          }
+        } else if (token.type === 'codeFencedFenceInfo' && kind === 'exit') {
+          const lang = code.slice(token.start.offset, token.end.offset);
+          if (hljs.getLanguage(lang)) fencedLang = lang;
+        } else if (token.type === 'codeFencedFence') {
+          if (kind === 'exit' && fencedLang && fencedBodyStart === -1) {
+            let start = token.end.offset;
+            if (code[start] === '\r' && code[start + 1] === '\n') start += 2;
+            else if (code[start] === '\n') start += 1;
+            fencedBodyStart = start;
+          } else if (kind === 'enter' && fencedLang && fencedBodyStart !== -1) {
+            emitFencedBody(token.start.offset);
+          }
+        } else if (token.type === 'codeFlowValue' && kind === 'enter' && fencedBodyStart !== -1) {
+          // one dedented content line of the current fence body
+          bodySegs.push({ start: token.start.offset, end: token.end.offset });
+        }
+
+        if ((token.type === 'htmlFlow' || token.type === 'htmlText') && kind === 'enter') {
+          if (hljs.getLanguage('xml')) {
+            flush(token.start.offset);
+            const slice = code.slice(token.start.offset, token.end.offset);
+            const res = hljs.highlight(slice, { language: 'xml', ignoreIllegals: true });
+            emitter.__addSublanguage(res._emitter, 'xml');
+            pos = token.end.offset;
+          }
+          continue;
+        }
+
+        if (token.type === 'listItemPrefix' && kind === 'enter') {
+          flush(token.start.offset);
+          emitter.startScope('bullet');
+          continue;
+        }
+        if (token.type === 'listItemMarker' && kind === 'exit') {
+          flush(token.end.offset);
+          emitter.endScope();
+          continue;
+        }
+
+        const scope = SCOPE_MAP[token.type];
+        if (!scope) continue;
+
+        if (kind === 'enter') {
+          flush(token.start.offset);
+          emitter.startScope(scope);
+        } else if (kind === 'exit') {
+          flush(token.end.offset);
+          emitter.endScope();
+        }
+      }
+
+      flush(code.length);
+    }
   };
 }

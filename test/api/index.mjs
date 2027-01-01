@@ -2,6 +2,7 @@
 
 import beginKeywords from './beginKeywords.mjs'
 import binaryNumber from './binaryNumber.mjs'
+import bomMarkdown from './bomMarkdown.mjs'
 import cNumber from './cNumber.mjs'
 import getLanguage from './getLanguage.mjs'
 import highlight from './highlight.mjs'
@@ -23,6 +24,7 @@ import exportsManifest from './exportsManifest.mjs'
 describe('api', function() {
   beginKeywords.apply(this);
   binaryNumber.apply(this);
+  bomMarkdown.apply(this);
   cNumber.apply(this);
   getLanguage.apply(this);
   highlight.apply(this);
