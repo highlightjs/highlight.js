@@ -35,7 +35,7 @@ const PROPERTY = {
 
 export default function(hljs) {
   const { regex } = hljs;
-  const { HASH_COMMENT } = hljs.modes;
+  const modes = hljs.modes;
 
   const FACET = {
     begin: regex.concat(/^facet /, SECTION_HEADER_RE),
@@ -45,7 +45,7 @@ export default function(hljs) {
     ],
     contains: [
       PROPERTY,
-      HASH_COMMENT
+      modes.HASH_COMMENT
     ]
   };
 
@@ -64,7 +64,7 @@ export default function(hljs) {
     contains: [
       "self",
       PROPERTY,
-      HASH_COMMENT
+      modes.HASH_COMMENT
     ]
   };
 
@@ -73,7 +73,7 @@ export default function(hljs) {
     end: /\}/,
     contains: [
       PROPERTY,
-      HASH_COMMENT
+      modes.HASH_COMMENT
     ]
   };
 
@@ -91,7 +91,7 @@ export default function(hljs) {
       FACET,
       INSTANCE,
       COMPONENT,
-      HASH_COMMENT
+      modes.HASH_COMMENT
     ]
   };
 }
