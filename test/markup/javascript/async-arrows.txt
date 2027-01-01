@@ -8,5 +8,12 @@ const f = async (req) => {};
 async (42);
 typeof (x);
 void (0);
+obj.typeof(x);
+obj.void(0);
+obj?.typeof(x);
+obj?.void(0);
 newline();
 newWidget();
+let notasync;
+notasync
+x => x;

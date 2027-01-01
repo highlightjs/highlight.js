@@ -410,15 +410,19 @@ export default function(hljs) {
   const FUNCTION_CALL = {
     match: regex.concat(
       /\b/,
-      noneOf([
+      // Excluded names are not calls when bare (`typeof (x)`), but they are
+      // valid property names (`obj.typeof(x)`, `obj?.void(0)`).
+      "((?!(?:" +
+      [
         ...ECMAScript.BUILT_IN_GLOBALS,
         "super",
         "import",
         "await",
-        // Unary operators, never calls: `typeof (x)`, `void (0)`.
+        // Unary operators, never bare calls: `typeof (x)`, `void (0)`.
         "typeof",
         "void",
-      ].map(x => `${x}\\s*\\(`)),
+      ].join("|") +
+      ")\\s*\\()|(?<=\\.\\s*)|(?<=\\?\\.\\s*))",
       IDENT_RE, regex.lookahead(/\s*\(/)),
     className: "title.function",
   };
@@ -428,8 +432,8 @@ export default function(hljs) {
   // and object literals, where the value-container arrow mode never runs.
   const ASYNC_ARROW = {
     match: [
-      /async\b/,
-      /\s*/,
+      /(?<![A-Za-z0-9_$])async\b/,
+      /[^\S\r\n]*/,
       regex.lookahead(FUNC_LEAD_IN_RE)
     ],
     scope: { 1: "keyword" }
