@@ -54,9 +54,12 @@ export default function(hljs) {
     match: /[a-zA-Z][A-Za-z0-9_]*('|\.')+/
   };
 
-  const NUMBER = hljs.inherit(hljs.modes.C_NUMBER, {
+  // unlike `C_NUMBER_RE`, two dots are never a range: `1..*x` is `1.` and `.*`
+  const NUMBER = {
+    scope: "number",
+    match: /-?(?:\b0[xX][a-fA-F0-9]+|(?:\b\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)/,
     starts: TRANSPOSE
-  });
+  };
 
   const SINGLE_QUOTED_STRING = hljs.inherit(hljs.modes.SINGLE_QUOTED_STRING, {
     contains: [{ match: /''/ }]

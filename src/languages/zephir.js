@@ -9,115 +9,160 @@
 
 /** @type LanguageFn */
 export default function(hljs) {
+  const SINGLE_QUOTED_STRING = { begin: /'/, end: /'/ };
+  const DOUBLE_QUOTED_STRING = { begin: /"/, end: /"/ };
   const STRING = {
-    className: 'string',
-    contains: [ hljs.BACKSLASH_ESCAPE ],
-    variants: [
-      hljs.inherit(hljs.APOS_STRING_MODE, { illegal: null }),
-      hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null })
-    ]
+    scope: "string",
+    contains: [ hljs.modes.BACKSLASH_ESCAPE ],
+    variants: [ SINGLE_QUOTED_STRING, DOUBLE_QUOTED_STRING ]
   };
-  const TITLE_MODE = hljs.UNDERSCORE_TITLE_MODE;
-  const NUMBER = { variants: [
-    hljs.BINARY_NUMBER_MODE,
-    hljs.C_NUMBER_MODE
-  ] };
-  const KEYWORDS =
-    // classes and objects
-    'namespace class interface use extends '
-    + 'function return '
-    + 'abstract final public protected private static deprecated '
-    // error handling
-    + 'throw try catch Exception '
-    // keyword-ish things their website does NOT seem to highlight (in their own snippets)
-    // 'typeof fetch in ' +
-    // operators/helpers
-    + 'echo empty isset instanceof unset '
-    // assignment/variables
-    + 'let var new const self '
-    // control
-    + 'require '
-    + 'if else elseif switch case default '
-    + 'do while loop for continue break '
-    + 'likely unlikely '
-    // magic constants
-    // https://github.com/phalcon/zephir/blob/master/Library/Expression/Constants.php
-    + '__LINE__ __FILE__ __DIR__ __FUNCTION__ __CLASS__ __TRAIT__ __METHOD__ __NAMESPACE__ '
-    // types - https://docs.zephir-lang.com/0.12/en/types
-    + 'array boolean float double integer object resource string '
-    + 'char long unsigned bool int uint ulong uchar '
-    // built-ins
-    + 'true false null undefined';
+  const BINARY_NUMBER = {
+    match: hljs.BINARY_NUMBER_RE,
+    scope: "number"
+  };
+  const NUMBER = {
+    variants: [ BINARY_NUMBER, hljs.modes.C_NUMBER ]
+  };
 
-  const TITLE_CLASS = hljs.inherit(TITLE_MODE, {scope: "title.class"});
+  const KEYWORDS = [
+    "__CLASS__",
+    "__DIR__",
+    "__FILE__",
+    "__FUNCTION__",
+    "__LINE__",
+    "__METHOD__",
+    "__NAMESPACE__",
+    "__TRAIT__",
+    "abstract",
+    "array",
+    "bool",
+    "boolean",
+    "break",
+    "case",
+    "catch",
+    "char",
+    "class",
+    "const",
+    "continue",
+    "default",
+    "deprecated",
+    "do",
+    "double",
+    "echo",
+    "else",
+    "elseif",
+    "empty",
+    "Exception",
+    "extends",
+    "false",
+    "final",
+    "float",
+    "for",
+    "function",
+    "if",
+    "instanceof",
+    "int",
+    "integer",
+    "interface",
+    "isset",
+    "let",
+    "likely",
+    "long",
+    "loop",
+    "namespace",
+    "new",
+    "null",
+    "object",
+    "private",
+    "protected",
+    "public",
+    "require",
+    "resource",
+    "return",
+    "self",
+    "static",
+    "string",
+    "switch",
+    "throw",
+    "true",
+    "try",
+    "uchar",
+    "uint",
+    "ulong",
+    "undefined",
+    "unlikely",
+    "unset",
+    "unsigned",
+    "use",
+    "var",
+    "while"
+  ];
+
+  const DOC_TAG = {
+    match: /@[A-Za-z]+/,
+    scope: "doctag"
+  };
+  const BLOCK_COMMENT = hljs.modes.COMMENT(
+    /\/\*/,
+    /\*\//,
+    { contains: [ DOC_TAG ] }
+  );
+  const HEREDOC = {
+    scope: "string",
+    begin: /<<<['"]?\w+['"]?$/,
+    end: /^\w+;/,
+    contains: [ hljs.modes.BACKSLASH_ESCAPE ]
+  };
+  const MEMBER_ACCESS = {
+    // Consume the member name with its operator so it isn't parsed as a keyword.
+    match: /(::|->)[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*/
+  };
+
+  const FUNCTION_TITLE = hljs.inherit(hljs.modes.UNDERSCORE_TITLE, { scope: "title.function" });
+  const PARAMETERS = {
+    scope: "params",
+    begin: /\(/,
+    end: /\)/,
+    keywords: KEYWORDS,
+    contains: [ "self", hljs.modes.C_BLOCK_COMMENT, STRING, NUMBER ]
+  };
+  const FUNCTION_DECLARATION = {
+    beginKeywords: "function fn",
+    end: /(?=[;{])/,
+    contains: [ FUNCTION_TITLE, PARAMETERS ]
+  };
+
+  const CLASS_TITLE = hljs.inherit(hljs.modes.UNDERSCORE_TITLE, { scope: "title.class" });
+  const INHERITANCE = { beginKeywords: "extends implements" };
+  const CLASS_DECLARATION = {
+    beginKeywords: "class interface",
+    end: /(?=\{)/,
+    contains: [ INHERITANCE, CLASS_TITLE ]
+  };
+  const NAMESPACE_DECLARATION = {
+    beginKeywords: "namespace",
+    end: /;/,
+    contains: [ CLASS_TITLE ]
+  };
+  const IMPORT_DECLARATION = {
+    beginKeywords: "use",
+    end: /;/,
+    contains: [ CLASS_TITLE ]
+  };
 
   return {
-    name: 'Zephir',
-    aliases: [ 'zep' ],
+    name: "Zephir",
+    aliases: [ "zep" ],
     keywords: KEYWORDS,
     contains: [
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.COMMENT(
-        /\/\*/,
-        /\*\//,
-        { contains: [
-          {
-            className: 'doctag',
-            begin: /@[A-Za-z]+/
-          }
-        ] }
-      ),
-      {
-        className: 'string',
-        begin: /<<<['"]?\w+['"]?$/,
-        end: /^\w+;/,
-        contains: [ hljs.BACKSLASH_ESCAPE ]
-      },
-      {
-        // swallow composed identifiers to avoid parsing them as keywords
-        begin: /(::|->)[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*/ },
-      {
-        beginKeywords: 'function fn',
-        end: /[;{]/,
-        excludeEnd: true,
-        illegal: /\$|\[|%/,
-        contains: [
-          hljs.inherit(TITLE_MODE, {scope: "title.function"}),
-          {
-            className: 'params',
-            begin: /\(/,
-            end: /\)/,
-            keywords: KEYWORDS,
-            contains: [
-              'self',
-              hljs.C_BLOCK_COMMENT_MODE,
-              STRING,
-              NUMBER
-            ]
-          }
-        ]
-      },
-      {
-        beginKeywords: 'class interface',
-        end: /\{/,
-        excludeEnd: true,
-        illegal: /[:($"]/,
-        contains: [
-          { beginKeywords: 'extends implements' },
-          TITLE_CLASS
-        ]
-      },
-      {
-        beginKeywords: 'namespace',
-        end: /;/,
-        illegal: /[.']/,
-        contains: [ TITLE_CLASS ]
-      },
-      {
-        beginKeywords: 'use',
-        end: /;/,
-        contains: [ TITLE_CLASS ]
-      },
+      hljs.modes.C_LINE_COMMENT,
+      BLOCK_COMMENT,
+      HEREDOC,
+      MEMBER_ACCESS,
+      FUNCTION_DECLARATION,
+      CLASS_DECLARATION,
+      NAMESPACE_DECLARATION,
+      IMPORT_DECLARATION,
       STRING,
       NUMBER
     ]

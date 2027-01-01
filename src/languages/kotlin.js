@@ -38,12 +38,38 @@ export default function(hljs) {
     begin: hljs.UNDERSCORE_IDENT_RE + '@'
   };
 
+  const decimalDigits = '[0-9](_*[0-9])*';
+  // the dots of a range (`1..10`) are an operator, not part of either number,
+  // and the dot of `8.dp` is a member access: `8.` is not a number in Kotlin
+  const fractional = `(?<!\\.)\\.(${decimalDigits})`;
+  const KOTLIN_NUMBER_MODE = {
+    scope: 'number',
+    variants: [
+      // DecimalFloatingPointLiteral
+      // including ExponentPart
+      { match: `(\\b(${decimalDigits})(${fractional}|\\.([fF]\\b|(?=[eE])|(?![A-Za-z_])))?|(${fractional}))` +
+        `[eE][+-]?(${decimalDigits})[fF]?\\b` },
+      // excluding ExponentPart
+      { match: `\\b(${decimalDigits})((?:${fractional})[fF]?\\b|\\.([fF]\\b|(?![A-Za-z_.])))` },
+      { match: `(${fractional})[fF]?\\b` },
+      { match: `\\b(${decimalDigits})[fF]\\b` },
+
+      // DecimalIntegerLiteral
+      { match: /\b(0|[1-9](_*[0-9])*)[uU]?L?\b/ },
+
+      // HexIntegerLiteral
+      { match: /\b0[xX]([0-9a-fA-F](_*[0-9a-fA-F])*)[uU]?L?\b/ },
+
+      // BinaryIntegerLiteral
+      { match: /\b0[bB][01](_*[01])*[uU]?L?\b/ },
+    ],
+  };
   // for string templates
   const SUBST = {
     className: 'subst',
     begin: /\$\{/,
     end: /\}/,
-    contains: [ hljs.C_NUMBER_MODE ]
+    contains: [ KOTLIN_NUMBER_MODE ]
   };
   const VARIABLE = {
     className: 'variable',
@@ -102,30 +128,6 @@ export default function(hljs) {
     ]
   };
 
-  const decimalDigits = '[0-9](_*[0-9])*';
-  const fractional = `\\.(${decimalDigits})`;
-  const KOTLIN_NUMBER_MODE = {
-    scope: 'number',
-    variants: [
-      // DecimalFloatingPointLiteral
-      // including ExponentPart
-      { match: `(\\b(${decimalDigits})((${fractional})|\\.)?|(${fractional}))` +
-        `[eE][+-]?(${decimalDigits})[fF]?\\b` },
-      // excluding ExponentPart
-      { match: `\\b(${decimalDigits})((${fractional})[fF]?\\b|\\.([fF]\\b)?)` },
-      { match: `(${fractional})[fF]?\\b` },
-      { match: `\\b(${decimalDigits})[fF]\\b` },
-
-      // DecimalIntegerLiteral
-      { match: /\b(0|[1-9](_*[0-9])*)[uU]?L?\b/ },
-
-      // HexIntegerLiteral
-      { match: /\b0[xX]([0-9a-fA-F](_*[0-9a-fA-F])*)[uU]?L?\b/ },
-
-      // BinaryIntegerLiteral
-      { match: /\b0[bB][01](_*[01])*[uU]?L?\b/ },
-    ],
-  };
   const KOTLIN_NESTED_COMMENT = hljs.COMMENT(
     '/\\*', '\\*/',
     { contains: [ 'self' ] }

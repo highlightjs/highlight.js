@@ -1,0 +1,21 @@
+namespace Example\Fixtures;
+
+interface Reader
+{
+    /** @return string */
+    public function read(string label = "", int mask = 0b101);
+}
+
+class ExampleReader implements Reader
+{
+    public function read(string label = "", int mask = 0b101)
+    {
+        var message;
+        let message = <<<TEXT
+function fake() { return "not code"; }
+TEXT;
+        echo 'it\'s text';
+        echo this->empty();
+        return message;
+    }
+}

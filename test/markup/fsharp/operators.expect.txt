@@ -23,7 +23,7 @@
 
 <span class="hljs-keyword">let</span> array <span class="hljs-operator">=</span> [<span class="hljs-operator">|</span> <span class="hljs-number">0</span> <span class="hljs-operator">|</span>]
 <span class="hljs-keyword">let</span> anonymousRecord <span class="hljs-operator">=</span> {<span class="hljs-operator">|</span> x <span class="hljs-operator">=</span> <span class="hljs-number">42</span> <span class="hljs-operator">|</span>}
-<span class="hljs-keyword">let</span> range <span class="hljs-operator">=</span> [ <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">0.</span><span class="hljs-number">.10</span> <span class="hljs-operator">-&gt;</span> i ]
+<span class="hljs-keyword">let</span> range <span class="hljs-operator">=</span> [ <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">0</span><span class="hljs-operator">..</span><span class="hljs-number">10</span> <span class="hljs-operator">-&gt;</span> i ]
 
 <span class="hljs-comment">// Custom operators</span>
 
