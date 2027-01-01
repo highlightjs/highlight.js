@@ -119,23 +119,33 @@ export default function(hljs) {
     begin: /\[/,
     end: /\]/,
     keywords: KEYWORDS,
-    contains: [ 'self', ...COMMENTS ]
+    // Strings are consumed as units so a `]` inside one does not close
+    // the type parameter list early.
+    contains: [ 'self', hljs.QUOTE_STRING_MODE, hljs.APOS_STRING_MODE, { begin: '`', end: '`' }, ...COMMENTS ]
   };
   // a method's receiver, ie the `(c *exec.Cmd)` of `func (c *exec.Cmd) Run()` -
   // it must not end the function mode, otherwise the method name that follows
   // it is never seen; only a parenthesized group directly followed by
   // `name(` or `name[T any](` qualifies, so a plain function's argument list
   // is unaffected
+  // A method's receiver, ie the `(c *exec.Cmd)` of `func (c *exec.Cmd) Run()`.
+  // Two shapes qualify, and both need the closing `(` after the name:
+  // - a named receiver, `name Type` or `*Type`, optionally generic
+  //   (`Run[T any](...)`), whose group has a space or `*` in it;
+  // - an unnamed receiver, a single type (`func (int) M()`), with no
+  //   brackets after the name. A conversion such as
+  //   `func(int) Box[int](nil)` has brackets, so it does not qualify.
+  const TYPE_PARAM_LIST = /\[(?:[^\[\]]|\[[^\[\]]*\])*\]/;
+  const NAMED_RECEIVER = regex.concat(
+    /[^)\s*]+[\s*][^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*/,
+    regex.concat('(?:', TYPE_PARAM_LIST, '\\s*)?'),
+    /\(/
+  );
+  const UNNAMED_RECEIVER = /[^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/;
   const RECEIVER = hljs.inherit(PARAMS, {
-    // Only a parenthesized group followed by `name(` or `name[T any](`
-    // qualifies. The group must contain whitespace or `*` (a receiver is
-    // `name Type` or `*Type`), which keeps a plain type conversion such
-    // as `func(int) Box[int](nil)` out; the bracketed list itself is
-    // consumed later by TYPE_PARAMS.
-    begin: regex.concat(/\(/, regex.lookahead(regex.concat(
-      /[^)\s*]*[\s*][^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*/,
-      /(?:\[(?:[^[\]]|\[(?:[^[\]]|\[[^[\]]*\])*\])*\]\s*)?/,
-      /\(/
+    begin: regex.concat(/\(/, regex.lookahead(regex.either(
+      NAMED_RECEIVER,
+      UNNAMED_RECEIVER
     ))),
     endsParent: false
   });
