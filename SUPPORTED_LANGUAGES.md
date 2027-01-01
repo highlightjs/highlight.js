@@ -304,7 +304,7 @@ The table below shows the full list of languages (and corresponding classes/alia
 | VB.Net                  | vbnet, vb              |         |
 | VBA                     | vba                    | [highlightjs-vba](https://github.com/dullin/highlightjs-vba) |
 | VBScript                | vbscript, vbs          |         |
-| VBScript in HTML        | vbscript-html          |         |
+| Classic ASP (VBScript)  | asp-vbscript, vbscript-html |         |
 | Verilog                 | verilog, v, sv, svh    |         |
 | Verse                   | verse                  | [highlightjs-verse](https://github.com/vukefn/highlightjs-verse) |
 | Veryl                   | veryl                  | [highlightjs-veryl](https://github.com/veryl-lang/veryl/tree/master/support/highlightjs) |

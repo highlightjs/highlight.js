@@ -344,7 +344,7 @@ Before (v11):
 <span class="language-json"><span class="hljs-punctuation">{</span>...
 ```
 
-After (v12):
+After (v12), when the `Content-Type` header does not select JSON or XML:
 
 ```html
 {&quot;status&quot;: &quot;ok&quot;}

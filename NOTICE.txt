@@ -30,21 +30,6 @@ Copyright (c) Titus Wormer <tituswormer@gmail.com>:
 Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>:
 - character-entities
 
-Copyright (c) 2023 Titus Wormer <tituswormer@gmail.com>:
-- devlop
-
-Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>:
-- debug
-
-Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com):
-- dequal
-
-Copyright (c) 2020 Vercel, Inc.:
-- ms
-
-Copyright (c) Microsoft Corporation:
-- @types/debug
-- @types/ms
 
 (The MIT License)
 
