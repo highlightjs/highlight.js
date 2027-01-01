@@ -111,13 +111,18 @@ export default function(hljs) {
   const ESCAPED_APOS = {
     match: /\\'/
   };
+  // At a word boundary: preceded by whitespace or the start of input.
+  const PRECEEDING_WS = /(?<!\S)/;
+  // The body of a [[ ... =~ pattern ]] regex: one unquoted word, leaving
+  // expansions like $((...)) alone. A $ anchor can also end an alternative
+  // or a group, as in (-|$).
+  const REGEX_BODY = /(?:\\.|\$(?=[|)\]\s])|[^\s\\'"`$])+/;
   // In [[ ... =~ pattern ]], (( can open nested groups. Consume the
   // unquoted pattern as one word, leaving expansions like $((...)) alone.
   const REGEX_TEST = {
     match: regex.concat(
-      /(?<!\S)=~[ \t]+(?![#<>&|;])/,
-      // A $ anchor can also end an alternative or a group, as in (-|$).
-      /(?:\\.|\$(?=[|)\]\s])|[^\s\\'"`$])+/,
+      regex.concat(PRECEEDING_WS, /=~[ \t]+(?![#<>&|;])/),
+      REGEX_BODY,
       /(?=\s+(?:\]\]|\)|&&|\|\|))/
     )
   };
