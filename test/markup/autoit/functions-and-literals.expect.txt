@@ -1,0 +1,25 @@
+<span class="hljs-keyword">Volatile</span> <span class="hljs-keyword">Func</span> <span class="hljs-title function_">_Init</span><span class="hljs-params">(<span class="hljs-keyword">ByRef</span> $a, <span class="hljs-keyword">Const</span> $b = <span class="hljs-literal">Default</span>, $c = <span class="hljs-symbol">@ScriptDir</span>, $d = <span class="hljs-literal">True</span>)</span> <span class="hljs-comment">; initialize state</span>
+  <span class="hljs-keyword">Local</span> $escapedDouble = <span class="hljs-string">&quot;say &quot;&quot;hello&quot;&quot;&quot;</span>
+  <span class="hljs-keyword">Local</span> $escapedSingle = <span class="hljs-string">&#x27;it&#x27;&#x27;s fine&#x27;</span>
+  <span class="hljs-keyword">Local</span> $empty = <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-keyword">Local</span> $bin = <span class="hljs-number">0b101010</span>
+  <span class="hljs-keyword">Local</span> $hex = <span class="hljs-number">0x1A2F</span>
+  <span class="hljs-keyword">Local</span> $flt = <span class="hljs-number">3.14e-2</span>
+  <span class="hljs-keyword">Local</span> $neg = <span class="hljs-number">-42</span>
+  <span class="hljs-keyword">Local</span> $If = $True
+  <span class="hljs-keyword">Local</span> $MsgBox = $a[<span class="hljs-number">0</span>]
+  <span class="hljs-built_in">TCPStartup</span>()
+  <span class="hljs-built_in">UDPStartup</span>()
+  <span class="hljs-built_in">TCPShutdown</span>()
+  <span class="hljs-built_in">UDPShutdown</span>()
+  <span class="hljs-keyword">Return</span> $a &amp; <span class="hljs-symbol">@CRLF</span>
+<span class="hljs-keyword">EndFunc</span>
+
+<span class="hljs-keyword">Func</span> <span class="hljs-title function_">_Empty</span><span class="hljs-params">()</span> <span class="hljs-comment">; no parameters</span>
+  <span class="hljs-keyword">Return</span> <span class="hljs-literal">Null</span>
+<span class="hljs-keyword">EndFunc</span>
+
+<span class="hljs-keyword">Func</span> <span class="hljs-title function_">_MultiLine</span><span class="hljs-params">(<span class="hljs-keyword">ByRef</span> $first, _ <span class="hljs-comment">; first parameter</span>
+  <span class="hljs-keyword">Const</span> $second = <span class="hljs-literal">False</span>)</span> <span class="hljs-comment">; trailing comment</span>
+  <span class="hljs-keyword">Return</span> <span class="hljs-literal">Not</span> $second <span class="hljs-literal">And</span> ($first <span class="hljs-literal">Or</span> <span class="hljs-literal">Default</span>)
+<span class="hljs-keyword">EndFunc</span>

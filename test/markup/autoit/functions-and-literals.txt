@@ -1,0 +1,25 @@
+Volatile Func _Init(ByRef $a, Const $b = Default, $c = @ScriptDir, $d = True) ; initialize state
+  Local $escapedDouble = "say ""hello"""
+  Local $escapedSingle = 'it''s fine'
+  Local $empty = ""
+  Local $bin = 0b101010
+  Local $hex = 0x1A2F
+  Local $flt = 3.14e-2
+  Local $neg = -42
+  Local $If = $True
+  Local $MsgBox = $a[0]
+  TCPStartup()
+  UDPStartup()
+  TCPShutdown()
+  UDPShutdown()
+  Return $a & @CRLF
+EndFunc
+
+Func _Empty() ; no parameters
+  Return Null
+EndFunc
+
+Func _MultiLine(ByRef $first, _ ; first parameter
+  Const $second = False) ; trailing comment
+  Return Not $second And ($first Or Default)
+EndFunc
