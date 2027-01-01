@@ -563,47 +563,125 @@ export default function(hljs) {
   });
   PARAMS_MODE.contains.push(PARAMS_FUNCTION_DECLARATION);
 
-  const HEADER_COMMENTS = [hljs.C_BLOCK_COMMENT_MODE, C_LINE_COMMENT_MODE, HASH_COMMENT_MODE];
-  const HEADER_TITLE = hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" });
-  const ENUM_NAME = /[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*/;
-  // Only enter the enum header when a name follows. Calls can have comments
-  // before their opening parenthesis, too.
-  const ENUM_NAME_SEPARATOR = /(?:[ \t\r\n]|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)(?:(?!\?>)[^\r\n])*\r?\n)+/;
-  const ENUM_DECLARATION = {
-    begin: regex.concat(/\benum\b/, regex.lookahead(regex.concat(ENUM_NAME_SEPARATOR, ENUM_NAME))),
-    beginScope: "keyword",
-    end: /(?=\S)/,
+  const CLASS_HEADER_CONTAINS = [
+    hljs.C_BLOCK_COMMENT_MODE,
+    C_LINE_COMMENT_MODE,
+    HASH_COMMENT_MODE,
+    { beginKeywords: 'extends implements' },
+    hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" })
+  ];
+  // Flat, token-level enum declarations: no header mode to open or exit.
+  // A call such as `->enum('a')` fails the match (no name after whitespace)
+  // and falls through to the plain keyword rule.
+  // Name start excludes \xa0 (a \s character) so the \s+ piece and the
+  // name piece cannot trade the same character.
+  const HEADER_NAME_RE = /[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*/;
+  const ENUM_TYPE_RE = /(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/;
+  // A comment (with leading whitespace) between the name and the colon,
+  // or between the colon and the backing type.
+  const ENUM_COMMENT_RE = /\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)/;
+  // One comment between `enum` and its name. Repeated comments are
+  // purposely not supported: they fall back to the plain keyword rule.
+  const ENUM_NAME_COMMENT = /(?:\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*(?:\n|$))[ \t]*)?/;
+  const ENUM_DECLARATION = { variants: [
+    {
+      match: [
+        /\benum/,
+        ENUM_NAME_COMMENT,
+        HEADER_NAME_RE,
+        /:\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 2: "comment", 3: "title.class", 5: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        ENUM_NAME_COMMENT,
+        HEADER_NAME_RE
+      ],
+      scope: { 1: "keyword", 2: "comment", 3: "title.class" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        ENUM_COMMENT_RE,
+        /\s*:/,
+        /\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 4: "comment", 7: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        /:/,
+        ENUM_COMMENT_RE,
+        /\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 5: "comment", 7: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        ENUM_COMMENT_RE,
+        /\s*:/,
+        ENUM_COMMENT_RE,
+        /\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 4: "comment", 6: "comment", 8: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        /\s*:/,
+        /\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 6: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        /:\s*/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class", 5: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class" }
+    }
+  ] };
+  // `implements HasLabel, HasColor` after a flat enum declaration.
+  // A mode (not a multi-match) so qualified names, line breaks, and
+  // comments in the list all keep title.class scope per name segment.
+  const INHERITANCE = {
+    begin: /\b(extends|implements)/,
+    keywords: "extends implements",
+    end: /(?=\{)/,
+    excludeEnd: true,
     contains: [
-      ...HEADER_COMMENTS,
-      {
-        match: ENUM_NAME,
-        scope: "title.class",
-        starts: {
-          end: /(?=\S)/,
-          endsParent: true,
-          contains: [
-            ...HEADER_COMMENTS,
-            {
-              begin: /:/,
-              end: /(?=\S)/,
-              contains: [
-                ...HEADER_COMMENTS,
-                {
-                  match: /(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/,
-                  scope: "keyword",
-                  endsParent: true
-                }
-              ]
-            },
-            {
-              begin: /\bimplements\b/,
-              beginScope: "keyword",
-              end: /(?=\S)/,
-              contains: [...HEADER_COMMENTS, HEADER_TITLE, { match: /[,\\]/ }]
-            }
-          ]
-        }
-      }
+      hljs.C_BLOCK_COMMENT_MODE,
+      C_LINE_COMMENT_MODE,
+      HASH_COMMENT_MODE,
+      hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" })
     ]
   };
 
@@ -661,10 +739,11 @@ export default function(hljs) {
       CONSTRUCTOR_CALL,
       FUNCTION_DECLARATION,
       ENUM_DECLARATION,
+      INHERITANCE,
       {
         beginKeywords: "class interface trait",
         illegal: /[:($"]/,
-        contains: [...HEADER_COMMENTS, { beginKeywords: "extends implements" }, HEADER_TITLE],
+        contains: CLASS_HEADER_CONTAINS,
         end: /\{/,
         excludeEnd: true
       },

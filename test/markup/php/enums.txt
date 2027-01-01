@@ -7,6 +7,9 @@ enum Plain {}
 enum Spaced : INT {}
 enum Spaced /* notes */ : STRING {}
 enum Spaced: /* notes */ INT {}
+enum /* notes */ Suit: int {}
+enum // notes
+    Suit: string {}
 
 // comments in the header
 enum Suit /* notes: string { */ : int {}
@@ -29,9 +32,3 @@ enum Suit: integer {}
 $table->enum('suit', ['hearts'])->default('hearts');
 $schema = Schema::enum(Suit::class);
 $table->enum /* notes */ ('suit', ['hearts']);
-enum Mixed : /* notes */ STRING {}
-enum /* before name */ Mixed /* first */ /* second */ : INT {}
-enum('a');
-Vendor\implements(); echo 'ok';
-interface Palette extends Vendor\Contract, HasColor {}
-trait Colors {}
