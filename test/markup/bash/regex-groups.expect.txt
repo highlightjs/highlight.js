@@ -15,8 +15,8 @@
 <span class="hljs-built_in">echo</span> [[ =~ foo|<span class="hljs-built_in">echo</span> &amp;&amp; <span class="hljs-built_in">echo</span> hi
 <span class="hljs-built_in">set</span> =~ <span class="hljs-attr">-x</span> &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-keyword">done</span>
 <span class="hljs-built_in">echo</span> =~ foo&amp;&amp;<span class="hljs-built_in">echo</span> &amp;&amp; <span class="hljs-built_in">echo</span> hi
-<span class="hljs-built_in">cat</span> =~ file&lt;&lt;<span class="hljs-string">EOF &amp;&amp; echo ok
-$var
+<span class="hljs-built_in">cat</span> =~ file&lt;&lt;<span class="hljs-string">EOF</span> &amp;&amp; <span class="hljs-built_in">echo</span> ok
+<span class="hljs-string">$var
 EOF</span>
 <span class="hljs-built_in">echo</span> <span class="hljs-keyword">done</span>
 
