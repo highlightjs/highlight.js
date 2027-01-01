@@ -18,9 +18,40 @@ const OPTIONAL = {
   match: /\(optional\)/
 };
 
+const STRING = {
+  scope: "string",
+  begin: /"/,
+  // End at the closing quote or at end of line, so an unfinished quote
+  // does not swallow the following properties.
+  end: /"|$/
+};
+
+const NUMBER = {
+  scope: "number",
+  // A complete scalar token in value position: not part of an identifier
+  // (Child-2, portAJP) and followed only by a list/property terminator,
+  // so an export name such as `true = 8080` is not treated as a scalar.
+  match: /(?<![A-Za-z0-9_.-])\d+(?:\.\d+)*(?=[ \t]*(?:;|,|$))/
+};
+
+const BOOLEAN = {
+  scope: "literal",
+  // Accepted trade-off: `true` and `false` are also legal Roboconf names
+  // (`exports: true, false;`, `children: false;`), but the shared property
+  // mode cannot reliably tell a name from a value. Assume a whole-word
+  // `true`/`false` is a boolean value and accept the mis-highlighting
+  // when it is a name.
+  match: /(?<![A-Za-z0-9_.-])(?:true|false)(?![A-Za-z0-9_-])/
+};
+
 const PROPERTY_VALUE = {
-  end: /;/,
+  // Properties are one per line; ending at end of line also recovers
+  // after an unfinished quote.
+  end: /;|$/,
   contains: [
+    STRING,
+    NUMBER,
+    BOOLEAN,
     VARIABLE,
     OPTIONAL
   ]

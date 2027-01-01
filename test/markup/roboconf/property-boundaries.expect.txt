@@ -5,7 +5,7 @@ Worker {
 <span class="hljs-keyword">instance</span> <span class="hljs-keyword">of</span> Worker {
   <span class="hljs-attribute">name</span>: worker;
   <span class="hljs-keyword">instance</span> <span class="hljs-keyword">of</span> Child {}
-  <span class="hljs-attribute">count</span>: 2;
+  <span class="hljs-attribute">count</span>: <span class="hljs-number">2</span>;
 }
 
 Incomplete {
