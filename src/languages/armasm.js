@@ -233,11 +233,11 @@ export default function(hljs) {
       // Line start (after indent) only, matching just the directive so
       // indentation stays outside the span. The negative lookahead keeps
       // labels like `.2byte:` and `.4byte.local:` in SYMBOL.
-      { match: /(?<=^\s*)\.(?:2|4|8)byte(?![\w.:])/ },
-      // After a label in statement position, e.g. `entry: .8byte 12`.
-      // The label anchor excludes relocation operands such as
-      // `#:lower16:.2byte`.
-      { match: /(?<=^[ \t]*[a-z_$][\w.$]*:[ \t]+)\.(?:2|4|8)byte(?![\w.:])/ }
+      { match: /(?<=^[ \t]*)\.(?:2|4|8)byte(?![\w.:])/ },
+      // After a label in statement position, e.g. `entry: .8byte 12`,
+      // `.Ldata: .8byte 12`, or `entry:.8byte 12`. The label anchor
+      // excludes relocation operands such as `#:lower16:.2byte`.
+      { match: /(?<=^[ \t]*[\w.$]+:[ \t]*)\.(?:2|4|8)byte(?![\w.:])/ }
     ]
   };
 
