@@ -5,7 +5,7 @@
 <span class="hljs-keyword">declare</span> <span class="hljs-keyword">const</span> <span class="hljs-attr">id</span>: <span class="hljs-keyword">unique</span> <span class="hljs-built_in">symbol</span>;
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Index</span> = <span class="hljs-keyword">keyof</span> [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>];
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Both</span>&lt;A, B = <span class="hljs-built_in">string</span>&gt; = <span class="hljs-keyword">keyof</span> (A | B);
-<span class="hljs-keyword">type</span> <span class="hljs-title class_">Copy</span>&lt;T&gt; = { [K <span class="hljs-keyword">in</span> <span class="hljs-keyword">keyof</span> (T &amp; <span class="hljs-title class_">Base</span>)]: T[K] };
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Copy</span>&lt;T&gt; = { [K <span class="hljs-keyword">in</span> <span class="hljs-title function_">keyof</span> (T &amp; <span class="hljs-title class_">Base</span>)]: T[K] };
 <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Derived</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">Base</span>, <span class="hljs-keyword">keyof</span> <span class="hljs-title class_">Base</span>&gt; {}
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">pick</span>&lt;T, K <span class="hljs-keyword">extends</span> <span class="hljs-keyword">keyof</span> T&gt;(<span class="hljs-params"><span class="hljs-attr">source</span>: T, <span class="hljs-attr">key</span>: K, <span class="hljs-attr">all</span>?: <span class="hljs-title class_">Array</span>&lt;<span class="hljs-keyword">keyof</span> T&gt;</span>): T[K] {
@@ -32,3 +32,7 @@
 <span class="hljs-keyword">import</span> keyof <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;keyof&quot;</span>;
 <span class="hljs-keyword">const</span> saved = unique
 <span class="hljs-title function_">symbol</span>();
+<span class="hljs-keyword">const</span> keyof = [{ <span class="hljs-attr">x</span>: <span class="hljs-number">1</span> }];
+<span class="hljs-keyword">const</span> K = <span class="hljs-string">&quot;x&quot;</span>;
+<span class="hljs-keyword">const</span> checks = [K <span class="hljs-keyword">in</span> keyof[<span class="hljs-number">0</span>]];
+

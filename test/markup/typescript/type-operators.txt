@@ -32,3 +32,6 @@ const text = keyof`tagged` + keyof `tagged`;
 import keyof from "keyof";
 const saved = unique
 symbol();
+const keyof = [{ x: 1 }];
+const K = "x";
+const checks = [K in keyof[0]];

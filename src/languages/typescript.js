@@ -51,7 +51,10 @@ export default function(hljs) {
       regex.concat(/(?<![\w$])(?:keyof|infer)/, NAME_FOLLOWS),
       // `keyof (A | B)` looks like a function call, and `keyof [1, 2]` like an
       // index, so they need something in front that only a type has
-      /(?<![\w$])keyof(?=[ \t]*[([{])(?<=(?:\btype\s+[\w$]+\s*(?:<[^;]*>\s*)?=|[\w$]\s+extends\s|\[\s*[\w$]+\s+in\s)\s*keyof)/,
+      // The `[K in` mapped-type shape is not exclusive: `[K in keyof[0]]`
+      // is a valid array expression, so punctuation operands are only
+      // scoped after a `type` declaration or an `extends` constraint.
+      /(?<![\w$])keyof(?=[ \t]*[([{])(?<=(?:\btype\s+[\w$]+\s*(?:<[^;]*>\s*)?=|[\w$]\s+extends\s)\s*keyof)/,
       /(?<![\w$])unique(?=[ \t]+symbol\b)/,
       // isString(x: unknown): x is string
       /\bis(?=\s)(?<=(?::|=>)\s*(?:asserts[ \t]+)?[\w$]+[ \t]+is)/,
