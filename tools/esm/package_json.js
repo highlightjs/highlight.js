@@ -8,6 +8,7 @@ const ROOT = path.dirname(path.dirname(__dirname));
 
 const NPM_DOC_FILES = [
   'LICENSE',
+  'NOTICE.txt',
   'README.md',
   'VERSION_11_UPGRADE.md',
   'VERSION_12_UPGRADE.md',
@@ -112,6 +113,9 @@ function emitPackage(options = {}) {
     }
     if (fs.existsSync(path.join(ROOT, 'LICENSE'))) {
       install(path.join(ROOT, 'LICENSE'), 'LICENSE');
+    }
+    if (fs.existsSync(path.join(ROOT, 'NOTICE.txt'))) {
+      install(path.join(ROOT, 'NOTICE.txt'), 'NOTICE.txt');
     }
     return pkg;
   }

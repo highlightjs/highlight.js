@@ -53,7 +53,7 @@ Grammars:
 
 Since beta.1:
 
-- core: `match._priv_context` per-parse context (#4947) and HTTP bodies highlighted by Content-Type, JSON/XML only, no body sniffing (#4948)
+- core: `match._priv_context` per-parse context (#4947) and HTTP bodies highlighted by Content-Type (`/json`, `+json` to JSON; `/xml`, `+xml`, and `text/html` to XML), no body sniffing (#4948)
 - markdown: replaced with a micromark-based grammar (#4691)
 - core fixes: accepted end match used in `doEndMatch` (#4982); nested HTML tagged templates no longer inherit outer XML state (#4786)
 - javascript: `async` arrow functions scoped as keywords, not calls (#4981)
