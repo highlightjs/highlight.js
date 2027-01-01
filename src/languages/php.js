@@ -552,7 +552,7 @@ export default function(hljs) {
       // component of a qualified return type (`\Vendor\use\Exception`),
       // which the return-type keyword scanner must see whole.
       {
-        match: /\buse\b(?=(?:[ \t\n]|\/\*[\s\S]*?\*\/|(?:\/\/|#(?!\[))[^\n]*\n)*\()/,
+        match: /\buse\b(?=(?:[ \t\n]|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#(?!\[))(?:[^?\n]|\?(?!>))*\n)*\()/,
         scope: "keyword"
       },
       {
