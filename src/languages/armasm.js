@@ -112,8 +112,7 @@ export default function(hljs) {
         /teq/,
         /wfe/,
         /wfi/,
-        /yield/,
-      
+        /yield/
       ),
       /(?:eq|ne|cs|cc|mi|pl|vs|vc|hi|ls|ge|lt|gt|le|al|hs|lo)?/, // Condition codes.
       /[sptrx]?/, // Postfixes.
