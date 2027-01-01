@@ -1,0 +1,12 @@
+<span class="hljs-comment"># escape=`</span>
+
+<span class="hljs-keyword">FROM</span> mcr.microsoft.com/windows/servercore:ltsc2025
+
+<span class="hljs-keyword">RUN</span><span class="language-bash"> powershell <span class="hljs-attr">-Command</span> <span class="hljs-string">&quot; `
+        <span class="hljs-variable">$ErrorActionPreference</span> = &#x27;Stop&#x27;; `
+        `
+        </span></span><span class="hljs-comment"># Don&#x27;t show the progress bar</span><span class="language-bash"><span class="hljs-string">
+        <span class="hljs-variable">$ProgressPreference</span> = &#x27;SilentlyContinue&#x27;; `
+        Remove-Item -Force mingit.zip&quot;</span></span>
+
+<span class="hljs-keyword">COPY</span><span class="language-bash"> <span class="hljs-attr">--from</span>=installer [<span class="hljs-string">&quot;/MinGit&quot;</span>, <span class="hljs-string">&quot;/Program Files/MinGit&quot;</span>]</span>

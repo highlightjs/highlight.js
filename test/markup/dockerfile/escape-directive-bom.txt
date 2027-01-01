@@ -1,0 +1,7 @@
+﻿# escape=`
+
+FROM mcr.microsoft.com/windows/servercore:ltsc2025
+
+RUN powershell -Command " `
+        Get-ChildItem `
+        C:\Windows"

@@ -7,8 +7,51 @@
 <span class="hljs-keyword">end</span> <span class="hljs-keyword">repeat</span>
 
 <span class="hljs-comment">(* comment <span class="hljs-comment">(*nested comment*)</span> *)</span>
-<span class="hljs-keyword">on</span> do_something(s, y)
-<span class="hljs-built_in">    return</span> {s + <span class="hljs-literal">pi</span>, y <span class="hljs-keyword">mod</span> <span class="hljs-number">4</span>}
+<span class="hljs-keyword">on</span> <span class="hljs-title function_">do_something</span>(s, y)
+    <span class="hljs-keyword">return</span> {s + <span class="hljs-literal">pi</span>, y <span class="hljs-keyword">mod</span> <span class="hljs-number">4</span>}
 <span class="hljs-keyword">end</span> do_something
 
 <span class="hljs-built_in">do shell script</span> <span class="hljs-string">&quot;/bin/echo &#x27;hello&#x27;&quot;</span>
+
+<span class="hljs-keyword">tell</span> <span class="hljs-built_in">application</span> <span class="hljs-string">&quot;Finder&quot;</span>
+    <span class="hljs-keyword">get</span> <span class="hljs-built_in">name</span> <span class="hljs-keyword">of</span> (<span class="hljs-built_in">item</span> <span class="hljs-number">1</span> <span class="hljs-keyword">of</span> folder <span class="hljs-string">&quot;Desktop&quot;</span>)
+<span class="hljs-keyword">end</span> <span class="hljs-keyword">tell</span>
+
+<span class="hljs-keyword">repeat</span> <span class="hljs-keyword">with</span> i <span class="hljs-keyword">from</span> <span class="hljs-number">1</span> <span class="hljs-keyword">to</span> <span class="hljs-number">10</span>
+    <span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> i * <span class="hljs-number">2</span>
+<span class="hljs-keyword">end</span> <span class="hljs-keyword">repeat</span>
+
+<span class="hljs-keyword">use</span> scripting additions
+<span class="hljs-keyword">property</span> myProp : <span class="hljs-number">42</span>
+<span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-literal">missing value</span>
+<span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-literal">current application</span>
+<span class="hljs-keyword">try</span>
+    <span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-number">1</span>
+<span class="hljs-keyword">on</span> <span class="hljs-keyword">error</span>
+    <span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-number">0</span>
+<span class="hljs-keyword">end</span> <span class="hljs-keyword">try</span>
+<span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-number">-1.5</span>
+<span class="hljs-keyword">IF</span> x <span class="hljs-keyword">is</span> <span class="hljs-keyword">greater than</span> <span class="hljs-number">0</span> <span class="hljs-keyword">THEN</span>
+    <span class="hljs-built_in">beep</span>
+<span class="hljs-keyword">END</span> <span class="hljs-keyword">IF</span>
+
+<span class="hljs-keyword">on</span> <span class="hljs-title function_">addNumbers</span> <span class="hljs-keyword">on</span> firstNum <span class="hljs-keyword">by</span> secondNum
+    <span class="hljs-keyword">return</span> firstNum + secondNum
+<span class="hljs-keyword">end</span> addNumbers
+
+myHandler <span class="hljs-keyword">on</span> theItem
+turn <span class="hljs-keyword">on</span> <span class="hljs-keyword">the</span> light
+<span class="hljs-keyword">set</span> x <span class="hljs-keyword">to</span> <span class="hljs-keyword">on</span>
+<span class="hljs-keyword">if</span> y <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-number">5</span>
+<span class="hljs-keyword">set</span> greeting <span class="hljs-keyword">to</span> <span class="hljs-string">&quot;a&quot;</span> &amp; <span class="hljs-literal">return</span> &amp; <span class="hljs-string">&quot;b&quot;</span>
+myHandler ¬
+  <span class="hljs-keyword">on</span> theItem
+<span class="hljs-keyword">return</span> <span class="hljs-string">&quot;a&quot;</span> &amp; ¬
+  <span class="hljs-literal">return</span>
+<span class="hljs-keyword">if</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">then</span> ¬
+  <span class="hljs-keyword">return</span> <span class="hljs-number">5</span>
+<span class="hljs-keyword">if</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">then</span> ¬
+  <span class="hljs-keyword">return</span>
+<span class="hljs-keyword">if</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">then</span> ¬
+  ¬
+  <span class="hljs-keyword">return</span> <span class="hljs-number">5</span>

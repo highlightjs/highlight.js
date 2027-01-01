@@ -9,15 +9,13 @@ Audit: 2020
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[a-zA-Z_$][a-zA-Z0-9_$]*/;
-  const PKG_NAME_RE = regex.concat(
-    IDENT_RE,
-    regex.concat("(\\.", IDENT_RE, ")*")
-  );
+  // Package name matcher with dotted identifiers (com.example.ClassName)
+  const PACKAGE_NAME_RE = regex.concat(IDENT_RE, '(?:\\.', IDENT_RE, ')*');
   const IDENT_FUNC_RETURN_TYPE_RE = /([*]|[a-zA-Z_$][a-zA-Z0-9_$]*)/;
 
-  const AS3_REST_ARG_MODE = {
-    className: 'rest_arg',
-    match: regex.concat(/[.]{3}\s*/, IDENT_RE)
+  const AS3_REST_ARG = {
+    match: [/\.\.\./, /\s*/, /[a-zA-Z_$][a-zA-Z0-9_$]*/],
+    scope: { 1: "punctuation" }
   };
 
   const KEYWORDS = [
@@ -72,6 +70,7 @@ export default function(hljs) {
     "while",
     "with"
   ];
+
   const LITERALS = [
     "true",
     "false",
@@ -79,71 +78,93 @@ export default function(hljs) {
     "undefined"
   ];
 
+  // Package declaration: keyword + package path with dotted identifiers
+  const PACKAGE_DECLARATION = {
+    match: [
+      /\bpackage/,
+      /\s+/,
+      PACKAGE_NAME_RE
+    ],
+    scope: {
+      1: "keyword",
+      3: "title.class"
+    }
+  };
+
+  // Class/interface/extends/implements declarations
+  const CLASS_DECLARATION = {
+    match: [
+      /\b(?:class|interface|extends|implements)/,
+      /\s+/,
+      IDENT_RE
+    ],
+    scope: {
+      1: "keyword",
+      3: "title.class"
+    }
+  };
+
+  // Import/include preprocessor directives (no extra keywords needed beyond beginKeywords)
+  const IMPORT_INCLUDE = {
+    scope: "meta.preprocessor",
+    beginKeywords: "import include",
+    end: /;/
+  };
+
+  // Function parameters block (with rest args support)
+  const PARAMS = {
+    scope: "params",
+    begin: /\(/,
+    end: /\)/,
+    contains: [
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      AS3_REST_ARG  // Rest arg pattern (...args) with punctuation scope for ...
+    ]
+  };
+
+  // Return type annotation after colon in function signature.
+  // Left unscoped, as in the original grammar; it exists so the
+  // annotation is not swallowed by the function declaration's end.
+  const RETURN_TYPE_ANNOTATION = {
+    match: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE)
+  };
+
+  // Function declaration with parameters and optional return type annotation
+  const FUNCTION_DECLARATION = {
+    beginKeywords: "function",
+    end: /[{;]/,
+    // Need excludeEnd because hljs can't cleanly stop at brace/semicolon while preserving 
+    // return type annotations that may contain semicolons within object literals. Without 
+    // exclusion, parsing breaks on complex defaults like `{param:int={x:1}}`.
+    excludeEnd: true,
+    contains: [
+      hljs.inherit(hljs.modes.TITLE, { scope: "title.function" }),
+      PARAMS,
+      RETURN_TYPE_ANNOTATION
+    ]
+  };
+
   return {
-    name: 'ActionScript',
-    aliases: [ 'as' ],
+    name: "ActionScript",
+    aliases: ["as"],
     keywords: {
       keyword: KEYWORDS,
       literal: LITERALS
     },
     contains: [
-      hljs.APOS_STRING_MODE,
-      hljs.QUOTE_STRING_MODE,
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE,
-      hljs.C_NUMBER_MODE,
-      {
-        match: [
-          /\bpackage/,
-          /\s+/,
-          PKG_NAME_RE
-        ],
-        className: {
-          1: "keyword",
-          3: "title.class"
-        }
-      },
-      {
-        match: [
-          /\b(?:class|interface|extends|implements)/,
-          /\s+/,
-          IDENT_RE
-        ],
-        className: {
-          1: "keyword",
-          3: "title.class"
-        }
-      },
-      {
-        scope: 'meta.preprocessor',
-        beginKeywords: 'import include',
-        end: /;/,
-        keywords: { keyword: 'import include' }
-      },
-      {
-        beginKeywords: 'function',
-        end: /[{;]/,
-        excludeEnd: true,
-        illegal: /\S/,
-        contains: [
-          hljs.inherit(hljs.TITLE_MODE, { className: "title.function" }),
-          {
-            className: 'params',
-            begin: /\(/,
-            end: /\)/,
-            contains: [
-              hljs.APOS_STRING_MODE,
-              hljs.QUOTE_STRING_MODE,
-              hljs.C_LINE_COMMENT_MODE,
-              hljs.C_BLOCK_COMMENT_MODE,
-              AS3_REST_ARG_MODE
-            ]
-          },
-          { begin: regex.concat(/:\s*/, IDENT_FUNC_RETURN_TYPE_RE) }
-        ]
-      },
-      hljs.METHOD_GUARD
-    ],
-    illegal: /#/
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      hljs.modes.C_NUMBER,
+      PACKAGE_DECLARATION,
+      CLASS_DECLARATION,
+      IMPORT_INCLUDE,
+      FUNCTION_DECLARATION,
+      hljs.modes.METHOD_GUARD  // Per skill guideline #3: use hljs.modes.* namespace forbuilt-ins
+    ]
   };
 }

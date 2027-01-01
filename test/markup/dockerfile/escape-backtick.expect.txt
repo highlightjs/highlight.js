@@ -1,0 +1,20 @@
+<span class="hljs-comment"># syntax=docker/dockerfile:1</span>
+<span class="hljs-comment"># escape=`</span>
+<span class="hljs-keyword">FROM</span> mcr.microsoft.com/windows/servercore:ltsc2025
+
+<span class="hljs-comment"># the backtick doesn&#x27;t need a space before it</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> app.conf C:\`
+     C:\app\</span>
+<span class="hljs-keyword">USER</span> app
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;one&quot;</span>;`
+`
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;two&quot;</span> `
+  `
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;three&quot;</span></span>
+<span class="hljs-keyword">USER</span> app
+
+<span class="hljs-comment"># a backslash and a doubled backtick are not continuations</span>
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> C:\</span>
+<span class="hljs-keyword">USER</span> app
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;four&quot;</span> ``</span>
+<span class="hljs-keyword">USER</span> app

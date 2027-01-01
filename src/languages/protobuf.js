@@ -77,7 +77,7 @@ export default function(hljs) {
         // BLAH = ...
         match: [
           /^\s*/,
-          /[A-Z_]+/,
+          /[A-Z_][A-Z0-9_]*/,
           /\s*=/,
           /(?=[^\n])/
         ],

@@ -6,74 +6,76 @@ Website: http://golo-lang.org/
 Category: system
 */
 
-export default function(hljs) {
-  const KEYWORDS = [
-    "println",
-    "readln",
-    "print",
-    "import",
-    "module",
-    "function",
-    "local",
-    "return",
-    "let",
-    "var",
-    "while",
-    "for",
-    "foreach",
-    "times",
-    "in",
-    "case",
-    "when",
-    "match",
-    "with",
-    "break",
-    "continue",
-    "augment",
-    "augmentation",
-    "each",
-    "find",
-    "filter",
-    "reduce",
-    "if",
-    "then",
-    "else",
-    "otherwise",
-    "try",
-    "catch",
-    "finally",
-    "raise",
-    "throw",
-    "orIfNull",
-    "DynamicObject|10",
-    "DynamicVariable",
-    "struct",
-    "Observable",
-    "map",
-    "set",
-    "vector",
-    "list",
-    "array"
-  ];
+const KEYWORDS = [
+  "array",
+  "augment",
+  "augmentation",
+  "break",
+  "case",
+  "catch",
+  "continue",
+  "DynamicObject",
+  "DynamicVariable",
+  "each",
+  "else",
+  "filter",
+  "finally",
+  "find",
+  "for",
+  "foreach",
+  "function",
+  "if",
+  "import",
+  "in",
+  "let",
+  "list",
+  "local",
+  "map",
+  "match",
+  "module",
+  "Observable",
+  "orIfNull",
+  "otherwise",
+  "print",
+  "println",
+  "raise",
+  "readln",
+  "reduce",
+  "return",
+  "set",
+  "struct",
+  "then",
+  "throw",
+  "times",
+  "try",
+  "var",
+  "vector",
+  "when",
+  "while",
+  "with"
+];
 
+const ANNOTATION = {
+  match: /@[A-Za-z]+/,
+  scope: "meta.annotation"
+};
+
+export default function(hljs) {
   return {
-    name: 'Golo',
+    name: "Golo",
     keywords: {
       keyword: KEYWORDS,
       literal: [
-        "true",
         "false",
-        "null"
+        "null",
+        "true"
       ]
     },
     contains: [
-      hljs.HASH_COMMENT_MODE,
-      hljs.QUOTE_STRING_MODE,
-      hljs.C_NUMBER_MODE,
-      {
-        scope: 'meta.annotation',
-        begin: '@[A-Za-z]+'
-      }
+      hljs.modes.HASH_COMMENT,
+      hljs.modes.DOUBLE_QUOTED_STRING,
+      hljs.modes.C_NUMBER,
+      ANNOTATION
     ]
   };
 }

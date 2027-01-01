@@ -156,6 +156,48 @@ Parameters for the function are:
     extra       // optional object with extra attributes to override defaults
   )
 
+Modes Namespace (v12+)
+----------------------
+
+Starting from v12.x, Highlight.js provides a cleaner ``hljs.modes`` namespace for better code organization.
+The namespace currently exposes a small set of the most commonly reused helpers under shorter names;
+it does not yet cover every mode in the flat API. The available entries are ``COMMENT``, ``NUMBER``,
+``SINGLE_QUOTED_STRING``, ``DOUBLE_QUOTED_STRING``, ``BACKSLASH_ESCAPE``, ``C_LINE_COMMENT``, ``C_BLOCK_COMMENT``,
+``HASH_COMMENT``, ``TITLE``, ``UNDERSCORE_TITLE``, ``METHOD_GUARD``, ``REGEXP`` and ``C_NUMBER``.
+For anything else, use the corresponding entry in the flat API.
+
+**New API:**
+
+::
+
+  contains: [
+    hljs.modes.NUMBER,          // clean name without _MODE suffix
+    hljs.modes.DOUBLE_QUOTED_STRING,
+    hljs.modes.C_LINE_COMMENT,
+    hljs.modes.BACKSLASH_ESCAPE,
+  ]
+
+``hljs.modes.COMMENT`` is a factory, matching the flat ``hljs.COMMENT(begin, end, extra)`` call form.
+
+**Backward Compatibility:**
+
+The old APIs continue to work during the transition period:
+
+::
+
+  contains: [
+    hljs.NUMBER_MODE,           // still available
+    hljs.QUOTE_STRING_MODE,
+    hljs.C_LINE_COMMENT_MODE,
+  ]
+
+Both forms reference identical mode definitions, with no performance difference or behavioral change.
+The new namespace just drops the redundant ``_MODE`` suffix where context makes it unnecessary
+(``.NUMBER`` rather than ``.NUMBER_MODE``).
+
+Migration is gradual; existing grammars need no immediate updates. Prefer the ``hljs.modes.*`` form
+when touching code that already references one of the listed helpers.
+
 
 Markup generation
 -----------------
@@ -238,13 +280,9 @@ Things we fully support now that we did not always:
 * look-ahead regex matching for `illegal` (#2135)
 * back-references within your regex matches (#1897)
 
-Things that technically would work, but we do not allow (because Safari does not support look-behind):
-
-* look-behind matching for `begin` (#2135)
-
-Things that are not supported because of issues with the parsing engine itself:
-
-* look-behind matching for `end` matchers
+In v12, ``begin`` and ``end`` patterns can use look-behind assertions.
+The parser checks ``end`` at the candidate position in the full input, so a
+look-behind can inspect text before the closing delimiter.
 
 
 Contributing

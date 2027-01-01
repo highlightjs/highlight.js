@@ -22,5 +22,5 @@
        <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;      G A G G N R R N R      &#x27;</span>
        <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;        G     R     G        &#x27;</span>
   <span class="hljs-string">...</span></span>
-<span class="hljs-symbol">ok</span> - board has<span class="hljs-number"> 7 </span>tiles + starter tile
+<span class="hljs-symbol">ok</span> - board has <span class="hljs-number">7</span> tiles + starter tile
 <span class="hljs-meta processing_">1..9</span>
