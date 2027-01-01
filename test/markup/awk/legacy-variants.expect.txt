@@ -1,0 +1,6 @@
+<span class="hljs-keyword">BEGIN</span> {
+  print <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-variable">$0</span>, <span class="hljs-variable">$name</span>, $(index)
+}
+<span class="hljs-variable">${}</span> <span class="hljs-variable">${name}</span> <span class="hljs-variable">$#tag</span> <span class="hljs-variable">$@name</span>
+<span class="hljs-string">u&#x27;&#x27;&#x27;a&#x27;&#x27;&#x27;</span> <span class="hljs-string">br&quot;&quot;&quot;b&quot;&quot;&quot;</span> <span class="hljs-string">ur&#x27;c&#x27;</span> <span class="hljs-string">r&quot;d&quot;</span> <span class="hljs-string">br&#x27;e&#x27;</span> <span class="hljs-string">b&quot;f&quot;</span> <span class="hljs-string">&#x27;g&#x27;</span>
+$ ${unfinished
