@@ -411,7 +411,10 @@ export default function(hljs) {
     match: regex.concat(
       /\b/,
       // Excluded names are not calls when bare (`typeof (x)`), but they are
-      // valid property names (`obj.typeof(x)`, `obj?.void(0)`).
+      // valid property names (`obj.typeof(x)`, `obj?.void(0)`,
+      // `this.#typeof(x)`, `obj./* note */void(0)`). The member exception
+      // is limited to `typeof` and `void`, so built-ins and keywords keep
+      // their existing handling after a dot.
       "((?!(?:" +
       [
         ...ECMAScript.BUILT_IN_GLOBALS,
@@ -422,7 +425,7 @@ export default function(hljs) {
         "typeof",
         "void",
       ].join("|") +
-      ")\\s*\\()|(?<=\\.\\s*)|(?<=\\?\\.\\s*))",
+      ")\\s*\\()|(?<=\\.(?:#)?[ \\t]*(?:\\/\\*[^*]*\\*\\/[ \\t]*)?)(?=typeof\\s*\\(|void\\s*\\()|(?<=\\?\\.(?:#)?[ \\t]*(?:\\/\\*[^*]*\\*\\/[ \\t]*)?)(?=typeof\\s*\\(|void\\s*\\())",
       IDENT_RE, regex.lookahead(/\s*\(/)),
     className: "title.function",
   };
@@ -433,7 +436,7 @@ export default function(hljs) {
   const ASYNC_ARROW = {
     match: [
       /(?<![A-Za-z0-9_$])async\b/,
-      /[^\S\r\n]*/,
+      /[ \t]*/,
       regex.lookahead(FUNC_LEAD_IN_RE)
     ],
     scope: { 1: "keyword" }
