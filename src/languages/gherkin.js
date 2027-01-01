@@ -48,17 +48,23 @@ const DOCSTRING = {
   variants: [QUOTED_DOCSTRING, BACKTICK_DOCSTRING]
 };
 
-// Text runs between pipes; `<vars>` are matched first.
+// Table cell escapes: `\|` (literal pipe), `\\` (backslash), `\n` (newline).
+const CELL_ESCAPE = {
+  scope: "char.escape",
+  match: /\\[|\\n]/
+};
+
+// Text runs between pipes and escapes; escapes and `<vars>` are matched first.
 const TABLE_CELL_TEXT = {
   scope: "string",
-  match: /[^|<\n]+/
+  match: /[^|\\<\n]+/
 };
 
 // Data tables: line-head `| … |` rows (Gherkin secondary keyword)
 const TABLE_ROW = {
   begin: /^[ \t]*\|/,
   end: /$/,
-  contains: [VARIABLE, TABLE_CELL_TEXT]
+  contains: [CELL_ESCAPE, VARIABLE, TABLE_CELL_TEXT]
 };
 
 export default function(hljs) {

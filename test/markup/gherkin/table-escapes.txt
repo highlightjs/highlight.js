@@ -1,0 +1,6 @@
+Feature: Escapes
+  Scenario: table cells
+    Given the following users exist:
+      | name | note |
+      | a\|b | line1\nline2 |
+      | c\\d | plain |
