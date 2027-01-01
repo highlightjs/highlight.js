@@ -20,9 +20,10 @@ const VARIABLE = {
 // escapes nest inside the variable scope.
 const TABLE_PLACEHOLDER = {
   scope: "variable",
-  begin: /</,
+  // Only enter when a `>` closes this line with no whitespace inside,
+  // matching VARIABLE's `<[^>\s]+>` boundary.
+  begin: /<(?=[^>\s]*>)/,
   end: />/,
-  illegal: /\n/,
   contains: [CELL_ESCAPE]
 };
 

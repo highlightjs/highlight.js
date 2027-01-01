@@ -12,3 +12,10 @@ Feature: Escapes
       | c\\d | plain |
       | C:\temp | \d+ |
       | <a\|b> | <a\\b> |
+Feature: Bare less-than
+  Scenario: comparison
+    Given the following readings:
+      | value | status |
+      | < 10 | low |
+      | <two words> | plain |
+    Then the reading is < 4
