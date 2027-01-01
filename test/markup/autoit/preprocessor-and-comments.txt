@@ -1,0 +1,22 @@
+#include-once ; prevent duplicate includes
+#RequireAdmin
+#include <Array.au3> ; standard UDF
+#include "local_helpers.au3"
+#include 'single_quoted.au3'
+#Region Initialization
+#pragma compile(FileDescription, \
+  "Demo utility")
+#EndRegion
+#cscript_custom_directive
+
+#cs ----------------------------------------------------------------------------
+  Block comment header
+  #center should not end the comment
+  Mentioning #ce mid-line stays in the comment
+#ce ----------------------------------------------------------------------------
+
+#comments-start
+  Long block comment form
+#comments-end
+
+Local $ready = True ; line comment

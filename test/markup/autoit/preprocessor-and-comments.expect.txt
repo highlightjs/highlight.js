@@ -1,0 +1,22 @@
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">include-once</span> <span class="hljs-comment">; prevent duplicate includes</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">RequireAdmin</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;Array.au3&gt;</span> <span class="hljs-comment">; standard UDF</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;local_helpers.au3&quot;</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">include</span> <span class="hljs-string">&#x27;single_quoted.au3&#x27;</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">Region</span> Initialization</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">pragma</span> compile(FileDescription, \
+  <span class="hljs-string">&quot;Demo utility&quot;</span>)</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">EndRegion</span></span>
+<span class="hljs-meta preprocessor_">#cscript_custom_directive</span>
+
+<span class="hljs-comment">#cs ----------------------------------------------------------------------------
+  Block comment header
+  #center should not end the comment
+  Mentioning #ce mid-line stays in the comment
+#ce ----------------------------------------------------------------------------</span>
+
+<span class="hljs-comment">#comments-start
+  Long block comment form
+#comments-end</span>
+
+<span class="hljs-keyword">Local</span> $ready = <span class="hljs-literal">True</span> <span class="hljs-comment">; line comment</span>
