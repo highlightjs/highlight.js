@@ -551,7 +551,10 @@ export default function(hljs) {
       // Closure capture only: `use (...)`. A bare `use` can also be a
       // component of a qualified return type (`\Vendor\use\Exception`),
       // which the return-type keyword scanner must see whole.
-      { match: /\buse\b(?=\s*\()/, scope: "keyword" },
+      {
+        match: /\buse\b(?=(?:[ \t\n]|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#(?!\[))(?:[^?\n]|\?(?!>))*\n)*\()/,
+        scope: "keyword"
+      },
       {
         begin: '=>', // No markup; this ends the parent mode
         endsParent: true
