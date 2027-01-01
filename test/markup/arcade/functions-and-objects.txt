@@ -1,0 +1,23 @@
+// Empty parameter list and parameters with comments and defaults.
+function empty() {}
+
+function formatLabel(name /* label */, limit = 0b1010, fallback = "n/a") {
+  var trimmed = Trim(name);
+  return IsEmpty(trimmed) ? fallback : Left(trimmed, limit);
+}
+
+// Case-insensitive declaration and dotted property guard.
+FUNCTION upperCase(x) {
+  RETURN x;
+}
+var call = obj.function(1);
+
+// Multiline and nested object literals, plus ternary guard.
+var config = {
+  title: "Parcel",
+  return: true,
+  Date: {
+    year: 2027
+  }
+};
+var flag = cond ? alpha : beta;

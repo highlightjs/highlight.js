@@ -1,0 +1,23 @@
+<span class="hljs-comment">// Empty parameter list and parameters with comments and defaults.</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">empty</span>(<span class="hljs-params"></span>) {}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">formatLabel</span>(<span class="hljs-params">name <span class="hljs-comment">/* label */</span>, limit = <span class="hljs-number">0b1010</span>, fallback = <span class="hljs-string">&quot;n/a&quot;</span></span>) {
+  <span class="hljs-keyword">var</span> trimmed = <span class="hljs-built_in">Trim</span>(name);
+  <span class="hljs-keyword">return</span> <span class="hljs-built_in">IsEmpty</span>(trimmed) ? fallback : <span class="hljs-built_in">Left</span>(trimmed, limit);
+}
+
+<span class="hljs-comment">// Case-insensitive declaration and dotted property guard.</span>
+<span class="hljs-keyword">FUNCTION</span> <span class="hljs-title function_">upperCase</span>(<span class="hljs-params">x</span>) {
+  <span class="hljs-keyword">RETURN</span> x;
+}
+<span class="hljs-keyword">var</span> call = obj.<span class="hljs-keyword">function</span>(<span class="hljs-number">1</span>);
+
+<span class="hljs-comment">// Multiline and nested object literals, plus ternary guard.</span>
+<span class="hljs-keyword">var</span> config = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Parcel&quot;</span>,
+  <span class="hljs-attr">return</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-attr">Date</span>: {
+    <span class="hljs-attr">year</span>: <span class="hljs-number">2027</span>
+  }
+};
+<span class="hljs-keyword">var</span> flag = cond ? alpha : beta;
