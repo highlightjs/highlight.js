@@ -132,30 +132,49 @@ export default function(hljs) {
   );
   // the `>` of a function type, `<(A) -> B>`, does not close the list
   const TYPE_END = /(?<!-)>/;
+  // a bracket inside any of these does not open or close a type
+  const OPAQUE = [
+    hljs.C_LINE_COMMENT_MODE,
+    KOTLIN_NESTED_COMMENT,
+    QUOTED_IDENT_MODE,
+    ANNOTATION
+  ];
   const KOTLIN_PAREN_TYPE = { variants: [
     {
       className: 'type',
       // a name before a colon is a parameter, `(id: Int) -> Unit`
-      begin: '\\b(?!suspend\\b)' + hljs.UNDERSCORE_IDENT_RE + '\\b(?!\\s*:)'
+      begin: hljs.regex.concat(/\b(?!suspend\b)/, hljs.UNDERSCORE_IDENT_RE, /\b(?!\s*:)/)
     },
     {
       begin: /\(/,
       end: /\)/,
+      keywords: 'suspend',
       contains: [] // defined later
     },
     {
       begin: /</,
       end: TYPE_END,
+      keywords: 'suspend',
       contains: [] // defined later
     }
   ] };
-  KOTLIN_PAREN_TYPE.variants[1].contains = [ KOTLIN_PAREN_TYPE ];
-  KOTLIN_PAREN_TYPE.variants[2].contains = [ KOTLIN_PAREN_TYPE ];
+  KOTLIN_PAREN_TYPE.variants[1].contains = [
+    ...OPAQUE,
+    KOTLIN_PAREN_TYPE
+  ];
+  KOTLIN_PAREN_TYPE.variants[2].contains = [
+    ...OPAQUE,
+    KOTLIN_PAREN_TYPE
+  ];
   // the `<T>` inside `<T : Comparable<T>>`
   const NESTED_TYPE_ARGUMENTS = {
     begin: /</,
     end: TYPE_END,
-    contains: [ 'self' ]
+    keywords: 'suspend',
+    contains: [
+      'self',
+      ...OPAQUE
+    ]
   };
   // the arguments of a call in a default value, `(x: Int = max(1, 2))`
   const NESTED_PARENS = {
@@ -164,9 +183,10 @@ export default function(hljs) {
     keywords: KEYWORDS,
     contains: [
       'self',
-      hljs.C_LINE_COMMENT_MODE,
-      KOTLIN_NESTED_COMMENT,
-      QUOTED_IDENT_MODE,
+      KEYWORDS_WITH_LABEL,
+      LABEL,
+      ANNOTATION_USE_SITE,
+      ...OPAQUE,
       STRING,
       KOTLIN_NUMBER_MODE
     ]
@@ -206,7 +226,7 @@ export default function(hljs) {
         // `value` is a keyword only in `value class`, and the title of
         // `fun interface Name` is that of an interface, not a function
         scope: 'keyword',
-        match: /\b(value(?=\s+class\b)|fun(?=\s+interface\b))/
+        match: /(?<!\.\s*)\bvalue(?=[ \t]+class\b)|\bfun(?=\s+interface\b)/
       },
       {
         beginKeywords: 'fun',
@@ -225,8 +245,11 @@ export default function(hljs) {
             className: 'type',
             begin: /</,
             end: TYPE_END,
-            keywords: 'reified',
-            contains: [ NESTED_TYPE_ARGUMENTS ]
+            keywords: 'reified suspend',
+            contains: [
+              NESTED_TYPE_ARGUMENTS,
+              ...OPAQUE
+            ]
           },
           {
             className: 'params',
@@ -242,17 +265,14 @@ export default function(hljs) {
                 endsWithParent: true,
                 keywords: 'suspend',
                 contains: [
-                  ANNOTATION,
-                  KOTLIN_PAREN_TYPE,
-                  hljs.C_LINE_COMMENT_MODE,
-                  KOTLIN_NESTED_COMMENT
-                ],
+                  ...OPAQUE,
+                  KOTLIN_PAREN_TYPE
+                ]
               },
-              hljs.C_LINE_COMMENT_MODE,
-              KOTLIN_NESTED_COMMENT,
+              KEYWORDS_WITH_LABEL,
+              LABEL,
               ANNOTATION_USE_SITE,
-              ANNOTATION,
-              QUOTED_IDENT_MODE,
+              ...OPAQUE,
               STRING,
               KOTLIN_NUMBER_MODE,
               NESTED_PARENS
@@ -263,7 +283,7 @@ export default function(hljs) {
       },
       {
         begin: [
-          /class|interface|trait|object/,
+          /\b(?:class|interface|trait|object)/,
           /\s+/,
           hljs.UNDERSCORE_IDENT_RE
         ],
@@ -275,6 +295,8 @@ export default function(hljs) {
         excludeEnd: true,
         illegal: 'extends implements',
         contains: [
+          hljs.C_LINE_COMMENT_MODE,
+          KOTLIN_NESTED_COMMENT,
           { beginKeywords: 'public protected internal private expect actual constructor' },
           hljs.UNDERSCORE_TITLE_MODE,
           {
@@ -284,7 +306,10 @@ export default function(hljs) {
             excludeBegin: true,
             excludeEnd: true,
             keywords: 'suspend',
-            contains: [ NESTED_TYPE_ARGUMENTS ]
+            contains: [
+              NESTED_TYPE_ARGUMENTS,
+              ...OPAQUE
+            ]
           },
           {
             className: 'type',

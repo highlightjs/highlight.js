@@ -1,0 +1,16 @@
+// a bracket in a comment or in a quoted name does not open or close a type
+fun f(x: List</* < */ Int>) {}
+val a = 1
+fun f(x: Map<Int /* > */, `a>b`>, y: Int) {}
+val b = 1
+fun f(x: (/* ( */ Int, `b)`) -> Unit, y: Int) {}
+val c = 1
+fun f(x: (Int // )
+) -> Unit, y: Int) {}
+val d = 1
+fun <T : List</* < */ `a<b`>> f(x: T) {}
+val e = 1
+
+fun f(x: List<suspend () -> Unit>, y: (suspend () -> Unit) -> Unit) {}
+fun <T : Box<suspend () -> Unit>> f(x: T) {}
+fun f(x: List<@Composable () -> Unit>, y: Int = call(@Suppress("x") 1, this@Outer.size)) {}

@@ -13,4 +13,11 @@ actual class Platform actual constructor(name: String)
 
 class Repo<T : List<Int>>(val value: T) : Base<Map<String, List<T>>, T>()
 
+class Box /* ( */ <T : List</* < */ Int>>(val value: T) // : Base
+
+val inner = Box(1).value
+class NextLine
+
+val scores = mapOf(myobject to 1, subclass to 2)
+
 fun <T : Comparable<T>> max(a: T, b: T): T = if (a > b) a else b

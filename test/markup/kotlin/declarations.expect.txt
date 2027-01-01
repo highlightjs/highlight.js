@@ -13,4 +13,11 @@
 
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Repo</span>&lt;<span class="hljs-type">T : List&lt;Int&gt;</span>&gt;(<span class="hljs-keyword">val</span> value: T) : Base&lt;Map&lt;String, List&lt;T&gt;&gt;, T&gt;()
 
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Box</span> <span class="hljs-comment">/* ( */</span> &lt;<span class="hljs-type">T : List&lt;<span class="hljs-comment">/* &lt; */</span> Int&gt;</span>&gt;(<span class="hljs-keyword">val</span> value: T) <span class="hljs-comment">// : Base</span>
+
+<span class="hljs-keyword">val</span> <span class="hljs-keyword">inner</span> = Box(<span class="hljs-number">1</span>).value
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">NextLine</span>
+
+<span class="hljs-keyword">val</span> scores = mapOf(myobject to <span class="hljs-number">1</span>, subclass to <span class="hljs-number">2</span>)
+
 <span class="hljs-keyword">fun</span> <span class="hljs-type">&lt;T : Comparable&lt;T&gt;&gt;</span> <span class="hljs-title function_">max</span><span class="hljs-params">(a: <span class="hljs-type">T</span>, b: <span class="hljs-type">T</span>)</span>: T = <span class="hljs-keyword">if</span> (a &gt; b) a <span class="hljs-keyword">else</span> b
