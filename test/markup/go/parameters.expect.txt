@@ -1,0 +1,12 @@
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Walk</span><span class="hljs-params">(root <span class="hljs-type">string</span>, fn <span class="hljs-keyword">func</span>(path <span class="hljs-type">string</span>, err <span class="hljs-type">error</span>) <span class="hljs-type">error</span>)</span> <span class="hljs-type">error</span> {
+	<span class="hljs-keyword">return</span> fn(root, <span class="hljs-literal">nil</span>)
+}
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Retry</span><span class="hljs-params">(fn <span class="hljs-keyword">func</span>(ctx context.Context, next <span class="hljs-keyword">func</span>(<span class="hljs-type">int</span>) <span class="hljs-type">bool</span>) <span class="hljs-type">error</span>, n <span class="hljs-type">int</span>)</span>
+
+<span class="hljs-keyword">func</span> <span class="hljs-params">(s *Server)</span> <span class="hljs-title function_">Handle</span><span class="hljs-params">(h <span class="hljs-keyword">func</span>(http.ResponseWriter, *http.Request))</span>
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">New</span><span class="hljs-params">(
+	name <span class="hljs-type">string</span>, <span class="hljs-comment">// the user&#x27;s name (optional)</span>
+	age <span class="hljs-type">int</span> <span class="hljs-comment">/* in years */</span>,
+)</span> *User

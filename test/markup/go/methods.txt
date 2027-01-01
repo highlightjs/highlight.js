@@ -13,3 +13,7 @@ func (mt MyType) MyFunc(int, float32) (int, io.Reader, error) {
 }
 
 func middleware(h Handler) func(int32) int32
+var _ = func(int) Box[int](nil)
+var _ = func(cb func(struct{ A int `json:"("` }), y int) { println(y) }
+func Direct(x struct{ A int `json:"("` }, y int) { println(y) }
+var following int
