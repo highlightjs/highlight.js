@@ -1,0 +1,15 @@
+<span class="hljs-keyword">PROGRAM</span> report
+  <span class="hljs-keyword">implicit</span> <span class="hljs-keyword">none</span>
+  <span class="hljs-built_in">print</span> *, <span class="hljs-string">&#x27;single ! quote&#x27;</span>, <span class="hljs-string">&quot;double ! quote&quot;</span>, <span class="hljs-number">2_8</span>, <span class="hljs-number">3.</span>, <span class="hljs-number">.5D+2</span>
+<span class="hljs-keyword">END</span>
+
+<span class="hljs-keyword">SUBROUTINE</span> report_status()
+  <span class="hljs-built_in">print</span> *, <span class="hljs-number">1E-2</span> <span class="hljs-comment">! trailing comment</span>
+<span class="hljs-keyword">END</span>
+
+<span class="hljs-keyword">FUNCTION</span> twice(x)
+  <span class="hljs-keyword">real</span> :: x
+  twice = <span class="hljs-number">2.0</span> * x
+<span class="hljs-keyword">END</span>
+
+<span class="hljs-keyword">SUBROUTINE</span>
