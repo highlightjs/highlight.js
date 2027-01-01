@@ -1,0 +1,5 @@
+12> F = fun() -> self() ! ok end. % 99 is inside the comment
+13> {"", 'quoted atom', 16#ff_ff, 1_000.25e-2}.
+14> {okay, module:function(Value), ?NAME, ?::NAME::VALUE}.
+15>16#ff.
+16> {2#, 1.0e+}.

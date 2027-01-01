@@ -1,0 +1,5 @@
+<span class="hljs-meta prompt_">12&gt; </span>F = fun() -&gt; self() ! ok end. <span class="hljs-comment">% 99 is inside the comment</span>
+<span class="hljs-meta prompt_">13&gt; </span>{<span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&#x27;quoted atom&#x27;</span>, <span class="hljs-number">16#ff_ff</span>, <span class="hljs-number">1_000.25e-2</span>}.
+<span class="hljs-meta prompt_">14&gt; </span>{okay, module:function(Value), ?NAME, ?::NAME::VALUE}.
+<span class="hljs-number">15</span>&gt;<span class="hljs-number">16#ff</span>.
+<span class="hljs-meta prompt_">16&gt; </span>{<span class="hljs-number">2</span>#, <span class="hljs-number">1.0</span>e+}.
