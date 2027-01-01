@@ -11,11 +11,18 @@ const CELL_ESCAPE = {
   match: /\\[|\\n]/
 };
 
-// `<...>` placeholders; recognized cell escapes nest inside.
 const VARIABLE = {
+  scope: "variable",
+  match: /<[^>\s]+>/
+};
+
+// `<...>` placeholder inside a data table row, where recognized cell
+// escapes nest inside the variable scope.
+const TABLE_PLACEHOLDER = {
   scope: "variable",
   begin: /</,
   end: />/,
+  illegal: /\n/,
   contains: [CELL_ESCAPE]
 };
 
@@ -68,7 +75,7 @@ const TABLE_CELL_TEXT = {
 const TABLE_ROW = {
   begin: /^[ \t]*\|/,
   end: /$/,
-  contains: [CELL_ESCAPE, VARIABLE, TABLE_CELL_TEXT]
+  contains: [CELL_ESCAPE, TABLE_PLACEHOLDER, TABLE_CELL_TEXT]
 };
 
 export default function(hljs) {
