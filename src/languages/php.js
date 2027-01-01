@@ -568,23 +568,42 @@ export default function(hljs) {
     C_LINE_COMMENT_MODE,
     HASH_COMMENT_MODE,
     { beginKeywords: 'extends implements' },
-    hljs.UNDERSCORE_TITLE_MODE
+    hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" })
   ];
-  const ENUM_BACKING_TYPE = {
-    begin: /:/,
-    endsWithParent: true,
-    excludeEnd: true,
-    illegal: /[($"]/,
-    contains: [
-      hljs.C_BLOCK_COMMENT_MODE,
-      C_LINE_COMMENT_MODE,
-      HASH_COMMENT_MODE,
-      {
-        scope: 'keyword',
-        match: /(?<![\w\x80-\uffff\\])(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/,
-        endsParent: true
-      }
-    ]
+  // Flat, token-level enum declarations: no header mode to open or exit.
+  // A call such as `->enum('a')` fails the match (no name after whitespace)
+  // and falls through to the plain keyword rule.
+  // Name start excludes \xa0 (a \s character) so the \s+ piece and the
+  // name piece cannot trade the same character.
+  const HEADER_NAME_RE = /[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*/;
+  const ENUM_DECLARATION = { variants: [
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE,
+        /:\s*/,
+        /(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/
+      ],
+      scope: { 1: "keyword", 3: "title.class", 5: "keyword" }
+    },
+    {
+      match: [
+        /\benum/,
+        /\s+/,
+        HEADER_NAME_RE
+      ],
+      scope: { 1: "keyword", 3: "title.class" }
+    }
+  ] };
+  // `implements HasLabel, HasColor` after a flat enum declaration
+  const INHERITANCE = {
+    match: [
+      /\b(extends|implements)/,
+      /\s+/,
+      /(?:[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*[ \t]*,[ \t]*)*[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*/
+    ],
+    scope: { 1: "keyword", 3: "title.class" }
   };
 
   return {
@@ -640,26 +659,12 @@ export default function(hljs) {
       },
       CONSTRUCTOR_CALL,
       FUNCTION_DECLARATION,
+      ENUM_DECLARATION,
+      INHERITANCE,
       {
-        scope: 'class',
-        variants: [
-          {
-            // `enum` is a plain name unless another name follows, `->enum('a')`;
-            // only whitespace may stand between the two (comments do not)
-            begin: /\benum(?=\s+[a-zA-Z_\x80-\uffff])/,
-            keywords: "enum",
-            illegal: /[($"]/,
-            contains: [
-              ENUM_BACKING_TYPE,
-              ...CLASS_HEADER_CONTAINS
-            ]
-          },
-          {
-            beginKeywords: "class interface trait",
-            illegal: /[:($"]/,
-            contains: CLASS_HEADER_CONTAINS
-          }
-        ],
+        beginKeywords: "class interface trait",
+        illegal: /[:($"]/,
+        contains: CLASS_HEADER_CONTAINS,
         end: /\{/,
         excludeEnd: true
       },
