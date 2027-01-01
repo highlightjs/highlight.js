@@ -8,7 +8,7 @@ Audit: 2020
 
 const COMMAND = {
   end: /[^\\](?=\s*$)/,
-  subLanguage: 'bash'
+  subLanguage: "bash"
 };
 
 const PROMPT = {
