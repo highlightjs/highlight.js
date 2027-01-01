@@ -429,32 +429,29 @@ const HighlightJS = function() {
 
     /**
      * @param {number} stackIndex - index in modeStack of the mode to potentially end
-     * @param {RegExpMatchArray} match - the latest match
-     * @param {string} matchPlusRemainder - match plus remainder of content
-     * @returns {number | null} - stack index of mode to close through, or null to continue
+     * @param {RegExpMatchArray & { type?: MatchType, position?: number }} match - the scanner match
+     * @returns {number | null} - index of the mode whose end matched
      */
-    function endOfMode(stackIndex, match, matchPlusRemainder) {
+    function endOfMode(stackIndex, match) {
       const mode = modeStack[stackIndex];
-      let matched = regex.startsWith(mode.endRe, matchPlusRemainder);
+      const ownMatch = regex.execAt(mode.endRe, codeToHighlight, match.index);
 
-      if (matched) {
-        if (mode["on:end"]) {
-          const resp = new Response(mode);
-          mode["on:end"](match, resp);
-          if (resp.isMatchIgnored) matched = false;
-        }
+      if (ownMatch) {
+        if (!mode["on:end"]) return stackIndex;
 
-        if (matched) {
-          while (modeStack[stackIndex].endsParent && stackIndex > 0) {
-            stackIndex--;
-          }
-          return stackIndex;
-        }
+        // In a combined terminator the child's groups precede the parent's.
+        // An inherited end needs the captures from its own expression.
+        const endMatch = stackIndex === modeStack.length - 1
+          ? match
+          : Object.assign(ownMatch, { type: match.type, position: match.position });
+        const resp = new Response(mode);
+        mode["on:end"](endMatch, resp);
+        if (!resp.isMatchIgnored) return stackIndex;
       }
       // even if on:end fires an `ignore` it's still possible
       // that we might trigger the end node because of a parent mode
       if (mode.endsWithParent && stackIndex > 0) {
-        return endOfMode(stackIndex - 1, match, matchPlusRemainder);
+        return endOfMode(stackIndex - 1, match);
       }
       return null;
     }
@@ -519,17 +516,20 @@ const HighlightJS = function() {
      */
     function doEndMatch(match) {
       const lexeme = match[0];
-      const matchPlusRemainder = codeToHighlight.substring(match.index);
+      const matchedIndex = endOfMode(modeStack.length - 1, match);
+      if (matchedIndex === null) { return NO_MATCH; }
 
-      const endIndex = endOfMode(modeStack.length - 1, match, matchPlusRemainder);
-      if (endIndex === null) { return NO_MATCH; }
-
+      // endsParent changes how far we pop, not which end matched.
+      let endIndex = matchedIndex;
+      while (modeStack[endIndex].endsParent && endIndex > 0) {
+        endIndex--;
+      }
       const endMode = modeStack[endIndex];
       const origin = top;
       if (top.endScope && top.endScope._wrap) {
         processBuffer();
         emitKeyword(lexeme, top.endScope._wrap);
-      } else if (top.endScope && top.endScope._multi) {
+      } else if (top.endScope && top.endScope._multi && matchedIndex === modeStack.length - 1) {
         processBuffer();
         emitMultiClass(top.endScope, match);
       } else if (origin.skip) {
