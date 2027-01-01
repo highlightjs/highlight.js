@@ -1,0 +1,24 @@
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Suit</span>: <span class="hljs-keyword">string</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">HasLabel</span>, <span class="hljs-title">HasColor</span> </span>{
+    <span class="hljs-keyword">case</span> Hearts = <span class="hljs-string">&#x27;H&#x27;</span>;
+}
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Level</span>: <span class="hljs-keyword">INT</span> </span>{}
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Name</span>: <span class="hljs-keyword">StRiNg</span> </span>{}
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Plain</span> </span>{}
+
+<span class="hljs-comment">// comments in the header</span>
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Suit</span> <span class="hljs-comment">/* notes: string { */</span> : <span class="hljs-keyword">int</span> </span>{}
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Suit</span>: <span class="hljs-comment">/* notes: int */</span> <span class="hljs-keyword">string</span> </span>{}
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Suit</span> <span class="hljs-comment">// notes: string {</span>
+    : <span class="hljs-comment">/* notes */</span> <span class="hljs-keyword">int</span> <span class="hljs-comment"># notes</span>
+</span>{
+}
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-comment">/* notes */</span> <span class="hljs-title">Suit</span>: <span class="hljs-keyword">int</span> </span>{}
+<span class="hljs-keyword">final</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Hand</span> <span class="hljs-comment">/* notes: string */</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Cards</span> <span class="hljs-comment">// notes</span>
+</span>{
+}
+
+<span class="hljs-comment">// not a backing type, and not an enum</span>
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Suit</span>: integer </span>{}
+<span class="hljs-variable">$table</span>-&gt;<span class="hljs-keyword">enum</span>(<span class="hljs-string">&#x27;suit&#x27;</span>, [<span class="hljs-string">&#x27;hearts&#x27;</span>])-&gt;<span class="hljs-keyword">default</span>(<span class="hljs-string">&#x27;hearts&#x27;</span>);
+<span class="hljs-variable">$schema</span> = <span class="hljs-title class_">Schema</span>::<span class="hljs-keyword">enum</span>(<span class="hljs-title class_">Suit</span>::<span class="hljs-variable language_">class</span>);
+<span class="hljs-variable">$table</span>-&gt;<span class="hljs-keyword">enum</span> <span class="hljs-comment">/* notes */</span> (<span class="hljs-string">&#x27;suit&#x27;</span>, [<span class="hljs-string">&#x27;hearts&#x27;</span>]);

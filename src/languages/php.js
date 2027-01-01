@@ -563,6 +563,30 @@ export default function(hljs) {
   });
   PARAMS_MODE.contains.push(PARAMS_FUNCTION_DECLARATION);
 
+  const CLASS_HEADER_CONTAINS = [
+    hljs.C_BLOCK_COMMENT_MODE,
+    C_LINE_COMMENT_MODE,
+    HASH_COMMENT_MODE,
+    { beginKeywords: 'extends implements' },
+    hljs.UNDERSCORE_TITLE_MODE
+  ];
+  const ENUM_BACKING_TYPE = {
+    begin: /:/,
+    endsWithParent: true,
+    excludeEnd: true,
+    illegal: /[($"]/,
+    contains: [
+      hljs.C_BLOCK_COMMENT_MODE,
+      C_LINE_COMMENT_MODE,
+      HASH_COMMENT_MODE,
+      {
+        scope: 'keyword',
+        match: /(?<![\w\x80-\uffff\\])(?:[iI][nN][tT]|[sS][tT][rR][iI][nN][gG])(?![\w\x80-\uffff\\])/,
+        endsParent: true
+      }
+    ]
+  };
+
   return {
     case_insensitive: false,
     keywords: KEYWORDS,
@@ -620,20 +644,24 @@ export default function(hljs) {
         scope: 'class',
         variants: [
           {
-            beginKeywords: "enum",
-            illegal: /[($"]/
+            // `enum` is a plain name unless another name follows, `->enum('a')`;
+            // comments may stand between the two
+            begin: /\benum(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#(?!\[))[^\n]*\n)+[a-zA-Z_\x80-\uffff])/,
+            keywords: "enum",
+            illegal: /[($"]/,
+            contains: [
+              ENUM_BACKING_TYPE,
+              ...CLASS_HEADER_CONTAINS
+            ]
           },
           {
             beginKeywords: "class interface trait",
-            illegal: /[:($"]/
+            illegal: /[:($"]/,
+            contains: CLASS_HEADER_CONTAINS
           }
         ],
         end: /\{/,
-        excludeEnd: true,
-        contains: [
-          { beginKeywords: 'extends implements' },
-          hljs.UNDERSCORE_TITLE_MODE
-        ]
+        excludeEnd: true
       },
       // both use and namespace still use "old style" rules (vs multi-match)
       // because the namespace name can include `\` and we still want each
