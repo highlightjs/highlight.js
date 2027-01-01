@@ -410,22 +410,12 @@ export default function(hljs) {
   const FUNCTION_CALL = {
     match: regex.concat(
       /\b/,
-      // Excluded names are not calls when bare (`typeof (x)`), but they are
-      // valid property names (`obj.typeof(x)`, `obj?.void(0)`,
-      // `this.#typeof(x)`, `obj./* note */void(0)`). The member exception
-      // is limited to `typeof` and `void`, so built-ins and keywords keep
-      // their existing handling after a dot.
-      "((?!(?:" +
-      [
+      noneOf([
         ...ECMAScript.BUILT_IN_GLOBALS,
         "super",
         "import",
         "await",
-        // Unary operators, never bare calls: `typeof (x)`, `void (0)`.
-        "typeof",
-        "void",
-      ].join("|") +
-      ")\\s*\\()|(?<=\\.(?:#)?[ \\t]*(?:\\/\\*[^*]*\\*\\/[ \\t]*)?)(?=typeof\\s*\\(|void\\s*\\()|(?<=\\?\\.(?:#)?[ \\t]*(?:\\/\\*[^*]*\\*\\/[ \\t]*)?)(?=typeof\\s*\\(|void\\s*\\())",
+      ].map(x => `${x}\\s*\\(`)),
       IDENT_RE, regex.lookahead(/\s*\(/)),
     className: "title.function",
   };

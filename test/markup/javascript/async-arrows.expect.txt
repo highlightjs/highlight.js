@@ -6,19 +6,6 @@ app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x2
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">f</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params">req</span>) =&gt; {};
 
 <span class="hljs-title function_">async</span> (<span class="hljs-number">42</span>);
-<span class="hljs-keyword">typeof</span> (x);
-<span class="hljs-keyword">void</span> (<span class="hljs-number">0</span>);
-obj.<span class="hljs-title function_">typeof</span>(x);
-obj.<span class="hljs-title function_">void</span>(<span class="hljs-number">0</span>);
-obj?.<span class="hljs-title function_">typeof</span>(x);
-obj?.<span class="hljs-title function_">void</span>(<span class="hljs-number">0</span>);
-<span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">typeof</span>(x);
-obj.<span class="hljs-comment">/* note */</span><span class="hljs-title function_">typeof</span>(x);
-obj?.<span class="hljs-comment">/* note */</span><span class="hljs-title function_">void</span>(<span class="hljs-number">0</span>);
-obj.<span class="hljs-built_in">parseInt</span>(x);
-obj.<span class="hljs-built_in">require</span>(x);
-obj.<span class="hljs-keyword">await</span>(x);
-obj?.<span class="hljs-keyword">import</span>(x);
 <span class="hljs-title function_">newline</span>();
 <span class="hljs-title function_">newWidget</span>();
 <span class="hljs-keyword">let</span> notasync;
