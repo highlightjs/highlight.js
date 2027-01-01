@@ -1,0 +1,5 @@
+<span class="hljs-built_in">prompt</span> $P$G
+<span class="hljs-built_in">fc</span> /b file1.txt file2.txt
+<span class="hljs-built_in">whoami</span>
+<span class="hljs-built_in">robocopy</span> C:\src C:\dst /mir
+
