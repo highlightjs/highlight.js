@@ -1,0 +1,12 @@
+items.<span class="hljs-title function_">map</span>(<span class="hljs-keyword">async</span> (item) =&gt; item.<span class="hljs-property">id</span>);
+app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;/&#x27;</span>, <span class="hljs-keyword">async</span> (req, res) =&gt; { res.<span class="hljs-title function_">send</span>(<span class="hljs-keyword">await</span> <span class="hljs-title function_">load</span>()); });
+<span class="hljs-title function_">run</span>(<span class="hljs-keyword">async</span>() =&gt; {}, <span class="hljs-keyword">async</span> x =&gt; x);
+<span class="hljs-keyword">const</span> handler = { <span class="hljs-attr">get</span>: <span class="hljs-keyword">async</span> () =&gt; <span class="hljs-number">1</span> };
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">async</span> (req) =&gt; {};
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">f</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params">req</span>) =&gt; {};
+
+<span class="hljs-title function_">async</span> (<span class="hljs-number">42</span>);
+<span class="hljs-keyword">typeof</span> (x);
+<span class="hljs-keyword">void</span> (<span class="hljs-number">0</span>);
+<span class="hljs-title function_">newline</span>();
+<span class="hljs-title function_">newWidget</span>();

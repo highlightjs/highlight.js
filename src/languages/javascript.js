@@ -394,6 +394,14 @@ export default function(hljs) {
     return regex.concat("(?!", list.join("|"), ")");
   }
 
+  const FUNC_LEAD_IN_RE = '(\\(' +
+    '[^()]*(\\(' +
+    '[^()]*(\\(' +
+    '[^()]*' +
+    '\\)[^()]*)*' +
+    '\\)[^()]*)*' +
+    '\\)|' + hljs.UNDERSCORE_IDENT_RE + ')\\s*=>';
+
   const FUNCTION_CALL = {
     match: regex.concat(
       /\b/,
@@ -402,9 +410,24 @@ export default function(hljs) {
         "super",
         "import",
         "await",
+        // Unary operators, never calls: `typeof (x)`, `void (0)`.
+        "typeof",
+        "void",
       ].map(x => `${x}\\s*\\(`)),
       IDENT_RE, regex.lookahead(/\s*\(/)),
     className: "title.function",
+  };
+
+  // `async (params) => ...` is an arrow function, not a call named `async`.
+  // Placed before FUNCTION_CALL so the keyword wins inside call arguments
+  // and object literals, where the value-container arrow mode never runs.
+  const ASYNC_ARROW = {
+    match: [
+      /async\b/,
+      /\s*/,
+      regex.lookahead(FUNC_LEAD_IN_RE)
+    ],
+    scope: { 1: "keyword" }
   };
 
   const PROPERTY_ACCESS = {
@@ -435,14 +458,6 @@ export default function(hljs) {
       PARAMS
     ]
   };
-
-  const FUNC_LEAD_IN_RE = '(\\(' +
-    '[^()]*(\\(' +
-    '[^()]*(\\(' +
-    '[^()]*' +
-    '\\)[^()]*)*' +
-    '\\)[^()]*)*' +
-    '\\)|' + hljs.UNDERSCORE_IDENT_RE + ')\\s*=>';
 
   const FUNCTION_VARIABLE = {
     match: [
@@ -605,6 +620,7 @@ export default function(hljs) {
         className: { 1: "title.function" },
         contains: [ PARAMS ]
       },
+      ASYNC_ARROW,
       FUNCTION_CALL,
       UPPER_CASE_CONSTANT,
       CLASS_OR_EXTENDS,

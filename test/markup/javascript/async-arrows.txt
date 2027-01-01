@@ -1,0 +1,12 @@
+items.map(async (item) => item.id);
+app.get('/', async (req, res) => { res.send(await load()); });
+run(async() => {}, async x => x);
+const handler = { get: async () => 1 };
+export default async (req) => {};
+const f = async (req) => {};
+
+async (42);
+typeof (x);
+void (0);
+newline();
+newWidget();
