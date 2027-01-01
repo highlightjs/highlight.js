@@ -114,3 +114,4 @@ function commented() // return string {
 function qualified(): \Vendor\Exception|\Vendor\match\Value {}
 function qualified(): namespace\string|\Exception {}
 function longer(): stringé|éstring|string2 {}
+function qualified(): \Vendor\use\Exception {}

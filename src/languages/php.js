@@ -548,7 +548,10 @@ export default function(hljs) {
       hljs.C_BLOCK_COMMENT_MODE,
       C_LINE_COMMENT_MODE,
       HASH_COMMENT_MODE,
-      { match: /\buse\b/, scope: "keyword" },
+      // Closure capture only: `use (...)`. A bare `use` can also be a
+      // component of a qualified return type (`\Vendor\use\Exception`),
+      // which the return-type keyword scanner must see whole.
+      { match: /\buse\b(?=\s*\()/, scope: "keyword" },
       {
         begin: '=>', // No markup; this ends the parent mode
         endsParent: true
