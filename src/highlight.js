@@ -304,9 +304,11 @@ const HighlightJS = function() {
    * @param {string} languageName - the language to use for highlighting
    * @param {string} codeToHighlight - the code to highlight
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
+    * @param {Record<string, any>} [inheritedContext] - `_priv_context` from
+    *   the enclosing parse, inherited by sub-language parses
     * @returns {HighlightResult} - result of the highlight operation
    */
-  function _highlight(languageName, codeToHighlight, continuation) {
+  function _highlight(languageName, codeToHighlight, continuation, inheritedContext) {
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
@@ -371,8 +373,12 @@ const HighlightJS = function() {
         return;
       }
 
+<<<<<<< HEAD
       const continuations = continuationMapForCurrentMode(subLanguage);
       const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage]);
+=======
+      const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage], _priv_context);
+>>>>>>> origin/feat/match-priv-context
       continuations[subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       emitter.__addSublanguage(result._emitter, result.language);
     }
@@ -602,6 +608,7 @@ const HighlightJS = function() {
      * @param {EnhancedMatch} [match] - the match itself
      */
     function processLexeme(textBeforeMatch, match) {
+      if (match) match._priv_context = _priv_context;
       const lexeme = match && match[0];
 
       // add non-matched text to the current mode buffer
@@ -683,6 +690,10 @@ const HighlightJS = function() {
     }
 
     const md = compileLanguage(language);
+    // EXPERIMENTAL MVP: one `_priv_context` per top-level parse, shared
+    // with callbacks via the Match object (`match._priv_context`) and
+    // inherited by sub-language parses. See #4634.
+    const _priv_context = inheritedContext || {};
     let result = '';
     /** @type {CompiledMode[]} */
     const modeStack = continuation ? continuation.slice() : [md];

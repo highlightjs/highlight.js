@@ -5,6 +5,7 @@ import endMatchContext from "./end-match-context.mjs";
 import resumeScan from './resume-scan.mjs';
 import reuseEndsWithParent from './reuse-endsWithParent.mjs';
 import shouldNotDestroyData from './should-not-destroyData.mjs';
+import privContext from './priv-context.mjs';
 import compilerExtensions from './compiler-extensions.mjs';
 import functionDeclarationBacktracking from './function-declaration-backtracking.mjs';
 import beginEndScope from './beginEndScope.mjs';
@@ -28,6 +29,7 @@ describe('hljs', function() {
   describe('resume scanning', resumeScan.bind(this));
   describe('ends with parent', reuseEndsWithParent.bind(this));
   describe('should not destroy data', shouldNotDestroyData.bind(this));
+  describe('experimental parse context', privContext.bind(this));
   // not quite ready to become a plugin yet, so these hooks
   // have been removed and we're skipping this test for now
   describe.skip('compiler extensions', compilerExtensions.bind(this));
