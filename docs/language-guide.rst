@@ -280,13 +280,9 @@ Things we fully support now that we did not always:
 * look-ahead regex matching for `illegal` (#2135)
 * back-references within your regex matches (#1897)
 
-Things that technically would work, but we do not allow (because Safari does not support look-behind):
-
-* look-behind matching for `begin` (#2135)
-
-Things that are not supported because of issues with the parsing engine itself:
-
-* look-behind matching for `end` matchers
+In v12, ``begin`` and ``end`` patterns can use look-behind assertions.
+The parser checks ``end`` at the candidate position in the full input, so a
+look-behind can inspect text before the closing delimiter.
 
 
 Contributing
