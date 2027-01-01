@@ -35,3 +35,5 @@ symbol();
 const keyof = [{ x: 1 }];
 const K = "x";
 const checks = [K in keyof[0]];
+const keyof = (value: typeof Base) => value;
+const C = class extends keyof(Base) {};
