@@ -467,7 +467,7 @@ const HighlightJS = function() {
         // An inherited end needs the captures from its own expression.
         const endMatch = stackIndex === modeStack.length - 1
           ? match
-          : Object.assign(ownMatch, { type: match.type, position: match.position });
+          : Object.assign(ownMatch, { type: match.type, position: match.position, _priv_context: match._priv_context });
         const resp = new Response(mode);
         mode["on:end"](endMatch, resp);
         if (!resp.isMatchIgnored) return { index: stackIndex, match: endMatch };

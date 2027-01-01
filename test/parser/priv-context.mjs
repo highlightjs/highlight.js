@@ -46,4 +46,31 @@ export default function() {
     assert.notStrictEqual(beginMatches[0]._priv_context, beginMatches[1]._priv_context);
     assert.equal('_priv_context' in instance, false);
   });
+
+  it('keeps context on on:end reached through endsWithParent', () => {
+    const instance = hljs.newInstance();
+    const beginMatches = [];
+    const endMatches = [];
+
+    instance.registerLanguage('context-inherit', () => ({
+      contains: [{
+        begin: /\[/,
+        end: /\]/,
+        contains: [{
+          begin: /\{/,
+          end: /\}/,
+          endsWithParent: true
+        }],
+        'on:begin': match => beginMatches.push(match),
+        'on:end': match => endMatches.push(match)
+      }]
+    }));
+
+    instance.highlight('[{x]', { language: 'context-inherit' });
+
+    assert.equal(beginMatches.length, 1);
+    assert.equal(endMatches.length, 1);
+    assert.ok(beginMatches[0]._priv_context && typeof beginMatches[0]._priv_context === 'object');
+    assert.strictEqual(endMatches[0]._priv_context, beginMatches[0]._priv_context);
+  });
 }

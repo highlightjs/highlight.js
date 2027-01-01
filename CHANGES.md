@@ -49,7 +49,7 @@ Grammars:
 - vhdl: the custom number mode restored, covering base-prefixed, underscored, and exponent literals (f3a0205e)
 - vim: double-quote comments at the beginning of a line supported (e9d9ab5b)
 - bash: comparisons scoped as operators (60b4a28e); DOS grammar cleanup (bab65547)
-- misc: crmsh types scoped as `type` (6d968c0f); anglescript generics unwrapped from `keyword` with built-ins as `types` (686a3b41, 0e72feb8); arcade attr rule and cruft cleanup (00b308a8, 53404c9e, 0a3ba658); profile improvements (f18616f7); llvm switched to `title.function` (39addaf1); nsis escape-character ordering (3dd983ba); pgsql and http no longer use `subLanguage` (8e441467, 0bb678c0); Rocq fixture migration completed (d6f7ab61)
+- misc: crmsh types scoped as `type` (6d968c0f); anglescript generics unwrapped from `keyword` with built-ins as `types` (686a3b41, 0e72feb8); arcade attr rule and cruft cleanup (00b308a8, 53404c9e, 0a3ba658); profile improvements (f18616f7); llvm switched to `title.function` (39addaf1); nsis escape-character ordering (3dd983ba); pgsql no longer uses `subLanguage` (8e441467); http dropped its previous `subLanguage` handling (0bb678c0), replaced in beta.2 by Content-Type-based body highlighting (#4948); Rocq fixture migration completed (d6f7ab61)
 
 Since beta.1 (rough):
 
