@@ -6,93 +6,356 @@ Website: http://docs.hylang.org/en/stable/
 Category: lisp
 */
 
+const SYMBOL_RE = /[-a-zA-Z_!.?+*=<>&#'][-a-zA-Z_!.?+*=<>&#'0-9/;:]*/;
+
 export default function(hljs) {
-  const SYMBOLSTART = 'a-zA-Z_\\-!.?+*=<>&#\'';
-  const SYMBOL_RE = '[' + SYMBOLSTART + '][' + SYMBOLSTART + '0-9/;:]*';
-  const keywords = {
+  const { concat } = hljs.regex;
+  const KEYWORDS = {
     $pattern: SYMBOL_RE,
-    built_in:
-      // keywords
-      '!= % %= & &= * ** **= *= *map '
-      + '+ += , --build-class-- --import-- -= . / // //= '
-      + '/= < << <<= <= = > >= >> >>= '
-      + '@ @= ^ ^= abs accumulate all and any ap-compose '
-      + 'ap-dotimes ap-each ap-each-while ap-filter ap-first ap-if ap-last ap-map ap-map-when ap-pipe '
-      + 'ap-reduce ap-reject apply as-> ascii assert assoc bin break butlast '
-      + 'callable calling-module-name car case cdr chain chr coll? combinations compile '
-      + 'compress cond cons cons? continue count curry cut cycle dec '
-      + 'def default-method defclass defmacro defmacro-alias defmacro/g! defmain defmethod defmulti defn '
-      + 'defn-alias defnc defnr defreader defseq del delattr delete-route dict-comp dir '
-      + 'disassemble dispatch-reader-macro distinct divmod do doto drop drop-last drop-while empty? '
-      + 'end-sequence eval eval-and-compile eval-when-compile even? every? except exec filter first '
-      + 'flatten float? fn fnc fnr for for* format fraction genexpr '
-      + 'gensym get getattr global globals group-by hasattr hash hex id '
-      + 'identity if if* if-not if-python2 import in inc input instance? '
-      + 'integer integer-char? integer? interleave interpose is is-coll is-cons is-empty is-even '
-      + 'is-every is-float is-instance is-integer is-integer-char is-iterable is-iterator is-keyword is-neg is-none '
-      + 'is-not is-numeric is-odd is-pos is-string is-symbol is-zero isinstance islice issubclass '
-      + 'iter iterable? iterate iterator? keyword keyword? lambda last len let '
-      + 'lif lif-not list* list-comp locals loop macro-error macroexpand macroexpand-1 macroexpand-all '
-      + 'map max merge-with method-decorator min multi-decorator multicombinations name neg? next '
-      + 'none? nonlocal not not-in not? nth numeric? oct odd? open '
-      + 'or ord partition permutations pos? post-route postwalk pow prewalk print '
-      + 'product profile/calls profile/cpu put-route quasiquote quote raise range read read-str '
-      + 'recursive-replace reduce remove repeat repeatedly repr require rest round route '
-      + 'route-with-methods rwm second seq set-comp setattr setv some sorted string '
-      + 'string? sum switch symbol? take take-nth take-while tee try unless '
-      + 'unquote unquote-splicing vars walk when while with with* with-decorator with-gensyms '
-      + 'xi xor yield yield-from zero? zip zip-longest | |= ~'
+    built_in: [
+      "!=",
+      "%",
+      "%=",
+      "&",
+      "&=",
+      "*",
+      "**",
+      "**=",
+      "*=",
+      "*map",
+      "+",
+      "+=",
+      ",",
+      "--build-class--",
+      "--import--",
+      "-=",
+      ".",
+      "/",
+      "//",
+      "//=",
+      "/=",
+      "<",
+      "<<",
+      "<<=",
+      "<=",
+      "=",
+      ">",
+      ">=",
+      ">>",
+      ">>=",
+      "@",
+      "@=",
+      "^",
+      "^=",
+      "abs",
+      "accumulate",
+      "all",
+      "and",
+      "any",
+      "ap-compose",
+      "ap-dotimes",
+      "ap-each",
+      "ap-each-while",
+      "ap-filter",
+      "ap-first",
+      "ap-if",
+      "ap-last",
+      "ap-map",
+      "ap-map-when",
+      "ap-pipe",
+      "ap-reduce",
+      "ap-reject",
+      "apply",
+      "as->",
+      "ascii",
+      "assert",
+      "assoc",
+      "bin",
+      "break",
+      "butlast",
+      "callable",
+      "calling-module-name",
+      "car",
+      "case",
+      "cdr",
+      "chain",
+      "chr",
+      "coll?",
+      "combinations",
+      "compile",
+      "compress",
+      "cond",
+      "cons",
+      "cons?",
+      "continue",
+      "count",
+      "curry",
+      "cut",
+      "cycle",
+      "dec",
+      "def",
+      "default-method",
+      "defclass",
+      "defmacro",
+      "defmacro-alias",
+      "defmacro/g!",
+      "defmain",
+      "defmethod",
+      "defmulti",
+      "defn",
+      "defn-alias",
+      "defnc",
+      "defnr",
+      "defreader",
+      "defseq",
+      "del",
+      "delattr",
+      "delete-route",
+      "dict-comp",
+      "dir",
+      "disassemble",
+      "dispatch-reader-macro",
+      "distinct",
+      "divmod",
+      "do",
+      "doto",
+      "drop",
+      "drop-last",
+      "drop-while",
+      "empty?",
+      "end-sequence",
+      "eval",
+      "eval-and-compile",
+      "eval-when-compile",
+      "even?",
+      "every?",
+      "except",
+      "exec",
+      "filter",
+      "first",
+      "flatten",
+      "float?",
+      "fn",
+      "fnc",
+      "fnr",
+      "for",
+      "for*",
+      "format",
+      "fraction",
+      "genexpr",
+      "gensym",
+      "get",
+      "getattr",
+      "global",
+      "globals",
+      "group-by",
+      "hasattr",
+      "hash",
+      "hex",
+      "id",
+      "identity",
+      "if",
+      "if*",
+      "if-not",
+      "if-python2",
+      "import",
+      "in",
+      "inc",
+      "input",
+      "instance?",
+      "integer",
+      "integer-char?",
+      "integer?",
+      "interleave",
+      "interpose",
+      "is",
+      "is-coll",
+      "is-cons",
+      "is-empty",
+      "is-even",
+      "is-every",
+      "is-float",
+      "is-instance",
+      "is-integer",
+      "is-integer-char",
+      "is-iterable",
+      "is-iterator",
+      "is-keyword",
+      "is-neg",
+      "is-none",
+      "is-not",
+      "is-numeric",
+      "is-odd",
+      "is-pos",
+      "is-string",
+      "is-symbol",
+      "is-zero",
+      "isinstance",
+      "islice",
+      "issubclass",
+      "iter",
+      "iterable?",
+      "iterate",
+      "iterator?",
+      "keyword",
+      "keyword?",
+      "lambda",
+      "last",
+      "len",
+      "let",
+      "lif",
+      "lif-not",
+      "list*",
+      "list-comp",
+      "locals",
+      "loop",
+      "macro-error",
+      "macroexpand",
+      "macroexpand-1",
+      "macroexpand-all",
+      "map",
+      "max",
+      "merge-with",
+      "method-decorator",
+      "min",
+      "multi-decorator",
+      "multicombinations",
+      "name",
+      "neg?",
+      "next",
+      "none?",
+      "nonlocal",
+      "not",
+      "not-in",
+      "not?",
+      "nth",
+      "numeric?",
+      "oct",
+      "odd?",
+      "open",
+      "or",
+      "ord",
+      "partition",
+      "permutations",
+      "pos?",
+      "post-route",
+      "postwalk",
+      "pow",
+      "prewalk",
+      "print",
+      "product",
+      "profile/calls",
+      "profile/cpu",
+      "put-route",
+      "quasiquote",
+      "quote",
+      "raise",
+      "range",
+      "read",
+      "read-str",
+      "recursive-replace",
+      "reduce",
+      "remove",
+      "repeat",
+      "repeatedly",
+      "repr",
+      "require",
+      "rest",
+      "round",
+      "route",
+      "route-with-methods",
+      "rwm",
+      "second",
+      "seq",
+      "set-comp",
+      "setattr",
+      "setv",
+      "some",
+      "sorted",
+      "string",
+      "string?",
+      "sum",
+      "switch",
+      "symbol?",
+      "take",
+      "take-nth",
+      "take-while",
+      "tee",
+      "try",
+      "unless",
+      "unquote",
+      "unquote-splicing",
+      "vars",
+      "walk",
+      "when",
+      "while",
+      "with",
+      "with*",
+      "with-decorator",
+      "with-gensyms",
+      "xi",
+      "xor",
+      "yield",
+      "yield-from",
+      "zero?",
+      "zip",
+      "zip-longest",
+      "|",
+      "|=",
+      "~"
+    ]
   };
 
-  const SIMPLE_NUMBER_RE = '[-+]?\\d+(\\.\\d+)?';
-
+  const SHEBANG = hljs.SHEBANG();
   const SYMBOL = {
-    begin: SYMBOL_RE,
+    match: SYMBOL_RE
   };
   const NUMBER = {
-    className: 'number',
-    begin: SIMPLE_NUMBER_RE,
+    scope: "number",
+    match: /[-+]?\d+(\.\d+)?/
   };
-  const STRING = hljs.inherit(hljs.QUOTE_STRING_MODE, { illegal: null });
-  const COMMENT = hljs.COMMENT(
-    ';',
-    '$'
-  );
+  const STRING = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
+    contains: [hljs.modes.BACKSLASH_ESCAPE]
+  };
+  const COMMENT = hljs.modes.COMMENT(/;/, /$/);
   const LITERAL = {
-    className: 'literal',
-    begin: /\b([Tt]rue|[Ff]alse|nil|None)\b/
+    scope: "literal",
+    match: /\b([Tt]rue|[Ff]alse|nil|None)\b/
   };
   const COLLECTION = {
-    begin: '[\\[\\{]',
-    end: '[\\]\\}]',
+    begin: /[[{]/,
+    end: /[\]}]/
   };
   const HINT = {
-    className: 'comment',
-    begin: '\\^' + SYMBOL_RE
+    scope: "comment",
+    match: concat(/\^/, SYMBOL_RE)
   };
-  const HINT_COL = hljs.COMMENT('\\^\\{', '\\}');
+  const COLLECTION_HINT = hljs.modes.COMMENT(/\^\{/, /\}/);
   const KEY = {
-    className: 'symbol',
-    begin: '[:]{1,2}' + SYMBOL_RE
+    scope: "symbol",
+    match: concat(/:{1,2}/, SYMBOL_RE)
   };
   const LIST = {
-    begin: '\\(',
-    end: '\\)'
+    begin: /\(/,
+    end: /\)/
   };
   const BODY = {
-    endsWithParent: true,
+    endsWithParent: true
   };
   const NAME = {
-    className: 'name',
-    keywords: keywords,
-    begin: SYMBOL_RE,
+    scope: "name",
+    keywords: KEYWORDS,
+    match: SYMBOL_RE,
     starts: BODY
   };
   const DEFAULT_CONTAINS = [
     LIST,
     STRING,
     HINT,
-    HINT_COL,
+    COLLECTION_HINT,
     COMMENT,
     KEY,
     COLLECTION,
@@ -101,8 +364,9 @@ export default function(hljs) {
     SYMBOL
   ];
 
+  const COMMENT_HEAD = hljs.modes.COMMENT(/comment/, /\B|\b/);
   LIST.contains = [
-    hljs.COMMENT('comment', ''),
+    COMMENT_HEAD,
     NAME,
     BODY
   ];
@@ -110,15 +374,14 @@ export default function(hljs) {
   COLLECTION.contains = DEFAULT_CONTAINS;
 
   return {
-    name: 'Hy',
-    aliases: [ 'hylang' ],
-    illegal: /\S/,
+    name: "Hy",
+    aliases: ["hylang"],
     contains: [
-      hljs.SHEBANG(),
+      SHEBANG,
       LIST,
       STRING,
       HINT,
-      HINT_COL,
+      COLLECTION_HINT,
       COMMENT,
       KEY,
       COLLECTION,

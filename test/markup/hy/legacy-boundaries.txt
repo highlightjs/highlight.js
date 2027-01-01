@@ -1,0 +1,11 @@
+(defn label [^str text] (print text))
+^{:tag str} value
+[[] {} () {:name "" :values [True False None nil true false -12 +3.5]}]
+(+ 1 2)
+(/ 4 2)
+(comment)
+(commentary 3)
+(print "escaped \"quote\""
+       "first line
+second line")
+([1 2})
