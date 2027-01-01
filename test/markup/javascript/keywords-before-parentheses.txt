@@ -34,5 +34,8 @@ do (x);
 
 // spaced methods keep their function title
 const obj = { new (x) { return x; }, default (x) { return x; } };
+const obj2 = { typeof (x) { return x; }, else (x) { return x; }, extends (x) { return x; }, instanceof (x) { return x; }, void (x) { return x; }, in (x) { return x; } };
+class A { in (x) { return x; } }
+const obj3 = { new (x = f()) { return x; }, default (x = f()) { return x; }, new (x) /* note */ { return x; } };
 function demo(of) { of (1, 2); }
 function demo2(yield) { yield(42); }

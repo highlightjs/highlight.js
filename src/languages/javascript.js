@@ -402,11 +402,21 @@ export default function(hljs) {
     '\\)[^()]*)*' +
     '\\)|' + hljs.UNDERSCORE_IDENT_RE + ')\\s*=>';
 
+  const METHOD_LEAD_IN_RE = '(\\(' +
+    '[^()]*(\\(' +
+    '[^()]*(\\(' +
+    '[^()]*' +
+    '\\)[^()]*)*' +
+    '\\)[^()]*)*' +
+    '\\)\\s*(?:\\/\\*[^*]*\\*\\/\\s*)?\\{)';
+
   // `typeof (x)` and `async (x) => y` are not calls, but `z.void()` is one.
-  // `default`, `in` and `of` may also be the name of a function,
-  // `of(1, 2)`, so they are only taken for a keyword when a space follows.
+  // `default` and `in` may also be the name of a function, so they are only
+  // taken for a keyword when a space follows.
   // `async` is only a keyword here when an arrow lead-in follows, so a
   // spaced call named `async` keeps its function title.
+  // A guarded name followed by `(params) {` is a method declaration, not
+  // a call, so it keeps its function title.
   const NOT_A_KEYWORD = regex.concat(
     "((?!",
     regex.either(
@@ -419,7 +429,9 @@ export default function(hljs) {
     "\\s+\\(|",
     "async\\s+",
     regex.lookahead(FUNC_LEAD_IN_RE),
-    ")|(?<=\\.\\s*)|(?=(?:new|default)\\s*\\([^)]*\\)\\s*\\{))",
+    ")|(?<=\\.\\s*)|(?=(?:else|extends|instanceof|new|typeof|void|default|in)\\s*",
+    METHOD_LEAD_IN_RE,
+    "))",
   );
 
   const FUNCTION_CALL = {
