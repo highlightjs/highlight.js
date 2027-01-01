@@ -394,6 +394,11 @@ export default function(hljs) {
     return regex.concat("(?!", list.join("|"), ")");
   }
 
+  // Matches what precedes an arrow function's `=>`: either a parenthesised
+  // parameter list or a bare identifier (`x => ...`). The parameter list may
+  // contain nested parenthesised expressions (defaults, destructuring, ...),
+  // so the pattern allows up to two levels of nesting inside the outer
+  // parentheses; the third level is the outer list itself.
   const FUNC_LEAD_IN_RE = '(\\(' +
     '[^()]*(\\(' +
     '[^()]*(\\(' +
