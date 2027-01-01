@@ -1,0 +1,7 @@
+;
+
+@0 = global i32 u0x2A
+@bytes = constant [2 x i8] c"\AB\01"
+
+; Malformed identifier: preserve where the numbered token stops.
+@1oops = global i32 0

@@ -28,3 +28,6 @@ select [f:r] n = select r (n - <span class="hljs-number">1</span>)
 
 Start :: <span class="hljs-built_in">Int</span>
 Start = select [<span class="hljs-number">2</span>, <span class="hljs-number">3</span> : primes] NrOfPrimes
+<span class="hljs-keyword">implementation</span> <span class="hljs-keyword">module</span> Example
+
+f x = <span class="hljs-keyword">case</span> x <span class="hljs-keyword">of</span> <span class="hljs-number">0</span> = <span class="hljs-literal">True</span>

@@ -1,0 +1,8 @@
+  # syntax=docker/dockerfile:1
+	# escape=`
+
+FROM mcr.microsoft.com/windows/servercore:ltsc2025
+
+WORKDIR C:\Windows\
+
+USER ContainerUser

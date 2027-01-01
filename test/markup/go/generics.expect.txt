@@ -1,0 +1,29 @@
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Map</span>[T, U <span class="hljs-type">any</span>]<span class="hljs-params">(s []T, f <span class="hljs-keyword">func</span>(T) U)</span> []U {
+	<span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>
+}
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Sum</span>[K <span class="hljs-type">comparable</span>, V <span class="hljs-type">int64</span> | <span class="hljs-type">float64</span>]<span class="hljs-params">(m <span class="hljs-keyword">map</span>[K]V)</span> V
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Keys</span>[M ~<span class="hljs-keyword">map</span>[K]V, K <span class="hljs-type">comparable</span>, V <span class="hljs-type">any</span>]<span class="hljs-params">(m M)</span> []K
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Max</span>[T <span class="hljs-keyword">interface</span>{ ~<span class="hljs-type">int</span> | ~<span class="hljs-type">string</span> }]<span class="hljs-params">(a, b T)</span> T
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Contains</span>[
+	S ~[]E, <span class="hljs-comment">// any slice of E</span>
+	E <span class="hljs-type">comparable</span>,
+]<span class="hljs-params">(s S, v E)</span> <span class="hljs-type">bool</span>
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Index</span>[M ~<span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>][]<span class="hljs-type">int</span>, T Table[<span class="hljs-keyword">map</span>[K][]V]]<span class="hljs-params">(m M, t T)</span> <span class="hljs-type">int</span>
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">Chain</span>[H Handler[<span class="hljs-keyword">func</span>(Request) (Response, <span class="hljs-type">error</span>)]]<span class="hljs-params">(first H, rest ...H)</span> H
+
+<span class="hljs-keyword">func</span> <span class="hljs-params">(m *OrderedMap[K, V])</span> <span class="hljs-title function_">Each</span><span class="hljs-params">(visit <span class="hljs-keyword">func</span>(K, V) <span class="hljs-type">bool</span>)</span> {}
+
+<span class="hljs-keyword">func</span> <span class="hljs-params">(c Cache[<span class="hljs-type">string</span>, <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>][]<span class="hljs-type">int</span>])</span> <span class="hljs-title function_">Lookup</span><span class="hljs-params">(key <span class="hljs-type">string</span>)</span> ([]<span class="hljs-type">int</span>, <span class="hljs-type">bool</span>) {}
+
+<span class="hljs-keyword">func</span> <span class="hljs-params">(b *Bus)</span> <span class="hljs-title function_">Listen</span><span class="hljs-params">(h Handler[<span class="hljs-keyword">func</span>(ctx context.Context, e Event) <span class="hljs-type">error</span>], n <span class="hljs-type">int</span>)</span> <span class="hljs-type">error</span> {}
+
+
+<span class="hljs-comment">// a function literal, not a method named List</span>
+<span class="hljs-keyword">var</span> f = <span class="hljs-keyword">func</span><span class="hljs-params">(n <span class="hljs-type">int</span>)</span> List[<span class="hljs-type">int</span>] { <span class="hljs-keyword">return</span> cache[n](n) }
+

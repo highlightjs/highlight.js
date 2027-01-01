@@ -46,6 +46,11 @@ export default function(hljs) {
     hljs.COMMENT(/#/, /$/),
     { begin: /(?<!\S)#/ }
   );
+  // Consume <<< before its last two characters can start a heredoc.
+  // After an odd number of backslashes the first < is literal, leaving <<.
+  const HERE_STRING = {
+    match: /(?<!\\)(?:\\\\)*<<</
+  };
   const HERE_DOC = {
     begin: /<<-?\s*(?=\w+)/,
     starts: { contains: [
@@ -442,6 +447,7 @@ export default function(hljs) {
       COMMENT,
       COMPARISON,
       BASH_ARGUMENTS,
+      HERE_STRING,
       HERE_DOC,
       PATH_MODE,
       QUOTE_STRING,

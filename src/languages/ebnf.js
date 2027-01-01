@@ -1,52 +1,55 @@
 /*
 Language: Extended Backus-Naur Form
-Author: Alex McKibben <alex@nullscope.net>
 Website: https://en.wikipedia.org/wiki/Extended_Backus–Naur_form
 Category: syntax
 */
 
 /** @type LanguageFn */
 export default function(hljs) {
-  const commentMode = hljs.COMMENT(/\(\*/, /\*\)/);
+  const COMMENT = hljs.COMMENT(/\(\*/, /\*\)/);
 
-  const nonTerminalMode = {
-    className: "attribute",
-    begin: /^[ ]*[a-zA-Z]+([\s_-]+[a-zA-Z]+)*/
+  // A non-terminal name at the start of a production, e.g. `digit`.
+  const NON_TERMINAL = {
+    scope: "attribute",
+    match: /^[ ]*[a-zA-Z]+([\s_-]+[a-zA-Z]+)*/
   };
 
-  const specialSequenceMode = {
-    className: "meta",
-    begin: /\?.*\?/
+  // A special sequence delimited by `?`, e.g. `?digit?` or an empty
+  // `??` (ISO/IEC 14977 §4.19). `[^?\n]*` stops at the first closing
+  // `?` and never crosses a line, so two special sequences on one
+  // line stay separate.
+  const SPECIAL_SEQUENCE = {
+    scope: "meta",
+    match: /\?[^?\n]*\?/
   };
 
-  const ruleBodyMode = {
+  // A terminal: single-quoted, double-quoted, or backtick-quoted text.
+  const TERMINAL = {
+    scope: "string",
+    variants: [
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
+      { begin: /`/, end: /`/ }
+    ]
+  };
+
+  // The body of a production, from `=` to its terminator (`;` or `.`).
+  const RULE_BODY = {
     begin: /=/,
     end: /[.;]/,
     contains: [
-      commentMode,
-      specialSequenceMode,
-      {
-        // terminals
-        className: 'string',
-        variants: [
-          hljs.APOS_STRING_MODE,
-          hljs.QUOTE_STRING_MODE,
-          {
-            begin: '`',
-            end: '`'
-          }
-        ]
-      }
+      COMMENT,
+      SPECIAL_SEQUENCE,
+      TERMINAL
     ]
   };
 
   return {
-    name: 'Extended Backus-Naur Form',
-    illegal: /\S/,
+    name: "Extended Backus-Naur Form",
     contains: [
-      commentMode,
-      nonTerminalMode,
-      ruleBodyMode
+      COMMENT,
+      NON_TERMINAL,
+      RULE_BODY
     ]
   };
 }

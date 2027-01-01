@@ -1,0 +1,7 @@
+<span class="hljs-meta prompt_">irb(main):001:0&gt;</span> <span class="hljs-keyword">if</span> x <span class="hljs-keyword">then</span>
+<span class="hljs-meta prompt_">irb(main):002:1*</span>   y
+<span class="hljs-meta prompt_">irb(main):003:1&gt;</span> <span class="hljs-keyword">end</span>
+=&gt; <span class="hljs-literal">nil</span>
+<span class="hljs-meta prompt_">&gt;&gt;</span> a <span class="hljs-keyword">and</span>
+<span class="hljs-meta prompt_">&gt;&gt;</span> b
+=&gt; <span class="hljs-literal">false</span>

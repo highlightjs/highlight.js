@@ -1,0 +1,4 @@
+<span class="hljs-keyword">def</span> closed = <span class="hljs-number">1</span>..<span class="hljs-number">10</span>
+<span class="hljs-keyword">def</span> halfOpen = <span class="hljs-number">0</span>..&lt;<span class="hljs-number">5</span>
+<span class="hljs-keyword">def</span> steps = (<span class="hljs-number">0.5</span>..<span class="hljs-number">2.5</span>).step(<span class="hljs-number">0.5</span>)
+<span class="hljs-keyword">assert</span> <span class="hljs-string">&#x27;groovy&#x27;</span>[<span class="hljs-number">0</span>..<span class="hljs-number">2</span>] == <span class="hljs-string">&#x27;gro&#x27;</span>

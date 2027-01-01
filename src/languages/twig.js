@@ -186,7 +186,7 @@ export default function(hljs) {
 
 
   const FUNCTIONS = {
-    beginKeywords: FUNCTION_NAMES.join(" "),
+    beginKeywords: FUNCTION_NAMES,
     keywords: { name: FUNCTION_NAMES },
     contains: [ PARAMS ]
   };

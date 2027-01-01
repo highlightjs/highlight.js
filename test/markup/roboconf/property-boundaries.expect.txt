@@ -1,0 +1,14 @@
+Worker {
+  <span class="hljs-attribute">alias</span>  : ; <span class="hljs-attribute">imports</span>: peer<span class="hljs-variable">.port</span> <span class="hljs-keyword">(OPTIONAL)</span>, peer<span class="hljs-variable">.ip</span>; <span class="hljs-comment"># After a value</span>
+}
+
+<span class="hljs-keyword">instance</span> <span class="hljs-keyword">of</span> Worker {
+  <span class="hljs-attribute">name</span>: worker;
+  <span class="hljs-keyword">instance</span> <span class="hljs-keyword">of</span> Child {}
+  <span class="hljs-attribute">count</span>: <span class="hljs-number">2</span>;
+}
+
+Incomplete {
+  <span class="hljs-attribute">missing-colon
+}
+</span>

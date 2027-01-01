@@ -99,13 +99,37 @@ export default function(hljs) {
     literal: LITERALS,
     built_in: BUILT_INS
   };
+  const COMMENTS = [
+    hljs.C_LINE_COMMENT_MODE,
+    hljs.C_BLOCK_COMMENT_MODE
+  ];
+  // parentheses inside the parameters, ie the `(T)` of `(f func(T) bool)`
+  const NESTED_PARENS = {
+    begin: /\(/,
+    end: /\)/,
+    keywords: KEYWORDS,
+    // Strings are consumed as units so a `(` inside one (a struct tag)
+    // does not open a nested group of its own.
+    contains: [ 'self', hljs.QUOTE_STRING_MODE, hljs.APOS_STRING_MODE, { begin: '`', end: '`' }, ...COMMENTS ]
+  };
   const PARAMS = {
     scope: 'params',
     begin: /\(/,
     end: /\)/,
     endsParent: true,
     keywords: KEYWORDS,
-    illegal: /["']/
+    // Strings are consumed as units so a `(` inside one (a struct tag
+    // in a direct parameter) does not open a nested group of its own.
+    contains: [ hljs.QUOTE_STRING_MODE, hljs.APOS_STRING_MODE, { begin: '`', end: '`' }, NESTED_PARENS, ...COMMENTS ]
+  };
+  // the `[K comparable, V any]` of a generic function
+  const TYPE_PARAMS = {
+    begin: /\[/,
+    end: /\]/,
+    keywords: KEYWORDS,
+    // Strings are consumed as units so a `]` inside one does not close
+    // the type parameter list early.
+    contains: [ 'self', hljs.QUOTE_STRING_MODE, hljs.APOS_STRING_MODE, { begin: '`', end: '`' }, ...COMMENTS ]
   };
   // a method's receiver, ie the `(c *exec.Cmd)` of `func (c *exec.Cmd) Run()` -
   // it must not end the function mode, otherwise the method name that follows
@@ -167,6 +191,7 @@ export default function(hljs) {
         contains: [
           RECEIVER,
           hljs.inherit(hljs.TITLE_MODE, { scope: "title.function", begin: IDENT_RE }),
+          TYPE_PARAMS,
           PARAMS
         ]
       }

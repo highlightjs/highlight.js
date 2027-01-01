@@ -1,0 +1,23 @@
+package com.example.test
+
+class MyClass extends Foo implements Bar, Baz {
+  public function calculate(a: int, b: String): * { return a; }
+  
+  private function method(...args) {
+    var rest = args[0]; // Test AS3_REST_ARG (post-rename per commit 254a6795)
+  }
+}
+
+import flash.display.Sprite;
+include "header.as";
+
+interface IEventDispatcher {
+  addEventListener(type: String, listener: Function): void;
+}
+
+function recursiveFunction(n: Number): Number {
+  if (n <= 1) {
+    return n;
+  }
+  return n * recursiveFunction(n - 1);
+}

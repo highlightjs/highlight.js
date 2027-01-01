@@ -1,0 +1,9 @@
+<%-%><%#%><% %>
+<ul data-count="<%=items.size%>">
+  <%- items.each do |item| -%>
+    <%# TODO: localize the label
+        <%= this is comment text %>
+    <li title="Café: <%= item.label %>"><%= "Café: #{item.label}" -%>
+    </li>
+  <%- end -%>
+</ul>

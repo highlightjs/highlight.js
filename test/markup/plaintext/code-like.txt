@@ -1,0 +1,6 @@
+// Copied from a terminal
+if (count < 10 && ready) {
+  print("<tag lang='fr'>café 東京</tag>", "&lt;");
+}
+
+/* Incomplete snippet: {

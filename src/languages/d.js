@@ -62,7 +62,7 @@ export default function(hljs) {
   const hexadecimal_integer_re = '0[xX]' + hexadecimal_digits_re;
 
   const decimal_exponent_re = '([eE][+-]?' + decimal_integer_nosus_re + ')';
-  const decimal_float_re = '(' + decimal_integer_nosus_re + '(\\.\\d*|' + decimal_exponent_re + ')|'
+  const decimal_float_re = '(' + decimal_integer_nosus_re + '(\\.(?!\\.)\\d*|' + decimal_exponent_re + ')|'
                 + '\\d+\\.' + decimal_integer_nosus_re + '|'
                 + '\\.' + decimal_integer_re + decimal_exponent_re + '?'
               + ')';

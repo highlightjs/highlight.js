@@ -1,2 +1,12 @@
 defguardp apostrophe?(c) when c == ?'
 defguardp upper?(c) when (c >= ?A and c <= ?Z)
+
+# a quote or a hash does not open a string or a comment
+defp quoted(?" <> rest, acc), do: quoted(rest, [?#, ?~, ?: | acc])
+
+# escapes
+[?\", ?\\, ?\n, ?\s, ?\x41, ?\u00E9, ?\u{1F600}, ??, ?é, ?😀, ?0]
+
+# names that end in a question mark
+if String.valid?("abc") and ascii?('abc'), do: empty? "x"
+[open?: true, check: &valid?/1]

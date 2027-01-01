@@ -1,0 +1,62 @@
+case line
+when /^#/ then :comment
+when /'/, /"/ then :quote
+when /\d+%/ then :percent
+end
+
+def iis_version
+  return /IIS\/(\d+)/ =~ ENV["SERVER_SOFTWARE"] ? $1.to_i : nil
+end
+
+if /\A\s*\z/ =~ text
+  :blank
+elsif /'/ =~ text and /"/ =~ text
+  :mixed
+end
+
+warn "no digits" unless /\d/ =~ input
+line = gets until /^\S/ =~ line
+
+# a slash after a value is still division
+half = total / 2 if total / 2 > 1
+
+next while /^#/ =~ line
+valid = blank or /\w/ =~ text
+invalid = (not /\w/ =~ text)
+if ready then /go/ =~ cmd end
+
+case input
+in /^\d+$/ then :number
+end
+
+if x then
+  /foo/ =~ y
+end
+
+# keywords used as method names, symbols and keys: still division
+a = foo.in / 2
+b = foo.then / 2
+c = foo&.if / 2
+d = Foo::in / 2
+e = x.if_present / 3
+f = @and / 2
+g = {if: 1}
+h = :if / 2
+puts "#{foo.in / 2}"
+x = 3 / 4
+j = foo. in / 2
+k = foo&.
+  then / 2
+l = Foo:: or / 2
+m = foo. # dispatch continues below
+  then / 2
+n = foo. \
+  then / 2
+平均in = 8
+平均in / 2
+x = 3
+
+# A comment ending in a period.
+unless /^#/ =~ line
+  :ok
+end

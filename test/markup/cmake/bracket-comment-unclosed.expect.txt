@@ -1,0 +1,3 @@
+<span class="hljs-comment">#[==[not closed by ]=]
+message(&quot;still inside the bracket comment&quot;)
+</span>

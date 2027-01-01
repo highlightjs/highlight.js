@@ -1,0 +1,13 @@
+Worker {
+  alias  : ; imports: peer.port (OPTIONAL), peer.ip; # After a value
+}
+
+instance of Worker {
+  name: worker;
+  instance of Child {}
+  count: 2;
+}
+
+Incomplete {
+  missing-colon
+}

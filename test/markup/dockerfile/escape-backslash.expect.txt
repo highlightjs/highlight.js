@@ -1,0 +1,24 @@
+<span class="hljs-comment"># a backtick is an ordinary character without the escape directive</span>
+<span class="hljs-keyword">FROM</span> debian:stable-slim
+
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;one&quot;</span> <span class="hljs-comment"># not the escape character: `</span></span>
+<span class="hljs-keyword">USER</span> app
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;two&quot;</span> `</span>
+<span class="hljs-keyword">USER</span> app
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> `<span class="hljs-built_in">date</span>`</span>
+<span class="hljs-keyword">USER</span> app
+
+<span class="hljs-comment"># a doubled backslash is not a continuation</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> app.conf C:\\</span>
+<span class="hljs-keyword">USER</span> app
+<span class="hljs-keyword">COPY</span><span class="language-bash"> app.conf C:\\  </span>
+<span class="hljs-keyword">USER</span> app
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;three&quot;</span> &amp;&amp; \
+\
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;four&quot;</span></span>
+<span class="hljs-keyword">USER</span> app
+
+<span class="hljs-comment"># too late for a directive</span>
+<span class="hljs-comment"># escape=`</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;five&quot;</span> `</span>
+<span class="hljs-keyword">USER</span> app

@@ -97,6 +97,24 @@ declare module 'highlight.js' {
         C_NUMBER_RE: string
         BINARY_NUMBER_RE: string
         RE_STARTERS_RE: string
+        
+        // Namespace form of the mode constants above.
+        // Old *_MODE constants remain available during transition period but new code should use hljs.modes.*
+        modes: {
+            readonly COMMENT: (begin: string | RegExp, end: string | RegExp, modeOpts?: Mode | {}) => Mode
+            readonly NUMBER: Mode
+            readonly SINGLE_QUOTED_STRING: Mode
+            readonly DOUBLE_QUOTED_STRING: Mode
+            readonly BACKSLASH_ESCAPE: Mode
+            readonly C_LINE_COMMENT: Mode
+            readonly C_BLOCK_COMMENT: Mode
+            readonly HASH_COMMENT: Mode
+            readonly TITLE: Mode
+            readonly UNDERSCORE_TITLE: Mode
+            readonly METHOD_GUARD: Mode
+            readonly REGEXP: Mode
+            readonly C_NUMBER: Mode
+        }
     }
 
     export type LanguageFn = (hljs: HLJSApi) => Language
@@ -256,7 +274,7 @@ declare module 'highlight.js' {
         starts?:Mode
         lexemes?: string | RegExp
         keywords?: string | string[] | Record<string, string | string[] | RegExp>
-        beginKeywords?: string
+        beginKeywords?: string | string[]
         illegal?: string | RegExp | Array<string | RegExp>
         variants?: Mode[]
         cachedVariants?: Mode[]

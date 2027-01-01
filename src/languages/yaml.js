@@ -26,11 +26,6 @@ export default function(hljs) {
   // A node property can start after indentation, a block indicator, a flow
   // indicator, or a tag. Lookbehind keeps the guard in the regex engine.
   const NODE_START_LOOKBEHIND = /(?<=^[ \t]*|[-?:][ \t]+|[[{,][ \t]*|(?:^|[ \t])!\S*[ \t]+)/;
-  // The text before a match on its own line, retained for block scalar guards.
-  const lineBefore = (match) => {
-    const lookback = match.input.slice(Math.max(0, match.index - 128), match.index);
-    return lookback.slice(lookback.lastIndexOf('\n') + 1);
-  };
 
   // A block scalar header `|` or `>` starts a block node: at the start of a
   // line, after `---` at column 0, after `- ` or `? ` indicators there, or
@@ -39,9 +34,28 @@ export default function(hljs) {
   // (`- --- |`). Flow collections can't hold one.
   // Elsewhere it ends a plain scalar: `rating >2`, `why? >2`, `R&D >2`,
   // `rating !flag >2`.
-  const BLOCK_HEADER_BEFORE_RE = /(?:^(?:---[ \t]+|[ \t]*)(?:[-?][ \t]+)*|:[ \t]+(?:[-?][ \t]+)*)(?:[!&]\S*[ \t]+)*$/;
-  const onlyAtBlockNodeStart = (match, response) => {
-    if (!BLOCK_HEADER_BEFORE_RE.test(lineBefore(match))) response.ignoreMatch();
+  const BLOCK_HEADER_LOOKBEHIND = /(?<=(?:^(?:---[ \t]+|[ \t]*)(?:[-?][ \t]+)*|:[ \t]+(?:[-?][ \t]+)*)(?:[!&]\S*[ \t]+)*)/;
+  const BLOCK_PARENT_LOOKBACK = 128;
+  const checkBlockIndent = (match, response) => {
+    // The key or list marker may be above a header on its own line.
+    // Keep the entire header line, but bound the search on previous lines.
+    const lineStart = match.index === 0 ? 0 : match.input.lastIndexOf('\n', match.index - 1) + 1;
+    const start = Math.max(0, lineStart - BLOCK_PARENT_LOOKBACK);
+    const lines = match.input.slice(start, match.index).split('\n');
+    if (start < lineStart && start > 0 && match.input[start - 1] !== '\n') lines.shift();
+
+    while (lines.length) {
+      // Append a space so a final list marker is treated like "- |".
+      const line = lines.pop().replace(/(?:^|[ \t])#.*/, '') + ' ';
+      const prefix = /^[ \t]*(?:[-?:][ \t]+)*/.exec(line)[0];
+      // The last marker owns a direct scalar. A compact mapping instead
+      // starts at its key, after any preceding list or mapping markers.
+      const direct = /^(?:[!&]\S*[ \t]+)*$/.test(line.slice(prefix.length));
+      const indent = direct ? prefix.search(/[-?:][ \t]+$/) : prefix.length;
+      if (indent < 0) continue;
+      if (match[2].length <= indent) response.ignoreMatch();
+      return;
+    }
   };
 
   // The bounded KEY run below can also start in the middle of a long plain
@@ -191,18 +205,16 @@ export default function(hljs) {
       // group `( +)`. Capturing them would make indent \3 and \2 empty,
       // so the block would swallow following keys.
       scope: 'string',
-      'on:begin': onlyAtBlockNodeStart,
+      'on:begin': checkBlockIndent,
       begin: regex.concat(
+        BLOCK_HEADER_LOOKBEHIND,
         /[\|>]/, // | or > indicator
         /([1-9][+-]?|[+-][1-9]?)?/, // optional indent / chomp indicators, either order
         /(?:[ \t]+#[^\n]*|[ \t]*)\n/, // end of the header line, optionally a comment
         /(?:[ ]*\n)*/, // leading blank lines
-        /( +)/, // indent of the first content line (\2)
-        /[^ ][^\n]*\n/, // first non-blank content line
-        regex.anyNumberOfTimes(regex.concat(
-          regex.anyNumberOfTimes(/[ ]*\n/), // blank lines between content
-          /\2[^\n]+\n?/ // same indent; final newline optional
-        ))
+        /(?=( +)[^ \n])/, // capture the first non-blank line's indent (\2) without backtracking
+        /\2[^\n]+\n/,
+        /(?:(?: *\n)*(?! *$)\2[^\n]+(?:\n|$))*/ // blank lines followed by an indented content line
       )
     },
     { // Ruby/Rails erb

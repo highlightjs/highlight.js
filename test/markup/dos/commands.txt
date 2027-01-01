@@ -1,0 +1,4 @@
+prompt $P$G
+fc /b file1.txt file2.txt
+whoami
+robocopy C:\src C:\dst /mir

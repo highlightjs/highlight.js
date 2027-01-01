@@ -1,0 +1,3 @@
+foreach (i; 0..10) {}
+auto slice = values[1..4];
+auto ratio = 1.5 + 2.;

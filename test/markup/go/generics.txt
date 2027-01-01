@@ -1,0 +1,28 @@
+func Map[T, U any](s []T, f func(T) U) []U {
+	return nil
+}
+
+func Sum[K comparable, V int64 | float64](m map[K]V) V
+
+func Keys[M ~map[K]V, K comparable, V any](m M) []K
+
+func Max[T interface{ ~int | ~string }](a, b T) T
+
+func Contains[
+	S ~[]E, // any slice of E
+	E comparable,
+](s S, v E) bool
+
+func Index[M ~map[string][]int, T Table[map[K][]V]](m M, t T) int
+
+func Chain[H Handler[func(Request) (Response, error)]](first H, rest ...H) H
+
+func (m *OrderedMap[K, V]) Each(visit func(K, V) bool) {}
+
+func (c Cache[string, map[string][]int]) Lookup(key string) ([]int, bool) {}
+
+func (b *Bus) Listen(h Handler[func(ctx context.Context, e Event) error], n int) error {}
+
+
+// a function literal, not a method named List
+var f = func(n int) List[int] { return cache[n](n) }

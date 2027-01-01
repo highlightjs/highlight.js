@@ -248,7 +248,7 @@ export default function(hljs) {
   const REGEX_MODIFIERS = /[dualxmsipngr]{0,12}/; // aa and xx are valid, making max length 12
   const PERL_KEYWORDS = {
     $pattern: /[\w.]+/,
-    keyword: KEYWORDS.join(" ")
+    keyword: KEYWORDS
   };
   const SUBST = {
     className: 'subst',
@@ -289,7 +289,8 @@ export default function(hljs) {
       // decimal numbers:
       // include the case where a number starts with a dot (eg. .9), and
       // the leading 0? avoids mixing the first and second match on 0.x cases
-      { match: /0?\.[0-9][0-9_]+\b/ },
+      // (the dots of a range, 1..10, are an operator)
+      { match: /(?:0|(?<!\.))\.[0-9][0-9_]+\b/ },
       // include the special versioned number (eg. v5.38)
       { match: /\bv?(0|[1-9][0-9_]*(\.[0-9_]+)?|[1-9][0-9_]*)\b/ },
       // non-decimal numbers:

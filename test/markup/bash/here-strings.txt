@@ -1,0 +1,10 @@
+read name <<< Alice
+echo "$name"
+cat <<<hello
+echo \\<<<hello
+echo ok
+
+echo \<<<END
+echo body
+END
+echo ok

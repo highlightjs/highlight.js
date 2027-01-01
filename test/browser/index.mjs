@@ -3,6 +3,7 @@
 import "./plain.mjs";
 import "./highlight_block_callbacks.mjs"
 import "./highlight_all.mjs";
+import "./highlight_empty.mjs";
 import { releaseDom } from "./test_case.mjs";
 
 // Step 2B: worker.mjs retired with its subject — it proved the classic

@@ -1,0 +1,8 @@
+Broken {
+	description: ";
+	installer: puppet;
+}
+
+Next {
+	installer: iaas;
+}

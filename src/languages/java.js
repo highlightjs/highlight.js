@@ -133,7 +133,22 @@ export default function(hljs) {
       {
         begin: /\(/,
         end: /\)/,
-        contains: [ "self" ] // allow nested () inside our annotation
+        contains: [
+          // Quotes and parentheses in comments are not argument delimiters.
+          { begin: /\/\*/, end: /\*\//, skip: true },
+          { begin: /\/\//, end: /$/, skip: true },
+          {
+            // Consume literals without adding a scope inside the annotation.
+            skip: true,
+            variants: [
+              { begin: /"""/, end: /"""/ },
+              { begin: /"/, end: /"/ },
+              { begin: /'/, end: /'/ }
+            ],
+            contains: [ hljs.BACKSLASH_ESCAPE ]
+          },
+          'self'
+        ]
       }
     ]
   };
