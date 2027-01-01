@@ -1,0 +1,4 @@
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Stray closer: %&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span><span class="language-vbscript">&lt;% <span class="hljs-keyword">Dim</span> pending
+   pending = <span class="hljs-string">&quot;unfinished page&quot;</span>
+</span>
