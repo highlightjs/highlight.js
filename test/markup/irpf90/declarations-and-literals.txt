@@ -1,0 +1,15 @@
+PROGRAM report
+  implicit none
+  print *, 'single ! quote', "double ! quote", 2_8, 3., .5D+2
+END
+
+SUBROUTINE report_status()
+  print *, 1E-2 ! trailing comment
+END
+
+FUNCTION twice(x)
+  real :: x
+  twice = 2.0 * x
+END
+
+SUBROUTINE
