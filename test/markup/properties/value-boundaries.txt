@@ -1,0 +1,7 @@
+empty=
+bare
+emptyWithColon :
+extraSeparator : =value
+\#notAComment=first\
+  # still part of the value
+# comment after the value

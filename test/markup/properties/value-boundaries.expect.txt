@@ -1,0 +1,7 @@
+<span class="hljs-attr">empty</span>=<span class="hljs-string"></span>
+<span class="hljs-attr">bare</span>
+<span class="hljs-attr">emptyWithColon</span> :<span class="hljs-string"></span>
+<span class="hljs-attr">extraSeparator</span> : <span class="hljs-string">=value</span>
+<span class="hljs-attr">\#notAComment</span>=<span class="hljs-string">first\
+  # still part of the value</span>
+<span class="hljs-comment"># comment after the value</span>
