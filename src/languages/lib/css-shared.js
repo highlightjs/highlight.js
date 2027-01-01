@@ -339,8 +339,20 @@ export const SCOPE_AT_RULE = (hljs, modes, {
     { match: regex.concat(/\./, ident), scope: 'selector-class' },
     { match: regex.concat(/#/, id), scope: 'selector-id' },
     {
-      match: regex.concat(/::?/, '(?:' + PSEUDO_SELECTORS.join('|') + ')', /(?![\w-])/),
-      scope: 'selector-pseudo'
+      match: regex.concat(/::/, "(?:" + PSEUDO_ELEMENTS.join("|") + ")", /(?![\w-])/),
+      scope: "selector-pseudo"
+    },
+    // Consume unrecognized `::` so single-colon pseudo-classes cannot match the second colon.
+    { match: /::/ },
+    {
+      match: regex.concat(
+        /:/,
+        regex.either(
+          regex.concat("(?:" + PSEUDO_SELECTORS.join("|") + ")", /(?![\w-])/),
+          STATE_PSEUDO_CLASS_PATTERN
+        )
+      ),
+      scope: "selector-pseudo"
     }
   ];
   // Functional pseudos can have non-selector arguments (e.g. :lang(tr)).
