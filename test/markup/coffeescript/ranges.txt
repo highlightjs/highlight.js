@@ -1,0 +1,4 @@
+closed = [1..10]
+halfOpen = [0...10]
+slice = list[2..4]
+ratio = 1.5 + .5
