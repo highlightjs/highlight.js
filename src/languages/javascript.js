@@ -432,7 +432,7 @@ export default function(hljs) {
       /(?<![A-Za-z0-9_$])async\b/,
       /[ \t]*/,
       regex.lookahead(regex.concat(regex.either(
-        /\((?:[^()"'\/]|\([^()"'\/]*\))*\)/,
+        /\((?:[^()"'\/`]|\([^()"'\/`]*\))*\)/,
         hljs.UNDERSCORE_IDENT_RE
       ), /\s*=>/))
     ],
