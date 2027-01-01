@@ -12,112 +12,310 @@ export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /([-a-zA-Z$._][\w$.-]*)/;
   const TYPE = {
-    className: 'type',
-    begin: /\bi\d+(?=\s|\b)/
+    scope: "type",
+    match: /\bi\d+(?=\s|\b)/
   };
   const OPERATOR = {
-    className: 'operator',
-    begin: /=/
+    scope: "operator",
+    match: /=/
   };
   const PUNCTUATION = {
-    className: 'punctuation',
-    begin: /,/
+    scope: "punctuation",
+    match: /,/
   };
   const NUMBER = {
-    className: 'number',
-    variants: [
-      { begin: /[su]?0[xX][KMLHR]?[a-fA-F0-9]+/ },
-      { begin: /[-+]?\d+(?:[.]\d+)?(?:[eE][-+]?\d+(?:[.]\d+)?)?/ }
-    ],
+    scope: "number",
+    match: regex.either(
+      /[su]?0[xX][KMLHR]?[a-fA-F0-9]+/,
+      /[-+]?\d+(?:[.]\d+)?(?:[eE][-+]?\d+(?:[.]\d+)?)?/
+    )
   };
   const LABEL = {
-    scope: 'symbol',
-    begin: /^[ \t]*[a-z]+:/
+    scope: "symbol",
+    match: /^[ \t]*[a-z]+:/
   };
   const VARIABLE = {
-    className: 'variable',
-    variants: [
-      { begin: regex.concat(/%/, IDENT_RE) },
-      { begin: /%\d+/ },
-      { begin: /#\d+/ },
-    ]
+    scope: "variable",
+    match: regex.either(
+      regex.concat(/%/, IDENT_RE),
+      /%\d+/,
+      /#\d+/
+    )
   };
   const FUNCTION = {
-    className: 'title.function',
-    variants: [
-      { begin: regex.concat(/@/, IDENT_RE) },
-      { begin: /@\d+/ },
-      { begin: regex.concat(/!/, IDENT_RE) },
-      { begin: regex.concat(/!\d+/, IDENT_RE) },
+    scope: "title.function",
+    match: regex.either(
+      regex.concat(/@/, IDENT_RE),
+      /@\d+/,
+      // Preserve the existing scope for named and numbered metadata.
       // https://llvm.org/docs/LangRef.html#namedmetadatastructure
-      // obviously a single digit can also be used in this fashion
-      { begin: /!\d+/ }
-    ]
+      regex.concat(/!/, IDENT_RE),
+      regex.concat(/!\d+/, IDENT_RE),
+      /!\d+/
+    )
+  };
+  // Keep the existing empty-comment match ahead of the general line comment.
+  const EMPTY_LINE_COMMENT = hljs.modes.COMMENT(/;\s*$/, null);
+  const LINE_COMMENT = hljs.modes.COMMENT(/;/, /$/);
+  const CHARACTER_ESCAPE = {
+    scope: "char.escape",
+    match: /\\\d\d/
+  };
+  const STRING = {
+    scope: "string",
+    begin: /"/,
+    end: /"/,
+    contains: [CHARACTER_ESCAPE]
   };
 
   return {
-    name: 'LLVM IR',
-    // TODO: split into different categories of keywords
+    name: "LLVM IR",
     keywords: {
-      keyword: 'begin end true false declare define global '
-        + 'constant private linker_private internal '
-        + 'available_externally linkonce linkonce_odr weak '
-        + 'weak_odr appending dllimport dllexport common '
-        + 'default hidden protected extern_weak external '
-        + 'thread_local zeroinitializer undef null to tail '
-        + 'target triple datalayout volatile nuw nsw nnan '
-        + 'ninf nsz arcp fast exact inbounds align '
-        + 'addrspace section alias module asm sideeffect '
-        + 'gc dbg linker_private_weak attributes blockaddress '
-        + 'initialexec localdynamic localexec prefix unnamed_addr '
-        + 'ccc fastcc coldcc x86_stdcallcc x86_fastcallcc '
-        + 'arm_apcscc arm_aapcscc arm_aapcs_vfpcc ptx_device '
-        + 'ptx_kernel intel_ocl_bicc msp430_intrcc spir_func '
-        + 'spir_kernel x86_64_sysvcc x86_64_win64cc x86_thiscallcc '
-        + 'cc c signext zeroext inreg sret nounwind '
-        + 'noreturn noalias nocapture byval nest readnone '
-        + 'readonly inlinehint noinline alwaysinline optsize ssp '
-        + 'sspreq noredzone noimplicitfloat naked builtin cold '
-        + 'nobuiltin noduplicate nonlazybind optnone returns_twice '
-        + 'sanitize_address sanitize_memory sanitize_thread sspstrong '
-        + 'uwtable returned type opaque eq ne slt sgt '
-        + 'sle sge ult ugt ule uge oeq one olt ogt '
-        + 'ole oge ord uno ueq une x acq_rel acquire '
-        + 'alignstack atomic catch cleanup filter inteldialect '
-        + 'max min monotonic nand personality release seq_cst '
-        + 'singlethread umax umin unordered xchg add fadd '
-        + 'sub fsub mul fmul udiv sdiv fdiv urem srem '
-        + 'frem shl lshr ashr and or xor icmp fcmp '
-        + 'phi call trunc zext sext fptrunc fpext uitofp '
-        + 'sitofp fptoui fptosi inttoptr ptrtoint bitcast '
-        + 'addrspacecast select va_arg ret br switch invoke '
-        + 'unwind unreachable indirectbr landingpad resume '
-        + 'malloc alloca free load store getelementptr '
-        + 'extractelement insertelement shufflevector getresult '
-        + 'extractvalue insertvalue atomicrmw cmpxchg fence '
-        + 'argmemonly',
-      type: 'void half bfloat float double fp128 x86_fp80 ppc_fp128 '
-        + 'x86_amx x86_mmx ptr label token metadata opaque'
+      keyword: [
+        "acquire",
+        "acq_rel",
+        "add",
+        "addrspace",
+        "addrspacecast",
+        "alias",
+        "align",
+        "alignstack",
+        "alloca",
+        "alwaysinline",
+        "and",
+        "appending",
+        "arcp",
+        "argmemonly",
+        "arm_aapcs_vfpcc",
+        "arm_aapcscc",
+        "arm_apcscc",
+        "ashr",
+        "asm",
+        "atomic",
+        "atomicrmw",
+        "attributes",
+        "available_externally",
+        "begin",
+        "bitcast",
+        "blockaddress",
+        "br",
+        "builtin",
+        "byval",
+        "c",
+        "call",
+        "catch",
+        "cc",
+        "ccc",
+        "cleanup",
+        "cmpxchg",
+        "cold",
+        "coldcc",
+        "common",
+        "constant",
+        "datalayout",
+        "dbg",
+        "declare",
+        "default",
+        "define",
+        "dllexport",
+        "dllimport",
+        "end",
+        "eq",
+        "exact",
+        "external",
+        "extern_weak",
+        "extractelement",
+        "extractvalue",
+        "fadd",
+        "false",
+        "fast",
+        "fastcc",
+        "fcmp",
+        "fdiv",
+        "fence",
+        "filter",
+        "fmul",
+        "fpext",
+        "fptosi",
+        "fptoui",
+        "fptrunc",
+        "free",
+        "frem",
+        "fsub",
+        "gc",
+        "getelementptr",
+        "getresult",
+        "global",
+        "hidden",
+        "icmp",
+        "inbounds",
+        "indirectbr",
+        "initialexec",
+        "inlinehint",
+        "inreg",
+        "insertelement",
+        "insertvalue",
+        "inteldialect",
+        "intel_ocl_bicc",
+        "internal",
+        "inttoptr",
+        "invoke",
+        "landingpad",
+        "linker_private",
+        "linker_private_weak",
+        "linkonce",
+        "linkonce_odr",
+        "load",
+        "localdynamic",
+        "localexec",
+        "lshr",
+        "malloc",
+        "max",
+        "min",
+        "module",
+        "monotonic",
+        "msp430_intrcc",
+        "mul",
+        "naked",
+        "nand",
+        "ne",
+        "nest",
+        "ninf",
+        "nnan",
+        "noalias",
+        "nobuiltin",
+        "nocapture",
+        "noduplicate",
+        "noimplicitfloat",
+        "noinline",
+        "nonlazybind",
+        "noredzone",
+        "noreturn",
+        "nounwind",
+        "nsw",
+        "nsz",
+        "null",
+        "nuw",
+        "oeq",
+        "oge",
+        "ogt",
+        "ole",
+        "olt",
+        "one",
+        "opaque",
+        "optnone",
+        "optsize",
+        "or",
+        "ord",
+        "personality",
+        "phi",
+        "prefix",
+        "private",
+        "protected",
+        "ptrtoint",
+        "ptx_device",
+        "ptx_kernel",
+        "readnone",
+        "readonly",
+        "release",
+        "resume",
+        "ret",
+        "returned",
+        "returns_twice",
+        "sanitize_address",
+        "sanitize_memory",
+        "sanitize_thread",
+        "sdiv",
+        "section",
+        "select",
+        "seq_cst",
+        "sext",
+        "sge",
+        "sgt",
+        "shl",
+        "shufflevector",
+        "sideeffect",
+        "signext",
+        "singlethread",
+        "sitofp",
+        "sle",
+        "slt",
+        "spir_func",
+        "spir_kernel",
+        "srem",
+        "sret",
+        "ssp",
+        "sspreq",
+        "sspstrong",
+        "store",
+        "sub",
+        "switch",
+        "tail",
+        "target",
+        "thread_local",
+        "to",
+        "triple",
+        "true",
+        "trunc",
+        "type",
+        "udiv",
+        "ueq",
+        "uge",
+        "ugt",
+        "uitofp",
+        "ule",
+        "ult",
+        "umax",
+        "umin",
+        "undef",
+        "une",
+        "unnamed_addr",
+        "uno",
+        "unordered",
+        "unreachable",
+        "unwind",
+        "urem",
+        "uwtable",
+        "va_arg",
+        "volatile",
+        "weak",
+        "weak_odr",
+        "x",
+        "x86_64_sysvcc",
+        "x86_64_win64cc",
+        "x86_fastcallcc",
+        "x86_stdcallcc",
+        "x86_thiscallcc",
+        "xchg",
+        "xor",
+        "zeroext",
+        "zeroinitializer",
+        "zext"
+      ],
+      type: [
+        "bfloat",
+        "double",
+        "float",
+        "fp128",
+        "half",
+        "label",
+        "metadata",
+        "opaque",
+        "ppc_fp128",
+        "ptr",
+        "token",
+        "void",
+        "x86_amx",
+        "x86_fp80",
+        "x86_mmx"
+      ]
     },
     contains: [
       TYPE,
-      // this matches "empty comments"...
-      // ...because it's far more likely this is a statement terminator in
-      // another language than an actual comment
-      hljs.COMMENT(/;\s*$/, null),
-      hljs.COMMENT(/;/, /$/),
-      hljs.C_BLOCK_COMMENT_MODE,
-      {
-        className: 'string',
-        begin: /"/,
-        end: /"/,
-        contains: [
-          {
-            className: 'char.escape',
-            match: /\\\d\d/
-          }
-        ]
-      },
+      EMPTY_LINE_COMMENT,
+      LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      STRING,
       FUNCTION,
       PUNCTUATION,
       OPERATOR,

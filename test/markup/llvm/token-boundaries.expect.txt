@@ -1,0 +1,7 @@
+<span class="hljs-comment">;
+</span>
+<span class="hljs-title function_">@0</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">global</span> <span class="hljs-type">i32</span> <span class="hljs-number">u0x2A</span>
+<span class="hljs-title function_">@bytes</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">constant</span> [<span class="hljs-number">2</span> <span class="hljs-keyword">x</span> <span class="hljs-type">i8</span>] <span class="hljs-keyword">c</span><span class="hljs-string">&quot;\AB<span class="hljs-char escape_">\01</span>&quot;</span>
+
+<span class="hljs-comment">; Malformed identifier: preserve where the numbered token stops.</span>
+<span class="hljs-title function_">@1</span>oops <span class="hljs-operator">=</span> <span class="hljs-keyword">global</span> <span class="hljs-type">i32</span> <span class="hljs-number">0</span>
