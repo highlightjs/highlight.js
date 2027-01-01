@@ -1,0 +1,34 @@
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">größe</span><span class="hljs-params">(nilé <span class="hljs-type">int</span>, éfor <span class="hljs-type">string</span>)</span> <span class="hljs-type">int</span> {
+  überlauf := <span class="hljs-number">3</span>
+  <span class="hljs-keyword">return</span> nilé + überlauf
+}
+
+<span class="hljs-keyword">func</span> <span class="hljs-params">(z *Zähler)</span> <span class="hljs-title function_">Erhöhen</span><span class="hljs-params">(шаг <span class="hljs-type">int</span>)</span> {
+  z.значение += шаг
+}
+
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">計算</span><span class="hljs-params">(値 <span class="hljs-type">int</span>)</span> <span class="hljs-type">int</span> {
+  <span class="hljs-keyword">return</span> 値 * <span class="hljs-number">2</span>
+}
+
+<span class="hljs-comment">// identifiers that contain a keyword or start with `_`</span>
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">func名</span><span class="hljs-params">()</span> {}
+<span class="hljs-keyword">func</span> <span class="hljs-params">(r R)</span> <span class="hljs-title function_">func名</span><span class="hljs-params">()</span> {}
+<span class="hljs-keyword">func</span> <span class="hljs-params">(r R)</span> <span class="hljs-title function_">func٢</span><span class="hljs-params">()</span> {}
+<span class="hljs-keyword">func</span> <span class="hljs-params">(r R)</span> <span class="hljs-title function_">funcق</span><span class="hljs-params">()</span> {}
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">_Ü</span><span class="hljs-params">(_é <span class="hljs-type">int</span>)</span> {}
+func名()
+ünïcodéfunc := <span class="hljs-number">1</span>
+éfunc := <span class="hljs-string">&quot;hello&quot;</span> <span class="hljs-comment">// note</span>
+
+<span class="hljs-comment">// Unicode digits and ASCII digits after a Unicode letter</span>
+π٢ := <span class="hljs-number">1</span>
+π2 := <span class="hljs-number">-1</span>
+café0x10 := <span class="hljs-number">0x10</span>
+
+<span class="hljs-comment">// conversions to a function type are not methods</span>
+<span class="hljs-keyword">var</span> _ = <span class="hljs-keyword">func</span><span class="hljs-params">(<span class="hljs-type">int</span>)</span> <span class="hljs-title function_">É</span><span class="hljs-params">(makeF(42))</span>
+<span class="hljs-keyword">var</span> _ = []<span class="hljs-type">any</span>{
+  <span class="hljs-keyword">func</span><span class="hljs-params">(<span class="hljs-type">int</span>)</span> <span class="hljs-title function_">É</span><span class="hljs-params">(makeF(42))</span>,
+}
+

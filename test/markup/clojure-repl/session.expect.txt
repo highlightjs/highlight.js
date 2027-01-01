@@ -1,0 +1,10 @@
+<span class="hljs-meta prompt_">app.math-tools=&gt;</span><span class="language-clojure"> (<span class="hljs-name"><span class="hljs-built_in">map</span></span> inc [<span class="hljs-number">1</span> <span class="hljs-number">2</span>])</span>
+(2 3)
+<span class="hljs-meta prompt_">=&gt;</span><span class="language-clojure"> (<span class="hljs-name">println</span> <span class="hljs-string">&quot;&quot;</span>)</span>
+
+nil
+<span class="hljs-meta prompt_">app.math-tools=&gt;</span><span class="language-clojure"> (<span class="hljs-name"><span class="hljs-built_in">let</span></span> [value</span>
+<span class="hljs-meta prompt_">                 #_=&gt;</span><span class="language-clojure"> (<span class="hljs-name"><span class="hljs-built_in">inc</span></span> <span class="hljs-number">2</span>)] value)</span>
+3
+<span class="hljs-meta prompt_">app.math-tools=&gt;</span><span class="language-clojure">(<span class="hljs-name"><span class="hljs-built_in">str</span></span> <span class="hljs-string">&quot;=&gt;&quot;</span>)</span>
+&quot;=&gt;&quot;

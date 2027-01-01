@@ -1,0 +1,3 @@
+<span class="hljs-keyword">foreach</span> (i; <span class="hljs-number">0</span>..<span class="hljs-number">10</span>) {}
+<span class="hljs-keyword">auto</span> slice = values[<span class="hljs-number">1</span>..<span class="hljs-number">4</span>];
+<span class="hljs-keyword">auto</span> ratio = <span class="hljs-number">1.5</span> + <span class="hljs-number">2.</span>;

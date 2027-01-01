@@ -1,0 +1,25 @@
+FROM debian:stable-slim
+
+# comments between the lines of an instruction
+RUN set -eux; \
+	apt-get update; \
+# don't install the recommended packages
+	apt-get install -y --no-install-recommends "ca-certificates" curl; \
+	\
+    # indented comment
+	if [ -n "$DEBUG" ]; then echo "debug"; fi
+
+# an empty line, and spaces after the backslash
+RUN echo "one" && \  
+
+    echo "two" && \
+    echo "three"
+USER app
+
+# the last line ends the instruction
+RUN echo "# not a comment"
+ENV A=1 \
+    B=2
+CMD ["node", "server.js"]
+# comment after an instruction
+EXPOSE 80

@@ -407,6 +407,7 @@ export default function(hljs) {
       {
         begin: '#=',
         end: '=#',
+        contains: [ 'self' ]
       },
       {
         begin: '#',

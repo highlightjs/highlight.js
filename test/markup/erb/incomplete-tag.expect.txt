@@ -1,0 +1,3 @@
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-number">1</span> </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+&lt;%=</span><span class="language-ruby"> <span class="hljs-string">&quot;café&quot;</span>
+</span>

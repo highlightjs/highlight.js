@@ -1,0 +1,10 @@
+@0xdeadbeefdeadbeef;
+
+struct Example {
+  label @0 :Text = "";
+}
+
+# Malformed tokens: short ID, non-hex ID, and ordinal without a word boundary.
+@0xdeadbeefdeadbee;
+@0xdeadbeefdeadbeeg;
+field @1x :Text;

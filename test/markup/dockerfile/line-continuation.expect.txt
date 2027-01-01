@@ -1,0 +1,25 @@
+<span class="hljs-keyword">FROM</span> debian:stable-slim
+
+<span class="hljs-comment"># comments between the lines of an instruction</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">set</span> <span class="hljs-attr">-eux</span>; \
+	apt-get update; \
+</span><span class="hljs-comment"># don&#x27;t install the recommended packages</span><span class="language-bash">
+	apt-get install <span class="hljs-attr">-y</span> <span class="hljs-attr">--no-install-recommends</span> <span class="hljs-string">&quot;ca-certificates&quot;</span> curl; \
+	\
+    </span><span class="hljs-comment"># indented comment</span><span class="language-bash">
+	<span class="hljs-keyword">if</span> [ <span class="hljs-attr">-n</span> <span class="hljs-string">&quot;<span class="hljs-variable">$DEBUG</span>&quot;</span> ]; <span class="hljs-keyword">then</span> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;debug&quot;</span>; <span class="hljs-keyword">fi</span></span>
+
+<span class="hljs-comment"># an empty line, and spaces after the backslash</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;one&quot;</span> &amp;&amp; \  
+
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;two&quot;</span> &amp;&amp; \
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;three&quot;</span></span>
+<span class="hljs-keyword">USER</span> app
+
+<span class="hljs-comment"># the last line ends the instruction</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;# not a comment&quot;</span></span>
+<span class="hljs-keyword">ENV</span> A=<span class="hljs-number">1</span> \
+    B=<span class="hljs-number">2</span>
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">&quot;node&quot;</span>, <span class="hljs-string">&quot;server.js&quot;</span>]</span>
+<span class="hljs-comment"># comment after an instruction</span>
+<span class="hljs-keyword">EXPOSE</span> <span class="hljs-number">80</span>

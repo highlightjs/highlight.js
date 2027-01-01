@@ -1,5 +1,25 @@
 <span class="hljs-keyword">package</span> <span class="hljs-keyword">body</span> <span class="hljs-title">Sqlite.Simple </span><span class="hljs-keyword">is</span>
 
+      <span class="hljs-comment">-- Numeric literal variations demonstrating Ada&#x27;s rich syntax support</span>
+      DecInt: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">42</span>;           <span class="hljs-comment">-- Decimal integers</span>
+      HexLiteral: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">16#FF#</span>;   <span class="hljs-comment">-- Hexadecimal based literals</span>
+      BinLiteral: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">2#101010#</span>;<span class="hljs-comment">-- Binary based literals  </span>
+      OctLiteral: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">8#777#</span>;   <span class="hljs-comment">-- Octal based literals</span>
+      
+      FloatValue: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">3.14159</span>;     <span class="hljs-comment">-- Simple floats with fraction</span>
+      ExpForm: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1e-5</span>;         <span class="hljs-comment">-- Exponential notation without explicit sign</span>
+      PositiveExp: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">2.5E+10</span>;   <span class="hljs-comment">-- Positive exponent marker</span>
+      
+      UnsignedBased: <span class="hljs-keyword">constant</span> Unsigned_Long_Long_Integer := <span class="hljs-number">16#ABCD#</span>; <span class="hljs-comment">-- Mixed case hex digits</span>
+      
+      <span class="hljs-comment">-- Separator-aware literals (valid Ada underscores, ARM 2.4.1/2.4.2)</span>
+      LargeInt: <span class="hljs-keyword">constant</span> Integer := <span class="hljs-number">1_000_000</span>;          <span class="hljs-comment">--Underscore-separated decimal integer</span>
+      BasedWithFraction: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">16#F.F#</span>;     <span class="hljs-comment">--Based literal with fraction</span>
+      ExpWithSeparator: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1e5</span>;          <span class="hljs-comment">--Exponential notation</span>
+      SepInFraction: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1.2_3</span>;           <span class="hljs-comment">--Underscore in the fractional part</span>
+      SepInBasedMantissa: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">16#F_A.F_F#E+1_0</span>; <span class="hljs-comment">--Separators throughout a based literal</span>
+      SepInExp: <span class="hljs-keyword">constant</span> Float := <span class="hljs-number">1e5_3</span>;                <span class="hljs-comment">--Separators inside the exponent numeral</span>
+
       Foo : <span class="hljs-type">int</span> := int<span class="hljs-symbol">&#x27;Size</span>;
       Bar : <span class="hljs-type">int</span> := long<span class="hljs-symbol">&#x27;Size</span>;
 
@@ -15,3 +35,10 @@
    <span class="hljs-keyword">end</span> Message;
 
 <span class="hljs-keyword">end</span> Sqlite.Simple;
+
+<span class="hljs-keyword">type</span> <span class="hljs-type">Δοκιμή</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">range</span> <span class="hljs-number">0</span> .. <span class="hljs-number">10</span>;
+
+<span class="hljs-keyword">subtype</span> <span class="hljs-type">A‿B</span> <span class="hljs-keyword">is</span> Integer;
+<span class="hljs-keyword">type</span> <span class="hljs-type">ᛮ_Name</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">range</span> <span class="hljs-number">0</span> .. <span class="hljs-number">10</span>;
+
+Obj : <span class="hljs-type">Pkg.Δοκιμή</span> := <span class="hljs-number">1</span>;

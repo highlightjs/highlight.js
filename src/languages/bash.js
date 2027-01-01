@@ -51,16 +51,6 @@ export default function(hljs) {
   const HERE_STRING = {
     match: /(?<!\\)(?:\\\\)*<<</
   };
-  const HERE_DOC = {
-    begin: /<<-?\s*(?=\w+)/,
-    starts: { contains: [
-      hljs.END_SAME_AS_BEGIN({
-        begin: /(\w+)/,
-        end: /(\w+)/,
-        className: 'string'
-      })
-    ] }
-  };
   const QUOTE_STRING = {
     className: 'string',
     begin: /"/,
@@ -158,10 +148,10 @@ export default function(hljs) {
     begin: /\b\w+(?=\s*\(\s*\)\s*\{)/
   };
 
-  const BASH_ARGUMENTS = {
-    match: [ /\s/, /-{1,2}[\w-]+/ ],
+  const bashArguments = (whitespace = /\s/) => ({
+    match: [ whitespace, /-{1,2}[\w-]+/ ],
     scope: { 2: "attr" }
-  };
+  });
 
   const KEYWORDS = [
     "if",
@@ -429,13 +419,15 @@ export default function(hljs) {
     // flags — scope them `operator` everywhere. Consumes leading HORIZONTAL
     // whitespace ([ \t], NOT \s — a \s+ run across blank lines backtracks
     // O(n²) and trips the blank-lines-backtracking guard) so it ties with
-    // BASH_ARGUMENTS at the same match position and (being ordered before it
+    // bashArguments at the same match position and (being ordered before it
     // in `contains`) wins the tie; `(?![\w-])` keeps `-equal`/`-eq-foo` out.
     match: [/[ \t]+/, regex.concat(regex.either(...COMPARISONS), /(?![\w-])/)],
     scope: { 2: "operator" }
   };
 
-  const keywords = {
+
+  const BASH_KEYWORDS = {
+
     $pattern: /\b[a-z][a-z0-9._-]+\b/,
     keyword: KEYWORDS,
     literal: LITERALS,
@@ -449,14 +441,19 @@ export default function(hljs) {
       ...GNU_CORE_UTILS
     ]
   };
-  const shellModes = [
+
+
+  const COMMAND_LINE_MODES = [
+
     FUNCTION,
     ARITHMETIC,
     COMMENT,
     COMPARISON,
-    BASH_ARGUMENTS,
+
+    // Leave the newline to the heredoc opener's end rule.
+    bashArguments(/[ \t]/),
     HERE_STRING,
-    HERE_DOC,
+
     PATH_MODE,
     QUOTE_STRING,
     ESCAPED_QUOTE,
@@ -465,14 +462,59 @@ export default function(hljs) {
     ESCAPED_APOS,
     VAR
   ];
+
+
   // Look for [[ in common command positions, not as an ordinary argument.
   // Reuse the shell modes so quoted or expanded text does not close the test.
   const CONDITIONAL = {
     // Check the prefix after matching [[, without consuming its keywords.
     begin: /\[\[(?=[ \t\n(])(?<=(?:^|(?<!\\)[;&|(])[ \t]*(?:(?:if|elif|while|until|then|else|do|!|\{)[ \t]+)*\[\[)/,
     end: /[ \t\n)]\]\](?=$|[ \t\n;&|)<>])/,
-    keywords,
-    contains: [ REGEX_TEST, ...shellModes ]
+    keywords: BASH_KEYWORDS,
+    contains: [ REGEX_TEST, ...COMMAND_LINE_MODES ]
+  };
+
+  // Heredoc with nothing else on the opening line keeps delimiter and body in
+  // one string span.
+  const HERE_DOC = {
+    begin: /<<-?[ \t]*(?=\w+[ \t]*(?:\n|$))/,
+    starts: {
+      contains: [
+        hljs.END_SAME_AS_BEGIN({
+          begin: /(\w+)/,
+          end: /^[ \t]*(\w+)$/,
+          scope: 'string'
+        })
+      ]
+    }
+  };
+  // Heredoc with commands/redirects/comments following on the opening line:
+  // highlight the rest of that command line before entering the heredoc body.
+  let heredocDelimiter = "";
+  const HERE_DOC_TRAILING = {
+    begin: [ /<<-?[ \t]*/, /\w+/ ],
+    beginScope: { 2: 'string' },
+    end: /\n/,
+    keywords: BASH_KEYWORDS,
+    contains: [
+      { match: /\\\\/ },
+      { match: /\\\n/ },
+      ...COMMAND_LINE_MODES,
+      CONDITIONAL
+    ],
+    /** @type {import('highlight.js').ModeCallback} */
+    'on:begin': (m) => {
+      heredocDelimiter = m[2];
+    },
+    starts: {
+      scope: 'string',
+      end: /^[ \t]*(\w+)$/,
+      /** @type {import('highlight.js').ModeCallback} */
+      'on:end': (m, resp) => {
+        if (heredocDelimiter !== m[1]) resp.ignoreMatch();
+      }
+    }
+
   };
 
   return {
@@ -481,12 +523,28 @@ export default function(hljs) {
       'sh',
       'zsh'
     ],
-    keywords,
+
+    keywords: BASH_KEYWORDS,
     contains: [
       KNOWN_SHEBANG, // to catch known shells
       hljs.SHEBANG(), // to catch unknown shells but still highlight the shebang
       CONDITIONAL,
-      ...shellModes
+      FUNCTION,
+      ARITHMETIC,
+      COMMENT,
+      COMPARISON,
+      bashArguments(),
+      HERE_STRING,
+      HERE_DOC,
+      HERE_DOC_TRAILING,
+      PATH_MODE,
+      QUOTE_STRING,
+      ESCAPED_QUOTE,
+      ANSI_C_STRING,
+      APOS_STRING,
+      ESCAPED_APOS,
+      VAR
+
     ]
   };
 }

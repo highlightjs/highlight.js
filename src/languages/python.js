@@ -8,6 +8,11 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
+  // Left boundary for keywords: not preceded by a Unicode identifier
+  // continuation character (\b is ASCII-only).
+  const IDENT_BOUNDARY = /(?<!\p{XID_Continue})/u;
+  // A prompt such as ">>> " already consumed its trailing space,
+  // so the lookbehind below checks the preceding code point instead.
   const IMPORT_KEYWORD = /import(?!\p{XID_Continue})/u;
   const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
   const IMPORT_FROM = regex.concat(
@@ -490,29 +495,21 @@ export default function(hljs) {
       {
         // very common convention
         scope: 'variable.language',
-        match: /\bself\b/
+        match: regex.concat(IDENT_BOUNDARY, /self(?!\p{XID_Continue})/u),
       },
       {
-        // eat "if" prior to string so that it won't accidentally be
-        // labeled as an f-string
-        beginKeywords: "if"
+        // eat "if" and "or" prior to string so that they won't accidentally be
+        // labeled as f-strings (`if"..."`) or raw strings (`or"..."`)
+        match: regex.concat(IDENT_BOUNDARY, /(?:if|or)(?!\p{XID_Continue})/u),
+        scope: "keyword"
       },
-      { match: /\bor\b/, scope: "keyword" },
       {
         // Only enter import mode for `from` followed by a module and `import`.
         // Leave `yield from` and `raise ... from` in expression mode.
         begin: regex.either(
-          regex.concat(/\b/, IMPORT_KEYWORD),
-          regex.concat(/\bfrom(?!\p{XID_Continue})/u, regex.lookahead(IMPORT_FROM))
+          regex.concat(IDENT_BOUNDARY, IMPORT_KEYWORD),
+          regex.concat(regex.concat(IDENT_BOUNDARY, /from(?!\p{XID_Continue})/u), regex.lookahead(IMPORT_FROM))
         ),
-        // A prompt such as ">>> " already consumed its trailing space.
-        // Check the preceding code point without consuming it or using lookbehind.
-        /** @type {import('highlight.js').ModeCallback} */
-        "on:begin": ({ input, index }, response) => {
-          if (!index || !input || input.charCodeAt(index - 1) < 128) return;
-          const before = input.slice(Math.max(0, index - 2), index);
-          if (/\p{XID_Continue}$/u.test(before)) response.ignoreMatch();
-        },
         end: /$/,
         keywords: { $pattern: IDENT_RE, keyword: "from import as" },
         contains: [ hljs.HASH_COMMENT_MODE ]
@@ -541,10 +538,10 @@ export default function(hljs) {
         // PEP 695 `type` statement (soft keyword): `type Point[T] = tuple[T, T]`
         // `type(obj)` and other uses keep the built-in scope.
         match: regex.concat(
-          /\btype/,
+          regex.concat(IDENT_BOUNDARY, /type/u),
           regex.lookahead(regex.concat(
             /[ \t]+/,
-            `(?!(?:${RESERVED_WORDS.join('|')})\\b)`,
+            `(?!(?:${RESERVED_WORDS.join('|')})(?!\\p{XID_Continue}))`,
             IDENT_RE,
             /[ \t]*(?:\[|=(?!=))/
           ))
@@ -556,7 +553,7 @@ export default function(hljs) {
       hljs.HASH_COMMENT_MODE,
       {
         match: [
-          /\bdef/, /\s+/,
+          regex.concat(IDENT_BOUNDARY, /def/u), /\s+/,
           IDENT_RE,
         ],
         scope: {
@@ -573,7 +570,7 @@ export default function(hljs) {
       {
         // PEP 695 generic class: `class Box[T](Base):`
         match: [
-          /\bclass/, /\s+/,
+          regex.concat(IDENT_BOUNDARY, /class/u), /\s+/,
           IDENT_RE,
           /(?=\[)/
         ],
@@ -595,14 +592,14 @@ export default function(hljs) {
         variants: [
           {
             match: [
-              /\bclass/, /\s+/,
+              regex.concat(IDENT_BOUNDARY, /class/u), /\s+/,
               IDENT_RE, /\s*/,
               /\(\s*/, IDENT_RE,/\s*\)/
             ],
           },
           {
             match: [
-              /\bclass/, /\s+/,
+              regex.concat(IDENT_BOUNDARY, /class/u), /\s+/,
               IDENT_RE
             ],
           }
@@ -611,7 +608,7 @@ export default function(hljs) {
           1: "keyword",
           3: "title.class",
           6: "title.class.inherited",
-        }
+        },
       },
       {
         scope: 'meta.annotation',

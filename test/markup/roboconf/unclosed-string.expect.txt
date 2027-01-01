@@ -1,0 +1,9 @@
+Broken {
+	<span class="hljs-attribute">description</span>: <span class="hljs-string">&quot;;</span>
+	<span class="hljs-attribute">installer</span>: puppet;
+}
+
+Next {
+	<span class="hljs-attribute">installer</span>: iaas;
+}
+

@@ -369,7 +369,6 @@ export default function(hljs) {
   };
 
   // TODO: this definition is missing support for type suffixes and octal notation.
-  // BUG: range operator without any space is wrongly interpreted as a single number (e.g. 1..10 )
   const NUMBER = {
     variants: [
       hljs.BINARY_NUMBER_MODE,

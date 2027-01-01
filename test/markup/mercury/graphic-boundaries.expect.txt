@@ -1,0 +1,4 @@
+p<span class="hljs-built_in">:-</span><span class="hljs-built_in">true</span>.
+p<span class="hljs-built_in">--&gt;</span>[].
+f(:-#, +#:-, --&gt;#, +#--&gt;).
+f(:--, -:-, ---&gt;, --&gt;-).

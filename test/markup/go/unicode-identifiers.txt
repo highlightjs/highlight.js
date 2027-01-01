@@ -1,0 +1,33 @@
+func größe(nilé int, éfor string) int {
+  überlauf := 3
+  return nilé + überlauf
+}
+
+func (z *Zähler) Erhöhen(шаг int) {
+  z.значение += шаг
+}
+
+func 計算(値 int) int {
+  return 値 * 2
+}
+
+// identifiers that contain a keyword or start with `_`
+func func名() {}
+func (r R) func名() {}
+func (r R) func٢() {}
+func (r R) funcق() {}
+func _Ü(_é int) {}
+func名()
+ünïcodéfunc := 1
+éfunc := "hello" // note
+
+// Unicode digits and ASCII digits after a Unicode letter
+π٢ := 1
+π2 := -1
+café0x10 := 0x10
+
+// conversions to a function type are not methods
+var _ = func(int) É(makeF(42))
+var _ = []any{
+  func(int) É(makeF(42)),
+}

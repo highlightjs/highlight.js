@@ -374,7 +374,7 @@ For an example of usage see ``END_SAME_AS_BEGIN`` in ``modes.js``.
 beginKeywords
 ^^^^^^^^^^^^^
 
-- **type**: string
+- **type**: string or array of strings
 
 Used instead of ``begin`` for modes starting with keywords to avoid needless repetition:
 
@@ -393,7 +393,15 @@ Used instead of ``begin`` for modes starting with keywords to avoid needless rep
     beginKeywords: 'class interface'
   }
 
-Unlike the :ref:`keywords <keywords>` attribute, this one allows only a simple list of space separated keywords.
+or, as an array of keywords:
+
+::
+
+  {
+    beginKeywords: ['class', 'interface']
+  }
+
+Unlike the :ref:`keywords <keywords>` attribute, this one allows only a simple list of keywords: either a space separated string or an array of strings. A ``keywords``-style hash (e.g. ``{ keyword: [...] }``) is not supported here.
 If you do need additional features of ``keywords`` or you just need more keywords for this mode you may include ``keywords`` along with ``beginKeywords``.
 
 .. note::

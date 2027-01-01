@@ -10,3 +10,24 @@ _print = 3
 Trueé = 4
 def example():
     return print(True)
+orée = 1
+变量or结果 = 2
+变量or = 3
+变量self值 = 4
+self中文 = 5
+变量self = 6
+变量if条件 = 7
+if中文 = 8
+变量if = 9
+𐐀self = 𐐀or = 𐐀if = 10
+type orée = int
+type if中文[T] = list[T]
+type nonlocal中文 = str
+中文type Foo = int
+a = 中文def
+b = 1
+c = 中文class
+Box[int]
+d = 𐐀class
+Base(object)
+>>> if"ok" or"alt": self.value = 1
