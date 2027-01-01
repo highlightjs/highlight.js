@@ -2,7 +2,7 @@ enum Suit: string implements HasLabel, HasColor {
     case Hearts = 'H';
 }
 enum Level: INT {}
-enum Name: StRiNg {}
+enum Name: STRING {}
 enum Plain {}
 
 // comments in the header

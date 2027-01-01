@@ -2,7 +2,7 @@
     <span class="hljs-keyword">case</span> Hearts = <span class="hljs-string">&#x27;H&#x27;</span>;
 }
 <span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Level</span>: <span class="hljs-keyword">INT</span> </span>{}
-<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Name</span>: <span class="hljs-keyword">StRiNg</span> </span>{}
+<span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Name</span>: <span class="hljs-keyword">STRING</span> </span>{}
 <span class="hljs-class"><span class="hljs-keyword">enum</span> <span class="hljs-title">Plain</span> </span>{}
 
 <span class="hljs-comment">// comments in the header</span>
@@ -22,3 +22,4 @@
 <span class="hljs-variable">$table</span>-&gt;<span class="hljs-keyword">enum</span>(<span class="hljs-string">&#x27;suit&#x27;</span>, [<span class="hljs-string">&#x27;hearts&#x27;</span>])-&gt;<span class="hljs-keyword">default</span>(<span class="hljs-string">&#x27;hearts&#x27;</span>);
 <span class="hljs-variable">$schema</span> = <span class="hljs-title class_">Schema</span>::<span class="hljs-keyword">enum</span>(<span class="hljs-title class_">Suit</span>::<span class="hljs-variable language_">class</span>);
 <span class="hljs-variable">$table</span>-&gt;<span class="hljs-keyword">enum</span> <span class="hljs-comment">/* notes */</span> (<span class="hljs-string">&#x27;suit&#x27;</span>, [<span class="hljs-string">&#x27;hearts&#x27;</span>]);
+

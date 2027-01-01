@@ -581,7 +581,7 @@ export default function(hljs) {
       HASH_COMMENT_MODE,
       {
         scope: 'keyword',
-        match: /(?<![\w\x80-\uffff\\])(?:[iI][nN][tT]|[sS][tT][rR][iI][nN][gG])(?![\w\x80-\uffff\\])/,
+        match: /(?<![\w\x80-\uffff\\])(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/,
         endsParent: true
       }
     ]
