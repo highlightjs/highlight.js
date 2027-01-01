@@ -1,0 +1,12 @@
+<span class="hljs-function"><span class="hljs-keyword">void</span> IFoo&lt;T&gt;.<span class="hljs-title">Bar</span>&lt;<span class="hljs-title">U</span>&gt;()</span> { }
+<span class="hljs-function"><span class="hljs-keyword">void</span> IFoo.<span class="hljs-title">Bar</span>&lt;<span class="hljs-title">U</span>&gt;(<span class="hljs-params">U item</span>)</span> { }
+<span class="hljs-function">T MyNamespace.IFoo&lt;T&gt;.<span class="hljs-title">Get</span>&lt;<span class="hljs-title">U</span>&gt;(<span class="hljs-params">U item</span>)</span> =&gt; <span class="hljs-literal">default</span>;
+<span class="hljs-function">(<span class="hljs-built_in">int</span>, <span class="hljs-built_in">string</span>) IFoo.<span class="hljs-title">Get</span>()</span> =&gt; <span class="hljs-literal">default</span>;
+<span class="hljs-keyword">var</span> result = helper.Echo&lt;<span class="hljs-built_in">int</span>&gt;(<span class="hljs-number">1</span>);
+<span class="hljs-keyword">yield</span> <span class="hljs-keyword">return</span> helper.Next();
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> item <span class="hljs-keyword">in</span> items.Where(x =&gt; x.Active)) { Log(item); }
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> x <span class="hljs-keyword">in</span> xs.ToList()) Process(x);
+<span class="hljs-keyword">var</span> q = <span class="hljs-keyword">from</span> x <span class="hljs-keyword">in</span> items.Select(f)
+        <span class="hljs-keyword">where</span> helper.Test(x)
+        <span class="hljs-keyword">select</span> helper.Map(x);
+<span class="hljs-keyword">return</span> <span class="hljs-keyword">ref</span> arr.Get();
