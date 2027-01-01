@@ -1,0 +1,8 @@
+<span class="hljs-meta preprocessor_">    .text</span>
+<span class="hljs-meta preprocessor_">    .p2align</span> <span class="hljs-number">4</span>
+<span class="hljs-symbol">start:</span> <span class="hljs-meta preprocessor_">.nolist</span>
+<span class="hljs-symbol">.Lreturn:</span>
+    <span class="hljs-keyword">MOV</span> <span class="hljs-built_in">EAX</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">ret</span>
+
+<span class="hljs-meta preprocessor_">    .2byte</span> <span class="hljs-number">0x55</span>

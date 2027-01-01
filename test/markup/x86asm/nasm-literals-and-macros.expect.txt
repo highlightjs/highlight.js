@@ -1,0 +1,22 @@
+<span class="hljs-meta">BITS</span> <span class="hljs-number">64</span>
+<span class="hljs-meta">%defstr</span> home_path <span class="hljs-subst">%!HOME</span>
+<span class="hljs-meta">%define</span> identity(x) x
+
+<span class="hljs-symbol">entry:</span> <span class="hljs-keyword">MOV</span> <span class="hljs-built_in">RAX</span>, [<span class="hljs-built_in">RIP</span> + <span class="hljs-number">0x20</span>]
+    <span class="hljs-keyword">vaddps</span> <span class="hljs-built_in">YMM0</span>, <span class="hljs-built_in">ymm1</span>, <span class="hljs-built_in">ymm2</span>
+    <span class="hljs-keyword">JMP</span> .done
+<span class="hljs-symbol">.done:</span>
+    <span class="hljs-built_in">db</span> <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&#x27;&#x27;</span>, <span class="hljs-string">``</span>, <span class="hljs-number">0</span>
+    <span class="hljs-built_in">db</span> <span class="hljs-string">&#x27;a\&#x27;</span>, <span class="hljs-string">`left\`right`</span>, <span class="hljs-string">`\\`</span>, <span class="hljs-string">&quot;eax; %1&quot;</span>, <span class="hljs-number">1</span>
+    <span class="hljs-built_in">dd</span> <span class="hljs-number">1.e-2</span>, <span class="hljs-number">0x1p+2</span>
+    <span class="hljs-built_in">dt</span> <span class="hljs-number">12_345p</span>
+    <span class="hljs-built_in">dw</span> <span class="hljs-number">$0FF</span>, <span class="hljs-number">0FFh</span>, <span class="hljs-number">10t</span>, <span class="hljs-number">77o</span>, <span class="hljs-number">1010y</span>
+    <span class="hljs-built_in">dw</span> <span class="hljs-number">0D10</span>, <span class="hljs-number">0Q77</span>, <span class="hljs-number">0B1010</span>, <span class="hljs-number">0Y1010</span>
+    <span class="hljs-keyword">ret</span>
+
+%macro emit_byte <span class="hljs-number">1</span>
+<span class="hljs-symbol">%%again:</span> <span class="hljs-built_in">db</span> <span class="hljs-subst">%1</span> <span class="hljs-comment">; MOV RAX, 1</span>
+%endmacro
+
+    <span class="hljs-keyword">mov</span> eax_backup, 0y102
+    <span class="hljs-built_in">db</span> %!

@@ -1,0 +1,22 @@
+BITS 64
+%defstr home_path %!HOME
+%define identity(x) x
+
+entry: MOV RAX, [RIP + 0x20]
+    vaddps YMM0, ymm1, ymm2
+    JMP .done
+.done:
+    db "", '', ``, 0
+    db 'a\', `left\`right`, `\\`, "eax; %1", 1
+    dd 1.e-2, 0x1p+2
+    dt 12_345p
+    dw $0FF, 0FFh, 10t, 77o, 1010y
+    dw 0D10, 0Q77, 0B1010, 0Y1010
+    ret
+
+%macro emit_byte 1
+%%again: db %1 ; MOV RAX, 1
+%endmacro
+
+    mov eax_backup, 0y102
+    db %!
