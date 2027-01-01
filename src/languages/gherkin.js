@@ -5,9 +5,18 @@
  Website: https://cucumber.io/docs/gherkin/
  */
 
+// Table cell escapes: `\|` (literal pipe), `\\` (backslash), `\n` (newline).
+const CELL_ESCAPE = {
+  scope: "char.escape",
+  match: /\\[|\\n]/
+};
+
+// `<...>` placeholders; recognized cell escapes nest inside.
 const VARIABLE = {
   scope: "variable",
-  match: /<[^>\s]+>/
+  begin: /</,
+  end: />/,
+  contains: [CELL_ESCAPE]
 };
 
 // Leading indent is part of multi-match (unscoped); Gherkin keywords are line-head only.
@@ -48,16 +57,11 @@ const DOCSTRING = {
   variants: [QUOTED_DOCSTRING, BACKTICK_DOCSTRING]
 };
 
-// Table cell escapes: `\|` (literal pipe), `\\` (backslash), `\n` (newline).
-const CELL_ESCAPE = {
-  scope: "char.escape",
-  match: /\\[|\\n]/
-};
-
-// Text runs between pipes and escapes; escapes and `<vars>` are matched first.
+// Text runs between pipes; a backslash stays in the run unless it starts a
+// recognized escape pair (handled by CELL_ESCAPE first in TABLE_ROW).
 const TABLE_CELL_TEXT = {
   scope: "string",
-  match: /[^|\\<\n]+/
+  match: /(?:[^|\\<\n]|\\(?![|\\n]))+/
 };
 
 // Data tables: line-head `| … |` rows (Gherkin secondary keyword)

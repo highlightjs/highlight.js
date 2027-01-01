@@ -4,3 +4,11 @@
       |<span class="hljs-string"> name </span>|<span class="hljs-string"> note </span>|
       |<span class="hljs-string"> a</span><span class="hljs-char escape_">\|</span><span class="hljs-string">b </span>|<span class="hljs-string"> line1</span><span class="hljs-char escape_">\n</span><span class="hljs-string">line2 </span>|
       |<span class="hljs-string"> c</span><span class="hljs-char escape_">\\</span><span class="hljs-string">d </span>|<span class="hljs-string"> plain </span>|
+<span class="hljs-keyword">Feature</span><span class="hljs-punctuation">:</span> Escapes
+  <span class="hljs-keyword">Scenario</span><span class="hljs-punctuation">:</span> table cells
+    <span class="hljs-keyword">Given</span> the following users exist:
+      |<span class="hljs-string"> name </span>|<span class="hljs-string"> note </span>|
+      |<span class="hljs-string"> a</span><span class="hljs-char escape_">\|</span><span class="hljs-string">b </span>|<span class="hljs-string"> line1</span><span class="hljs-char escape_">\n</span><span class="hljs-string">line2 </span>|
+      |<span class="hljs-string"> c</span><span class="hljs-char escape_">\\</span><span class="hljs-string">d </span>|<span class="hljs-string"> plain </span>|
+      |<span class="hljs-string"> C:\temp </span>|<span class="hljs-string"> \d+ </span>|
+      |<span class="hljs-string"> </span><span class="hljs-variable">&lt;a<span class="hljs-char escape_">\|</span>b&gt;</span><span class="hljs-string"> </span>|<span class="hljs-string"> </span><span class="hljs-variable">&lt;a<span class="hljs-char escape_">\\</span>b&gt;</span><span class="hljs-string"> </span>|
