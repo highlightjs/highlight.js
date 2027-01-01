@@ -1,0 +1,7 @@
+<%@ Language="VBScript" %>
+<% Dim label
+   label = ""
+   If Len(label) = 0 Then %>
+  <p title="<%=label%>"><%= Now() %></p>
+<% Else %><%Response.Write "Café <% preview"%><% End If %>
+<%%><hr>
