@@ -20,3 +20,9 @@ Write-Output first, # note
 Write-Output first,
 
   $value=-1
+# note,
+$x = -1
+Write-Output first # note,
+$x = -1
+# note`
+$x = -1
