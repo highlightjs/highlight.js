@@ -1,0 +1,15 @@
+<span class="hljs-comment">// Profile variables: shared prefixes and word boundaries.</span>
+<span class="hljs-keyword">var</span> a = <span class="hljs-symbol">$feature</span>.NAME;
+<span class="hljs-keyword">var</span> b = <span class="hljs-built_in">Count</span>(<span class="hljs-symbol">$featureSet</span>);
+<span class="hljs-keyword">var</span> c = [<span class="hljs-symbol">$target</span>, <span class="hljs-symbol">$targetdatastore</span>, <span class="hljs-symbol">$targetfeature</span>, <span class="hljs-symbol">$targetlayer</span>, <span class="hljs-symbol">$measure</span>];
+<span class="hljs-keyword">var</span> ignored = [$featureExtra, $target_custom, $mapName];
+
+<span class="hljs-comment">// Template strings, interpolations, escapes, and empty strings.</span>
+<span class="hljs-keyword">var</span> summary = <span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-symbol">$feature</span>.NAME}</span>: <span class="hljs-subst">${<span class="hljs-built_in">Count</span>(<span class="hljs-symbol">$featureSet</span>)}</span> (<span class="hljs-subst">${<span class="hljs-built_in">Left</span>(<span class="hljs-string">&quot;ArcGIS&quot;</span>, <span class="hljs-number">3</span>)}</span>) \`ok\``</span>;
+<span class="hljs-keyword">var</span> nested = <span class="hljs-string">`outer <span class="hljs-subst">${<span class="hljs-string">`inner <span class="hljs-subst">${<span class="hljs-symbol">$targetfeature</span>.ID}</span>`</span>}</span>`</span>;
+<span class="hljs-keyword">var</span> empty = <span class="hljs-string">``</span> + <span class="hljs-string">&quot;&quot;</span> + <span class="hljs-string">&#x27;&#x27;</span>;
+
+<span class="hljs-comment">// Numeric literals and former weighted built-ins.</span>
+<span class="hljs-keyword">var</span> nums = [<span class="hljs-number">0b1010</span>, <span class="hljs-number">0B01</span>, <span class="hljs-number">0o755</span>, <span class="hljs-number">0O12</span>, <span class="hljs-number">0xFF</span>, <span class="hljs-number">3.14e-2</span>];
+<span class="hljs-keyword">var</span> pick = <span class="hljs-built_in">When</span>(<span class="hljs-built_in">Year</span>(<span class="hljs-built_in">Date</span>(<span class="hljs-number">2027</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>)) &gt; <span class="hljs-number">2020</span>, <span class="hljs-built_in">First</span>(<span class="hljs-built_in">Top</span>(<span class="hljs-symbol">$featureSet</span>, <span class="hljs-number">1</span>)), <span class="hljs-built_in">Right</span>(<span class="hljs-string">&quot;xy&quot;</span>, <span class="hljs-number">1</span>));
+<span class="hljs-keyword">var</span> sep = <span class="hljs-literal">TextFormatting</span>.<span class="hljs-literal">NewLine</span> + <span class="hljs-literal">PI</span>;

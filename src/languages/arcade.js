@@ -8,7 +8,7 @@
 /** @type LanguageFn */
 export default function(hljs) {
   const regex = hljs.regex;
-  const IDENT_RE = '[A-Za-z_][0-9A-Za-z_]*';
+  const IDENT_RE = /[A-Za-z_][0-9A-Za-z_]*/;
   const KEYWORDS = {
     keyword: [
       "break",
@@ -82,7 +82,7 @@ export default function(hljs) {
       "Count",
       "Crosses",
       "Cut",
-      "Date|0",
+      "Date",
       "DateAdd",
       "DateDiff",
       "DateOnly",
@@ -119,7 +119,7 @@ export default function(hljs) {
       "Filter",
       "FilterBySubtypeCode",
       "Find",
-      "First|0",
+      "First",
       "Floor",
       "FromCharCode",
       "FromCodePoint",
@@ -153,7 +153,7 @@ export default function(hljs) {
       "IsSelfIntersecting",
       "IsSimple",
       "KnowledgeGraphByPortalItem",
-      "Left|0",
+      "Left",
       "Length",
       "Length3D",
       "LengthGeodetic",
@@ -195,7 +195,7 @@ export default function(hljs) {
       "Replace",
       "Resize",
       "Reverse",
-      "Right|0",
+      "Right",
       "RingIsClockwise",
       "Rotate",
       "Round",
@@ -229,7 +229,7 @@ export default function(hljs) {
       "ToLocal",
       "ToUTC",
       "Today",
-      "Top|0",
+      "Top",
       "Touches",
       "TrackAccelerationAt",
       "TrackAccelerationWindow",
@@ -255,12 +255,12 @@ export default function(hljs) {
       "Variance",
       "Week",
       "Weekday",
-      "When|0",
+      "When",
       "Within",
-      "Year|0",
+      "Year"
     ]
   };
-  const PROFILE_VARS = [
+  const PROFILE_VARIABLES = [
     "aggregatedFeatures",
     "analytic",
     "config",
@@ -278,7 +278,6 @@ export default function(hljs) {
     "locationupdate",
     "map",
     "measure",
-    "measure",
     "originalFeature",
     "record",
     "reference",
@@ -295,87 +294,97 @@ export default function(hljs) {
     "variables",
     "view"
   ];
-  const SYMBOL = {
-    className: 'symbol',
-    begin: '\\$' + regex.either(...PROFILE_VARS)
+  const PROFILE_VARIABLE = {
+    scope: "symbol",
+    match: regex.concat(/\$/, regex.either(...PROFILE_VARIABLES), /\b/)
+  };
+  const BINARY_NUMBER = {
+    scope: "number",
+    match: /\b0[bB][01]+/
+  };
+  const OCTAL_NUMBER = {
+    scope: "number",
+    match: /\b0[oO][0-7]+/
   };
   const NUMBER = {
-    className: 'number',
     variants: [
-      { begin: '\\b(0[bB][01]+)' },
-      { begin: '\\b(0[oO][0-7]+)' },
-      { begin: hljs.C_NUMBER_RE }
-    ],
+      BINARY_NUMBER,
+      OCTAL_NUMBER,
+      hljs.modes.C_NUMBER
+    ]
   };
-  const SUBST = {
-    className: 'subst',
-    begin: '\\$\\{',
-    end: '\\}',
+  const SUBSTITUTION = {
+    scope: "subst",
+    begin: /\$\{/,
+    end: /\}/,
     keywords: KEYWORDS,
     contains: [] // defined later
   };
   const TEMPLATE_STRING = {
-    className: 'string',
-    begin: '`',
-    end: '`',
+    scope: "string",
+    begin: /`/,
+    end: /`/,
     contains: [
-      hljs.BACKSLASH_ESCAPE,
-      SUBST
+      hljs.modes.BACKSLASH_ESCAPE,
+      SUBSTITUTION
     ]
   };
-  SUBST.contains = [
-    hljs.APOS_STRING_MODE,
-    hljs.QUOTE_STRING_MODE,
+  SUBSTITUTION.contains = [
+    hljs.modes.SINGLE_QUOTED_STRING,
+    hljs.modes.DOUBLE_QUOTED_STRING,
     TEMPLATE_STRING,
+    PROFILE_VARIABLE,
     NUMBER
   ];
-  const PARAMS_CONTAINS = SUBST.contains.concat([
-    hljs.C_BLOCK_COMMENT_MODE,
-    hljs.C_LINE_COMMENT_MODE
-  ]);
+  const PARAMETERS_CONTAINS = [
+    ...SUBSTITUTION.contains,
+    hljs.modes.C_BLOCK_COMMENT,
+    hljs.modes.C_LINE_COMMENT
+  ];
+  const OBJECT_ATTRIBUTE = {
+    match: [
+      /[{,]\s*/,
+      regex.concat(IDENT_RE, /(?=\s*:)/)
+    ],
+    scope: {
+      2: "attr"
+    }
+  };
+  const FUNCTION_TITLE = hljs.inherit(hljs.modes.UNDERSCORE_TITLE, {
+    scope: "title.function"
+  });
+  const PARAMETERS = {
+    scope: "params",
+    begin: /\(/,
+    end: /(?=\))/,
+    // Exclude the opening parenthesis from the params span; a lookbehind
+    // begin would create a zero-width begin/end pair on empty `()`.
+    excludeBegin: true,
+    contains: PARAMETERS_CONTAINS
+  };
+  const FUNCTION_DECLARATION = {
+    beginKeywords: "function",
+    end: /(?=\{)/,
+    contains: [
+      FUNCTION_TITLE,
+      PARAMETERS
+    ]
+  };
 
   return {
-    name: 'ArcGIS Arcade',
+    name: "ArcGIS Arcade",
     case_insensitive: true,
     keywords: KEYWORDS,
     contains: [
-      hljs.APOS_STRING_MODE,
-      hljs.QUOTE_STRING_MODE,
+      hljs.modes.SINGLE_QUOTED_STRING,
+      hljs.modes.DOUBLE_QUOTED_STRING,
       TEMPLATE_STRING,
-      hljs.C_LINE_COMMENT_MODE,
-      hljs.C_BLOCK_COMMENT_MODE,
-      SYMBOL,
+      hljs.modes.C_LINE_COMMENT,
+      hljs.modes.C_BLOCK_COMMENT,
+      PROFILE_VARIABLE,
       NUMBER,
-      { // object attr container
-        begin: /[{,]\s*/,
-        contains: [
-          {
-            scope: "attr",
-            begin: IDENT_RE + '(?=\\s*:)'
-          }
-        ]
-      },
-      {
-        beginKeywords: 'function',
-        end: /\{/,
-        excludeEnd: true,
-        contains: [
-          hljs.inherit(hljs.TITLE_MODE, {
-            className: "title.function",
-            begin: IDENT_RE
-          }),
-          {
-            className: 'params',
-            begin: /\(/,
-            end: /\)/,
-            excludeBegin: true,
-            excludeEnd: true,
-            contains: PARAMS_CONTAINS
-          }
-        ],
-        illegal: /\[|%/
-      }
-    ],
-    illegal: /#(?!!)/
+      OBJECT_ATTRIBUTE,
+      FUNCTION_DECLARATION
+    ]
   };
 }

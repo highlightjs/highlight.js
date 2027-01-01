@@ -1,0 +1,15 @@
+// Profile variables: shared prefixes and word boundaries.
+var a = $feature.NAME;
+var b = Count($featureSet);
+var c = [$target, $targetdatastore, $targetfeature, $targetlayer, $measure];
+var ignored = [$featureExtra, $target_custom, $mapName];
+
+// Template strings, interpolations, escapes, and empty strings.
+var summary = `${$feature.NAME}: ${Count($featureSet)} (${Left("ArcGIS", 3)}) \`ok\``;
+var nested = `outer ${`inner ${$targetfeature.ID}`}`;
+var empty = `` + "" + '';
+
+// Numeric literals and former weighted built-ins.
+var nums = [0b1010, 0B01, 0o755, 0O12, 0xFF, 3.14e-2];
+var pick = When(Year(Date(2027, 0, 1)) > 2020, First(Top($featureSet, 1)), Right("xy", 1));
+var sep = TextFormatting.NewLine + PI;
