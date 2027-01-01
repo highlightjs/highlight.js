@@ -23,10 +23,7 @@
 
 <span class="hljs-keyword">func</span> <span class="hljs-params">(b *Bus)</span> <span class="hljs-title function_">Listen</span><span class="hljs-params">(h Handler[<span class="hljs-keyword">func</span>(ctx context.Context, e Event) <span class="hljs-type">error</span>], n <span class="hljs-type">int</span>)</span> <span class="hljs-type">error</span> {}
 
-<span class="hljs-comment">// a method can have type parameters of its own since Go 1.27</span>
-<span class="hljs-keyword">func</span> <span class="hljs-params">(s *Store)</span> <span class="hljs-title function_">Get</span>[T <span class="hljs-type">any</span>]<span class="hljs-params">(key <span class="hljs-type">string</span>)</span> (T, <span class="hljs-type">error</span>)
-
-<span class="hljs-keyword">func</span> <span class="hljs-params">(s *Store)</span> <span class="hljs-title function_">Group</span>[M ~<span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>][]T, T <span class="hljs-keyword">interface</span>{ ~<span class="hljs-type">int</span> | ~<span class="hljs-type">string</span> }]<span class="hljs-params">(m M)</span> <span class="hljs-type">error</span>
 
 <span class="hljs-comment">// a function literal, not a method named List</span>
 <span class="hljs-keyword">var</span> f = <span class="hljs-keyword">func</span><span class="hljs-params">(n <span class="hljs-type">int</span>)</span> List[<span class="hljs-type">int</span>] { <span class="hljs-keyword">return</span> cache[n](n) }
+

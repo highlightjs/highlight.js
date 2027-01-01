@@ -128,25 +128,8 @@ export default function(hljs) {
   // it is never seen; only a parenthesized group directly followed by
   // `name(` or `name[T any](` qualifies, so a plain function's argument list
   // is unaffected
-  // A method's receiver, ie the `(c *exec.Cmd)` of `func (c *exec.Cmd) Run()`.
-  // Two shapes qualify, and both need the closing `(` after the name:
-  // - a named receiver, `name Type` or `*Type`, optionally generic
-  //   (`Run[T any](...)`), whose group has a space or `*` in it;
-  // - an unnamed receiver, a single type (`func (int) M()`), with no
-  //   brackets after the name. A conversion such as
-  //   `func(int) Box[int](nil)` has brackets, so it does not qualify.
-  const TYPE_PARAM_LIST = /\[(?:[^\[\]]|\[[^\[\]]*\])*\]/;
-  const NAMED_RECEIVER = regex.concat(
-    /[^)\s*]+[\s*][^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*/,
-    regex.concat('(?:', TYPE_PARAM_LIST, '\\s*)?'),
-    /\(/
-  );
-  const UNNAMED_RECEIVER = /[^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/;
   const RECEIVER = hljs.inherit(PARAMS, {
-    begin: regex.concat(/\(/, regex.lookahead(regex.either(
-      NAMED_RECEIVER,
-      UNNAMED_RECEIVER
-    ))),
+    begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/)),
     endsParent: false
   });
   return {

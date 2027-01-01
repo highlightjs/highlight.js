@@ -23,10 +23,6 @@ func (c Cache[string, map[string][]int]) Lookup(key string) ([]int, bool) {}
 
 func (b *Bus) Listen(h Handler[func(ctx context.Context, e Event) error], n int) error {}
 
-// a method can have type parameters of its own since Go 1.27
-func (s *Store) Get[T any](key string) (T, error)
-
-func (s *Store) Group[M ~map[string][]T, T interface{ ~int | ~string }](m M) error
 
 // a function literal, not a method named List
 var f = func(n int) List[int] { return cache[n](n) }
