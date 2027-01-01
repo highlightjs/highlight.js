@@ -15,8 +15,9 @@ Negative {
 	<span class="hljs-attribute">children</span>: Child-2;
 	<span class="hljs-attribute">imports</span>: false-worker<span class="hljs-variable">.port</span> <span class="hljs-keyword">(optional)</span>;
 	<span class="hljs-attribute">exports</span>: true = <span class="hljs-number">8080</span>, endpoint = <span class="hljs-number">192.168.1.1</span>;
+	<span class="hljs-attribute">exports</span>: true, false;
+	<span class="hljs-attribute">version</span>: v2.5;
+	<span class="hljs-attribute">count</span>: <span class="hljs-number">3</span>
+	<span class="hljs-attribute">checked</span>: <span class="hljs-literal">true</span>
 }
-version: v2.5;
-count: 3
-checked: true
 
