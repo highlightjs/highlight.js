@@ -20,6 +20,10 @@ class R {
   async delete(id) {}
 }
 p.catch(f);
+newline();
+newWidget();
+elsewhere();
+async (42);
 function* gen() { yield (x); }
 const f = async() => 1;
 
