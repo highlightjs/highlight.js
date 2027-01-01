@@ -136,10 +136,7 @@ export default function(hljs) {
   // it is never seen; only a parenthesized group directly followed by
   // `name(` qualifies, so a plain function's argument list is unaffected
   const RECEIVER = hljs.inherit(PARAMS, {
-    // The second `(` must not open a call: a conversion such as
-    // `func(int) É(makeF(42))` has a call as its argument, while a
-    // method's parameter list holds declarations.
-    begin: regex.concat(/\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func(?![\p{L}\p{Nd}_]))/u, IDENT_RE, /\s*\(/, /(?![\p{L}_][\p{L}\p{Nd}_]*\s*\()/u))),
+    begin: regex.concat(/\(/, regex.lookahead(regex.concat(/[^)]+\)\s*(?!func(?![\p{L}\p{Nd}_]))/u, IDENT_RE, /\s*\(/))),
     endsParent: false
   });
   return {
