@@ -1,0 +1,10 @@
+<span class="language-xml">&lt;%-</span><span class="language-xml">%&gt;</span><span class="hljs-comment">&lt;%#%&gt;</span><span class="language-xml">&lt;%</span><span class="language-ruby"> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">data-count</span>=<span class="hljs-string">&quot;&lt;%=</span></span></span><span class="language-ruby">items.size</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">%&gt;&quot;</span>&gt;</span>
+  &lt;%-</span><span class="language-ruby"> items.each <span class="hljs-keyword">do</span> |<span class="hljs-params">item</span>| </span><span class="language-xml">-%&gt;
+    </span><span class="hljs-comment">&lt;%# <span class="hljs-doctag">TODO:</span> localize the label
+        &lt;%= this is comment text %&gt;</span><span class="language-xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Café: &lt;%=</span></span></span><span class="language-ruby"> item.label </span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">%&gt;&quot;</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-string">&quot;Café: <span class="hljs-subst">#{item.label}</span>&quot;</span> </span><span class="language-xml">-%&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  &lt;%-</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">-%&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</span>
