@@ -3,6 +3,10 @@
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Flags</span>&lt;T&gt; = { [K <span class="hljs-keyword">in</span> <span class="hljs-keyword">keyof</span> T]?: <span class="hljs-built_in">boolean</span> };
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Guard</span> = <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">value</span>: <span class="hljs-built_in">unknown</span></span>) =&gt;</span> value <span class="hljs-keyword">is</span> <span class="hljs-title class_">Date</span>;
 <span class="hljs-keyword">declare</span> <span class="hljs-keyword">const</span> <span class="hljs-attr">id</span>: <span class="hljs-keyword">unique</span> <span class="hljs-built_in">symbol</span>;
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Index</span> = <span class="hljs-keyword">keyof</span> [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>];
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Both</span>&lt;A, B = <span class="hljs-built_in">string</span>&gt; = <span class="hljs-keyword">keyof</span> (A | B);
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Copy</span>&lt;T&gt; = { [K <span class="hljs-keyword">in</span> <span class="hljs-keyword">keyof</span> (T &amp; <span class="hljs-title class_">Base</span>)]: T[K] };
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Derived</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">Base</span>, <span class="hljs-keyword">keyof</span> <span class="hljs-title class_">Base</span>&gt; {}
 
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">pick</span>&lt;T, K <span class="hljs-keyword">extends</span> <span class="hljs-keyword">keyof</span> T&gt;(<span class="hljs-params"><span class="hljs-attr">source</span>: T, <span class="hljs-attr">key</span>: K, <span class="hljs-attr">all</span>?: <span class="hljs-title class_">Array</span>&lt;<span class="hljs-keyword">keyof</span> T&gt;</span>): T[K] {
   <span class="hljs-keyword">return</span> source[key];
@@ -11,6 +15,7 @@
   <span class="hljs-keyword">return</span> <span class="hljs-keyword">typeof</span> value === <span class="hljs-string">&quot;string&quot;</span>;
 }
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">assertString</span>(<span class="hljs-params"><span class="hljs-attr">value</span>: <span class="hljs-built_in">unknown</span></span>): <span class="hljs-keyword">asserts</span> value <span class="hljs-keyword">is</span> <span class="hljs-built_in">string</span> {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">isNamedAsserts</span>(<span class="hljs-params"><span class="hljs-attr">asserts</span>: <span class="hljs-built_in">unknown</span></span>): asserts <span class="hljs-keyword">is</span> <span class="hljs-built_in">string</span> {}
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node2</span> {
   <span class="hljs-title function_">isLeaf</span>(): <span class="hljs-variable language_">this</span> <span class="hljs-keyword">is</span> <span class="hljs-title class_">Leaf</span> { <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>; }
 }
@@ -19,3 +24,11 @@
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">User</span> = z.<span class="hljs-property">infer</span>&lt;<span class="hljs-keyword">typeof</span> schema&gt;;
 <span class="hljs-keyword">const</span> is = <span class="hljs-title function_">unique</span>(keyof, asserts);
 <span class="hljs-keyword">const</span> options = { is, <span class="hljs-attr">infer</span>: <span class="hljs-literal">true</span>, unique };
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">f1</span> = (<span class="hljs-params"><span class="hljs-attr">keyof</span>: <span class="hljs-built_in">unknown</span></span>) =&gt; keyof <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">Set</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">f2</span> = (<span class="hljs-params"><span class="hljs-attr">infer</span>: <span class="hljs-built_in">unknown</span></span>) =&gt; infer <span class="hljs-keyword">as</span> <span class="hljs-built_in">string</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">f3</span> = (<span class="hljs-params"><span class="hljs-attr">asserts</span>: <span class="hljs-built_in">unknown</span></span>) =&gt; asserts <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">Error</span>;
+<span class="hljs-keyword">const</span> f4 = { <span class="hljs-title function_">keyof</span> (x) { <span class="hljs-keyword">return</span> <span class="hljs-title function_">keyof</span> (x) + keyof [<span class="hljs-number">0</span>]; } };
+<span class="hljs-keyword">const</span> text = keyof<span class="hljs-string">`tagged`</span> + keyof <span class="hljs-string">`tagged`</span>;
+<span class="hljs-keyword">import</span> keyof <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;keyof&quot;</span>;
+<span class="hljs-keyword">const</span> saved = unique
+<span class="hljs-title function_">symbol</span>();

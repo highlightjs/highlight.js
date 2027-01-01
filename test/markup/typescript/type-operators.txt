@@ -3,6 +3,10 @@ type Awaited2<T> = T extends Promise<infer U> ? U : never;
 type Flags<T> = { [K in keyof T]?: boolean };
 type Guard = (value: unknown) => value is Date;
 declare const id: unique symbol;
+type Index = keyof [1, 2];
+type Both<A, B = string> = keyof (A | B);
+type Copy<T> = { [K in keyof (T & Base)]: T[K] };
+interface Derived extends Pick<Base, keyof Base> {}
 
 function pick<T, K extends keyof T>(source: T, key: K, all?: Array<keyof T>): T[K] {
   return source[key];
@@ -11,6 +15,7 @@ function isString(value: unknown): value is string {
   return typeof value === "string";
 }
 function assertString(value: unknown): asserts value is string {}
+function isNamedAsserts(asserts: unknown): asserts is string {}
 class Node2 {
   isLeaf(): this is Leaf { return true; }
 }
@@ -19,3 +24,11 @@ class Node2 {
 type User = z.infer<typeof schema>;
 const is = unique(keyof, asserts);
 const options = { is, infer: true, unique };
+const f1 = (keyof: unknown) => keyof instanceof Set;
+const f2 = (infer: unknown) => infer as string;
+const f3 = (asserts: unknown) => asserts instanceof Error;
+const f4 = { keyof (x) { return keyof (x) + keyof [0]; } };
+const text = keyof`tagged` + keyof `tagged`;
+import keyof from "keyof";
+const saved = unique
+symbol();

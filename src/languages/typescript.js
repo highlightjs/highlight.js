@@ -39,6 +39,26 @@ export default function(hljs) {
       3: "title.class"
     }
   };
+  // In an expression, the only thing that can follow a name on the same line,
+  // without any punctuation, is one of these operators. So `keyof T` and
+  // `infer U` are always part of a type, and `keyof instanceof Set` never is.
+  const NAME_FOLLOWS = /(?=[ \t]+(?!(?:as|extends|from|implements|in|instanceof|is|of|satisfies)\b)[A-Za-z_$])/;
+  // Words that are an operator inside a type, and a plain name anywhere else,
+  // `const is = z.infer<typeof schema>`
+  const TYPE_OPERATOR = {
+    scope: 'keyword',
+    match: regex.either(
+      regex.concat(/(?<![\w$])(?:keyof|infer)/, NAME_FOLLOWS),
+      // `keyof (A | B)` looks like a function call, and `keyof [1, 2]` like an
+      // index, so they need something in front that only a type has
+      /(?<![\w$])keyof(?=[ \t]*[([{])(?<=(?:\btype\s+[\w$]+\s*(?:<[^;]*>\s*)?=|[\w$]\s+extends\s|\[\s*[\w$]+\s+in\s)\s*keyof)/,
+      /(?<![\w$])unique(?=[ \t]+symbol\b)/,
+      // isString(x: unknown): x is string
+      /\bis(?=\s)(?<=(?::|=>)\s*(?:asserts[ \t]+)?[\w$]+[ \t]+is)/,
+      // assertString(x: unknown): asserts x is string
+      regex.concat(/\basserts(?<=(?::|=>)\s*asserts)/, NAME_FOLLOWS)
+    )
+  };
   const INTERFACE = {
     variants: [
       {
@@ -65,6 +85,7 @@ export default function(hljs) {
       built_in: TYPES
     },
     contains: [
+      TYPE_OPERATOR,
       tsLanguage.exports.CLASS_REFERENCE,
       // `interface A extends Omit<B, "key">`: string literal types and
       // comments may also contain a `{` that would end the header early
@@ -108,21 +129,6 @@ export default function(hljs) {
     "variable.language": ECMAScript.BUILT_IN_VARIABLES
   };
 
-  // words that are an operator inside a type, and a plain name anywhere else,
-  // `const is = z.infer<typeof schema>`
-  const TYPE_OPERATOR = {
-    scope: 'keyword',
-    match: regex.either(
-      /\bkeyof(?=\s+[\w$({"'`])/,
-      /\binfer(?=\s+[A-Za-z_$])/,
-      /\bunique(?=\s+symbol\b)/,
-      // isString(x: unknown): x is string
-      /\bis(?=\s)(?<=(:|=>)\s*(asserts\s+)?[\w$]+\s+is)/,
-      // assertString(x: unknown): asserts x is string
-      /\basserts(?=\s+[\w$])(?<=(:|=>)\s*asserts)/
-    )
-  };
-
   const DECORATOR = {
     scope: 'meta.annotation',
     begin: '@' + IDENT_RE,
@@ -158,9 +164,10 @@ export default function(hljs) {
   ]);
 
   // Add the optional property assignment highlighting for objects or classes
-  tsLanguage.contains = tsLanguage.contains.concat([
+  tsLanguage.contains = [
+    TYPE_OPERATOR // before the function calls, for `keyof (A | B)`
+  ].concat(tsLanguage.contains, [
     DECORATOR,
-    TYPE_OPERATOR,
     NAMESPACE,
     INTERFACE,
     OPTIONAL_KEY_OR_ARGUMENT, // Added for optional property assignment highlighting
