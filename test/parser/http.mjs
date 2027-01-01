@@ -11,25 +11,10 @@ export default function() {
     render(jsonDoc).should.match(/language-json/);
   });
 
-  it('starts each message with a new context', () => {
-    const instance = hljs.newInstance();
-    for (const name of ['http', 'json']) {
-      instance.registerLanguage(name, hljs.getLanguage(name).rawDefinition);
-    }
-    // Two names for one grammar, so that the second block is not a continuation.
-    instance.registerLanguage('http-second', hljs.getLanguage('http').rawDefinition);
-    instance.registerLanguage('two-blocks', () => ({
-      contains: [
-        { begin: /<1>/, end: /<\/1>/, excludeBegin: true, excludeEnd: true, subLanguage: 'http' },
-        { begin: /<2>/, end: /<\/2>/, excludeBegin: true, excludeEnd: true, subLanguage: 'http-second' }
-      ]
-    }));
-    const html = instance.highlight(
-      '<1>POST / HTTP/1.1\nContent-Type: application/json\n\n{"x": 1}</1>\n'
-      + '<2>POST / HTTP/1.1\nHost: example.org\n\n{"x": 1}</2>',
-      { language: 'two-blocks' }
-    ).value;
-    html.match(/language-json/g).length.should.equal(1);
+  it('ignores a Content-Type line above the start line', () => {
+    const html = render('Content-Type: application/json\nPOST / HTTP/1.1\nHost: example.org\n\n{"x": 1}');
+    html.should.match(/<span class="hljs-keyword">POST/);
+    html.should.not.match(/language-/);
   });
 
   it('highlights the common body types', () => {

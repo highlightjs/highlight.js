@@ -30,11 +30,12 @@ export default function(hljs) {
   // tools and logs, start with a colon, such as ":status: 500".
   const HEADER_NAME_RE = /(?::[a-z]+|[A-Za-z][A-Za-z0-9-]*)/;
 
-  // A message is a start line, headers, a blank line, then a body that runs to
-  // the end of the input. The Content-Type header is the only heuristic that
+  // The input is one message: a start line, headers, a blank line, then a body
+  // that runs to the end. The Content-Type header is the only heuristic that
   // picks the body's language. That choice lives in `match._priv_context`, the
   // engine's experimental per-parse context (#4634). Embedded parses share the
-  // context, so each message starts with a new object.
+  // context, so this grammar keeps its data under its own key. The start line
+  // creates a new object, so a Content-Type line above it does not apply.
   /** @param {import('highlight.js/private').EnhancedMatch} match */
   function startMessage(match) {
     match._priv_context.http = {};
