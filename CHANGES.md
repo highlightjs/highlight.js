@@ -51,6 +51,14 @@ Grammars:
 - bash: comparisons scoped as operators (60b4a28e); DOS grammar cleanup (bab65547)
 - misc: crmsh types scoped as `type` (6d968c0f); anglescript generics unwrapped from `keyword` with built-ins as `types` (686a3b41, 0e72feb8); arcade attr rule and cruft cleanup (00b308a8, 53404c9e, 0a3ba658); profile improvements (f18616f7); llvm switched to `title.function` (39addaf1); nsis escape-character ordering (3dd983ba); pgsql and http no longer use `subLanguage` (8e441467, 0bb678c0); Rocq fixture migration completed (d6f7ab61)
 
+Since beta.1 (rough):
+
+- core: `match._priv_context` per-parse context (#4947) and HTTP bodies highlighted by Content-Type, JSON/XML only, no body sniffing (#4948)
+- markdown: replaced with a micromark-based grammar (#4691)
+- core fixes: accepted end match used in `doEndMatch` (#4982); nested HTML tagged templates no longer inherit outer XML state (#4786)
+- javascript: `async` arrow functions scoped as keywords, not calls (#4981)
+- grammar refreshes: wasm (#4980), armasm (#4972), mipsasm (#4970), gherkin (#4973), leaf (#4966), capnproto (#4967), freedesktop (#4971), julia-repl (#4965), erlang-repl (#4964), clojure-repl (#4953), plaintext (#4951)
+
 New Grammars:
 
 - added 3rd party Agent Script grammar to SUPPORTED_LANGUAGES (#4800)
