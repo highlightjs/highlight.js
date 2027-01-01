@@ -230,11 +230,14 @@ export default function(hljs) {
   const NUMERIC_DIRECTIVE = {
     scope: "meta",
     variants: [
-      // Line start (after indent) only; the negative lookahead keeps
+      // Line start (after indent) only, matching just the directive so
+      // indentation stays outside the span. The negative lookahead keeps
       // labels like `.2byte:` and `.4byte.local:` in SYMBOL.
-      { match: /^[ \t]*\.(?:2|4|8)byte(?![\w.:])/ },
-      // After a label on the same line, e.g. `entry: .8byte 12`.
-      { match: /(?<=:[ \t]*)\.(?:2|4|8)byte(?![\w.:])/ }
+      { match: /(?<=^\s*)\.(?:2|4|8)byte(?![\w.:])/ },
+      // After a label in statement position, e.g. `entry: .8byte 12`.
+      // The label anchor excludes relocation operands such as
+      // `#:lower16:.2byte`.
+      { match: /(?<=^[ \t]*[a-z_$][\w.$]*:[ \t]+)\.(?:2|4|8)byte(?![\w.:])/ }
     ]
   };
 
