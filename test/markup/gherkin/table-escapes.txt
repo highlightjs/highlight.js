@@ -19,3 +19,7 @@ Feature: Bare less-than
       | < 10 | low |
       | <two words> | plain |
     Then the reading is < 4
+Feature: Empty placeholder
+  Scenario: angle brackets
+    Given the following:
+      | < > | <> |

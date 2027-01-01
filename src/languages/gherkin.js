@@ -22,7 +22,7 @@ const TABLE_PLACEHOLDER = {
   scope: "variable",
   // Only enter when a `>` closes this line with no whitespace inside,
   // matching VARIABLE's `<[^>\s]+>` boundary.
-  begin: /<(?=[^>\s]*>)/,
+  begin: /<(?=[^>\s]+>)/,
   end: />/,
   contains: [CELL_ESCAPE]
 };
