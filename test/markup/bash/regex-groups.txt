@@ -9,3 +9,8 @@ fi
 [[ $n =~ $((1 << 3)) ]] && echo ok
 (( mask = 1 << 4 ))
 [[ $mask -eq 16 ]] && echo "$mask"
+echo =~ foo&&echo && echo hi
+cat =~ file<<EOF && echo ok
+$var
+EOF
+echo done

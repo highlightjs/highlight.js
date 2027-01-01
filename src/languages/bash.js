@@ -112,16 +112,16 @@ export default function(hljs) {
     match: /\\'/
   };
   // At a word boundary: preceded by whitespace or the start of input.
-  const PRECEEDING_WS = /(?<!\S)/;
+  const PRECEDING_WS = /(?<!\S)/;
   // The body of a [[ ... =~ pattern ]] regex: one unquoted word, leaving
   // expansions like $((...)) alone. A $ anchor can also end an alternative
   // or a group, as in (-|$).
-  const REGEX_BODY = /(?:\\.|\$(?=[|)\]\s])|[^\s\\'"`$])+/;
+  const REGEX_BODY = /(?:\\.|\$(?=[|)\]\s])|[^\s\\'"`$&<>])+/;
   // In [[ ... =~ pattern ]], (( can open nested groups. Consume the
   // unquoted pattern as one word, leaving expansions like $((...)) alone.
   const REGEX_TEST = {
     match: regex.concat(
-      regex.concat(PRECEEDING_WS, /=~[ \t]+(?![#<>&|;])/),
+      regex.concat(PRECEDING_WS, /=~[ \t]+(?![#<>&|;])/),
       REGEX_BODY,
       /(?=\s+(?:\]\]|\)|&&|\|\|))/
     )
