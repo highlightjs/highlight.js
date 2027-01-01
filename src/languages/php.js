@@ -330,7 +330,7 @@ export default function(hljs) {
   // The type after a parameter list. A qualified name (`\Vendor\match\Value`)
   // is looked up as one word, so that no part of it is taken for a keyword.
   const RETURN_TYPE_KEYWORDS = {
-    $pattern: /[a-zA-Z_\x7f-\uffff][\w\x7f-\uffff]*(?:\\[a-zA-Z_\x7f-\uffff][\w\x7f-\uffff]*)*/,
+    $pattern: /[a-zA-Z_\x80-\uffff][\w\x80-\uffff]*(?:\\[a-zA-Z_\x80-\uffff][\w\x80-\uffff]*)*/,
     keyword: [
       "array",
       "bool",
