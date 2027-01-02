@@ -586,7 +586,7 @@ export default function(hljs) {
   const ENUM_DECLARATION = { variants: [
     {
       match: [
-        /(?<!->.)(?<!::.)\benum/,
+        /(?<!->\s*)(?<!::\s*)\benum/,
         ENUM_NAME_COMMENT,
         HEADER_NAME_RE,
         /\s*:/,
@@ -597,7 +597,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!->.)(?<!::.)\benum/,
+        /(?<!->\s*)(?<!::\s*)\benum/,
         ENUM_NAME_COMMENT,
         HEADER_NAME_RE
       ],
@@ -605,7 +605,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!->.)(?<!::.)\benum/,
+        /(?<!->\s*)(?<!::\s*)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         ENUM_COMMENT_RE,
@@ -617,7 +617,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!->.)(?<!::.)\benum/,
+        /(?<!->\s*)(?<!::\s*)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         /\s*:/,
@@ -629,7 +629,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!->.)(?<!::.)\benum/,
+        /(?<!->\s*)(?<!::\s*)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         ENUM_COMMENT_RE,
@@ -642,7 +642,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!->.)(?<!::.)\benum/,
+        /(?<!->\s*)(?<!::\s*)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         /\s*:/,
@@ -653,7 +653,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!->.)(?<!::.)\benum/,
+        /(?<!->\s*)(?<!::\s*)\benum/,
         /\s+/,
         HEADER_NAME_RE,
         /:\s*/,
@@ -663,7 +663,7 @@ export default function(hljs) {
     },
     {
       match: [
-        /(?<!->.)(?<!::.)\benum/,
+        /(?<!->\s*)(?<!::\s*)\benum/,
         /\s+/,
         HEADER_NAME_RE
       ],
@@ -675,7 +675,7 @@ export default function(hljs) {
   // title.class scope. Comments in the list are not handled.
   const INHERITANCE = {
     match: [
-      /(?<!->.)(?<!::.)\b(extends|implements)(?![\w\x80-\uffff])/,
+      /(?<!->\s*)(?<!::\s*)\b(extends|implements)(?![\w\x80-\uffff])/,
       /\s+/,
       /(?:\\?[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*(?:\\[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*)*)(?:\s*,\s*(?:\\?[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*(?:\\[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*)*))*/
     ],
