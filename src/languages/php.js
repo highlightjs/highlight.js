@@ -563,6 +563,72 @@ export default function(hljs) {
   });
   PARAMS_MODE.contains.push(PARAMS_FUNCTION_DECLARATION);
 
+  const CLASS_HEADER_CONTAINS = [
+    hljs.C_BLOCK_COMMENT_MODE,
+    C_LINE_COMMENT_MODE,
+    HASH_COMMENT_MODE,
+    { beginKeywords: 'extends implements' },
+    hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" })
+  ];
+  // Flat, token-level enum declarations: no header mode to open or exit.
+  // A call such as `->enum('a')` fails the match (no name after whitespace)
+  // and falls through to the plain keyword rule.
+  // Name start excludes \xa0 (a \s character) so the \s+ piece and the
+  // name piece cannot trade the same character.
+  const HEADER_NAME_RE = /[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*/;
+  const ENUM_TYPE_RE = /(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/;
+  // For now we accept missed highlighting on unusually spaced headers or
+  // headers with repeated comments. Each whitespace piece is capped so
+  // adjacent pieces cannot backtrack over an unbounded run.
+  // JS word boundaries miss non-ASCII identifier continuations. For now,
+  // names like `enumÉtat` can be mistaken for declarations.
+  const ENUM_COMMENT_ONLY = /(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*(?:\n|$))?/;
+  const ENUM_DECLARATION = { variants: [
+    {
+      match: [
+        /(?<!->\s*)(?<!::\s*)\benum\b/,
+        /\s{0,8}/,
+        ENUM_COMMENT_ONLY,
+        /\s{0,8}/,
+        HEADER_NAME_RE,
+        /\s{0,8}/,
+        ENUM_COMMENT_ONLY,
+        /\s{0,8}/,
+        /:/,
+        /\s{0,8}/,
+        ENUM_COMMENT_ONLY,
+        /\s{0,8}/,
+        ENUM_TYPE_RE
+      ],
+      scope: { 1: "keyword", 3: "comment", 5: "title.class", 7: "comment", 11: "comment", 13: "keyword" }
+    },
+    {
+      match: [
+        /(?<!->\s*)(?<!::\s*)\benum\b/,
+        /\s{0,8}/,
+        ENUM_COMMENT_ONLY,
+        /\s{0,8}/,
+        HEADER_NAME_RE
+      ],
+      scope: { 1: "keyword", 3: "comment", 5: "title.class" }
+    }
+  ] };
+  // `implements HasLabel, \Vendor\Contract` after a flat enum declaration.
+  // A mode so each name segment gets its own title.class span and
+  // backslashes/commas stay plain; comments in the list are handled.
+  const INHERITANCE = {
+    begin: /(?<!->\s*)(?<!::\s*)\b(extends|implements)[ \t\n]/,
+    keywords: "extends implements",
+    end: /(?=\{|;)/,
+    excludeEnd: true,
+    contains: [
+      hljs.C_BLOCK_COMMENT_MODE,
+      C_LINE_COMMENT_MODE,
+      HASH_COMMENT_MODE,
+      hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" })
+    ]
+  };
+
   return {
     case_insensitive: false,
     keywords: KEYWORDS,
@@ -616,24 +682,14 @@ export default function(hljs) {
       },
       CONSTRUCTOR_CALL,
       FUNCTION_DECLARATION,
+      ENUM_DECLARATION,
+      INHERITANCE,
       {
-        scope: 'class',
-        variants: [
-          {
-            beginKeywords: "enum",
-            illegal: /[($"]/
-          },
-          {
-            beginKeywords: "class interface trait",
-            illegal: /[:($"]/
-          }
-        ],
+        beginKeywords: "class interface trait",
+        illegal: /[:($"]/,
+        contains: CLASS_HEADER_CONTAINS,
         end: /\{/,
-        excludeEnd: true,
-        contains: [
-          { beginKeywords: 'extends implements' },
-          hljs.UNDERSCORE_TITLE_MODE
-        ]
+        excludeEnd: true
       },
       // both use and namespace still use "old style" rules (vs multi-match)
       // because the namespace name can include `\` and we still want each
