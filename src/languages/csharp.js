@@ -383,10 +383,17 @@ export default function(hljs) {
         ]
       },
       {
-        beginKeywords: 'record',
+        // positional records, `record Person(string Name)`, are left to the
+        // function mode below, which scopes their parameters
+        begin: /\brecord(?=\s+(?:(?:class|struct)\s+)?[a-zA-Z_]\w*\s*(?:<[^<>=]+>\s*)?(?![\w\s<(]))/,
+        beginScope: 'keyword',
         end: /[{;=]/,
         illegal: /[^\s:]/,
         contains: [
+          {
+            scope: 'keyword',
+            match: /\b(?:class|struct)\b/
+          },
           TITLE_MODE,
           GENERIC_MODIFIER,
           hljs.C_LINE_COMMENT_MODE,
