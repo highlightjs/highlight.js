@@ -1,0 +1,12 @@
+<span class="hljs-meta">doc</span> (<span class="hljs-string">&quot;Greeting helper&quot;</span>)
+<span class="hljs-meta">by</span> (<span class="hljs-string">&quot;Example Author&quot;</span>)
+<span class="hljs-meta annotation_">@example:&quot;demo&quot;</span>
+<span class="hljs-keyword">shared</span> <span class="hljs-keyword">void</span> greet(String name = <span class="hljs-string">&quot;world&quot;</span>) {
+  <span class="hljs-keyword">value</span> msg = <span class="hljs-string">&quot;Hello, ``<span class="hljs-subst">name</span>``!&quot;</span>;
+  <span class="hljs-keyword">value</span> raw = <span class="hljs-string">&quot;&quot;&quot;verbatim &quot;text&quot; stays intact&quot;&quot;&quot;</span>;
+  <span class="hljs-keyword">value</span> ch = <span class="hljs-string">&#x27;x&#x27;</span>;
+  <span class="hljs-keyword">value</span> hex = <span class="hljs-number">#1a_ff</span>;
+  <span class="hljs-keyword">value</span> bin = <span class="hljs-number">$1010_0101</span>;
+  <span class="hljs-keyword">value</span> count = <span class="hljs-number">1_000k</span>;
+  print(<span class="hljs-string">&quot;``<span class="hljs-subst">msg</span>`` ``<span class="hljs-subst">raw</span>`` ``<span class="hljs-subst">ch</span>`` ``<span class="hljs-subst">hex</span>`` ``<span class="hljs-subst">bin</span>`` ``<span class="hljs-subst">count</span>``&quot;</span>);
+}

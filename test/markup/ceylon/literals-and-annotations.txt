@@ -1,0 +1,12 @@
+doc ("Greeting helper")
+by ("Example Author")
+@example:"demo"
+shared void greet(String name = "world") {
+  value msg = "Hello, ``name``!";
+  value raw = """verbatim "text" stays intact""";
+  value ch = 'x';
+  value hex = #1a_ff;
+  value bin = $1010_0101;
+  value count = 1_000k;
+  print("``msg`` ``raw`` ``ch`` ``hex`` ``bin`` ``count``");
+}
