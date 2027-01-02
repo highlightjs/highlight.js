@@ -1,0 +1,9 @@
+<span class="hljs-meta preprocessor_">$INCLUDE</span> example.include
+<span class="hljs-meta preprocessor_">$GENERATE</span> <span class="hljs-number">1</span>-<span class="hljs-number">3</span> host-$ <span class="hljs-type">IN</span> <span class="hljs-keyword">A</span> <span class="hljs-number">192</span>.<span class="hljs-number">0</span>.<span class="hljs-number">2</span>.$
+@       <span class="hljs-type">IN</span>  <span class="hljs-keyword">AAAA</span>  <span class="hljs-number">::1</span>
+@       <span class="hljs-type">IN</span>  <span class="hljs-keyword">AAAA</span>  <span class="hljs-number">::ffff:192</span>.<span class="hljs-number">0</span>.<span class="hljs-number">2</span>.<span class="hljs-number">128</span>
+@       <span class="hljs-type">IN</span>  <span class="hljs-keyword">AAAA</span>  <span class="hljs-number">fe80::</span>
+@       <span class="hljs-type">CH</span>  <span class="hljs-keyword">TXT</span>   <span class="hljs-string">&quot;version<span class="hljs-char escape_">\032</span>1&quot;</span>
+@       <span class="hljs-type">HS</span>  <span class="hljs-keyword">A</span>     <span class="hljs-number">198.51.100.42</span>
+<span class="hljs-comment">; non-directive dollar inside line stays plain</span>
+note    <span class="hljs-type">IN</span>  <span class="hljs-keyword">TXT</span>   <span class="hljs-string">hello$TTL</span>
