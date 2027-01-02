@@ -4,3 +4,16 @@ public record MyRecord
 }
 
 public record Person(string FirstName, string? MiddleName, string LastName);
+
+record Point(int X, int Y);
+
+record struct Size(double Width, double Height);
+
+public readonly record struct Money
+{
+    public decimal Amount { get; init; }
+}
+
+record class Box<T> { }
+
+record Labrador : Dog;

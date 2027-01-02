@@ -4,3 +4,16 @@
 }
 
 <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">record</span> <span class="hljs-title">Person</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> FirstName, <span class="hljs-built_in">string</span>? MiddleName, <span class="hljs-built_in">string</span> LastName</span>)</span>;
+
+<span class="hljs-function"><span class="hljs-keyword">record</span> <span class="hljs-title">Point</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> X, <span class="hljs-built_in">int</span> Y</span>)</span>;
+
+<span class="hljs-function"><span class="hljs-keyword">record</span> <span class="hljs-keyword">struct</span> <span class="hljs-title">Size</span>(<span class="hljs-params"><span class="hljs-built_in">double</span> Width, <span class="hljs-built_in">double</span> Height</span>)</span>;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">readonly</span> <span class="hljs-keyword">record</span> <span class="hljs-keyword">struct</span> <span class="hljs-title">Money</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">decimal</span> Amount { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">init</span>; }
+}
+
+<span class="hljs-keyword">record</span> <span class="hljs-keyword">class</span> <span class="hljs-title">Box</span>&lt;<span class="hljs-title">T</span>&gt; { }
+
+<span class="hljs-keyword">record</span> <span class="hljs-title">Labrador</span> : <span class="hljs-title">Dog</span>;
