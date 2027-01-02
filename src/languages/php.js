@@ -674,7 +674,7 @@ export default function(hljs) {
   // A mode so each name segment gets its own title.class span and
   // backslashes/commas stay plain; comments in the list are handled.
   const INHERITANCE = {
-    begin: /(?<!->\s*)(?<!::\s*)\b(extends|implements)(?![\w\x80-\uffff])/,
+    begin: /(?<!->\s*)(?<!::\s*)\b(extends|implements)\s/,
     keywords: "extends implements",
     end: /(?=\{|;)/,
     excludeEnd: true,
