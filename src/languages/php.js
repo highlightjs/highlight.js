@@ -671,15 +671,19 @@ export default function(hljs) {
     }
   ] };
   // `implements HasLabel, \Vendor\Contract` after a flat enum declaration.
-  // Multi-match only: qualified names and line breaks in the list keep
-  // title.class scope. Comments in the list are not handled.
+  // A mode so each name segment gets its own title.class span and
+  // backslashes/commas stay plain; comments in the list are handled.
   const INHERITANCE = {
-    match: [
-      /(?<!->\s*)(?<!::\s*)\b(extends|implements)(?![\w\x80-\uffff])/,
-      /\s+/,
-      /(?:\\?[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*(?:\\[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*)*)(?:\s*,\s*(?:\\?[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*(?:\\[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*)*))*/
-    ],
-    scope: { 1: "keyword", 3: "title.class" }
+    begin: /(?<!->\s*)(?<!::\s*)\b(extends|implements)(?![\w\x80-\uffff])/,
+    keywords: "extends implements",
+    end: /(?=\{|;)/,
+    excludeEnd: true,
+    contains: [
+      hljs.C_BLOCK_COMMENT_MODE,
+      C_LINE_COMMENT_MODE,
+      HASH_COMMENT_MODE,
+      hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.class" })
+    ]
   };
 
   return {
