@@ -1,0 +1,19 @@
+/* C++ explicit octal (P0085) and _BitInt literal suffix extensions (GCC P3666R5 wb/uwb, Clang __wb/__uwb). */
+int a = 0o755;
+unsigned b = 0O123'4u;
+unsigned long long c = 0o1'2ull;
+auto sz = 0o1'2z;
+auto usz = 0o1'2zu;
+_BitInt(8) d = 5wb;
+unsigned _BitInt(8) e = 5uwb;
+_BitInt(16) f = 0x1'FFWB;
+_BitInt(8) g = 5__wb;
+unsigned _BitInt(8) h = 5__uwb;
+
+#define CONTINUED_WB 12'\
+34wb
+#define OCT_Z 0o1'\
+2z
+#if 0o1'22u == 10 && 0o1'22z == 10
+int ok = 1;
+#endif

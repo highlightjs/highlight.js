@@ -81,14 +81,16 @@ export default function(hljs) {
       { begin:
         "[+-]?\\b(?:" // Leading sign.
           + "0[Bb][01](?:'?[01])*" // Binary.
+          + "|0[Oo][0-7](?:'?[0-7])*" // Explicit octal (P0085).
           + "|0[Xx][0-9A-Fa-f](?:'?[0-9A-Fa-f])*" // Hexadecimal.
           + "|0(?:'?[0-7])*" // Octal or just a lone zero.
           + "|[1-9](?:'?[0-9])*" // Decimal.
         + ")(?:" // Literal suffixes.
-          + "[Uu](?:LL?|ll?)"
+          + "[Uu](?:LL?|ll?|WB|wb)"
           + "|[Uu][Zz]?"
-          + "|(?:LL?|ll?)[Uu]?"
-          + "|[Zz][Uu]"
+          + "|__(?:[Uu]?(?:WB|wb)|(?:WB|wb)[Uu]?)"
+          + "|(?:LL?|ll?|WB|wb)[Uu]?"
+          + "|[Zz][Uu]?"
           + "|" // Literal suffix is optional.
         + ")"
         // Note: there are user-defined literal suffixes too, but perhaps having the custom suffix not part of the
@@ -125,13 +127,40 @@ export default function(hljs) {
     ]
   };
 
+  const PP_SPLICE = /(?:\\\n)?/;
+  const PP_RADIX_PREFIX = (radix) => regex.concat(/0/, PP_SPLICE, radix, PP_SPLICE);
+  const PP_WB_SUFFIX = /(?:__(?:[Uu]?(?:w(?:\\\n)?b|W(?:\\\n)?B)|(?:w(?:\\\n)?b|W(?:\\\n)?B)[Uu]?)|[uU](?:w(?:\\\n)?b|W(?:\\\n)?B)|(?:w(?:\\\n)?b|W(?:\\\n)?B)[uU]?)/;
+  const PP_LL_Z_SUFFIX = /(?:(?:l(?:\\\n)?l|L(?:\\\n)?L|[lLzZ])(?:(?:\\\n)?[uU])?|[uU](?:(?:\\\n)?(?:l(?:\\\n)?l|L(?:\\\n)?L|[lLzZ]))?)/;
+  const PP_INT_SUFFIX = regex.either(PP_WB_SUFFIX, PP_LL_Z_SUFFIX);
+  const PP_DIGIT_SEQUENCE = (digit) => regex.concat(
+    digit,
+    regex.anyNumberOfTimes(regex.concat(/(?:\\\n)?(?:'(?:\\\n)?)?/, digit))
+  );
+  const PP_PREFIXED_INT_BODY = regex.either(
+    regex.concat(PP_RADIX_PREFIX(/[xX]/), PP_DIGIT_SEQUENCE(/[0-9a-fA-F]/), /(?![0-9a-fA-F'.pP]|\\\n[0-9a-fA-F'.pP])/),
+    regex.concat(PP_RADIX_PREFIX(/[bB]/), PP_DIGIT_SEQUENCE(/[01]/)),
+    regex.concat(PP_RADIX_PREFIX(/[oO]/), PP_DIGIT_SEQUENCE(/[0-7]/)),
+    // Decimal and octal share the digit matcher: this is not validation.
+    PP_DIGIT_SEQUENCE(/[0-9]/)
+  );
+
   const CONTINUED_PREPROCESSOR_NUMBER = {
     scope: 'number',
-    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)+/
+    begin: regex.concat(
+      /[+-]?\b(?=[0-9a-fA-FxXoObB']*\\\n)/,
+      PP_PREFIXED_INT_BODY,
+      regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX))
+    )
   };
 
+  // Keep numbers in the surrounding directive scope and consume digit
+  // separators before STRINGS can interpret them as character quotes.
   const UNHIGHLIGHTED_PREPROCESSOR_NUMBER = {
-    begin: /[+-]?\b[0-9](?:'?[0-9])*(?:'\\\n[0-9](?:'?[0-9])*)*/
+    begin: regex.concat(
+      /[+-]?\b/,
+      PP_PREFIXED_INT_BODY,
+      regex.optional(regex.concat(PP_SPLICE, PP_INT_SUFFIX))
+    )
   };
 
   const PREPROCESSOR_CONTAINS = [
@@ -141,6 +170,11 @@ export default function(hljs) {
     hljs.inherit(STRINGS, { className: 'string' }),
     C_LINE_COMMENT_MODE,
     hljs.C_BLOCK_COMMENT_MODE
+  ];
+
+  const GENERIC_PREPROCESSOR_CONTAINS = [
+    UNHIGHLIGHTED_PREPROCESSOR_NUMBER,
+    ...PREPROCESSOR_CONTAINS
   ];
 
   const PREPROCESSOR = {
@@ -176,16 +210,46 @@ export default function(hljs) {
       },
       {
         begin: /#\s*[a-z]+\b/,
-        contains: [
-          UNHIGHLIGHTED_PREPROCESSOR_NUMBER,
-          ...PREPROCESSOR_CONTAINS
-        ]
+        contains: GENERIC_PREPROCESSOR_CONTAINS
+      }
+    ]
+  };
+
+  const PREPROCESSOR_EMBED = {
+    scope: 'meta.preprocessor',
+    begin: [
+      /#(?:[ \t]|\\\n)*/,
+      /embed\b/
+    ],
+    beginScope: {
+      2: 'keyword'
+    },
+    end: /$/,
+    contains: [
+      { begin: /\\\n/ },
+      hljs.C_BLOCK_COMMENT_MODE,
+      {
+        scope: 'string',
+        match: /<[^>\n]+>/,
+        starts: {
+          endsWithParent: true,
+          contains: GENERIC_PREPROCESSOR_CONTAINS
+        }
+      },
+      {
+        // Any non-angle token enters the generic directive body so trailing
+        // comparisons (such as `limit(1 < 2)`) are not matched as paths.
+        begin: /[^\s<]/,
+        returnBegin: true,
+        endsWithParent: true,
+        contains: GENERIC_PREPROCESSOR_CONTAINS
       }
     ]
   };
 
   const PREPROCESSORS = [
     PREPROCESSOR_INCLUDE,
+    PREPROCESSOR_EMBED,
     PREPROCESSOR
   ];
 

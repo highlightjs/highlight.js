@@ -1,0 +1,18 @@
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&lt;data.bin&gt;</span> limit(1 &lt; 2)</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span><span class="hljs-string">&lt;foo&gt;</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> <span class="hljs-comment">/* comment */</span> <span class="hljs-string">&lt;foo&gt;</span> limit(1 &lt; 2 &amp;&amp; 3 &gt; 1)</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&lt;nested/header.bin&gt;</span> if_empty(0, <span class="hljs-string">&quot;fallback&quot;</span>) limit(1 &lt; 2 &amp;&amp; 3 &gt; 1)</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&quot;payload.bin&quot;</span> prefix(0x01, <span class="hljs-string">&quot;x&quot;</span>) <span class="hljs-comment">/* trailing comment */</span></span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&quot;foo&quot;</span> prefix(<span class="hljs-string">R&quot;(a &quot; b)&quot;</span>)</span>
+<span class="hljs-type">int</span> x;
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&quot;foo&quot;</span> prefix(<span class="hljs-string">&#x27;A&#x27;</span>)</span>
+<span class="hljs-type">int</span> y;
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> <span class="hljs-string">&quot;foo&quot;</span> \
+  limit(1&#x27;\
+000) <span class="hljs-comment">// spliced\
+comment</span></span>
+<span class="hljs-type">int</span> after_continued;
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> MY_MACRO_HEADER limit(1 &lt; 2)</span>
+<span class="hljs-meta preprocessor_">#<span class="hljs-keyword">embed</span> <span class="hljs-comment">// comment\
+&lt;not-a-resource&gt;</span></span>
+<span class="hljs-type">int</span> after_comment;

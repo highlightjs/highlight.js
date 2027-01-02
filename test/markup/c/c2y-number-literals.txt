@@ -1,0 +1,47 @@
+/* C2y explicit octal and C23/C2y _BitInt suffixes. */
+0o0
+0o755
+0O123u
+0o7'5l
+0O1'2ULL
+0o10'\
+20WB
+
+_BitInt(8) a = 5wb;
+_BitInt(8) b = -5WB;
+unsigned _BitInt(8) c = 5uwb;
+unsigned _BitInt(8) d = 5WBu;
+_BitInt(16) e = 0x1'FFwb;
+unsigned _BitInt(16) f = 0X10UWB;
+_BitInt(16) g = 0b101uwb;
+_BitInt(16) h = 0o77'1WB;
+double f_bad = 1.5wb;
+
+#define OCT_VAL 0o755wb
+#define SPLICE_WB 12'\
+34wb
+#define SPLICE_WB2 12\
+34wb
+#define SPLICE_PREFIX 0\
+o755\
+wb
+#if 0o755wb > 0 && 0o1'22u == 10 && 0\
+o7'55\
+wb > 0
+#endif
+
+_BitInt(16) s1 = 0\
+o755;
+_BitInt(16) s2 = 0o\
+755;
+_BitInt(16) s3 = 0o755\
+wb;
+_BitInt(16) s4 = 5\
+uwb;
+_BitInt(16) s5 = 0\
+xFF\
+wb;
+_BitInt(16) s6 = 0\
+b10\
+wb;
+int ok = 1;
