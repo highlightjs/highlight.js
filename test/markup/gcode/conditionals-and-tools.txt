@@ -1,0 +1,12 @@
+%
+O<probe> SUB
+#1 = [SQRT[16] + ABS[-2]]
+IF [#1 GE 5 AND #1 LT 10] THEN
+  T12 M6
+  G01 X10.5 Y-3.25 F150
+ELSE
+  M05
+ENDIF
+O<probe> ENDSUB
+G21 ; metric units
+%
