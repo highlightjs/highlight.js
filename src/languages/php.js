@@ -577,97 +577,40 @@ export default function(hljs) {
   // name piece cannot trade the same character.
   const HEADER_NAME_RE = /[a-zA-Z_\x81-\x9f\xa1-\xff][a-zA-Z0-9_\x81-\x9f\xa1-\xff]*/;
   const ENUM_TYPE_RE = /(?:int|INT|string|STRING)(?![\w\x80-\uffff\\])/;
-  // A comment (with leading whitespace) between the name and the colon,
-  // or between the colon and the backing type.
-  const ENUM_COMMENT_RE = /\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*\n)/;
-  // One comment between `enum` and its name. Repeated comments are
-  // purposely not supported: they fall back to the plain keyword rule.
-  const ENUM_NAME_COMMENT = /(?:\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*(?:\n|$))(?:[ \t]*\n[ \t]*|[ \t]*))?/;
+  // For now we accept missed highlighting on unusually spaced headers or
+  // headers with repeated comments. Each whitespace piece is capped so
+  // adjacent pieces cannot backtrack over an unbounded run.
+  // JS word boundaries miss non-ASCII identifier continuations. For now,
+  // names like `enumÉtat` can be mistaken for declarations.
+  const ENUM_COMMENT_ONLY = /(?:\/\*(?:[^*]|\*(?!\/))*\*\/|(?:\/\/|#)[^\n]*(?:\n|$))?/;
   const ENUM_DECLARATION = { variants: [
     {
       match: [
-        /(?<!->\s*)(?<!::\s*)\benum/,
-        ENUM_NAME_COMMENT,
+        /(?<!->\s*)(?<!::\s*)\benum\b/,
+        /\s{0,8}/,
+        ENUM_COMMENT_ONLY,
+        /\s{0,8}/,
         HEADER_NAME_RE,
-        /\s*:/,
-        /\s*/,
+        /\s{0,8}/,
+        ENUM_COMMENT_ONLY,
+        /\s{0,8}/,
+        /:/,
+        /\s{0,8}/,
+        ENUM_COMMENT_ONLY,
+        /\s{0,8}/,
         ENUM_TYPE_RE
       ],
-      scope: { 1: "keyword", 2: "comment", 3: "title.class", 6: "keyword" }
+      scope: { 1: "keyword", 3: "comment", 5: "title.class", 7: "comment", 11: "comment", 13: "keyword" }
     },
     {
       match: [
-        /(?<!->\s*)(?<!::\s*)\benum/,
-        ENUM_NAME_COMMENT,
+        /(?<!->\s*)(?<!::\s*)\benum\b/,
+        /\s{0,8}/,
+        ENUM_COMMENT_ONLY,
+        /\s{0,8}/,
         HEADER_NAME_RE
       ],
-      scope: { 1: "keyword", 2: "comment", 3: "title.class" }
-    },
-    {
-      match: [
-        /(?<!->\s*)(?<!::\s*)\benum/,
-        /\s+/,
-        HEADER_NAME_RE,
-        ENUM_COMMENT_RE,
-        /\s*:/,
-        /\s*/,
-        ENUM_TYPE_RE
-      ],
-      scope: { 1: "keyword", 3: "title.class", 4: "comment", 7: "keyword" }
-    },
-    {
-      match: [
-        /(?<!->\s*)(?<!::\s*)\benum/,
-        /\s+/,
-        HEADER_NAME_RE,
-        /\s*:/,
-        ENUM_COMMENT_RE,
-        /\s*/,
-        ENUM_TYPE_RE
-      ],
-      scope: { 1: "keyword", 3: "title.class", 5: "comment", 7: "keyword" }
-    },
-    {
-      match: [
-        /(?<!->\s*)(?<!::\s*)\benum/,
-        /\s+/,
-        HEADER_NAME_RE,
-        ENUM_COMMENT_RE,
-        /\s*:/,
-        ENUM_COMMENT_RE,
-        /\s*/,
-        ENUM_TYPE_RE
-      ],
-      scope: { 1: "keyword", 3: "title.class", 4: "comment", 6: "comment", 8: "keyword" }
-    },
-    {
-      match: [
-        /(?<!->\s*)(?<!::\s*)\benum/,
-        /\s+/,
-        HEADER_NAME_RE,
-        /\s*:/,
-        /\s*/,
-        ENUM_TYPE_RE
-      ],
-      scope: { 1: "keyword", 3: "title.class", 6: "keyword" }
-    },
-    {
-      match: [
-        /(?<!->\s*)(?<!::\s*)\benum/,
-        /\s+/,
-        HEADER_NAME_RE,
-        /:\s*/,
-        ENUM_TYPE_RE
-      ],
-      scope: { 1: "keyword", 3: "title.class", 5: "keyword" }
-    },
-    {
-      match: [
-        /(?<!->\s*)(?<!::\s*)\benum/,
-        /\s+/,
-        HEADER_NAME_RE
-      ],
-      scope: { 1: "keyword", 3: "title.class" }
+      scope: { 1: "keyword", 3: "comment", 5: "title.class" }
     }
   ] };
   // `implements HasLabel, \Vendor\Contract` after a flat enum declaration.
