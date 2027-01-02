@@ -1,0 +1,9 @@
+$INCLUDE example.include
+$GENERATE 1-3 host-$ IN A 192.0.2.$
+@       IN  AAAA  ::1
+@       IN  AAAA  ::ffff:192.0.2.128
+@       IN  AAAA  fe80::
+@       CH  TXT   "version\0321"
+@       HS  A     198.51.100.42
+; non-directive dollar inside line stays plain
+note    IN  TXT   hello$TTL
