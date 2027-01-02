@@ -1,0 +1,12 @@
+<span class="hljs-keyword">%</span>
+<span class="hljs-symbol">O&lt;probe&gt;</span> <span class="hljs-keyword">SUB</span>
+<span class="hljs-variable">#1</span> = [<span class="hljs-built_in">SQRT</span>[<span class="hljs-number">16</span>] + <span class="hljs-built_in">ABS</span>[<span class="hljs-number">-2</span>]]
+<span class="hljs-keyword">IF</span> [<span class="hljs-variable">#1</span> <span class="hljs-keyword">GE</span> <span class="hljs-number">5</span> <span class="hljs-keyword">AND</span> <span class="hljs-variable">#1</span> <span class="hljs-keyword">LT</span> <span class="hljs-number">10</span>] <span class="hljs-keyword">THEN</span>
+  <span class="hljs-title function_">T12</span> <span class="hljs-title function_">M6</span>
+  <span class="hljs-title function_">G01</span> <span class="hljs-property">X10.5</span> <span class="hljs-property">Y-3.25</span> <span class="hljs-params">F150</span>
+<span class="hljs-keyword">ELSE</span>
+  <span class="hljs-title function_">M05</span>
+<span class="hljs-keyword">ENDIF</span>
+<span class="hljs-symbol">O&lt;probe&gt;</span> <span class="hljs-keyword">ENDSUB</span>
+<span class="hljs-title function_">G21</span> <span class="hljs-comment">; metric units</span>
+<span class="hljs-keyword">%</span>
